@@ -7,48 +7,40 @@ Stock taking in the pharmacy system is implemented through **bill-based artefact
 ## Key Artifacts
 
 1. **Stock Bill (Snapshot Bill)**
-
    * Generated at the start of a stock take.
-   * Serves as the **system snapshot** of stock on hand at a defined cut-off point.
-   * Each **Bill Item** corresponds to a **Stock Record** identified by:
+   * Serves as the **system snapshot** of current stock on hand.
+   * Each **Bill Item** and its **PharmaceuticalBillItem** with reference to stock objects and current quantities in units. 
 
-     * **Stock ID** (unique per batch + location)
+
+2. **Stock Count Sheet (Excel Extract) to be downloaded after settling the Stock Bill**
+   * Downloadable Excel file generated from the Snapshot Bill.
+     * **BillItemID** 
+     * **Category**
+     * **Item Name**
+     * **Item Code** 
      * **Batch Number**
      * **Expiry Date**
-     * **Item Code** and **Item Name**
-     * **Category**
-
-2. **Stock Count Sheet (Excel Extract)**
-
-   * Downloadable Excel file generated from the Snapshot Bill.
-   * May contain **system quantities** (Guided Count) or exclude them (Blind Count), depending on configuration.
+     * **May contain **system quantities** (Guided Count) or exclude them (Blind Count), depending on configuration.**   
    * Acts as the data collection tool for recording **Physical Quantities**.
 
 3. **Physical Count Bill**
-
    * Created when the completed Stock Count Sheet is uploaded back into the system.
    * References both the **original Snapshot Bill** and its **Bill Items**.
+   * Identify from the BillItemID field to get details about the bill, quantity and stock details
    * Stores user-entered **Physical Quantities** alongside system snapshot values.
 
 4. **Authorisation Workflow**
-
    * Physical Count Bill is routed to an **Authoriser** (e.g., Pharmacy Manager).
    * Authorisation confirms validity of entered quantities.
    * Audit logs track reviewer, timestamp, and decision.
+   * It is recorded as another Bill and a List of Bill Items
 
 5. **Stock Adjustment Bill**
-
    * Automatically generated after authorisation.
    * Contains item-level adjustments:
-
      * **Stock Gain** (Physical > System)
      * **Stock Loss** (Physical < System)
    * Posted directly to the **Inventory Ledger**.
-
-6. **Audit Trail**
-
-   * Comprehensive logging of all bills, item references, approvals, and stock movements.
-   * Enables regulatory compliance and retrospective review.
 
 ---
 
@@ -84,69 +76,18 @@ Stock taking in the pharmacy system is implemented through **bill-based artefact
 
 * Upon authorisation, the system generates a **Stock Adjustment Bill**.
 * Adjustments are applied item-wise:
-
   * **Gain Bill Items** increase stock.
   * **Loss Bill Items** decrease stock.
 * Adjustments are committed to the **Inventory Ledger**.
 
 ### 6. Closure
 
-* All three bills (Snapshot, Physical Count, Adjustment) remain linked for audit.
-* Reports can be generated for **regulatory submission** or **internal review**.
+* All four bills (Snapshot, Physical Count, Authorisation and Adjustment) remain linked for each other by referance bill item or backword referance bill item
+* All Bill Items of all bills are linked to each other by referance bill item
 
----
-
-## Technical Considerations
-
-* **Bill Referential Integrity**: Every Physical Count Bill must reference the Snapshot Bill and its Bill Items for traceability.
-* **Stock ID as Primary Reference**: Ensures uniqueness and avoids duplication when multiple batches of the same item exist.
-* **Excel Integration**: Import/export modules must validate:
-
-  * Stock ID correctness
-  * Numeric formats for Physical Quantities
-  * Missing or duplicate entries
-* **Approval Workflow**: Implement **role-based access control** (RBAC) to restrict authorisation to designated officers.
-* **Audit Compliance**: Maintain immutable audit logs of all bill states (Draft, Uploaded, Authorised, Posted).
-* **Financial Integration**: Stock Adjustment Bills may optionally post to **General Ledger (GL)** accounts for accounting compliance.
-
----
-
-## Example Data Flow
-
-1. **Snapshot Bill (ID: SB-2025-08-01)**
-
-   * 500 items captured at 08:00.
-   * Bill Items linked to Stock IDs (batch + location).
-
-2. **Stock Count Sheet (Excel)**
-
-   * Columns: Stock ID, Code, Name, Category, Batch, Expiry, System Qty (optional), Physical Qty.
-
-3. **Physical Count Bill (ID: PCB-2025-08-02)**
-
-   * Upload processed.
-   * Variances: 25 items flagged.
-
-4. **Authorisation**
-
-   * Approved by Chief Pharmacist on 2025-08-03.
-
-5. **Stock Adjustment Bill (ID: SAB-2025-08-03)**
-
-   * 10 Gains (unrecorded returns).
-   * 15 Losses (expired stock, shrinkage).
-   * Posted to Inventory Ledger.
-
----
-
-## Standards Alignment
-
-* **GS1**: Stock IDs may incorporate GS1 barcodes for item + batch traceability.
-* **WHO Good Pharmacy Practice (GPP)**: Requires documented and auditable stock reconciliations.
-* **ISO 9001 / 13485**: Supports quality management by enforcing controlled documentation and traceability.
-* **IFRS/IPSAS**: Adjustment Bills may feed into financial statements under inventory accounting standards.
-
----
+* Missing or duplicate entries
+ Missing Entities are taken as having to be uploaded later
+ Duplicate ones are allowed, and the stock quantities will be added for each upload
 
 ## Conclusion
 
