@@ -1,5 +1,3 @@
-# Pharmacy Stock Taking and Adjustment Process
-
 ## Overview
 
 Stock taking in the pharmacy system is implemented through **bill-based artefacts** that capture both the system snapshot and the subsequent adjustments. This ensures that every stage of the process—counting, reconciliation, authorisation, and adjustment—is traceable within the same accounting and audit framework used for other pharmacy operations.
