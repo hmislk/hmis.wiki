@@ -3,11 +3,11 @@
 
 > * [End Shift](https://github.com/hmislk/hmis/wiki/End-Shift)
 
-> * My Drawer
+> * [My Drawer](https://github.com/hmislk/hmis/wiki/My-Drawer)
 
-> * My Drawer History
+> * [My Drawer History](https://github.com/hmislk/hmis/wiki/My-Drawer-History)
 
-> * Handover Current Shift
+> * [Handover Current Shift](https://github.com/hmislk/hmis/wiki/Handover-Current-Shift)
 
 > * Handover By Period
 
