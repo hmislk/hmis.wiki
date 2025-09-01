@@ -6,6 +6,8 @@ The main features are listed below.
 
 * [Sale](https://github.com/hmislk/hmis/wiki/Pharmacy-Sale)
 
+* [Wholesale Transactions](url)
+
 * [Ordering](https://github.com/hmislk/hmis/wiki/Pharmacy-Ordering)
 
 * [Receive Goods](https://github.com/hmislk/hmis/wiki/Receive-Goods)
