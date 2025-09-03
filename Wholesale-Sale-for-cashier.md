@@ -1,0 +1,1 @@
+This feature is used to carry out wholesale sales for cashier.
