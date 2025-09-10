@@ -149,7 +149,11 @@ The GRN financial summary includes:
 4. **Financial Reporting**: More accurate cost of goods sold calculations
 5. **Performance Analysis**: True profitability assessment per product line
 
+
+
 ![GRN Costing Explained](https://github.com/user-attachments/assets/9db5ea28-1d54-435d-9bff-b011900eee42)
-*Figure: Complete GRN interface showing costing calculations with bill discount and expense distribution*
+
+[🔍 Click here to view full-size image in new tab](https://github.com/user-attachments/assets/9db5ea28-1d54-435d-9bff-b011900eee42)
+
 ---
 [[Back](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Logistics)](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Logistics)
