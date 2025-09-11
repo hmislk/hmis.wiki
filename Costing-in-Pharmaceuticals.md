@@ -149,7 +149,8 @@ The GRN financial summary includes:
 4. **Financial Reporting**: More accurate cost of goods sold calculations
 5. **Performance Analysis**: True profitability assessment per product line
 
-
+## Rererances
+[International-Financial-Reporting-Standards-(IFRS)](https://github.com/hmislk/hmis/wiki/International-Financial-Reporting-Standards-(IFRS))
 
 ![GRN Costing Explained](https://github.com/user-attachments/assets/9db5ea28-1d54-435d-9bff-b011900eee42)
 
