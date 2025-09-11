@@ -1,7 +1,3 @@
-Buddhika, here’s a tightened, consistent wiki draft you can paste in.
-
-# Goods Received Note (GRN) — Costing
-
 ## Scope & Availability
 
 The costing workflow applies to **Direct Purchase** and **GRN** when **Manage Costing = true**.
