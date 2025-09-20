@@ -16,6 +16,8 @@
 
 * [Financial Management](https://github.com/hmislk/hmis/wiki/Financial-Management)
 
+* [System Administration Functions](https://github.com/hmislk/hmis/wiki/System-Administration-Functions)
+
 
 [Back](https://github.com/hmislk/hmis/wiki)
 
