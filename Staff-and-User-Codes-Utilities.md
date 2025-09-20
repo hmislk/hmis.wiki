@@ -1,5 +1,3 @@
-# Staff and User Codes Utilities
-
 This guide explains three administrative utilities that help ensure Staff and WebUser records have consistent identifying codes. These actions run from the Admin Functions page and update data in bulk.
 
 ## Overview
@@ -78,3 +76,4 @@ A: Yes. Re-running simply updates any newly added empty fields.
 **Q: Who should run these actions?**
 A: System administrators or authorized staff responsible for data consistency.
 
+[Back](https://github.com/hmislk/hmis/wiki/System-Administration-Functions)
