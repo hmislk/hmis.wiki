@@ -243,6 +243,7 @@ Personal preferences that individual users can customize
 ## Related Resources
 
 - [Pharmacy Issue Configuration](Pharmacy-Issue-Configuration.md) - Detailed pharmacy-specific settings
+- [Bill Number Configuration Guide](../Pharmacy/Bill-Number-Configuration-Guide.md) - Configure yearly bill number generation for pharmacy modules
 - [Administration Navigation Guide](../Administration/Administration-Navigation-Guide.md) - How to access administrative functions
 - [User Privileges Guide](User-Privileges-Guide.md) - Understanding system permissions
 - [Application Options Reference](Application-Options-Reference.md) - Comprehensive configuration options list
