@@ -387,8 +387,131 @@ All workflow pages include consistent navigation buttons in the header:
 | `completed` | Boolean | Approved/completed flag |
 | `completedBy` | WebUser | User who approved |
 | `completedAt` | Date | Approval timestamp |
-| `cancelled` | Boolean | Cancellation flag |
+| `cancelled` | Boolean | Cancellation flag (not used for returns) |
+| `billClosed` | Boolean | Closed/abandoned flag |
 | `retired` | Boolean | Soft delete flag |
+
+## Close/Abandon Return Functionality
+
+Users can close (abandon) a pending return to create a new one for the same disposal issue bill.
+
+### Close Method
+
+**Method**: `closeDisposalReturn(Bill returnBillToClose)`
+**Location**: `DisposalReturnWorkflowController.java:314`
+
+```java
+public void closeDisposalReturn(Bill returnBillToClose) {
+    // Validate bill can be closed
+    if (returnBillToClose.isCompleted()) {
+        JsfUtil.addErrorMessage("Cannot close a completed disposal return");
+        return;
+    }
+    if (returnBillToClose.isBillClosed()) {
+        JsfUtil.addErrorMessage("This disposal return is already closed");
+        return;
+    }
+
+    // Mark as closed
+    returnBillToClose.setBillClosed(true);
+    billFacade.edit(returnBillToClose);
+
+    // Refresh lists
+    fillDisposalReturnsToFinalize();
+    fillDisposalReturnsToApprove();
+
+    JsfUtil.addSuccessMessage("Disposal return closed successfully...");
+}
+```
+
+### Updated Validation Query
+
+The `hasPendingDisposalReturnForSpecificBill()` method excludes closed bills:
+
+```java
+String jpql = "SELECT COUNT(b) FROM Bill b "
+    + "WHERE b.retired = :retired "
+    + "AND b.billTypeAtomic = :billTypeAtomic "
+    + "AND b.department = :department "
+    + "AND b.referenceBill = :referenceBill "
+    + "AND (b.cancelled = :cancelled OR b.cancelled IS NULL) "
+    + "AND (b.billClosed = :closed OR b.billClosed IS NULL) "  // Exclude closed
+    + "AND (b.completed = :completed OR b.completed IS NULL) ";
+
+params.put("closed", false);
+```
+
+### UI Implementation
+
+**Close Button Pattern**:
+- **Style**: `ui-button-danger ui-button-outlined` (red outlined)
+- **Icon**: `fas fa-times` (X icon)
+- **Confirmation**: Always require confirmation
+- **Width**: `min-width: 70px`
+
+**Finalize Page** (`pharmacy_disposal_return_finalize.xhtml:224`):
+```xhtml
+<p:commandButton
+    id="close"
+    value="Close"
+    icon="fas fa-times"
+    class="ui-button-danger ui-button-outlined"
+    action="#{disposalReturnWorkflowController.closeDisposalReturn(b)}"
+    rendered="#{b.billClosed ne true and b.checkedBy eq null}"
+    disabled="#{b.billClosed eq true or b.checkedBy ne null}">
+    <p:confirm header="Confirm Close"
+               message="Are you sure you want to close this disposal return?"/>
+</p:commandButton>
+```
+
+**Approve Page** (`pharmacy_disposal_return_approve.xhtml:226`):
+```xhtml
+<p:commandButton
+    id="close"
+    value="Close"
+    icon="fas fa-times"
+    class="ui-button-danger ui-button-outlined"
+    action="#{disposalReturnWorkflowController.closeDisposalReturn(b)}"
+    rendered="#{b.billClosed ne true and b.completed ne true and b.checkedBy ne null}"
+    disabled="#{b.billClosed eq true or b.completed eq true}">
+    <p:confirm header="Confirm Close"
+               message="Are you sure you want to close this finalized disposal return?"/>
+</p:commandButton>
+```
+
+**Status Badge**:
+```xhtml
+<h:panelGroup rendered="#{b.billClosed}" styleClass="d-block mt-1">
+    <small class="text-muted fst-italic">
+        <i class="fas fa-times-circle me-1"></i>Closed
+    </small>
+</h:panelGroup>
+```
+
+### Close vs Cancel
+
+**Why `billClosed` instead of `cancelled`?**
+
+| Aspect | `cancelled` | `billClosed` |
+|--------|------------|--------------|
+| **Purpose** | Cancel actual transactions | Abandon pending requests |
+| **Complexity** | Creates `CancelledBill` object | Simple boolean flag |
+| **Semantics** | Permanent cancellation | Temporary abandonment |
+| **Stock Impact** | May reverse stock movements | No stock impact (not yet completed) |
+| **Use Case** | Approved/completed bills | Draft/pending returns |
+
+### Workflow States with Close
+
+| State | Field Values | Can Close? | Close Button Location |
+|-------|--------------|------------|---------------------|
+| **Draft** | `checkedBy = null` | ✅ Yes | Finalize page |
+| **Finalized** | `checkedBy != null`, `completed = null` | ✅ Yes | Approve page |
+| **Completed** | `completed = true` | ❌ No | N/A |
+| **Closed** | `billClosed = true` | ❌ No | N/A (already closed) |
+
+**Close Button Rendering Logic**:
+- **Finalize Page**: Show when `billClosed ne true AND checkedBy eq null` (draft only)
+- **Approve Page**: Show when `billClosed ne true AND completed ne true AND checkedBy ne null` (finalized only)
 
 ## Validation Logic
 
@@ -605,5 +728,3 @@ Print format selection via Settings dialog (privilege: `ChangeReceiptPrintingPap
 
 **Maintained By**: Development Team
 **Last Updated**: January 3, 2025
-
-[Back](https://github.com/hmislk/hmis/wiki/Pharmacy-Functions-for-Developers)

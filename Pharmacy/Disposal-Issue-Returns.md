@@ -124,6 +124,52 @@ You have three options:
 - **"Finalized"** - Return submitted for approval
 - **"Successfully Returned"** - Return completed and stock updated
 
+### Closing/Abandoning a Return
+
+If you need to close/cancel a return and start fresh:
+
+#### When to Close a Return
+
+Close a return when:
+- You made mistakes and want to start over
+- The return is no longer needed
+- You want to create a different return for the same disposal issue
+
+#### How to Close a Return
+
+**For Draft Returns (Not Yet Finalized)**:
+1. Go to **Disposal Return Finalize** page
+2. Search for your pending returns
+3. Find the return you want to close
+4. Click the **Close** button (red outlined button with X icon)
+5. Confirm the action when prompted
+
+**For Finalized Returns (Not Yet Approved)**:
+1. Go to **Disposal Return Approve** page
+2. Search for finalized returns
+3. Find the return you want to close
+4. Click the **Close** button (red outlined button with X icon)
+5. Confirm the action when prompted
+
+**Confirmation Dialog**:
+- Message: "Are you sure you want to close this disposal return?"
+- Details: "This will allow creating a new return for the same bill."
+- Click **Yes** to close or **No** to cancel
+
+**What Happens After Closing**:
+- ✅ Return is marked as "Closed"
+- ✅ Shows with gray "Closed" badge and X icon
+- ✅ You can now create a **new return** for the same disposal issue bill
+- ✅ Closed return remains in system for audit trail
+
+**Important Restrictions**:
+- ✅ **Can close**: Draft returns (not finalized)
+- ✅ **Can close**: Finalized returns (not yet approved)
+- ❌ **Cannot close**: Completed/approved returns
+- ❌ **Cannot close**: Already closed returns
+
+**Success Message**: "Disposal return closed successfully. You can now create a new return for this bill."
+
 ### Finalizing Saved Returns
 
 If you saved a return as draft and want to finalize it later:
@@ -270,7 +316,9 @@ Click any button to quickly move between different stages of the return process.
 | "Nothing selected" | No bill selected | Select a disposal issue bill before proceeding |
 | "This disposal issue bill has been fully returned" | All items already returned | Cannot create more returns for this bill |
 | "U can't return another department's Issue" | Wrong department | Log in to the correct department |
-| "There is already a disposal return pending approval" | Duplicate return exists | Complete or cancel the existing return first |
+| "There is already a pending disposal return for this bill" | Duplicate return exists | Complete, approve, or close the existing return first |
+| "Cannot close a completed disposal return" | Return already approved | Completed returns cannot be closed |
+| "This disposal return is already closed" | Return already closed | Cannot close an already closed return |
 | "You can't return over than balanced Qty" | Return quantity too high | Reduce the return quantity to remaining amount |
 | "Return Quantity is Zero. Cannot Return" | No quantities entered | Enter at least one item quantity to return |
 | "Please Finalize Bill First. Cannot Return" | Trying to authorize unfinalised return | Finalize the return first |
