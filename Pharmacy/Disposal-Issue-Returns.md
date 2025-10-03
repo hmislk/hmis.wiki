@@ -463,8 +463,4 @@ If you encounter issues not covered in this guide:
 4. **Training**: Request additional training if needed
 
 ---
-
-**Document Version**: 1.0
-**Last Updated**: January 3, 2025
-**Applies To**: HMIS Pharmacy Module - Disposal Returns
-**User Level**: Pharmacy Staff, Supervisors, Administrators
+[Back](https://github.com/hmislk/hmis/wiki/Pharmacy)
