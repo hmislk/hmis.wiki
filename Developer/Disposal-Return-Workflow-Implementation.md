@@ -605,3 +605,5 @@ Print format selection via Settings dialog (privilege: `ChangeReceiptPrintingPap
 
 **Maintained By**: Development Team
 **Last Updated**: January 3, 2025
+
+[Back](https://github.com/hmislk/hmis/wiki/Pharmacy-Functions-for-Developers)
