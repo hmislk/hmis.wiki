@@ -15,6 +15,11 @@ This module can manage a chain of Wholesale or Retail Pharmacies
 * [Supplier Payment Management](https://github.com/hmislk/hmis/wiki/Supplier-Payment-Management)
 * [Transactions between different units](https://github.com/hmislk/hmis/wiki/Pharmacy-Transactions-between-different-units)
 
+## Disbursement
+* [Transfer Requests](https://github.com/hmislk/hmis/wiki/Pharmacy-Transfer-Request)
+* [Direct Issue](https://github.com/hmislk/hmis/wiki/Pharmacy-Transfer-Direct-Issue)
+* [Receive](https://github.com/hmislk/hmis/wiki/Pharmacy-Transfer-Receive)
+
 ## Disposals
 * [Issue (Disposal)](https://github.com/hmislk/hmis/wiki/Pharmacy-Issue)
 * [Disposal Return](https://github.com/hmislk/hmis/wiki/Disposal-Issue-Returns)
