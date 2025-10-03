@@ -1,36 +1,36 @@
 This module can manage a chain of Wholesale or Retail Pharmacies
 
-The main features are listed below.
-
+## General
 * [Multiple Store Management separately](https://github.com/hmislk/hmis/wiki/Pharmacy-Multiple-Store-Management-separately)
 
+## Sale
 * [Sale](https://github.com/hmislk/hmis/wiki/Pharmacy-Sale)
-
+* [Staff Sale](https://github.com/hmislk/hmis/wiki/Pharmacy-Staff-Sale)
+* [Token Management](https://github.com/hmislk/hmis/wiki/Pharmacy-Token-Management)
 * [Wholesale Transactions](url)
 
+## Procurement
 * [Ordering](https://github.com/hmislk/hmis/wiki/Pharmacy-Ordering)
-
 * [Receive Goods](https://github.com/hmislk/hmis/wiki/Receive-Goods)
-
 * [Supplier Payment Management](https://github.com/hmislk/hmis/wiki/Supplier-Payment-Management)
-
 * [Transactions between different units](https://github.com/hmislk/hmis/wiki/Pharmacy-Transactions-between-different-units)
 
+## Disposals
 * [Issue (Disposal)](https://github.com/hmislk/hmis/wiki/Pharmacy-Issue)
+* [Disposal Return](https://github.com/hmislk/hmis/wiki/Disposal-Issue-Returns)
 
+## Inpatient Management
 * [Inward Issue](https://github.com/hmislk/hmis/wiki/Pharmacy-Inward-Issue)
 
-* [Staff Sale](https://github.com/hmislk/hmis/wiki/Pharmacy-Staff-Sale)
-
-* [Summaries & Reports](https://github.com/hmislk/hmis/wiki/Pharmacy-Summaries-&-Reports)
-
+## Adjustments
 * [Adjustments](https://github.com/hmislk/hmis/wiki/Pharmacy-Adjustments)
 
-* [Token Management](https://github.com/hmislk/hmis/wiki/Pharmacy-Token-Management)
-
-* [Administration](https://github.com/hmislk/hmis/wiki/Pharmacy-Administration)
-
+## Analytics
+* [Summaries & Reports](https://github.com/hmislk/hmis/wiki/Pharmacy-Summaries-&-Reports)
 * [Pharmacy Analytics](https://github.com/hmislk/hmis/wiki/Pharmacy-Analytics)
+
+## Administration
+* [Administration](https://github.com/hmislk/hmis/wiki/Pharmacy-Administration)
 
 ***
 
