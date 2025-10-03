@@ -1,5 +1,3 @@
-# Disposal Return Workflow - Developer Guide
-
 ## Overview
 
 This guide documents the implementation of the Pharmacy Disposal Issue Return workflow, covering the architecture, workflow states, navigation patterns, and code structure for developers working on this module.
