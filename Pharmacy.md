@@ -33,6 +33,7 @@ This module can manage a chain of Wholesale or Retail Pharmacies
 ## Analytics
 * [Summaries & Reports](https://github.com/hmislk/hmis/wiki/Pharmacy-Summaries-&-Reports)
 * [Pharmacy Analytics](https://github.com/hmislk/hmis/wiki/Pharmacy-Analytics)
+* [Closing Stock Report](https://github.com/hmislk/hmis/wiki/Pharmacy/Closing-Stock-Report) - Historical stock positions with item-wise and batch-wise views
 
 ## Administration
 * [Administration](https://github.com/hmislk/hmis/wiki/Pharmacy-Administration)
