@@ -1,3 +1,5 @@
+# Pharmacy Sale Mandatory Fields Configuration
+
 ## Overview
 
 This feature allows hospital administrators to configure which patient and prescription details are mandatory when processing pharmacy sales. Different institutions have different requirements - some need complete patient records for all sales, while others may allow sales without patient information for walk-in customers.
@@ -35,9 +37,29 @@ Use these configuration options to:
 
 ### Accessing Configuration
 
-1. Navigate to **Administration** → **System Configuration** → **Pharmacy Settings**
-2. Locate the **"Pharmacy Sale Validation"** section
+1. Navigate to **Menu** → **Administration** → **Manage Institutions** → **Preferences** → **Configuration Options**
+2. Use the search box to find configuration options by their key name
 3. Each validation option can be enabled or disabled independently
+4. Click the **Save** button after making changes
+
+### Configuration Option Keys
+
+When searching for configuration options, use these exact key names:
+
+| Configuration Option Key | Purpose |
+|-------------------------|---------|
+| `Patient is required in Pharmacy Retail Sale` | Makes patient registration mandatory |
+| `Patient Name is required in Pharmacy Retail Sale` | Requires patient name |
+| `Patient Phone is required in Pharmacy Retail Sale` | Requires phone or mobile number |
+| `Patient Gender is required in Pharmacy Retail Sale` | Requires gender selection |
+| `Patient Address is required in Pharmacy Retail Sale` | Requires address entry |
+| `Patient Area is required in Pharmacy Retail Sale` | Requires area selection |
+| `Referring Doctor is required in Pharmacy Retail Sale` | Requires referring doctor selection |
+
+**Quick Search Tips:**
+- Search for "Patient is required" to find all patient-related validations
+- Search for "Pharmacy Retail Sale" to see all pharmacy sale validations
+- Configuration options are case-sensitive when searching
 
 ### Configuration Options
 
