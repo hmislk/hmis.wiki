@@ -1,175 +1,464 @@
-# Inward Issues Timeline Estimation
+in Admin Function
+Page - https://qa.carecode.org/qa1/faces/dataAdmin/admin_functions.xhtml
 
-## Overview
-This document provides a comprehensive analysis of all open GitHub issues labeled with "inward" from the HMIS repository (hmislk/hmis), including complexity assessment and time estimates with AI assistance.
+Under Pharmacy Section
+I want a new button to correct the negatove / positive sign of Bill Values, BillFinanceDetail values, BillItem Values, BillItemFinanceDetails Value and Pharmaceutical Bill Item Values depending on the Bill Type
 
-**Total Issues Found:** 63 open issues
-**Analysis Date:** September 27, 2025
-**Repository:** https://github.com/hmislk/hmis/issues
+First get all Bills related entities and list of bill items and its related ones through billService.reload
+Itemrate all bills fixing the sign
 
-## Executive Summary
 
-### Priority Distribution
-- **Urgent Issues:** 15 issues
-- **Hot Fix Required:** 1 issue
-- **High Priority (Bug/Critical):** 8 issues
-- **Medium Priority:** 39 issues
 
-### Estimated Timeline
-- **With AI Assistance (Claude/Codex/Gemini):** 25-35 working days
-- **Without AI Assistance:** 45-65 working days
-- **Team of 3 developers with AI:** 12-18 working days
+| **BillItem \ BillTypeAtomic** | **Pharmacy Transfer Request** | **Pharmacy Transfer Request Pre** | **Pharmacy Transfer Request Cancelled** | **Pharmacy Transfer Issue** | **Pharmacy Transfer Issue Cancelled** | **Pharmacy Transfer Issue Return** | **Pharmacy Direct Issue** | **Pharmacy Direct Issue Cancelled** | **Pharmacy Disposal Issue** | **Pharmacy Disposal Issue Cancelled** | **Pharmacy Disposal Issue Return** | **Pharmacy Receive** | **Pharmacy Receive Pre** | **Pharmacy Receive Cancelled** |
+| ----------------------------- | ----------------------------- | --------------------------------- | --------------------------------------- | --------------------------- | ------------------------------------- | ---------------------------------- | ------------------------- | ----------------------------------- | --------------------------- | ------------------------------------- | ---------------------------------- | -------------------- | ------------------------ | ------------------------------ |
+| **netRate**                   |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **grossValue**                |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **netValue**                  |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
 
-## Issues by Complexity & Time Estimation
+| **Field**                 | **Pharmacy Transfer Request** | **Pharmacy Transfer Request Pre** | **Pharmacy Transfer Request Cancelled** | **Pharmacy Transfer Issue** | **Pharmacy Transfer Issue Cancelled** | **Pharmacy Transfer Issue Return** | **Pharmacy Direct Issue** | **Pharmacy Direct Issue Cancelled** | **Pharmacy Disposal Issue** | **Pharmacy Disposal Issue Cancelled** | **Pharmacy Disposal Issue Return** | **Pharmacy Receive** | **Pharmacy Receive Pre** | **Pharmacy Receive Cancelled** |
+| ------------------------- | ----------------------------- | --------------------------------- | --------------------------------------- | --------------------------- | ------------------------------------- | ---------------------------------- | ------------------------- | ----------------------------------- | --------------------------- | ------------------------------------- | ---------------------------------- | -------------------- | ------------------------ | ------------------------------ |
+| **lineGrossRate**         |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **billGrossRate**         |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **grossRate**             |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **lineNetRate**           |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **billNetRate**           |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **netRate**               |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **lineDiscountRate**      |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billDiscountRate**      |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalDiscountRate**     |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **lineExpenseRate**       |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billExpenseRate**       |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalExpenseRate**      |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billTaxRate**           |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **lineTaxRate**           |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalTaxRate**          |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billCostRate**          |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **lineCostRate**          |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **totalCostRate**         |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **lineGrossTotal**        |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **billGrossTotal**        |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **grossTotal**            |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **lineNetTotal**          |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **billNetTotal**          |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **netTotal**              |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **lineDiscount**          |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billDiscount**          |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalDiscount**         |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **retailSaleRate**        |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **wholesaleRate**         |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **costRate**              |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **purchaseRate**          |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **retailSaleRatePerUnit** |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **wholesaleRatePerUnit**  |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **costRatePerUnit**       |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **purchaseRatePerUnit**   |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **valueAtRetailRate**     |                        |                            |                                  | **Negative**                | **Positive**                          | **Positive**                       | **Negative**              | **Positive**                        | **Negative**                | **Positive**                          | **Positive**                       | **Positive**         |                   | **Negative**                   |
+| **valueAtPurchaseRate**   |                        |                            |                                  | **Negative**                | **Positive**                          | **Positive**                       | **Negative**              | **Positive**                        | **Negative**                | **Positive**                          | **Positive**                       | **Positive**         |                   | **Negative**                   |
+| **valueAtCostRate**       |                        |                            |                                  | **Negative**                | **Positive**                          | **Positive**                       | **Negative**              | **Positive**                        | **Negative**                | **Positive**                          | **Positive**                       | **Positive**         |                   | **Negative**                   |
+| **valueAtWholesaleRate**  |                        |                            |                                  | **Negative**                | **Positive**                          | **Positive**                       | **Negative**              | **Positive**                        | **Negative**                | **Positive**                          | **Positive**                       | **Positive**         |                   | **Negative**                   |
+| **billTax**               |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **lineTax**               |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalTax**              |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billExpense**           |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **lineExpense**           |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalExpense**          |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billCost**              |                        |                            |                                  | **Negative**                | **Positive**                          | **Positive**                       | **Negative**              | **Positive**                        | **Negative**                | **Positive**                          | **Positive**                       | **Positive**         |                   | **Negative**                   |
+| **lineCost**              |                        |                            |                                  | **Negative**                | **Positive**                          | **Positive**                       | **Negative**              | **Positive**                        | **Negative**                | **Positive**                          | **Positive**                       | **Positive**         |                   | **Negative**                   |
+| **totalCost**             |                        |                            |                                  | **Negative**                | **Positive**                          | **Positive**                       | **Negative**              | **Positive**                        | **Negative**                | **Positive**                          | **Positive**                       | **Positive**         |                   | **Negative**                   |
+| **freeQuantity**          |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **quantity**              |                        |                            |                                  | **Negative**                | **Positive**                          | **Positive**                       | **Negative**              | **Positive**                        | **Negative**                | **Positive**                          | **Positive**                       | **Positive**         |                   | **Negative**                   |
+| **totalQuantity**         |                        |                            |                                  | **Negative**                | **Positive**                          | **Positive**                       | **Negative**              | **Positive**                        | **Negative**                | **Positive**                          | **Positive**                       | **Positive**         |                   | **Negative**                   |
+| **freeQuantityByUnits**   |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **quantityByUnits**       |                        |                            |                                  | **Negative**                | **Positive**                          | **Positive**                       | **Negative**              | **Positive**                        | **Negative**                | **Positive**                          | **Positive**                       | **Positive**         |                   | **Negative**                   |
+| **totalQuantityByUnits**  |                        |                            |                                  | **Negative**                | **Positive**                          | **Positive**                       | **Negative**              | **Positive**                        | **Negative**                | **Positive**                          | **Positive**                       | **Positive**         |                   | **Negative**                   |
+| **returnQuantity**        |                        |                            |                                  |                      |                                | **Positive**                       |                    |                              |                      |                                | **Positive**                       |               |                   |                         |
+| **returnFreeQuantity**    |                        |                            |                                  |                      |                                | **Positive**                       |                    |                              |                      |                                | **Positive**                       |               |                   |                         |
+| **totalReturnQuantity**   |                        |                            |                                  |                      |                                | **Positive**                       |                    |                              |                      |                                | **Positive**                       |               |                   |                         |
+| **returnGrossTotal**      |                        |                            |                                  |                      |                                | **Positive**                       |                    |                              |                      |                                | **Positive**                       |               |                   |                         |
+| **returnNetTotal**        |                        |                            |                                  |                      |                                | **Positive**                       |                    |                              |                      |                                | **Positive**                       |               |                   |                         |
+| **profitMargin**          |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
 
-### 🔴 Critical/Urgent Issues (1-3 days each)
 
-| Issue # | Title | Priority | Complexity | Est. Time | Assignee |
-|---------|-------|----------|------------|-----------|----------|
-| 15545 | Save button not working properly in Patient Search of Patient Admit | Urgent | Medium | 2 days | damithdeshan98 |
-| 15066 | Cannot add item in drug order | Urgent | Medium | 2 days | buddhika75 |
-| 14871 | Error page displayed in Request medicine from pharmacy | Urgent | Medium | 1.5 days | DARKDRAGON-LK |
-| 14860 | Patent Deposit Amounts not Show in Inpatient Dashboard | Urgent | Low | 1 day | DARKDRAGON-LK |
-| 14859 | Doctor who referred the patient Filed Doctor Titles Need to show | Urgent | Low | 0.5 days | DARKDRAGON-LK |
-| 14857 | Restriction Discharge If any kind of Transaction Pending | Urgent | High | 3 days | DARKDRAGON-LK |
-| 14856 | Membership Schemes Apply For Bill | Urgent | High | 3 days | DARKDRAGON-LK |
-| 14855 | Nursing Work Bench Required | Urgent | Very High | 5 days | DARKDRAGON-LK |
-| 14854 | Item Coding Department Code + Item Code | Urgent | Medium | 2 days | DARKDRAGON-LK |
-| 14853 | Credit Admission Mode need to restrict Claimable | Urgent | Low | 1 day | DARKDRAGON-LK |
-| 13515 | When returning the Inward Bill, Error page was loaded | Urgent | Medium | 2 days | DARKDRAGON-LK |
-| 12583 | Need to improve inward services | Urgent | High | 4 days | DARKDRAGON-LK |
-| 12220 | After cancel added service & investigation cancel bill data was missing | Urgent | Medium | 2 days | DARKDRAGON-LK |
-| 12172 | Need an option to select the required department for inward admission | Urgent | Medium | 1.5 days | DARKDRAGON-LK |
-| 12171 | Need BHT report for inward | Urgent | Medium | 2 days | DARKDRAGON-LK |
 
-**Subtotal Critical/Urgent:** 31 days
 
-### 🟡 High Priority Issues (2-4 days each)
+| **PharmaceuticalBillItem \ BillTypeAtomic** | **Pharmacy Transfer Request** | **Pharmacy Transfer Request Pre** | **Pharmacy Transfer Request Cancelled** | **Pharmacy Transfer Issue** | **Pharmacy Transfer Issue Cancelled** | **Pharmacy Transfer Issue Return** | **Pharmacy Direct Issue** | **Pharmacy Direct Issue Cancelled** | **Pharmacy Disposal Issue** | **Pharmacy Disposal Issue Cancelled** | **Pharmacy Disposal Issue Return** | **Pharmacy Receive** | **Pharmacy Receive Pre** | **Pharmacy Receive Cancelled** |
+| ------------------------------------------- | ----------------------------- | --------------------------------- | --------------------------------------- | --------------------------- | ------------------------------------- | ---------------------------------- | ------------------------- | ----------------------------------- | --------------------------- | ------------------------------------- | ---------------------------------- | -------------------- | ------------------------ | ------------------------------ |
+| **qty**                                     |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **qtyPacks**                                |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **freeQty**                                 |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **freeQtyPacks**                            |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **remainingFreeQty**                        |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **remainingFreeQtyPack**                    |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **remainingQty**                            |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **remainingQtyPack**                        |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **purchaseRate**                            |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **purchaseRatePack**                        |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **retailRate**                              |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **retailRatePack**                          |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **completedQty**                            |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **completedFreeQty**                        |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **wholesaleRate**                           |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **wholesaleRatePack**                       |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **costRate**                                |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **costRatePack**                            |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **purchaseValue**                           |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **retailValue**                             |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **costValue**                               |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **lastPurchaseRate**                        |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **lastPurchaseRatePack**                    |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
 
-| Issue # | Title | Complexity | Est. Time | Assignee |
-|---------|-------|------------|-----------|----------|
-| 15440 | Daily Return (Hot Fix for RMH) | Medium | 2 days | buddhika75 |
-| 15051 | Allergy Validation Not Displayed in Request Medicine from Pharmacy | Medium | 2.5 days | buddhika75 |
-| 14861 | Service reports and the Admission Report | High | 4 days | DARKDRAGON-LK |
-| 12154 | Add Prescription Entry Feature for Inpatients | High | 3 days | buddhika75 |
-| 11840 | Error in Pharmacy Issue for BHT requests | Medium | 2 days | binuthi-nil |
-| 11602 | When there were two credit companies, only one was displayed on interim bill | Medium | 2.5 days | DARKDRAGON-LK |
-| 11045 | Inpatient Direct Issue - Return quantity & Value should change as minus | Medium | 2 days | DARKDRAGON-LK |
-| 10811 | Null Pointer Error in Credit Company Bill Settling for BHTs | High | 3 days | buddhika75 |
+| **Bill \ BillTypeAtomic**                | **Pharmacy Transfer Request** | **Pharmacy Transfer Request Pre** | **Pharmacy Transfer Request Cancelled** | **Pharmacy Transfer Issue** | **Pharmacy Transfer Issue Cancelled** | **Pharmacy Transfer Issue Return** | **Pharmacy Direct Issue** | **Pharmacy Direct Issue Cancelled** | **Pharmacy Disposal Issue** | **Pharmacy Disposal Issue Cancelled** | **Pharmacy Disposal Issue Return** | **Pharmacy Receive** | **Pharmacy Receive Pre** | **Pharmacy Receive Cancelled** |
+| ---------------------------------------- | ----------------------------- | --------------------------------- | --------------------------------------- | --------------------------- | ------------------------------------- | ---------------------------------- | ------------------------- | ----------------------------------- | --------------------------- | ------------------------------------- | ---------------------------------- | -------------------- | ------------------------ | ------------------------------ |
+| **margin**                               |                        |                            |                                  | Positive                    | Positive                              | Positive                           | Positive                  | Positive                            | Positive                    | Positive                              | Positive                           | Positive             |                   | Positive                       |
+| **total**                                |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **netTotal**                             |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **discount**                             |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **vat**                                  |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **vatPlusNetTotal**                      |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **discountPercent**                      |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billTotal**                            |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **paidAmount**                           |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **settledAmountByPatient**               |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **settledAmountBySponsor**               |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **refundAmount**                         |                        |                            |                                  |                      |                                | Positive                           |                    |                              |                      |                                | Positive                           |               |                   |                         |
+| **balance**                              |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **serviceCharge**                        |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **tax**                                  |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **cashPaid**                             |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **cashBalance**                          |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **saleValuef**                           |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **freeValuef**                           |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **performInstitutionFee**                |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **staffFee**                             |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billerFee**                            |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **grantTotal**                           |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **expenseTotal**                         |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **expensesTotalConsideredForCosting**    |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **expensesTotalNotConsideredForCosting** |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **grnNetTotal**                          |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             | Positive             |                   |                         |
+| **hospitalFee**                          |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **collctingCentreFee**                   |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **professionalFee**                      |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
 
-**Subtotal High Priority:** 21 days
+| **BillFinanceDetails \ BillTypeAtomic**        | **Pharmacy Transfer Request** | **Pharmacy Transfer Request Pre** | **Pharmacy Transfer Request Cancelled** | **Pharmacy Transfer Issue** | **Pharmacy Transfer Issue Cancelled** | **Pharmacy Transfer Issue Return** | **Pharmacy Direct Issue** | **Pharmacy Direct Issue Cancelled** | **Pharmacy Disposal Issue** | **Pharmacy Disposal Issue Cancelled** | **Pharmacy Disposal Issue Return** | **Pharmacy Receive** | **Pharmacy Receive Pre** | **Pharmacy Receive Cancelled** |
+| ---------------------------------------------- | ----------------------------- | --------------------------------- | --------------------------------------- | --------------------------- | ------------------------------------- | ---------------------------------- | ------------------------- | ----------------------------------- | --------------------------- | ------------------------------------- | ---------------------------------- | -------------------- | ------------------------ | ------------------------------ |
+| **billDiscount**                               |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **lineDiscount**                               |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalDiscount**                              |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billExpense**                                |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **lineExpense**                                |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalExpense**                               |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billExpensesConsideredForCosting**           |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billExpensesNotConsideredForCosting**        |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **billCostValue**                              |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **lineCostValue**                              |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **totalCostValue**                             |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **totalCostValueFree**                         |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalCostValueNonFree**                      |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **billTaxValue**                               |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **itemTaxValue**                               |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalTaxValue**                              |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalPurchaseValue**                         |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **totalPurchaseValueFree**                     |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalPurchaseValueNonFree**                  |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **totalOfFreeItemValues**                      |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalOfFreeItemValuesFree**                  |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalOfFreeItemValuesNonFree**               |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalRetailSaleValue**                       |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **totalRetailSaleValueFree**                   |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalRetailSaleValueNonFree**                |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **totalWholesaleValue**                        |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **totalWholesaleValueFree**                    |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalWholesaleValueNonFree**                 |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **totalBeforeAdjustmentValue**                 |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **totalAfterAdjustmentValue**                  |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **totalQuantity**                              |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **totalFreeQuantity**                          |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **totalQuantityInAtomicUnitOfMeasurement**     |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **totalFreeQuantityInAtomicUnitOfMeasurement** |                        |                            |                                  |                      |                                |                             |                    |                              |                      |                                |                             |               |                   |                         |
+| **lineGrossTotal**                             |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **billGrossTotal**                             |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **grossTotal**                                 |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **lineNetTotal**                               |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **billNetTotal**                               |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
+| **netTotal**                                   |                        |                            |                                  | Negative                    | Positive                              | Positive                           | Negative                  | Positive                            | Negative                    | Positive                              | Positive                           | Positive             |                   | Negative                       |
 
-### 🟢 Medium Priority Issues (0.5-2 days each)
 
-| Issue # | Title | Complexity | Est. Time | Assignee |
-|---------|-------|------------|-----------|----------|
-| 12523 | Remote (Online) Registration – Patient Self-Registration | High | 3 days | buddhika75 |
-| 12524 | Remote (Online) Registration – Patient Registration by Authorised Persons | High | 3 days | buddhika75 |
-| 12522 | Add Option to Flag Customer at Registration | Medium | 1.5 days | buddhika75 |
-| 12179 | Cannot be canceled after paid to the credit company | Medium | 2 days | DARKDRAGON-LK |
-| 12135 | Not to show price for inward bill added persons | Low | 1 day | DARKDRAGON-LK |
-| 12134 | Need to displayed booking details | Low | 1 day | DARKDRAGON-LK |
-| 12133 | Need drop menu calendar for inward appointment | Low | 1 day | DARKDRAGON-LK |
-| 12132 | In inward appointment needs patient detail, cancel details | Low | 1 day | DARKDRAGON-LK |
-| 12131 | Need privilege for the reverse process (accept and request) | Medium | 1.5 days | DARKDRAGON-LK |
-| 12130 | Can be reverse after discharge the patient | Medium | 1.5 days | DARKDRAGON-LK |
-| 12129 | After adding appointment person added ref. Dr. also needs to fill automatically | Low | 0.5 days | DARKDRAGON-LK |
-| 12128 | Appointment data should automatically fill in patient details | Low | 0.5 days | DARKDRAGON-LK |
-| 12127 | Inward deposit amount needs to be displayed on patient ledger | Low | 1 day | DARKDRAGON-LK |
-| 11352 | Laboratory Test Wise Count Report | Medium | 2 days | DARKDRAGON-LK |
-| 11317 | Lab sample bills cannot be canceled once sent in inward | Medium | 2 days | KithminiOKD |
-| 11246 | Need print for Inward payment cancel original bill | Low | 1 day | IsuruUdaraRanaweera |
-| 11188 | Cannot refund inward service bill error page was displayed | Medium | 1.5 days | DARKDRAGON-LK |
-| 11187 | Need an invoice bill for the cancellation of services or investigation | Medium | 1.5 days | KithminiOKD |
-| 11178 | Need a care plan for the inward patient | High | 3 days | DARKDRAGON-LK |
-| 11022 | After canceling the investigation, a blank page appeared | Low | 1 day | DARKDRAGON-LK |
-| 11006 | Need a Special Privilege to Cancel Inward Service Bill | Medium | 1.5 days | DARKDRAGON-LK |
 
-**Additional Medium Priority Issues (UI/UX Improvements):** 25 issues averaging 1 day each = 25 days
+I have to have few tables, each table for One Entity Class
+Rows will correspond to attributes
+Columns will represent BillTypeAtomic
+Follwing the data given, please draft a table, one at a time. I will correct them if any error.
 
-**Subtotal Medium Priority:** 58 days
+BillTypeAtomic - use as Columns
+    PHARMACY_TRANSFER_REQUEST("Pharmacy Transfer Request", BillCategory.BILL, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.CREDIT_SPEND, BillType.PharmacyTransferRequest),
+    PHARMACY_TRANSFER_REQUEST_PRE("Pharmacy Transfer Request Pre", BillCategory.BILL, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.CREDIT_SPEND, BillType.PharmacyTransferRequest),
+    PHARMACY_TRANSFER_REQUEST_CANCELLED("Pharmacy Transfer Request Cancelled", BillCategory.CANCELLATION, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.CREDIT_SPEND, BillType.PharmacyTransferRequest),
+    PHARMACY_ISSUE("Pharmacy Transfer Issue", BillCategory.BILL, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.NO_PAYMENT, BillType.PharmacyIssue),
+    PHARMACY_ISSUE_CANCELLED("Pharmacy Transfer Issue Cancelled", BillCategory.CANCELLATION, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.NO_PAYMENT, BillType.PharmacyIssue),
+    PHARMACY_ISSUE_RETURN("Pharmacy Transfer Issue returned", BillCategory.REFUND, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.NO_PAYMENT, BillType.PharmacyIssue),
+    PHARMACY_DIRECT_ISSUE("Pharmacy Direct Issue", BillCategory.BILL, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.CREDIT_SPEND, BillType.PharmacyIssue),
+    PHARMACY_DIRECT_ISSUE_CANCELLED("Pharmacy Direct Issue Cancelled", BillCategory.CANCELLATION, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.CREDIT_SPEND, BillType.PharmacyIssue),
+    PHARMACY_DISPOSAL_ISSUE("Pharmacy Disposal Issue", BillCategory.BILL, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.NO_PAYMENT, BillType.PharmacyDisposalIssue),
+    PHARMACY_DISPOSAL_ISSUE_CANCELLED("Pharmacy Disposal Issue Cancelled", BillCategory.CANCELLATION, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.NO_PAYMENT, BillType.PharmacyDisposalIssue),
+    PHARMACY_DISPOSAL_ISSUE_RETURN("Pharmacy Disposal Issue returned", BillCategory.REFUND, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.NO_PAYMENT, BillType.PharmacyDisposalIssue),
+    PHARMACY_RECEIVE("Pharmacy Receive", BillCategory.BILL, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.CREDIT_SPEND, BillType.PharmacyTransferReceive),
+    PHARMACY_RECEIVE_PRE("Pharmacy Receive Request", BillCategory.BILL, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.CREDIT_SPEND, BillType.PharmacyTransferReceive),
+    PHARMACY_RECEIVE_CANCELLED("Pharmacy Receive Cancelled", BillCategory.CANCELLATION, ServiceType.PHARMACY, BillFinanceType.NO_FINANCE_TRANSACTIONS, CountedServiceType.PHARMACY, PaymentCategory.CREDIT_SPEND, BillType.PharmacyTransferReceive),
 
-## Detailed Timeline Analysis
+Reules:
+Usually when money in, stocks out. When stocks in, money out. There are some without stock or finance movements like requests
 
-### Phase 1: Critical Bug Fixes (Week 1-4)
-**Focus:** Urgent and critical functionality issues
-- **Duration:** 15-20 working days
-- **Issues:** 23 critical/urgent issues
-- **Team:** All available developers
-- **AI Impact:** 40% time reduction
+Rates are positives in both stock in stock out, money in, money out bills
 
-### Phase 2: Feature Enhancements (Week 5-7)
-**Focus:** High priority feature requests and integrations
-- **Duration:** 10-15 working days
-- **Issues:** 8 high priority issues
-- **Team:** 2-3 developers
-- **AI Impact:** 30% time reduction
+If stocks in, quantities are positives
+If stocks goes out, quantities are negatives
+Quentities are valued at cost rate, purchase rate, retail rate , etc
+When quantities are positive, all the values of stocks are positive
+When quantities are negative, all the values of stocks are negative
 
-### Phase 3: UI/UX & Process Improvements (Week 8-12)
-**Focus:** User experience improvements and minor features
-- **Duration:** 15-20 working days
-- **Issues:** 32 medium priority issues
-- **Team:** 1-2 developers
-- **AI Impact:** 35% time reduction
+netValue, value, gorssValue, etc are positive when money comes, these are negative when money goes out
 
-## Resource Requirements
+can I have a table with following sttributes under each Entity? The columns should have bill type
 
-### With AI Assistance (Recommended)
-- **Senior Developer:** 1 (for complex integrations and architecture)
-- **Mid-Level Developers:** 2 (for feature implementation)
-- **Junior Developer:** 1 (for UI/UX improvements)
-- **QA Tester:** 1 (for testing and validation)
-- **Total Duration:** 25-35 working days
+THere are several spelling mistakes, but we can not correct them because of backword compatibility
 
-### AI Tools Integration Strategy
-1. **Code Generation:** Use Claude/Codex for boilerplate code and standard patterns
-2. **Bug Analysis:** AI-assisted debugging and root cause analysis
-3. **Testing:** Automated test case generation
-4. **Documentation:** AI-generated technical documentation
-5. **Code Review:** AI-assisted code quality checks
 
-## Risk Assessment
 
-### High Risk Issues
-- **Issue #14855:** Nursing Work Bench - Complex new feature requiring detailed requirements
-- **Issue #12523/12524:** Online Registration - Security and integration complexity
-- **Issue #14857:** Discharge Restrictions - Critical business logic changes
+Entity: BillItem
+qty
+Rate
+discountRate
+marginRate
+netRate
 
-### Dependencies
-- Database schema changes for new features
-- Integration with external payment systems
-- User training for new workflows
-- System configuration updates
+grossValue
+discount
+vat
+netValue
 
-## Recommendations
 
-### Immediate Actions (Week 1)
-1. Start with issues #15545, #15066, #14871 (critical save/add button issues)
-2. Implement Issue #15440 (Daily Return hot fix for RMH)
-3. Set up AI development environment and workflows
+Entity: BillItemFinanceDetails
 
-### Sprint Planning
-- **Sprint 1 (Days 1-7):** Critical bugs and data integrity issues
-- **Sprint 2 (Days 8-14):** Payment and billing system fixes
-- **Sprint 3 (Days 15-21):** Pharmacy integration and workflow issues
-- **Sprint 4 (Days 22-28):** Reports and UI improvements
-- **Sprint 5 (Days 29-35):** Final testing and deployment
+lineGrossRate
+billGrossRate
+grossRate
 
-### Success Metrics
-- 95% of urgent issues resolved within 2 weeks
-- All critical functionality restored within 3 weeks
-- Complete backlog cleared within 5-7 weeks
-- Zero production downtime during fixes
-- User satisfaction improvement of 40%+
+lineNetRate
+billNetRate
+netRate
 
-## Conclusion
+lineDiscountRate
+billDiscountRate
+totalDiscountRate
 
-With proper AI assistance and a dedicated team of 3-4 developers, the entire inward module backlog can be resolved in approximately **25-35 working days** (5-7 weeks). The key to success will be:
+lineExpenseRate
+billExpenseRate
+totalExpenseRate
 
-1. **Prioritization:** Focus on urgent issues first
-2. **AI Integration:** Leverage AI tools for 30-40% productivity gain
-3. **Parallel Development:** Run multiple workstreams simultaneously
-4. **Continuous Testing:** Implement fixes incrementally with thorough testing
-5. **Stakeholder Communication:** Regular updates to hospital staff and management
+billTaxRate
+lineTaxRate
+totalTaxRate
 
-This timeline assumes no major architectural changes are required and that the development team has access to proper development, testing, and staging environments.
+billCostRate
+lineCostRate
+totalCostRate
+
+lineGrossTotal
+billGrossTotal
+grossTotal
+
+lineNetTotal
+billNetTotal
+netTotal
+
+
+lineDiscount
+billDiscount
+totalDiscount
+
+retailSaleRate
+wholesaleRate
+costRate
+purchaseRate
+
+retailSaleRatePerUnit
+wholesaleRatePerUnit
+costRatePerUnit
+purchaseRatePerUnit    
+
+valueAtRetailRate
+valueAtPurchaseRate
+valueAtCostRate
+valueAtWholesaleRate
+
+billTax
+lineTax
+totalTax
+
+billExpense
+lineExpense
+totalExpense
+
+billCost
+lineCost
+totalCost
+
+freeQuantity
+quantity
+totalQuantity
+
+freeQuantityByUnits
+quantityByUnits
+totalQuantityByUnits
+
+returnQuantity
+returnFreeQuantity
+totalReturnQuantity
+
+returnGrossTotal
+returnNetTotal
+
+profitMargin
+
+
+
+Entity: PharmaceuticalBillItem
+qty
+qtyPacks
+
+freeQty
+freeQtyPacks
+
+remainingFreeQty
+remainingFreeQtyPack
+
+remainingQty
+remainingQtyPack
+
+purchaseRate
+purchaseRatePack
+
+retailRate
+retailRatePack
+    
+completedQty
+completedFreeQty
+
+wholesaleRate
+wholesaleRatePack
+
+costRate
+costRatePack
+
+purchaseValue
+retailValue
+costValue
+
+lastPurchaseRate
+lastPurchaseRatePack
+
+Entity : Bill
+margin
+
+total
+netTotal
+discount
+vat
+vatPlusNetTotal
+
+discountPercent
+
+billTotal
+paidAmount
+settledAmountByPatient
+settledAmountBySponsor
+refundAmount
+balance
+serviceCharge
+tax
+cashPaid
+cashBalance
+saleValuef
+freeValuef
+performInstitutionFee
+staffFee
+billerFee
+grantTotal
+expenseTotal
+expensesTotalConsideredForCosting
+expensesTotalNotConsideredForCosting
+grnNetTotal
+
+hospitalFee
+collctingCentreFee
+professionalFee
+
+
+Entity :BillFinanceDetails
+
+billDiscount
+
+lineDiscount
+totalDiscount
+billExpense
+
+lineExpense
+
+totalExpense
+
+billExpensesConsideredForCosting
+
+billExpensesNotConsideredForCosting
+
+billCostValue
+lineCostValue
+
+totalCostValue
+
+
+totalCostValueFree
+
+
+totalCostValueNonFree
+billTaxValue
+itemTaxValue
+totalTaxValue
+
+totalPurchaseValue
+
+
+totalPurchaseValueFree
+
+
+totalPurchaseValueNonFree
+totalOfFreeItemValues
+totalOfFreeItemValuesFree
+
+totalOfFreeItemValuesNonFree
+totalRetailSaleValue
+totalRetailSaleValueFree
+
+totalRetailSaleValueNonFree
+totalWholesaleValue
+totalWholesaleValueFree
+totalWholesaleValueNonFree
+
+totalBeforeAdjustmentValue
+totalAfterAdjustmentValue
+totalQuantity
+
+totalFreeQuantity
+totalQuantityInAtomicUnitOfMeasurement
+totalFreeQuantityInAtomicUnitOfMeasurement
+
+
+lineGrossTotal
+billGrossTotal
+grossTotal
+
+
+
+lineNetTotal
+billNetTotal
+netTotal
