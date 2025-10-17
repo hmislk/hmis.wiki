@@ -1,5 +1,3 @@
-# OPD Payment Methods Configuration
-
 ## Overview
 Configure which payment methods are available in OPD billing. You can operate with a single, shared list across all departments (default) or enable department‑specific lists. No new configuration keys are required; it reuses existing application and department options.
 
