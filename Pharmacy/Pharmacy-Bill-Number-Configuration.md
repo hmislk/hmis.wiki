@@ -1,3 +1,5 @@
+# Pharmacy Bill Number Configuration
+
 ## Overview
 
 The HMIS system provides flexible bill number generation for pharmacy operations. You can configure how bill numbers are formatted for different types of pharmacy bills, including Purchase Orders, GRNs, Transfers, Sales, and other transactions.
@@ -5,7 +7,7 @@ The HMIS system provides flexible bill number generation for pharmacy operations
 Bill numbers can be configured to include:
 - **Department codes** (e.g., ICU, OPD, WARD)
 - **Institution codes** (e.g., MPH, GH, DH)
-- **Year** (e.g., 25)
+- **Year** (e.g., 25 for 2025)
 - **Prefixes** (e.g., POR, GRN, TI)
 - **Sequential numbers** (e.g., 000001)
 
@@ -14,16 +16,16 @@ Bill numbers can be configured to include:
 Configure bill numbers when you need:
 - **Unique identification** across multiple departments or institutions
 - **Year-based numbering** that resets annually
-- **Department-specific numbering** 
-- **Institution-wide numbering** 
-- **Custom prefixes** 
+- **Department-specific numbering** for tracking purposes
+- **Institution-wide numbering** for consolidated reporting
+- **Custom prefixes** for different bill types
 
 ## How to Access Configuration
 
 ### Step 1: Access System Configuration
 1. Log in as a system administrator
-2. Navigate to **Admin** → **Manage Institutions** → **Preferances**  → **Configuration Options**
-3. Look for configuration options starting with "Bill Number Generation Strategy"
+2. Navigate to **Admin** → **System Configuration** → **Application Configuration**
+3. Look for configuration options starting with "Bill Number"
 
 ### Step 2: Find Bill Number Options
 The configuration options are organized by:
@@ -34,18 +36,17 @@ The configuration options are organized by:
 
 ### Option 1: Traditional Format (Default)
 **Format**: `000001/2025`
-- Can vary for each bill type
-- Some have a Simple sequential number with the year
-- Some have department or institution codes with serial numbers
-- Backwards compatibility is preserved if no configuration is changed
+- Simple sequential number with year
+- No department or institution codes
+- Backward compatible with existing systems
 
 **When to Use**: For single-department institutions or when simplicity is preferred
 
 ### Option 2: Department + Institution Format
-**Format**: `POR/RHP/MP/25/000001`
+**Format**: `POR/ICU/MPH/25/000001`
 - **POR** = Bill type prefix (Purchase Order Request)
-- **MP** = Department code
-- **RHP** = Institution code
+- **ICU** = Department code
+- **MPH** = Institution code
 - **25** = Year (2025)
 - **000001** = Sequential number
 
@@ -55,9 +56,9 @@ The configuration options are organized by:
 **When to Use**: For multi-department institutions needing detailed tracking
 
 ### Option 3: Institution-Wide Format
-**Format**: `POR/RHP/25/000001`
+**Format**: `POR/MPH/25/000001`
 - **POR** = Bill type prefix
-- **RHP** = Institution code
+- **MPH** = Institution code
 - **25** = Year (2025)
 - **000001** = Sequential number (counts all bills institution-wide)
 
@@ -139,6 +140,24 @@ The configuration options are organized by:
 - **Institution Bills**: `POR/MPH/25/000015` (counts all bills institution-wide)
 - **Behavior**: Different counting methods for department vs institution
 
+## Best Practices
+
+### For Single Department Institutions
+- **Recommendation**: Use traditional format or institution-wide format
+- **Avoid**: Department + institution format (unnecessary complexity)
+
+### For Multi-Department Hospitals
+- **Recommendation**: Use department + institution format for detailed tracking
+- **Benefit**: Easy identification of bill origin department
+
+### For Consolidated Reporting
+- **Recommendation**: Use institution-wide format
+- **Benefit**: Sequential numbering across all departments
+
+### For Year-End Transitions
+- **Automatic Reset**: All formats automatically reset numbering each year
+- **No Action Required**: System handles year transitions automatically
+
 ## Troubleshooting
 
 ### Issue: Bill numbers not changing after configuration
@@ -163,6 +182,16 @@ The configuration options are organized by:
 **Cause**: Year change or configuration change
 **Solution**: This is normal behavior for yearly numbering
 
+## Configuration Security
+
+### Who Can Configure
+- Only **System Administrators** can change bill number configurations
+- Regular users cannot modify these settings
+
+### When Changes Take Effect
+- **Immediate**: New bills use the new format immediately
+- **Existing Bills**: Previous bills retain their original numbers
+- **No Retroactive Changes**: Past bill numbers are never modified
 
 ## FAQ
 
