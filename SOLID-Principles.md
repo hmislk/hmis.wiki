@@ -60,3 +60,6 @@ This principle suggests that it's better to have many small, specific interfaces
 This principle reverses the traditional flow of dependencies. Instead of a high-level policy class (e.g., a business logic class) depending directly on a low-level detail class (e.g., a database logger), both should depend on an abstraction, like an `ILogger` interface. The high-level class uses the interface, and the low-level class implements it.
 
 **Goal:** To decouple high-level and low-level modules, making the system more flexible. This allows you to easily swap out low-level implementations (e.g., change from a database logger to a file logger) without changing the high-level business logic.
+
+
+[Back](https://github.com/hmislk/hmis/wiki/Developer-Guidelines)
