@@ -1,4 +1,4 @@
-# Pharmaceuticals — History
+# Pharmaceutical History
 
 The History view shows movements and balances for a single selected pharmaceutical item. The item name appears at the top.
 
