@@ -92,7 +92,20 @@ Columns: **GRN No**, **Department**, **Date**, **PO No**, **Supplier**, **Item**
 **Unit Purchase Rate** is the price per purchased unit. **Unit Cost Rate** is the cost per base unit after pack conversion.
 **Value at Cost Rate** equals total base-unit quantity × Unit Cost Rate.
 
-<img width="1385" height="396" alt="image" src="https://github.com/user-attachments/assets/55237a4f-5bac-4f46-9448-ff562ad797ae" />
+<img width="1385" height="267" alt="image" src="https://github.com/user-attachments/assets/b3fa239b-535d-413c-8038-691c83278a95" />
+
+# Pending GRN Tab
+
+Displays **Goods Received Notes (GRNs)** that have been **entered and saved** by the pharmacist but **not yet approved** by the authorised officer.
+
+Columns: **PO Number**, **Department**, **GRN Date**, **Supplier**, **Item**, **Qty**, **Free Qty**, **Status**.
+
+Items may appear as **AMP** (units) or **AMPP** (packs).
+**Qty** and **Free Qty** show the quantities entered.
+**Status** indicates the current workflow stage (*Saved* = pending finalization, *Finalized* = pending approval).
+<img width="1385" height="267" alt="image" src="https://github.com/user-attachments/assets/3db0c98c-c4dc-47b6-9569-2be4b45524b2" />
+
+
 
 Pending POs
 THere are the finalized Purchase Orders (PO) usually by a pharmacist to be approved by the accounting team. All quantities are listed in Units, not packs. 
