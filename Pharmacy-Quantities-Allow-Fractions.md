@@ -1,5 +1,3 @@
-﻿# Pharmacy Quantities: Allow Fractions
-
 This page explains how to use fractional quantities for medicines and devices in Pharmacy workflows when enabled for an item.
 
 This is an end‑user guide. For technical details and the full change plan, see the developer reference at:
