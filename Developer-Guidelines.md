@@ -1,5 +1,3 @@
-Developer Documentation
-
 [SOLID Principles](https://github.com/hmislk/hmis/wiki/SOLID-Principles)
 
 Vision Statement
