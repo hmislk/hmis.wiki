@@ -1,3 +1,30 @@
+# Pharmaceuticals — History
+
+The History view shows movements and balances for a single selected pharmaceutical item. The item name appears at the top.
+
+Set the **From Date** and **To Date** to define the period. Click **View Detail** to refresh all sub-tabs. The same date range applies across every sub-tab.
+
+Figures reflect transactions posted within the selected period. All quantities use the item’s base unit unless specified.
+
+Navigation tabs segment the same item and date range by transaction type. Switching tabs does not change the item or dates.
+
+The logged department transactions are listed by default. It can be configured to show all department transaction from configuration options.
+
+## Stock Tab
+
+Shows the **current stock** of the selected item, expressed **in base units**.
+
+**Department Level Stocks** lists one row per holding department. Columns: Department Name, Institution Name, Site Name, Stock Quantity.
+
+**Institution Level Stocks** aggregates by institution. Columns: Institution Name, Total Stock Quantity.
+
+**Site Level Stocks** aggregates by site. Columns: Site Name, Total Stock Quantity.
+
+The **Total Stock** banner displays the grand total across all departments.
+<img width="1821" height="353" alt="image" src="https://github.com/user-attachments/assets/e53d4a65-0b06-4881-b6b6-a3317452d6c9" />
+
+
+
 Pending POs
 THere are the finalized Purchase Orders (PO) usually by a pharmacist to be approved by the accounting team. All quantities are listed in Units, not packs. 
 <img width="1477" height="292" alt="image" src="https://github.com/user-attachments/assets/a367d4bb-0279-4ff4-9263-be1ece16fb45" />
@@ -6,3 +33,6 @@ THere are the finalized Purchase Orders (PO) usually by a pharmacist to be appro
 POs
 there are approved Purchase orders. The quantities of items are listed as requested. In units of in packs. THe ordered qty, received qty, and remaining quantities are given in columns.
 <img width="1821" height="269" alt="image" src="https://github.com/user-attachments/assets/c73f6500-947b-4be4-99d7-e21b903956d5" />
+
+GRNs
+<img width="1821" height="336" alt="image" src="https://github.com/user-attachments/assets/3a75480e-2bc5-4eb6-9939-b0ad11b587c4" />
