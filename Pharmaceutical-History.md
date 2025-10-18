@@ -114,6 +114,6 @@ There are the finalised Purchase Orders (PO), usually by a pharmacist, to be app
 These are approved Purchase orders. The quantities of items are listed as requested. In units of in packs. THe ordered qty, received qty, and remaining quantities are given in columns.
 <img width="1821" height="269" alt="image" src="https://github.com/user-attachments/assets/c73f6500-947b-4be4-99d7-e21b903956d5" />
 
-#GRNs
+# GRNs
 There are approved GRNs with PO and Return details
 <img width="1821" height="336" alt="image" src="https://github.com/user-attachments/assets/3a75480e-2bc5-4eb6-9939-b0ad11b587c4" />
