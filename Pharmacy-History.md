@@ -23,6 +23,9 @@ Shows the **current stock** of the selected item, expressed **in base units**.
 The **Total Stock** banner displays the grand total across all departments.
 <img width="1821" height="353" alt="image" src="https://github.com/user-attachments/assets/e53d4a65-0b06-4881-b6b6-a3317452d6c9" />
 
+# Sale Tab
+
+Shows quantities sold and returned for the selected item, in base units, grouped by **Bill Type**. The **Quantity** column displays the signed total per bill type within the date range: sales appear as negative numbers (stock out), returns as positive numbers (stock in). The **Total** row is the net movement across all sale-related bills. Typical bill types include Pharmacy Retail Sale, Pre-Bill to Settle at Cashier, Retail Sale Return (Items Only), and Retail Sale Return (Items and Payments).
 
 
 <img width="1821" height="353" alt="image" src="https://github.com/user-attachments/assets/a37b054e-cb13-44ab-be41-d31001e7c054" />
