@@ -8,6 +8,8 @@ Navigation tabs segment the same item and date range by transaction type. Switch
 
 The logged department transactions are listed by default. It can be configured to show all department transaction from configuration options.
 
+The history is available *ONLY* for AMPs and AMPPs. It is *NOT* available for VMPs and VMPPs.
+
 ## Stock Tab
 
 Shows the **current stock** of the selected item, expressed **in base units**.
