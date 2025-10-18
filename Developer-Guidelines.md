@@ -1,8 +1,10 @@
 Developer Documentation
+
+[SOLID Principles](https://github.com/hmislk/hmis/wiki/SOLID-Principles)
+
 Vision Statement
 Project Charter
 Software Requirements Specification (SRS)
-
 Software Project Management Plan (SPMP)
 
 Release Plan
