@@ -31,6 +31,22 @@ Shows quantities sold and returned for the selected item, in base units, grouped
 <img width="1821" height="353" alt="image" src="https://github.com/user-attachments/assets/a37b054e-cb13-44ab-be41-d31001e7c054" />
 
 
+# BHT Issue Tab
+
+Shows **issues to inpatients** for the selected item within the period.
+
+Columns:
+Department Name. **Qty** (units, issued as negative). **Value** (issue value for the quantity).
+
+Grouping:
+Rows are listed by department under the institution.
+**Total** sums the department. **Total Institution** shows the institution-wide sum.
+
+Interpretation:
+Negative Qty indicates stock issued to inpatients. Values express the monetary amount for those issues.
+
+
+<img width="1821" height="353" alt="image" src="https://github.com/user-attachments/assets/7d936030-1af5-4d06-8819-99aed51ef34e" />
 
 
 Pending POs
