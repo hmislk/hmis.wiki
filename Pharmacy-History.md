@@ -70,7 +70,29 @@ Quantities are positive to indicate stock received into the current department.
 
 <img width="1821" height="353" alt="image" src="https://github.com/user-attachments/assets/fb015669-eec3-4568-a2b4-9e413023f826" />
 
+# Consumption Tab
 
+Shows **non-sale internal consumption** of the item, in base units.
+
+Columns: **Consumed department** and **Quantity**.
+Quantities are **positive** and represent stock used/consumed by the listed department.
+**Total** is the sum of consumption within the date range.
+
+
+<img width="1821" height="353" alt="image" src="https://github.com/user-attachments/assets/dcc6dbf9-77e0-4837-9dca-66dc6698d2f2" />
+
+# GRN Tab
+
+Lists posted **Goods Received Notes** for the selected item.
+
+Columns: **GRN No**, **Department**, **Date**, **PO No**, **Supplier**, **Item**, **Qty**, **Free Qty**, **Unit Purchase Rate**, **Unit Cost Rate**, **Sale Rate**, **Value at Cost Rate**.
+
+**Item** shows the purchased catalogue entry: **AMPP** entries are in packs; **AMP** entries are in units.
+**Qty** is recorded in the purchased unit (packs for AMPP, units for AMP). **Free Qty** records free-of-charge quantities.
+**Unit Purchase Rate** is the price per purchased unit. **Unit Cost Rate** is the cost per base unit after pack conversion.
+**Value at Cost Rate** equals total base-unit quantity × Unit Cost Rate.
+
+<img width="1385" height="396" alt="image" src="https://github.com/user-attachments/assets/55237a4f-5bac-4f46-9448-ff562ad797ae" />
 
 Pending POs
 THere are the finalized Purchase Orders (PO) usually by a pharmacist to be approved by the accounting team. All quantities are listed in Units, not packs. 
