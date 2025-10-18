@@ -49,6 +49,29 @@ Negative Qty indicates stock issued to inpatients. Values express the monetary a
 <img width="1821" height="353" alt="image" src="https://github.com/user-attachments/assets/7d936030-1af5-4d06-8819-99aed51ef34e" />
 
 
+# Transfer Issue Tab
+
+Shows **inter-department stock issued out**, in base units.
+
+Columns: **Transferred out department** and **Quantity**.
+Quantities are negative to indicate stock leaving the source department.
+**Total** is the net quantity transferred out within the date range.
+
+<img width="1821" height="353" alt="image" src="https://github.com/user-attachments/assets/070d26cd-8789-4def-ace8-702727d2fed7" />
+
+# Transfer Receive Tab
+
+Shows **inter-department stock received**, in base units.
+
+Columns: **Sent from** and **Quantity**.
+Quantities are positive to indicate stock received into the current department.
+**Total** is the net quantity received within the date range.
+
+
+<img width="1821" height="353" alt="image" src="https://github.com/user-attachments/assets/fb015669-eec3-4568-a2b4-9e413023f826" />
+
+
+
 Pending POs
 THere are the finalized Purchase Orders (PO) usually by a pharmacist to be approved by the accounting team. All quantities are listed in Units, not packs. 
 <img width="1477" height="292" alt="image" src="https://github.com/user-attachments/assets/a367d4bb-0279-4ff4-9263-be1ece16fb45" />
