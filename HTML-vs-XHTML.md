@@ -1,5 +1,3 @@
-# HTML vs XHTML
-
 This page explains the key differences, use cases, and compatibility considerations between **HTML** and **XHTML**, helping developers choose the appropriate markup language for their web projects.
 
 ---
