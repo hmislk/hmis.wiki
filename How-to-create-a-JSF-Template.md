@@ -1,4 +1,4 @@
-## How to create a JSF Template
+<img width="1823" height="699" alt="image" src="https://github.com/user-attachments/assets/a82c2cea-c9a3-4d1e-a2e8-a0f99e6e5c00" />
 
 Creating a Java Server Faces (JSF) template involves setting up a reusable structure for your web application, allowing you to define common elements like headers, footers, and navigation bars in one place and reuse them across multiple pages. Here's a step-by-step guide on how to create a JSF template.
 
