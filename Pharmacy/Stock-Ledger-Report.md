@@ -1,5 +1,3 @@
-# Stock Ledger Report
-
 ## Overview
 
 The Stock Ledger Report shows the complete transaction history for pharmaceutical items over a selected period. This report displays every stock movement (in and out) with running stock balances, helping pharmacy staff track inventory movements, investigate discrepancies, and maintain audit trails.
