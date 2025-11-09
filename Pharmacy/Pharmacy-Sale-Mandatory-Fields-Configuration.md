@@ -1,3 +1,5 @@
+# Pharmacy Sale Mandatory Fields Configuration
+
 ## Overview
 
 This feature allows hospital administrators to configure which patient and prescription details are mandatory when processing pharmacy sales. Different institutions have different requirements - some need complete patient records for all sales, while others may allow sales without patient information for walk-in customers.
