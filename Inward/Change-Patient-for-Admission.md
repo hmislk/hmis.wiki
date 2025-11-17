@@ -1,5 +1,3 @@
-# Change Patient for Admission
-
 ## Overview
 
 The **Change Patient for Admission** feature allows authorized users to reassign an admission (BHT) from one patient to another. This is useful in cases where an admission was mistakenly created under the wrong patient record.
