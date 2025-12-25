@@ -4,6 +4,7 @@
 * [Code Conventions](https://github.com/hmislk/hmis/wiki/Code-Conventions)
 * [Starters Guide](https://github.com/hmislk/hmis/wiki/Starters-Guide)
 * [Developer Guidelines](https://github.com/hmislk/hmis/wiki/Developer-Guidelines)
+* [Agent Usage Guide](https://github.com/hmislk/hmis/wiki/HMIS-Agent-Usage-Guide)
 * [Code Concepts for Developers](https://github.com/hmislk/hmis/wiki/Code-Concepts-for-Developers)
 * [Functions](https://github.com/hmislk/hmis/wiki/Functions-for-Developers)
 * [Design Documentation](https://github.com/hmislk/hmis/wiki/Design-Documentation)
