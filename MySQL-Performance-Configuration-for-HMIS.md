@@ -346,6 +346,4 @@ Set up monitoring for key metrics:
 - Connection usage (target <80% of max)
 - Disk I/O patterns
 
----
-
-This configuration guide provides the technical foundation for optimizing MySQL performance for HMIS. Always test configuration changes in development environment before applying to production.
+[Back](https://github.com/hmislk/hmis/wiki/Maintenance-Manual)
