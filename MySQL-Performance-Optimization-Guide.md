@@ -280,4 +280,4 @@ For additional technical details, refer to:
 - Document any custom modifications for future reference
 
 
-[Back](https://github.com/hmislk/hmis/wiki/Developer-Manual)
+[Back](https://github.com/hmislk/hmis/wiki/Maintenance-Manual)
