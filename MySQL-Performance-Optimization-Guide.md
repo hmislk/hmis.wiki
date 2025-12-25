@@ -279,3 +279,5 @@ For additional technical details, refer to:
 - Keep backup copies of working configurations
 - Document any custom modifications for future reference
 
+
+[Back](https://github.com/hmislk/hmis/wiki/Developer-Manual)
