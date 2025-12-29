@@ -233,9 +233,4 @@ To verify proper department-level isolation, administrators should:
 - System configuration is handled automatically
 - Contact system administrators for privilege or department assignment issues
 
----
-
-**Document Version**: 1.0
-**Last Updated**: December 2025
-**System**: HMIS Patient Deposit Management
-**Compliance Status**: ✅ Fully Department-Level Compliant
+[Back](https://github.com/hmislk/hmis/wiki/User-Manual)
