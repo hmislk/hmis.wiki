@@ -17,6 +17,7 @@ User Manual
 * [Fleet Management](https://github.com/hmislk/hmis/wiki/Fleet-Management)
 * [Accounting Module](https://github.com/hmislk/hmis/wiki/Accounting-Module)
 * [Preferences](https://github.com/hmislk/hmis/wiki/Managing-Preferences)
+* [Patient Deposit Department‐Level Management](https://github.com/hmislk/hmis/wiki/Patient-Deposit-Department%E2%80%90Level-Management)
 * [System Administration](https://github.com/hmislk/hmis/wiki/System-Administration)
 * [Patient & Doctor Portals](https://github.com/hmislk/hmis/wiki/Patient-and-Doctor-Portals)
 
