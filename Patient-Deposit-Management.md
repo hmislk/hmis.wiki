@@ -1,11 +1,11 @@
-# Patient Deposit Department-Level Management
-## Administrator Guide for HMIS Patient Deposit System
+# Patient Deposit Management
+## Administrator Guide for HMIS
 
 ---
 
 ## 📋 Overview
 
-This document provides hospital administrators with a complete overview of patient deposit management in the HMIS system, specifically focusing on department-level isolation and compliance. The patient deposit system ensures that deposits are managed at the department level, providing proper financial controls and audit trails.
+This guide provides hospital administrators with information about patient deposit management in the HMIS system. Patient deposits operate with department-level isolation, providing proper financial controls and audit trails.
 
 ---
 
@@ -13,9 +13,9 @@ This document provides hospital administrators with a complete overview of patie
 
 ### **Configuration Setting**
 - **Configuration Name**: `"Patient Deposits are Department Specific"`
-- **Current Status**: ✅ **ENABLED** (Automatically activated)
-- **Effect**: When enabled, all patient deposits are isolated by department
-- **Access**: System automatically enables this configuration when accessing patient deposit functions
+- **Status**: ✅ **ENABLED** (Automatically activated)
+- **Effect**: All patient deposits are isolated by department
+- **Access**: System enables this configuration automatically when accessing patient deposit functions
 
 ### **Department-Level Isolation Benefits**
 - ✅ Each department manages only their own patient deposits
@@ -29,8 +29,7 @@ This document provides hospital administrators with a complete overview of patie
 ## 🏥 Patient Deposit Management Pages
 
 ### **1. Patient Deposit Management Dashboard**
-**Page URL**: `patient_deposit/index.xhtml`
-**Access**: http://localhost:8080/coop/faces/patient_deposit/index.xhtml
+**Navigation**: Menu > Payment > Patient Deposit Management
 
 **Function**: Main navigation hub for all patient deposit operations
 **Department Compliance**: ✅ **COMPLIANT** - Navigation only, no data filtering required
@@ -39,40 +38,35 @@ This document provides hospital administrators with a complete overview of patie
 ---
 
 ### **2. Accept Patient Deposits**
-**Page URL**: `patient_deposit/receive.xhtml`
-**Access**: http://localhost:8080/coop/faces/patient_deposit/receive.xhtml
+**Navigation**: Menu > Payment > Patient Deposit Management > Accept Patient Deposits
 
-**Function**: Staff can accept and process new patient deposits
+**Function**: Staff can accept and process patient deposits
 **Department Compliance**: ✅ **FULLY COMPLIANT**
-**Implementation Details**:
-- New deposits are automatically associated with the logged-in user's department
+**Implementation**:
+- Deposits are automatically associated with the logged-in user's department
 - Deposit receipts show department information
-- Bill department is set from `sessionController.getLoggedUser().getDepartment()`
 - Each department has separate deposit accounts per patient
 
 ---
 
 ### **3. Search Patient Deposits**
-**Page URL**: `patient_deposit/patient_deposit_search.xhtml`
-**Access**: http://localhost:8080/coop/faces/patient_deposit/patient_deposit_search.xhtml
+**Navigation**: Menu > Payment > Patient Deposit Management > Search Patient Deposits
 
 **Function**: Search and view existing patient deposits
-**Department Compliance**: ✅ **FULLY COMPLIANT** (Recently Updated)
-**Implementation Details**:
+**Department Compliance**: ✅ **FULLY COMPLIANT**
+**Implementation**:
 - Search results are filtered to show only deposits from the logged-in user's department
 - Cross-department deposit visibility is prevented
 - Department filtering is automatically applied in search queries
-- Users cannot view deposits from other departments
 
 ---
 
 ### **4. Return Patient Deposits**
-**Page URL**: `patient_deposit/pay.xhtml`
-**Access**: http://localhost:8080/coop/faces/patient_deposit/pay.xhtml
+**Navigation**: Menu > Payment > Patient Deposit Management > Return Patient Deposits
 
 **Function**: Process patient deposit returns/refunds
 **Department Compliance**: ✅ **FULLY COMPLIANT**
-**Implementation Details**:
+**Implementation**:
 - Only deposits from the current department can be returned
 - Return transactions are recorded with department information
 - Refund bills maintain department association
@@ -80,12 +74,11 @@ This document provides hospital administrators with a complete overview of patie
 ---
 
 ### **5. Cancel Patient Deposits**
-**Page URL**: `patient_deposit/view/bill_cancel.xhtml`
-**Access**: http://localhost:8080/coop/faces/patient_deposit/view/bill_cancel.xhtml
+**Navigation**: Accessible through individual deposit records in search results
 
 **Function**: Cancel patient deposit transactions
 **Department Compliance**: ✅ **FULLY COMPLIANT**
-**Implementation Details**:
+**Implementation**:
 - Only deposits created by the current department can be cancelled
 - Cancellation maintains audit trail with department information
 - Department restrictions prevent unauthorized cancellations
@@ -95,26 +88,23 @@ This document provides hospital administrators with a complete overview of patie
 ## 💊 Patient Deposit Utilization in Billing
 
 ### **6. Pharmacy Retail Sale**
-**Page URL**: `pharmacy/pharmacy_bill_retail_sale.xhtml`
-**Access**: http://localhost:8080/coop/faces/pharmacy/pharmacy_bill_retail_sale.xhtml
+**Navigation**: Menu > Pharmacy > Retail Sale
 
 **Function**: Use patient deposits to pay for pharmacy retail sales
 **Department Compliance**: ✅ **FULLY COMPLIANT**
-**Implementation Details**:
+**Implementation**:
 - Only patient deposits from the current department are available for utilization
 - Deposit balance shown is department-specific
 - Payment utilization is restricted to logged-in user's department
-- Method: `getDepositOfThePatient(patient, sessionController.getDepartment())`
 
 ---
 
 ### **7. Pharmacy Pre-Settlement**
-**Page URL**: `pharmacy/pharmacy_bill_pre_settle.xhtml`
-**Access**: http://localhost:8080/coop/faces/pharmacy/pharmacy_bill_pre_settle.xhtml
+**Navigation**: Menu > Pharmacy > Pre-Settlement
 
 **Function**: Use patient deposits for pharmacy bill pre-settlement
 **Department Compliance**: ✅ **FULLY COMPLIANT**
-**Implementation Details**:
+**Implementation**:
 - Same department-level restrictions as pharmacy retail sale
 - Pre-settlement bills respect department boundaries
 - Deposit utilization is department-specific
@@ -122,27 +112,24 @@ This document provides hospital administrators with a complete overview of patie
 ---
 
 ### **8. OPD Billing**
-**Page URL**: `opd/opd_bill_ac.xhtml`
-**Access**: http://localhost:8080/coop/faces/opd/opd_bill_ac.xhtml
+**Navigation**: Menu > OPD > Billing > OPD Billing
 
 **Function**: Use patient deposits to pay for OPD services
 **Department Compliance**: ✅ **FULLY COMPLIANT**
-**Implementation Details**:
+**Implementation**:
 - OPD bills can only utilize deposits from the same department
 - Patient account balance displays department-specific amounts
-- Method: `checkDepositOfThePatient(patient, sessionController.getDepartment())`
 
 ---
 
 ## 📊 Financial Reporting
 
 ### **9. Daily Return Financial Report**
-**Page URL**: `reports/financialReports/daily_return.xhtml`
-**Access**: http://localhost:8080/coop/faces/reports/financialReports/daily_return.xhtml
+**Navigation**: Menu > Reports > Financial Reports > Daily Return
 
 **Function**: Generate comprehensive daily financial reports including patient deposit data
 **Department Compliance**: ✅ **FULLY COMPLIANT**
-**Implementation Details**:
+**Implementation**:
 - **Patient Deposit Receipts**: Shows only deposits received by the selected department
 - **Patient Deposit Utilization**: Shows only deposit usage by the selected department
 - Department filter controls all patient deposit financial calculations
@@ -200,14 +187,14 @@ To verify proper department-level isolation, administrators should:
 ## ⚠️ Important Notes for Administrators
 
 ### **Configuration Maintenance**
-- The system automatically enables department-specific deposits when needed
-- No manual configuration changes are typically required
+- The system automatically enables department-specific deposits
+- No manual configuration changes are required
 - Configuration changes should be tested in a development environment first
 
 ### **Data Migration**
-- Existing patient deposits without department assignment will be automatically associated with the user's current department when first accessed
+- Existing patient deposits without department assignment are automatically associated with the user's current department when accessed
 - No manual data migration is required
-- Historical deposits integrate seamlessly with the new department restrictions
+- Historical deposits integrate seamlessly with department restrictions
 
 ### **Backup & Recovery**
 - Patient deposit department associations are stored in the database
@@ -215,7 +202,7 @@ To verify proper department-level isolation, administrators should:
 - Recovery procedures maintain department isolation
 
 ### **Training Requirements**
-- Staff should understand that patient deposits are now department-specific
+- Staff should understand that patient deposits are department-specific
 - Cross-department deposit transfers require proper procedures if needed
 - Financial reporting reflects department-level isolation
 
@@ -232,5 +219,7 @@ To verify proper department-level isolation, administrators should:
 - Patient deposit department management is fully automated
 - System configuration is handled automatically
 - Contact system administrators for privilege or department assignment issues
+
+
 
 [Back](https://github.com/hmislk/hmis/wiki/User-Manual)
