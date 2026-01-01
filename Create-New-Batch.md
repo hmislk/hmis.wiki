@@ -41,4 +41,4 @@ Or directly: `/pharmacy/adjustments/pharmacy_adjustment_batch_create.xhtml`
 - To add stock quantity, use the **Quantity Adjustment** feature
 - Duplicate batches (same item, batch number, and expiry date) are not allowed
 
-[Back](https://github.com/hmislk/hmis/wiki/Pharmacy)
+[Back](https://github.com/hmislk/hmis/wiki/Pharmacy-Adjustments)
