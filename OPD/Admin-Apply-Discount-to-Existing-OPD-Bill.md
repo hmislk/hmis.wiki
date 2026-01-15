@@ -1,3 +1,5 @@
+# Admin: Apply Discount to Existing OPD Bill
+
 ## Overview
 
 This feature allows system administrators to apply or change discount schemes on OPD bills that have already been created and settled. This is typically used when a discount scheme was incorrectly applied or not applied at the time of billing, and there is a formal written request from hospital management to make the correction.
