@@ -10,11 +10,13 @@ This page explains how to generate and apply the full database schema for the ap
 6. In the application where you want to update the database, go to **Menu > Administration > Manage Metadata > Add Missing Fields**, paste the copied DDL content into the provided text area, and click the **Update Database** button.
 7. The contents of the latest version of the ddl file is given below so that you need not to generate it yourself.
 
-## Last Update - 2026.01.08 15:06 - (H.K. Damith Deshan)
+## Last Update - 2026.01.23 08:30 - (H.K. Damith Deshan)
 
 ## Full DDL File Contents
 
 ```sql
+
+
 
 CREATE TABLE TRIGGERSUBSCRIPTION (ID BIGINT NOT NULL, CREATEDAT DATETIME, EDITEDAT DATETIME, ORDERNUMBER DOUBLE, RETIRECOMMENTS VARCHAR(255), RETIRED TINYINT(1) default 0, RETIREDAT DATETIME, TRIGGERTYPE INTEGER, CREATER_ID BIGINT, DEPARTMENT_ID BIGINT, EDITER_ID BIGINT, RETIRER_ID BIGINT, WEBUSER_ID BIGINT, WEBUSERROLE_ID BIGINT, PRIMARY KEY (ID))
 CREATE TABLE STOCKBILL (ID BIGINT NOT NULL, STOCKVALUEASCOSTRATE DOUBLE, STOCKVALUEASSALERATE DOUBLE, STOCKVALUEATPURCHASERATES DOUBLE, BILL_ID BIGINT, PRIMARY KEY (ID))
