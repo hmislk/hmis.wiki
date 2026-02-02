@@ -3,7 +3,7 @@
 **BABOK® Guide** = **Business Analysis Body of Knowledge**  
 Current version (as of 2026): **v3** (released 2015) + ongoing extensions & practice guides
 
-Published by **IIBA®** (International Institute of Business Analysis)
+Published by [**IIBA®** (International Institute of Business Analysis)](https://github.com/hmislk/hmis/wiki/IIBA-%E2%80%93-International-Institute-of-Business-Analysis)
 
 ## What is the BABOK Guide?
 
