@@ -15,7 +15,7 @@ By the end of this session, participants will be able to:
 ## Key Topics
 
 ### 1. Introduction to Business Analysis - [Link](https://github.com/hmislk/hmis/wiki/Introduction-to-Business-Analysis)
-Business Analysis is the practice of enabling change in an enterprise by defining needs and recommending solutions that deliver value to stakeholders. In healthcare, this becomes particularly critical due to:
+Business Analysis is the practice of enabling change in an [enterprise](https://github.com/hmislk/hmis/wiki/What-is-Enterprise) by defining needs and recommending solutions that deliver value to [stakeholders](https://github.com/hmislk/hmis/wiki/What-is-a-Stakeholder). In healthcare, this becomes particularly critical due to:
 - Patient safety requirements
 - Regulatory compliance needs
 - Complex clinical workflows
