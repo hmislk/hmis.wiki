@@ -60,24 +60,6 @@ Founded in 2003, IIBA is the leading organization that defines standards, provid
 - Fastest growing certification: **ECBA™** (entry-level)
 - Official website: **[www.iiba.org](https://www.iiba.org)**
 
-## Useful Links
-
-## Useful Links
-
-* **[IIBA Official Website](https://www.iiba.org)**
-    The main hub for all things Business Analysis.
-* **[BABOK Guide Overview](https://www.iiba.org/business-analysis-standards/babok/)**
-    Information on the core standard for the BA profession (Version 3).
-* **[Certification Handbooks](https://www.iiba.org/certification/handbooks/)**
-    Access specific handbooks for **ECBA**, **CCBA**, and **CBAP**. 
-* **[Find a Local Chapter](https://www.iiba.org/membership/chapters/chapter-directory/)**
-    The directory to find global communities near you.
-* **[IIBA Colombo Chapter (Sri Lanka)](https://colombo.iiba.org/)**
-    The official Sri Lanka chapter (now known as the **Colombo Chapter**).
-
----
-
-> **Note:** The IIBA website often updates its URL structure. If you find a link is broken in the future, checking the main navigation bar under "Standards & Certifications" or "Membership" usually leads to the new location.
 
 **Related pages in this wiki:**  
 - [Introduction to Business Analysis](./Introduction-to-Business-Analysis)  
