@@ -1,6 +1,4 @@
 
-<img width="860" height="301" alt="image" src="https://github.com/user-attachments/assets/4cf9e7d0-b68f-44aa-bbc0-3749c6844682" />
-
 ## Definition
 **Business Process Reengineering (BPR)** is a management strategy that focuses on **radically redesigning business processes** to achieve dramatic improvements in performance such as **cost, quality, service, and speed**.
 
