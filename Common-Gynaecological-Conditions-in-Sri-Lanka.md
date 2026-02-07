@@ -21,3 +21,5 @@ Gynaecology covers non-pregnancy-related reproductive health. In Sri Lanka, issu
 9. **Uterine (Endometrial) Cancer**: Eighth most common female cancer (3%, rate 2.8/100,000), rising with diabetes prevalence (25.5% in women).
 
 In a women's hospital like the one in Galle, expect a mix of acute admissions (e.g., bleeding, pain) and referrals for surgeries (e.g., prolapse repairs, hysterectomies). National guidelines emphasize screening and multidisciplinary care. Data is from sources up to 2023-2025, as the latest DHS remains 2016 with no confirmed 2023-2024 update. If needed, consult the Family Health Bureau for local stats.
+
+[Back](https://github.com/hmislk/hmis/wiki/Obstetrics-and-Gynaecology)
