@@ -87,3 +87,5 @@ Document clearly, legibly, and chronologically in the BHT or clinic record. Use 
 - **Investigations**: Order based on history/exam: Hb, urine protein/sugar, VDRL, blood group/Rh, OGTT if risk, ECG/echo for heart issues.
 
 In admissions, prioritize emergencies (e.g., bleeding, pain) and document consent for procedures. Review records for continuity. If unsure, consult seniors or SLCOG guidelines.
+
+[Back](https://github.com/hmislk/hmis/wiki/Obstetrics-and-Gynaecology)
