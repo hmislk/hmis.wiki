@@ -14,7 +14,7 @@ Obstetrics deals with pregnancy, childbirth, and the postpartum period. Sri Lank
 
 6. [**Heart Disease Complicating Pregnancy**](https://github.com/hmislk/hmis/wiki/Heart-Disease-Complicating-Pregnancy): Accounts for 17.3% of maternal deaths, with rheumatic heart disease being prominent (21.1%). Screening via clinical assessment occurs each trimester. Multidisciplinary management is required, and it affects about 1-4% of pregnancies globally but is notable in Sri Lanka due to underlying cardiac conditions.
 
-7. **Postpartum Haemorrhage (PPH)**: Occurs in 3-4% of deliveries, causing 25% of maternal deaths worldwide (similar in Sri Lanka). Primary cause is uterine atony (90%). Active third-stage management (oxytocin, cord traction) prevents over 50% of cases.
+7. [**Postpartum Haemorrhage (PPH)**](https://github.com/hmislk/hmis/wiki/Postpartum-Haemorrhage): Occurs in 3-4% of deliveries, causing 25% of maternal deaths worldwide (similar in Sri Lanka). Primary cause is uterine atony (90%). Active third-stage management (oxytocin, cord traction) prevents over 50% of cases.
 
 Other notable issues include sexually transmitted infections (STIs) like syphilis or HIV (screened antenatally), malaria in endemic areas, and obstructed labour (1-20% incidence, leading to fistulae). Antenatal risk factors overall affect 52% of pregnancies, including advanced maternal age or teenage pregnancy.
 
