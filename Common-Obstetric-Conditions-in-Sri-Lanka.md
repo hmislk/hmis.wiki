@@ -8,7 +8,7 @@ Obstetrics deals with pregnancy, childbirth, and the postpartum period. Sri Lank
 
 3. [**Gestational Hypertension or Hypertensive Disorders of Pregnancy (including Preeclampsia/Eclampsia)**](https://github.com/hmislk/hmis/wiki/Gestational-Hypertension-and-Hypertensive-Disorders-of-Pregnancy): Affects 11.1-13.6% of pregnancies. Blood pressure and urine protein checks happen at every antenatal visit. High-risk cases (e.g., with proteinuria or severe symptoms like epigastric pain) are referred to obstetricians. It contributes to about 24% of maternal deaths in some settings and raises risks of placental abruption, fetal growth restriction, and perinatal mortality.
 
-4. **Obesity in Pregnancy**: Seen in 18.1% of pregnant women, often linked to non-communicable diseases (NCDs). It heightens odds of GDM, hypertension, preterm birth (OR=2.3), and neonatal issues like sepsis (OR=2.5) or hypoglycaemia (OR=3.5). Counselling on weight management is key during antenatal care.
+4. [**Obesity in Pregnancy**](https://github.com/hmislk/hmis/wiki/Obesity-in-Pregnancy): Seen in 18.1% of pregnant women, often linked to non-communicable diseases (NCDs). It heightens odds of GDM, hypertension, preterm birth (OR=2.3), and neonatal issues like sepsis (OR=2.5) or hypoglycaemia (OR=3.5). Counselling on weight management is key during antenatal care.
 
 5. **Miscarriages or Pregnancy Terminations (including Stillbirths)**: Overall rate is 16.14%, with higher odds in older women (>35 years), those with obesity, or prior history. Causes include chromosomal issues, diabetes, or hypertension. Early antenatal care helps identify risks.
 
