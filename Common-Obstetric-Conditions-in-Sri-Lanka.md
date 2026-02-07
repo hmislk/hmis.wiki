@@ -12,7 +12,7 @@ Obstetrics deals with pregnancy, childbirth, and the postpartum period. Sri Lank
 
 5. [**Miscarriages or Pregnancy Terminations (including Stillbirths)**](https://github.com/hmislk/hmis/wiki/Miscarriages-or-Pregnancy-Terminations): Overall rate is 16.14%, with higher odds in older women (>35 years), those with obesity, or prior history. Causes include chromosomal issues, diabetes, or hypertension. Early antenatal care helps identify risks.
 
-6. **Heart Disease Complicating Pregnancy**: Accounts for 17.3% of maternal deaths, with rheumatic heart disease being prominent (21.1%). Screening via clinical assessment occurs each trimester. Multidisciplinary management is required, and it affects about 1-4% of pregnancies globally but is notable in Sri Lanka due to underlying cardiac conditions.
+6. [**Heart Disease Complicating Pregnancy**](https://github.com/hmislk/hmis/wiki/Heart-Disease-Complicating-Pregnancy): Accounts for 17.3% of maternal deaths, with rheumatic heart disease being prominent (21.1%). Screening via clinical assessment occurs each trimester. Multidisciplinary management is required, and it affects about 1-4% of pregnancies globally but is notable in Sri Lanka due to underlying cardiac conditions.
 
 7. **Postpartum Haemorrhage (PPH)**: Occurs in 3-4% of deliveries, causing 25% of maternal deaths worldwide (similar in Sri Lanka). Primary cause is uterine atony (90%). Active third-stage management (oxytocin, cord traction) prevents over 50% of cases.
 
