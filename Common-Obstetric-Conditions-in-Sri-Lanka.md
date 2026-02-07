@@ -10,7 +10,7 @@ Obstetrics deals with pregnancy, childbirth, and the postpartum period. Sri Lank
 
 4. [**Obesity in Pregnancy**](https://github.com/hmislk/hmis/wiki/Obesity-in-Pregnancy): Seen in 18.1% of pregnant women, often linked to non-communicable diseases (NCDs). It heightens odds of GDM, hypertension, preterm birth (OR=2.3), and neonatal issues like sepsis (OR=2.5) or hypoglycaemia (OR=3.5). Counselling on weight management is key during antenatal care.
 
-5. **Miscarriages or Pregnancy Terminations (including Stillbirths)**: Overall rate is 16.14%, with higher odds in older women (>35 years), those with obesity, or prior history. Causes include chromosomal issues, diabetes, or hypertension. Early antenatal care helps identify risks.
+5. [**Miscarriages or Pregnancy Terminations (including Stillbirths)**](https://github.com/hmislk/hmis/wiki/Miscarriages-or-Pregnancy-Terminations): Overall rate is 16.14%, with higher odds in older women (>35 years), those with obesity, or prior history. Causes include chromosomal issues, diabetes, or hypertension. Early antenatal care helps identify risks.
 
 6. **Heart Disease Complicating Pregnancy**: Accounts for 17.3% of maternal deaths, with rheumatic heart disease being prominent (21.1%). Screening via clinical assessment occurs each trimester. Multidisciplinary management is required, and it affects about 1-4% of pregnancies globally but is notable in Sri Lanka due to underlying cardiac conditions.
 
