@@ -8,4 +8,5 @@
 * [About hims](https://github.com/hmislk/hmis/wiki/About-Open-HMIS)
 * [Road-map](https://github.com/hmislk/hmis/wiki/Road-map)
 * [License](https://github.com/hmislk/hmis/blob/master/LICENSE.md)
+* [Health Domain Knowledgebase](https://github.com/hmislk/hmis/wiki/Clinical-Knowledge)
 * [Getting Commercial Support](https://github.com/hmislk/hmis/wiki/Getting-Commercial-Support)
