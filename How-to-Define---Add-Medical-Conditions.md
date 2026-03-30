@@ -6,7 +6,7 @@
 - Add new medical conditions
 - Save for future use in Patient History
 
-<img width="1920" height="992" alt="image (5)" src="https://github.com/user-attachments/assets/0c9beda4-10b7-430e-9d39-77df4da15941" />
-<br />
+<img width="1918" height="993" alt="Screenshot 2026-03-30 164736" src="https://github.com/user-attachments/assets/148afb95-e331-4057-8178-76bd2a30013d" />
 
-<img width="1920" height="1005" alt="image (6)" src="https://github.com/user-attachments/assets/5aa1327b-6a43-4a04-b874-d624a04d3d8b" />
+
+<img width="1920" height="1006" alt="Screenshot 2026-03-30 164615" src="https://github.com/user-attachments/assets/a29312d1-f09f-45ea-bcd7-2198c359899b" />
