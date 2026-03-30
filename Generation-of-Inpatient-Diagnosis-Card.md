@@ -94,7 +94,7 @@ _⚙️ Note: These fields can be configured via application settings based on h
 
 - These belong to the Electronic Medical Records (EMR)
 
-👉 See: [How to Add Medical Conditions](https://github.com/hmislk/hmis/wiki/How-to-Add-Medical-Conditions)
+👉 See: [How to Add Medical Conditions](https://github.com/hmislk/hmis/wiki/How-to-Add-Medical-Conditions(Diagnosis))
 
 ### 1(c). Medications
 
