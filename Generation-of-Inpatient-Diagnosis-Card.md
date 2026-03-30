@@ -132,3 +132,135 @@ _❗ Medications prescribed for the current admission are NOT included here._
    - Food allergies
    - Environmental allergies
 
+
+***
+
+### 2. Clinical Notes
+`Path: Inpatient Dashboard → Clinical Data → Clinical Notes`
+
+<img width="1920" height="255" alt="image (11)" src="https://github.com/user-attachments/assets/e9ee27a7-6bd2-4edb-b51b-5aa64f2ed61f" />
+
+#### 🔐 Access Control
+
+- If it says, you don't have privileges:
+   1. Assign required privileges to the user for the relevant department
+   2. Logout and login again
+
+<img width="1920" height="996" alt="image (12)" src="https://github.com/user-attachments/assets/15b3b202-c6ce-4b6e-8a44-08e8d77044d4" />
+
+<img width="1919" height="1006" alt="image (13)" src="https://github.com/user-attachments/assets/4117a1f2-1c69-4503-ac33-8498b29b1698" />
+
+- Clinical Notes capture doctor/consultant observations during patient visits.
+- Typically recorded:
+   - Morning rounds
+   - Evening visits (if applicable)
+
+✅ These notes are essential for generating the Diagnosis Card.
+
+#### Adding Clinical Notes
+
+<img width="1920" height="450" alt="Screenshot 2026-03-30 172347" src="https://github.com/user-attachments/assets/a0a824fb-97dd-42bb-9077-bf38e7a8da65" />
+
+- Click “+ New Clinical Assignment” and fill in:
+
+   1. Complaints & History
+   2. Vital Signs
+      - Weight
+      - Height
+      - BMI
+      -Temperature
+      - Blood Pressure (BP) - Normal range: 80–120 mmHg
+      - Pulse Rate (PR) - Normal range: 72–86 /min
+      - SpO₂ (Oxygen Saturation)
+         - Measures oxygen level in blood
+         - Normal: 95–100%
+         - Below 90%: Requires medical attention
+      - Respiratory Rate (RR) - Normal range: 16–20 /min
+
+   3. Diagnoses
+   4. Procedures
+   5. Plan of Action
+
+***
+
+### 3. Ward Medications
+
+`Path: Inpatient Dashboard → Clinical Data → Ward Medications`
+
+- Records all medications administered during the hospital stay
+
+***
+
+### 4. Medicine Timeline
+
+`Path: Inpatient Dashboard → Clinical Data → Medicine Timeline`
+
+- Displays chronological medication history
+
+<img width="1917" height="569" alt="Screenshot 2026-03-30 172627" src="https://github.com/user-attachments/assets/61a0b174-a278-4db5-829f-0a372bb0f8e2" />
+
+***
+
+### 5. Discharge Medications
+
+`Path: Inpatient Dashboard → Clinical Data → Discharge Medications`
+
+- To records medications prescribed at the time of discharge
+
+<img width="1920" height="991" alt="image (14)" src="https://github.com/user-attachments/assets/25bb8387-183d-4032-8229-ca783f18204a" />
+
+***
+
+### 6. Diagnosis Card
+
+`Path: Inpatient Dashboard → Clinical Data → Diagnosis Card`
+
+- Now let’s see how to generate the Diagnosis Card for the above patient with the added records.
+
+***
+
+## 🧾 Step 3: Create a Diagnosis Card Template
+
+`Navigate to: EMR (🩺Icon) → Settings → Documents → Add New Document Template`
+
+<img width="1920" height="998" alt="image (15)" src="https://github.com/user-attachments/assets/4a7b3e24-5948-46e8-b922-5713eab89a26" />
+
+
+### Steps:  
+
+- Enter template name 
+- Select template type - InpatientDiagnosisCard/Prescription/Medical Certificate/etc. 
+- Use placeholders listed under "Available Placeholders" 
+   - These will be dynamically replaced with actual data 
+- Optionally: 
+   - Use AI tools to generate template content using placeholders 
+- Paste into :Template Content" box 
+- Click Save Template 
+
+***
+
+## 🧾 Step 4: Generate Diagnosis Card
+
+`Navigate to: Inpatient Dashboard → Clinical Data → Diagnosis Card`
+
+<img width="1943" height="995" alt="image (16)" src="https://github.com/user-attachments/assets/d66bf752-20ab-4130-82da-0c2cbf8bbe8a" />
+
+### Steps:
+
+- Select template from drop-down
+- Click on "Generate"
+- Click "Edit" if changes are needed
+- Click "Save"
+
+***
+
+## 🤖 Step 5: Generate with AI
+
+<img width="1917" height="977" alt="image (17)" src="https://github.com/user-attachments/assets/4f19b2e9-af05-40ef-b188-a40a5b436792" />
+
+### Steps:
+
+- Click on “Generate with AI”
+- System auto-generates the Diagnosis Card using available data
+- Click on "Edit" if required to make changes on the generated content
+- Save the final version after modifications
