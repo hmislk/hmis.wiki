@@ -25,7 +25,10 @@ At the end of a shift, a cashier is **required to hand over all funds and transf
 * **Payments collected during the shift**:
 
   * Each bill payment is linked to a specific **department**.
-* **Float transfers** received during the shift.
+* **Net float transfers** received during the shift:
+
+  * A float is a user-to-user transfer with **no department**.
+  * Net float = (floats received − floats given) during the shift.
 * Together, these match the **current drawer balance**.
 
 ---
@@ -76,6 +79,10 @@ At the end of a shift, a cashier is **required to hand over all funds and transf
 
 * The receiver’s drawer is updated.
 * Full audit record is saved.
+* If the accepted handover carries a **net cash float**, a new float entry is
+  automatically created for the receiver (sender = the handover creator,
+  recipient = the accepting user). This lets the receiver continue to hand
+  over the same float on their own shift handover.
 
 ### On Rejection:
 

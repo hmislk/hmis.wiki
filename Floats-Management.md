@@ -51,6 +51,16 @@ Unlike bill payments, floats are **not tied to any department or patient transac
   * **Returned during shift handover**
   * Deducted from the sender's drawer at that time
 
+### d. **Floats Carried Through a Handover**
+
+* When a cashier hands over their shift, the handover value equals
+  **payments collected + net float on hand**.
+* The "net float" is the sum of floats received minus floats given during the shift.
+* On acceptance, the receiver automatically inherits the net float as a
+  **new float entry** (sender = original handover creator, recipient = accepting user).
+* This allows the receiver, on their own shift handover, to continue handing over
+  the same float along with their collections.
+
 ---
 
 ## 3. Drawer Integration
