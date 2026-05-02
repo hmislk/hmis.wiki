@@ -135,6 +135,57 @@ At the end of a shift, a cashier is **required to hand over all funds and transf
 
 ---
 
+---
+
+## 7. Handling Missing Payment Proofs
+
+During a shift, a cashier may lose a physical payment proof — for example, a card machine receipt or a cheque — before completing the handover. This does **not** mean the money is missing; the payment has already been received by the institution.
+
+### What "Proof Missing" Means
+
+* The payment itself is real and fully included in the handover.
+* Only the **physical documentation** (card slip, cheque, bank slip, etc.) is absent.
+* This is **different from a cash shortage**, which means actual money is unaccounted for.
+
+### Marking a Payment as Proof Missing
+
+On the payment selection screen (`handover_start_select.xhtml`), each non-cash payment row now has two columns:
+
+| Column | Purpose |
+|--------|---------|
+| **Select to Handover** | Must be ticked for all payments — partial handovers are not allowed |
+| **Proof Missing** | Tick this if the physical proof for this payment cannot be found |
+
+**Rules:**
+* "Proof Missing" can only be ticked when "Select to Handover" is also ticked.
+* All payments must be selected for handover regardless of proof status.
+
+### What Happens When a Proof-Missing Handover Is Submitted
+
+1. The payment is included in the main handover bill at its full value.
+2. A separate **Handover Proof Missing** bill is automatically created, listing all proof-missing items.
+3. A warning badge is shown to the receiving cashier on their incoming handover screen.
+4. The `PaymentHandoverItem` record is updated with the proof-missing flag and the bill reference.
+
+### Receiving a Handover with Proof-Missing Items
+
+* The incoming handover list shows a warning indicator if any items are proof-missing.
+* Acceptance proceeds normally — the receiver acknowledges the missing proofs as part of the handover.
+
+### Settling a Proof Missing Bill
+
+Once the proof is recovered (the original slip is found, a replacement cheque is obtained, bank confirmation is received, etc.), a **privileged user** can settle the proof missing bill:
+
+1. Navigate to the proof missing bill via the cashier bill search.
+2. Click **Settle**.
+3. Enter the settlement amount and resolution notes.
+4. Confirm — a **Handover Proof Missing Settlement** bill is created.
+5. The original proof missing bill is marked as fully settled.
+
+**Required privilege:** `Settle Handover Proof Missing` (Finance category).
+
+---
+
 ## Limitations
 
 * Currently, **managers cannot override or reassign** handovers.
