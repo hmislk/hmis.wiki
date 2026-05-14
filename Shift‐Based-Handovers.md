@@ -92,7 +92,48 @@ At the end of a shift, a cashier is **required to hand over all funds and transf
 
 ---
 
-## 5. Handling Multiple Shifts
+## 5. Handover Proof Missing
+
+### What is "Proof Missing"?
+
+Non-cash payments (card slips, cheques, bank deposit slips) require a physical document to be handed over alongside the money. If that document is **lost or misplaced before the handover** — but the payment itself was genuinely collected — the system provides a dedicated **Proof Missing** workflow so the shift can still be closed and the liability is formally tracked until the document is recovered.
+
+> **Important:** This is a record-keeping mechanism for a cashier's internal error. The patient or payer is not affected — their payment is already confirmed.
+
+---
+
+### Marking a Payment as Proof Missing
+
+During the handover preparation (Handover Current Shift page):
+
+1. Locate the non-cash payment row (card, cheque, bank slip, etc.).
+2. Ensure **"Select to Handover"** is ticked for that row — the Proof Missing checkbox is only active when the payment is selected.
+3. Tick the **"Proof Missing"** checkbox for the affected payment.
+
+Once the handover is submitted, the system automatically creates a **Handover Proof Missing bill** that records the total value of all proof-missing payments.
+
+---
+
+### What the Receiving Cashier Sees
+
+When a handover contains proof-missing items, the receiving cashier's pending handover list displays a **warning badge** on that handover. The handover can still be accepted normally — the warning is informational only.
+
+---
+
+### Settling a Proof Missing Bill (Supervisors Only)
+
+Once the physical proof document is recovered (or a replacement is accepted), a privileged user can close the liability:
+
+1. Navigate to the Proof Missing bill from the relevant report or bill search.
+2. The **Settle Handover Proof Missing** page shows the bill details and pre-fills the settlement amount.
+3. Enter any resolution notes and click **Confirm Settlement**.
+4. The system creates a **Handover Proof Missing Settlement** bill and marks the original liability as closed.
+
+> **Privilege required:** Users must have the **Settle Handover Proof Missing** privilege assigned under the *Cash Transaction* category to access this page.
+
+---
+
+## 6. Handling Multiple Shifts
 
 * A user may **handover multiple shifts**:
 
@@ -103,7 +144,7 @@ At the end of a shift, a cashier is **required to hand over all funds and transf
 
 ---
 
-## 6. History & Reporting
+## 7. History & Reporting
 
 ### For Cashiers:
 
