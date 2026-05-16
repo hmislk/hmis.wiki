@@ -23,6 +23,8 @@ Enter the following details on the patient registration / edit form:
 **Identity**
 * Title
 * Name
+* Full Name *(full name as in official documents, e.g. for formal reports)*
+* Name with Initials *(e.g. A.B. Perera — used on prescriptions and formal correspondence)*
 * Sex
 * Age (Years / Months / Days) or Date of Birth
 * NIC / Passport No
