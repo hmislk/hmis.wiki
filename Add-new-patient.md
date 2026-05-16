@@ -59,4 +59,6 @@ Select **Save** to register the patient.
 > See [Manage Patient Demographic Reference Data](https://github.com/hmislk/hmis/wiki/Manage-Patient-Demographic-Reference-Data) for the full steps:
 > **Main Menu → Administration → Manage Items / Services → Metadata tab**
 
+See also: [Blacklist a Patient](https://github.com/hmislk/hmis/wiki/Blacklist-a-Patient)
+
 [Back](https://github.com/hmislk/hmis/wiki/Electronic-Health-Record-(EHR))

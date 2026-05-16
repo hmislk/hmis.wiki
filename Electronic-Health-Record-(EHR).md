@@ -1,6 +1,7 @@
 * [Introduction](https://github.com/hmislk/hmis/wiki/EHR-%E2%80%90-Introduction)
 * [Patient Search](https://github.com/hmislk/hmis/wiki/Patient-Lookup-&-Registration)
 * [Add New Patient](https://github.com/hmislk/hmis/wiki/Add-new-patient)
+* [Blacklist a Patient](https://github.com/hmislk/hmis/wiki/Blacklist-a-Patient)
 * Membership
 * [Queue](https://github.com/hmislk/hmis/wiki/Clinical-Queue)
 * [EHR Analytics](https://github.com/hmislk/hmis/wiki/EMR-Analytics)

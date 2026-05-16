@@ -36,7 +36,8 @@ For registered patients, there are different actions such as,
 10. Lab reports 
 11. Receive deposits
 12. Patient deposit history 
-13. Clinical history 
+13. Clinical history
+14. [Blacklist / Unblacklist](https://github.com/hmislk/hmis/wiki/Blacklist-a-Patient) *(privileged users only)* 
 
 To clear the search results, use the "Clear" button.
 
