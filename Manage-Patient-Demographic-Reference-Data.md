@@ -52,4 +52,4 @@ Deleted entries are soft-deleted (marked as retired) and will no longer appear i
 
 > **Note for registration staff:** If a required option is not available in a dropdown on the patient registration page, please ask your system administrator (super user) to add it by following the steps above.
 
-[Back to Administration Navigation Guide](Administration/Administration-Navigation-Guide)
+[Back to Administration Navigation Guide](https://github.com/hmislk/hmis/wiki/Administration-Navigation-Guide)

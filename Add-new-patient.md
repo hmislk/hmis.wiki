@@ -1,38 +1,60 @@
-**Path:**
+## How to Access
 
-EMR > Add New Patient 
+A new patient can be registered from several places in the system:
+
+| Starting point | Menu path |
+|---|---|
+| **EMR (full registration)** | Main Menu → EMR → Add New Patient |
+| **OPD** | Main Menu → OPD → Patient Lookup & Registration |
+| **During OPD billing** | Start a new OPD bill → search for patient → "Add New Patient" if not found |
+| **During Pharmacy billing** | Start a pharmacy sale → search for patient → "Add New Patient" if not found |
+| **During Inpatient admission** | Main Menu → Inward → Admit a Patient → enter patient details in the admission form |
+
+> **Quick registration:** When billing (OPD, Pharmacy) or admitting a patient, you can register a new patient on the spot by entering basic details (Name, NIC, Mobile, DOB). Full demographic details can be completed later by editing the patient record.
+
+---
 
 ![screencapture-qa-carecode-org-coop-test-faces-emr-patient-xhtml-2025-04-01-22_55_24](https://github.com/user-attachments/assets/510645df-b294-45be-a558-0d9fe2b786f9)
 
+## Patient Demographic Fields
 
-Then enter Patient Demographic Details such as,
+Enter the following details on the patient registration / edit form:
+
+**Identity**
 * Title
 * Name
 * Sex
-* Age
-* Date of Birth
+* Age (Years / Months / Days) or Date of Birth
+* NIC / Passport No
+
+**Contact**
 * Phone Number
 * Mobile Number
 * Email
-* NIC / Passport No
 * Address
 * Area
+
+**Clinical**
 * Religion
 * Civil Status
 * Blood Group
 * Occupation
 * Race
+
+**System**
 * Comments
 * PHN Number
 * MRN No
 * Patient Account
 * Mark as foreigner
-* Credit Limit (visible to privileged users only)
+* Credit Limit *(visible to privileged users only)*
 
-Select "Save" to register the patient.
+Select **Save** to register the patient.
 
-> **Note:** If a required Religion, Blood Group, Civil Status, Occupation, or Race is not in the dropdown, ask your system administrator (super user) to add it.
-> See [Manage Patient Demographic Reference Data](Manage-Patient-Demographic-Reference-Data) for the full steps:
+---
+
+> **Option not in the list?** If a required Religion, Blood Group, Civil Status, Occupation, or Race does not appear in the dropdown, ask your system administrator (super user) to add it.
+> See [Manage Patient Demographic Reference Data](https://github.com/hmislk/hmis/wiki/Manage-Patient-Demographic-Reference-Data) for the full steps:
 > **Main Menu → Administration → Manage Items / Services → Metadata tab**
 
 [Back](https://github.com/hmislk/hmis/wiki/Electronic-Health-Record-(EHR))

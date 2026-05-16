@@ -194,7 +194,7 @@ This guide helps system administrators and authorized staff navigate the HMIS Ad
 ### Patient Demographic Reference Data
 **How to Access:** Administration → Manage Items / Services → Metadata tab → (Blood Groups / Civil Statuses / Occupations / Races / Religions)  
 **When to Use:** Adding or editing the reference options that appear in the Religion, Blood Group, Civil Status, Occupation, and Race dropdowns on the patient registration and inpatient admission forms. If a staff member reports that a required option is missing from a dropdown, a super user should add it here.  
-**Full guide:** [Manage Patient Demographic Reference Data](../Manage-Patient-Demographic-Reference-Data)
+**Full guide:** [Manage Patient Demographic Reference Data](https://github.com/hmislk/hmis/wiki/Manage-Patient-Demographic-Reference-Data)
 
 ### Inpatient Services
 **How to Access:** Administration → Manage Inpatient Services  
