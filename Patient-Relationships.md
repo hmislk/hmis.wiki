@@ -1,107 +1,69 @@
-# Patient Relationships
+## How to Access
 
-## Overview
+Patient relationships can be viewed and managed from the Patient Profile page.
 
-The **Patient Relationships** feature allows clinical and administrative staff to record important personal relationships for each patient — such as next-of-kin, guardians, dependents, and emergency contacts. This information is stored on the patient's profile and can be viewed or updated at any time.
-
-Relationships are used to:
-- Identify who to contact in an emergency
-- Record guardian information for minors or patients lacking capacity
-- Document family and dependency structures for clinical planning
+| Starting point | Steps |
+|---|---|
+| **OPD** | Main Menu → OPD → Patient Search → select patient → View Profile |
+| **Any module with patient search** | Search for patient → View Profile |
 
 ---
 
-## Navigation
+## Viewing Relationships
 
-### Viewing a Patient's Relationships
+The **Patient Relationships** card appears in the left column of the Patient Profile page, below the Account & Status section.
 
-1. Go to **OPD** (or any module with patient search)
-2. Search for the patient
-3. Click **View Profile** to open the **Patient Profile** page
-4. Scroll down on the left column to find the **Patient Relationships** card
+It shows a table of all recorded relationships for that patient:
 
-The card lists all recorded relationships with:
-- The related person's name
-- The relationship type (e.g., Guardian, Next of Kin)
-- The related person's contact number
+| Column | Description |
+|---|---|
+| Related Person | Name of the related patient |
+| Relationship | Type of relationship (e.g. Guardian, Next of Kin) |
+| Contact | Mobile or phone number of the related person |
 
 ---
 
 ## How to Add a Relationship
 
-1. Open the **Patient Profile** page for the desired patient
+1. Open the **Patient Profile** for the desired patient
 2. In the **Patient Relationships** card, click **Add Relationship**
-3. In the dialog that opens:
-   - **Related Patient** — type at least 2 characters of the related person's name, NIC, or phone number to search. Select the correct patient from the dropdown.
-   - **Relationship Type** — select the type of relationship from the list (see types below)
+3. In the dialog:
+   - **Related Patient** — type at least 2 characters of the person's name, NIC, or phone number and select from the dropdown
+   - **Relationship Type** — select from the list (see types below)
 4. Click **Save**
-5. The new relationship appears immediately in the table
 
-> **Note:** The related person must already be registered as a patient in the system. If they are not, register them first via **New Patient**.
+> The related person must already be registered as a patient in the system. Register them first if needed.
 
 ---
 
 ## How to Remove a Relationship
 
-1. Find the relationship in the **Patient Relationships** table on the patient profile
-2. Click **Remove** on that row
-3. Confirm the action in the prompt
-4. The relationship is removed from the display (it is soft-deleted and preserved in the database for audit purposes)
+1. Find the relationship row in the **Patient Relationships** table
+2. Click **Remove**
+3. Confirm the prompt
+
+The record is soft-deleted and preserved in the database for audit purposes.
 
 ---
 
 ## Relationship Types
 
-The following relationship types are available system-wide:
-
-| Type | Description |
-|------|-------------|
+| Type | Meaning |
+|---|---|
 | Next of Kin | Closest living relative |
-| Guardian | Legal or appointed guardian (common for minors) |
-| Dependent | A person who depends on this patient financially or medically |
+| Guardian | Legal or appointed guardian |
+| Dependent | Person who depends on this patient |
 | Spouse | Married partner |
 | Parent | Biological or adoptive parent |
 | Child | Biological or adoptive child |
 | Sibling | Brother or sister |
-| Emergency Contact | Primary contact in case of emergency |
-| Other | Any other relationship not listed above |
+| Emergency Contact | Primary contact in an emergency |
+| Other | Any other relationship |
+
+> **Note:** Labels are shown from the current patient's perspective. If Patient A is recorded as the Parent of Patient B, then on Patient B's profile the relationship will show as "Child".
 
 ---
 
-## Admin: Viewing Relationship Types
+See also: [Add New Patient](https://github.com/hmislk/hmis/wiki/Add-new-patient) · [Patient Relationships — Admin Guide](https://github.com/hmislk/hmis/wiki/Patient-Relationships-Administration)
 
-System administrators can view the full list of available relationship types at:
-
-**Admin → Items → Relationships**  
-**Admin → LIMS → Relationships**  
-**Admin → Inpatients → Relationships**
-
-All three links open the same reference page. The relationship types are system-defined and cannot be added or removed from the admin UI.
-
----
-
-## QA Test Cases
-
-Use the following test cases to verify the feature is working correctly after deployment:
-
-| # | Test | Steps | Expected Result |
-|---|------|-------|-----------------|
-| 1 | Relationships card visible | Open any patient profile | "Patient Relationships" card appears in left column |
-| 2 | Add Guardian | Click Add, search patient, select "Guardian", save | Row appears in table with correct name and type |
-| 3 | Add Next of Kin | Add with type "Next of Kin" | Row shows related person's contact number |
-| 4 | Relationship persists | Reload the patient profile page | Relationships still listed |
-| 5 | Remove relationship | Click Remove, confirm | Row disappears from table |
-| 6 | Admin page — Items | Navigate to Admin → Items → Relationships | Table of 9 relationship types loads |
-| 7 | Admin page — LIMS | Navigate to Admin → LIMS → Relationships | Same table loads |
-| 8 | Admin page — Inpatients | Navigate to Admin → Inpatients → Relationships | Same table loads |
-| 9 | Old URL removed | Visit `/rh/faces/relationships.xhtml` directly | 404 Not Found |
-| 10 | Privilege check | Log in as user without `AdminPatientRelationships` privilege, navigate to Admin → Relationships | "Not Authorized" message shown |
-| 11 | No patient loaded | Navigate to patient profile when no patient selected | Relationships card shows "No relationships recorded" |
-| 12 | Related patient search | Type 2+ chars in Related Patient field | Autocomplete suggestions appear |
-
----
-
-## Related Pages
-
-- [Patient Profile](OPD-Patient-Profile) — the main patient record page
-- [Family Membership](Family-Membership) — for managing membership-linked family groups (separate from clinical relationships)
+[Back](https://github.com/hmislk/hmis/wiki/Electronic-Health-Record-(EHR))
