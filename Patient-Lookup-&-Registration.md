@@ -41,6 +41,8 @@ For registered patients, there are different actions such as,
 
 To clear the search results, use the "Clear" button.
 
+> **Tip:** Always search before registering a new patient to avoid creating duplicate records. See [Preventing Duplicate Patient Records](https://github.com/hmislk/hmis/wiki/Preventing-Duplicate-Patient-Records) for guidance.
+
 [Back to OPD](https://github.com/hmislk/hmis/wiki/OPD)
 
 [Back to Inward](https://github.com/hmislk/hmis/wiki/Inward)
