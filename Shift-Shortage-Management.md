@@ -119,6 +119,53 @@ Settlement is used when the shortage is genuine and the cashier needs to pay bac
 
 ---
 
+## How Shortage Rows Appear in the Handover Summary
+
+When creating a handover, the main summary table shows a **Floats / Shortage Bill** row for each group of shortage transactions. Understanding how these rows are grouped helps cashiers and supervisors interpret the handover screen correctly.
+
+### Grouping rule
+
+The system groups shortage transactions by **calendar day**. All shortage and cancellation payments that belong to the same calendar day are combined into one row, and the row shows the **net cash value** for that day.
+
+### Scenarios
+
+**No shortages recorded during the shift**
+No shortage row appears in the handover table at all.
+
+---
+
+**Shortage recorded and cancelled on the same day**
+Both the original shortage and its cancellation fall on the same calendar day, so they are combined into a single row. Even if the net value is **0.00**, the row is still shown — it is not automatically hidden. This is intentional: you can click the **View Details** eye icon on that row to see the individual transactions (the original shortage and the cancellation) for audit purposes.
+
+| Date | Type | Cash Collected |
+|---|---|---|
+| 07 May 2026 | Floats / Shortage Bill | 0.00 |
+
+---
+
+**Shortage recorded on one day, cancelled on a different day**
+Because the two transactions fall on different calendar days, they appear as **two separate rows**, each showing the value for that day. For example, a −2.10 shortage on 07 May and a +2.10 cancellation on 17 May produce:
+
+| Date | Type | Cash Collected |
+|---|---|---|
+| 07 May 2026 | Floats / Shortage Bill | −2.10 |
+| 17 May 2026 | Floats / Shortage Bill | +2.10 |
+
+The net effect on the handover total is still zero, but the individual rows remain visible for audit trail purposes. Click the **View Details** eye icon on either row to see the underlying transaction.
+
+---
+
+**Multiple unrelated shortages on different days**
+Each day with shortage activity produces its own row. Rows are not merged across different calendar days even if they share the same cashier.
+
+---
+
+### Why the 0.00 row is not removed
+
+The row is preserved even when the net is zero so that the cashier and supervisor can always trace back what happened. Clicking **View Details** on the row opens a full list of every fund-transfer or shortage transaction that makes up that figure, providing a complete audit trail.
+
+---
+
 ## Summary of Statuses
 
 | Status | Meaning |
