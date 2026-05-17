@@ -54,18 +54,22 @@ When creating a handover, the system detects any discrepancy between the denomin
 
 ## 3. Viewing and Searching Shortage Bills
 
-Use the Shortage Bill Search to find any shortage bill — current or historical, outstanding, settled, or cancelled.
+Use the Shortage Bill Search to find shortage bills — current or historical, outstanding, settled, or cancelled.
 
 1. Open **Financial Transaction Manager** from the main menu.
 2. Click the **Shift Management** tab.
 3. Click **Shift Shortage Bill Search**.
 4. Set the **From Date** and **To Date** for the search period.
-5. Click **Search**.
-6. The results table shows all shortage bills in that period with their bill number, cashier, date, amount, and status badge:
+5. Click the appropriate search button:
+   - **Search My Bills** — shows only your own shortage bills. Available to all cashier users.
+   - **Search All Users** — shows shortage bills for all cashiers in the selected period. This button is only visible to users with the **ViewAllShiftShortageBills** privilege (typically supervisors and managers).
+6. The results table shows matching shortage bills with their bill number, cashier, date, amount, and status badge:
    - **Outstanding** (yellow) — not yet settled or cancelled.
    - **Settled** (green) — fully paid.
    - **Cancelled** (red) — reversed.
 7. Click the bill number in the **Bill No** column to open the **Shift Shortage Summary** page for that bill.
+
+> **Note:** The **Manage Bill** (wallet) action button is only available for bills you created yourself. Supervisors viewing all users' bills can view any bill but can only manage their own.
 
 ---
 
