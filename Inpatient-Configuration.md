@@ -1,7 +1,1 @@
-Configuration
-
-[Manage Admission Types](https://github.com/hmislk/hmis/wiki/Managing-Admission-Types-in-HIMS)
-
-
-
-[Back to Inpatient Module](https://github.com/hmislk/hmis/wiki/Inward)
+This page has moved. See [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview).
