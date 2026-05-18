@@ -1,16 +1,6 @@
-**Path:**
+This page has moved. The OPD doctor payment workflow is now split into two articles:
 
-OPD > Doctors > Pay
+- [OPD Doctor Payments — Per Shift](OPD-Doctor-Payments-Per-Shift) — single-session settlement.
+- [OPD Doctor Payments — All Due](OPD-Doctor-Payments-All-Due) — multi-session / period settlement.
 
-![screencapture-qa-carecode-org-coop-test-faces-opd-pay-doctor-xhtml-2025-02-11-00_20_45](https://github.com/user-attachments/assets/f633e60e-b449-4d82-931f-7e2cbc052657)
-
-
-1. Select speciality.
-2. Select Doctor/Staff.
-3. Select process shift payments.
- 
-
-
-
-
-[Back](https://github.com/hmislk/hmis/wiki/OPD-Doctors)
+See also [OPD Doctor Misc Fees and Reports](OPD-Doctor-Misc-Fees-and-Reports) and [Withholding Tax on Professional Payments](Withholding-Tax-on-Professional-Payments).
