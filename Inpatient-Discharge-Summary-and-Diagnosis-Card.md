@@ -1,53 +1,80 @@
 # Inpatient — Discharge Summary and Diagnosis Card
 
-Two related printable documents handed to the patient at discharge:
+The discharge summary and diagnosis card are printable clinical documents generated at the end of an admission. The discharge summary is a narrative letter for the patient and referring doctor; the diagnosis card is a structured summary with coded diagnoses and prescriptions.
 
-| Document | Purpose | Source page |
-|---|---|---|
-| **Diagnosis Card** | Short card the patient takes home — name, BHT, admission/discharge dates, final diagnoses, brief plan. | `/inward/clinical_data_diagnosis_card.xhtml` — see also [Generation of Inpatient Diagnosis Card](Generation-of-Inpatient-Diagnosis-Card). |
-| **Discharge Summary Letter** | Longer narrative — admission reason, course in hospital, key investigations, treatments, discharge medications, follow-up plan. | `/inward/bht_summery_letter.xhtml`. |
+---
 
-Both compose data already recorded elsewhere — they do not introduce new data of their own.
+## Discharge Summary (BHT Summary Letter)
 
-## Sources of content
+**Page:** Admission Profile → Reports → **Discharge Summary**  
+**XHTML:** `/inward/bht_summery_letter.xhtml`  
+**Controller:** `InwardReportController`
 
-When the diagnosis card / summary is rendered, it pulls from:
+The discharge summary can be generated for one BHT or for a batch of BHTs from a date range. Filters:
 
-- **Patient demographics** — name, age, sex, NIC, address.
-- **Admission record** — BHT number, admission date/time, consultant, ward.
-- **Clinical Discharge** — discharge condition, discharge date/time, final diagnoses, free-text summary. See [Clinical Discharge](Inpatient-EHR-Clinical-Discharge).
-- **Discharge Medications** — the take-home prescription. See [Discharge Medications](Inpatient-EHR-Discharge-Medications).
-- **Investigations** — selected key investigations from the admission.
+- **From / To date range**
+- **Admission Type**
+- **BHT Type** (payment method: Cash, Credit, etc.)
+- **Credit company** (for insurance cases)
+- **Count** (limit number of records)
 
-If any of these are missing, the corresponding section of the printout is empty. So if you want a complete diagnosis card / summary, complete the clinical-discharge workflow first.
+Actions:
+- **Process All** — generates the summary list
+- **Print** — prints the summary letter for selected BHTs
 
-## Generating the card / summary
+The letter presents: patient demographics, admission and discharge dates, diagnosis, treatment summary, and discharge condition.
 
-1. Complete the [Clinical Discharge](Inpatient-EHR-Clinical-Discharge) and confirm it. This populates the diagnoses, discharge condition, summary text, and date.
-2. Capture [Discharge Medications](Inpatient-EHR-Discharge-Medications).
-3. From the [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) → Clinical Data, open **Diagnosis Card** or the summary letter as required.
-4. Preview the printout. If anything is missing, return to the source page and add the missing data; the printout regenerates on each open.
-5. Print and hand to the patient.
+---
 
-## Customising the layout
+## Diagnosis Card
 
-The XHTML templates can be customised per institution. Common changes:
+**Page:** Admission Profile → Clinical Data → **Diagnosis Card**  
+**XHTML:** `/inward/clinical_data_diagnosis_card.xhtml`  
+**Controller:** `InpatientClinicalDataController`
 
-- Logo / letterhead at the top.
-- Wording of footer / sign-off block.
-- Whether discharge medications are included on the card itself or only on the summary letter.
+The diagnosis card is a configurable template-based document. The administrator creates a **Document Template** of type `DiagnosisCard` and populates it with placeholders. At generation time, `InpatientClinicalDataController.createDiagnosisCard()` replaces placeholders with live patient data.
 
-Customisation requires a developer / administrator with access to the deployed XHTML.
+### Supported Placeholders
 
-## Re-printing later
+| Placeholder | Data |
+|---|---|
+| `{name}` | Patient name with title |
+| `{age}` | Age |
+| `{sex}` | Gender |
+| `{address}` | Address |
+| `{bht}` | BHT number |
+| `{doa}` | Date of admission |
+| `{dod}` | Date of discharge |
+| `{dx}` | Current episode diagnoses |
+| `{past-dx}` | Past diagnoses from patient history |
+| `{rx}` | Ward medications (inpatient prescriptions) |
+| `{drx}` | Discharge medications |
+| `{ix}` | Investigations |
+| `{procedures}` | Procedures performed |
+| `{allergies}` | Recorded allergies |
+| `{height}`, `{weight}`, `{bmi}` | Anthropometry |
+| `{bp}`, `{pr}`, `{rr}`, `{sat}` | Vital signs |
+| `{temp-series}`, `{bp-series}`, etc. | Time-series chart data for vitals |
 
-The diagnosis card / discharge summary can be re-printed any time — open the admission from [Admissions Search](Inpatient-Admissions-Search) and open the same Clinical Data → Diagnosis Card / summary page. The output is recomposed from the saved records, so re-prints are always up to date with the latest saved clinical discharge.
+### Download as Word Document
 
-## See also
+The diagnosis card can be downloaded as a `.docx` file via `InpatientClinicalDataController.downloadSampleWordFile()`. The Word document is generated using Apache POI, preserving the template formatting with data substituted inline.
 
-- [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge)
-- [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications)
-- [Generation of Inpatient Diagnosis Card](Generation-of-Inpatient-Diagnosis-Card)
-- [Inpatient EHR — Clinical Data: Investigations, Images, Drug Chart, Diagnosis Card](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card)
-- [Inpatient — Room Discharge](Inpatient-Room-Discharge)
-- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation)
+---
+
+## Discharge Book
+
+**Page:** `/inward/discharge_book.xhtml`  
+**Controller:** `InwardReportController.fillDischargeBookPaymentFinalizedNoChanges()`
+
+The discharge book is a register of all discharged patients for a period. Used by management for census reporting. Filters: date range, admission type, payment mode. Can be printed or exported.
+
+---
+
+## Related Articles
+
+- [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge) — clinical discharge must be recorded first
+- [Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card) — diagnosis card template management
+- [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) — `{rx}` placeholder source
+- [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications) — `{drx}` placeholder source
+- [Inpatient — Room Discharge](Inpatient-Room-Discharge) — required before generating discharge documents

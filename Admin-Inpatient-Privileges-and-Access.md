@@ -1,104 +1,126 @@
 # Admin — Inpatient Privileges and Access
 
-The Inpatient module uses HMIS's standard privilege system. Privileges are assigned to users (and to roles) via the **User Privileges** admin page — see [Add Privileges To Users By Role](Add-Privileges-To-Users-By-Role) and the [User Privileges Guide](https://github.com/hmislk/hmis/wiki/Administration/User-Privileges-Guide).
+This page lists all privileges that control access to inpatient module features. Privileges are assigned to users via Roles. See [Add Privileges To Users By Role](Add-Privileges-To-Users-By-Role) for how to assign them.
 
-This article lists the inpatient-specific privileges, what each one gates, and the typical roles that need them.
+---
 
-## Privilege tree (inpatient branch)
+## Top-level Inpatient Privilege
 
-| Privilege enum | Label | Gates |
+| Privilege | Display Name | Controls |
 |---|---|---|
-| `Inward` | Inward (root) | Visibility of the Inpatient menu at all |
-| `InwardAdmissions` | Inward Admissions | Submenu: Admissions (Admit, Edit, Change Patient) |
-| `InwardAdmissionsAdmission` | Inward Admissions Admission | The Admit a Patient page itself |
-| `InwardAdmissionsEditAdmission` | Inward Admissions Edit Admission | Edit Admission Details, Change Patient for Admission, Cancel Admission |
-| `InwardAdmissionsInwardAppoinment` | Inward Admissions Inward Appointment | Linking an appointment at admit time |
-| `InwardAppointmentMenu` | IP Appointment Menu | Submenu: Appointment |
-| `AddInwardAppointment` | Add IP Appointment | Add Appointment page |
-| `InwardAppointmentAdmission` | IP Appointment to Admit | Convert an appointment into an admission |
-| `InwardAppointmentUpdate` | IP Appointment Update | Edit an appointment |
-| `InwardAppointmentCancel` | IP Appointment Cancel | Cancel an appointment |
-| `InwardRoom` | Inward Room | Submenu: Room |
-| `InwardRoomRoomOccupency` | Inward Room Occupancy | Room Occupancy + Vacancy + Reservations |
-| `InwardRoomRoomChange` | Inward Room Change | Room Change |
-| `InwardRoomGurdianRoomChange` | Inward Guardian Room Change | Guardian Room Change |
-| `InwardRoomDischarge` | Inward Room Discharge | Discharge / Cancel Discharge from Room |
+| `Inward` | Inward | Top-level access to the Inpatient menu. Required for any inpatient screen. |
+
+---
+
+## Admissions
+
+| Privilege | Display Name | Controls |
+|---|---|---|
+| `InwardAdmissions` | Inward Admissions | Access to the Admissions sub-menu |
+| `InwardAdmissionsAdmission` | Inward Admissions Admission | Ability to admit a patient |
+| `InwardAdmissionsEditAdmission` | Inward Admissions Edit Admission | Edit admission details, change patient, cancel admission |
+| `InwardAdmissionCancel` | Inward Admission Cancel | Cancel an existing admission |
+
+---
+
+## Appointments
+
+| Privilege | Display Name | Controls |
+|---|---|---|
+| `InwardAppointmentMenu` | IP Appointment Menu | Access to the IP Appointment sub-menu |
+| `AddInwardAppointment` | Add IP Appointment | Create a new inpatient appointment |
+| `InwardAppointmentAdmission` | IP Appointment to Admit | Convert an appointment to an admission |
+| `InwardAppointmentUpdate` | IP Appointment Update | Edit existing appointments |
+| `InwardAppointmentCancel` | IP Appointment Cancel | Cancel appointments |
+
+---
+
+## Room Management
+
+| Privilege | Display Name | Controls |
+|---|---|---|
+| `InwardRoom` | Inward Room | Access to the Room sub-menu |
+| `InwardRoomRoomOccupency` | Inward Room Occupancy | View Room Occupancy and Room Reservations |
+| `InwardRoomRoomChange` | Inward Room Change | Move a patient to a different room |
+| `InwardRoomGurdianRoomChange` | Inward Guardian Room Change | Move a guardian to a different room |
+| `InwardRoomDischarge` | Inward Room Discharge | Perform room discharge |
 | `InwardRoomTransferInitiate` | Inward Room Transfer Initiate | Initiate a patient transfer to another ward |
-| `InwardRoomPatientAccept` | Inward Room Patient Accept | Accept a transferred patient into the receiving ward |
-| `InwardServicesAndItems` | Inward Services and Items | Submenu: Services & Items |
-| `InwardServicesAndItemsAddServices` | Inward Add Services | Add Services & Investigations |
-| `InwardServicesAndItemsAddOutSideCharges` | Inward Add Outside Charges | Add Outside Charges |
-| `InwardServicesAndItemsAddProfessionalFee` | Inward Add Professional Fee | Add Professional Fee + Estimated Professional Fee |
-| `InwardServicesAndItemsAddTimedServices` | Inward Add Timed Services | Add Timed Services |
-| `InwardBilling` | Inward Billing | Submenu: Billing |
-| `InwardBillingInterimBill` | Inward Interim Bill | Interim Bill page |
-| `InwardBillingInterimBillSearch` | Inward Interim Bill Search | Interim Bill Search |
-| `InwardSearch` | Inward Search | Submenu: Search |
-| `InwardSearchServiceBill` | Inward Search Service Bill | Service bill search |
-| `InwardSearchProfessionalBill` | Inward Search Professional Bill | Professional bill search |
-| `InwardSearchFinalBill` | Inward Search Final Bill | Final bill search |
-| `InwardSearchServiceBillUnrestrictedAccess` | Inward Bill Search Without Restriction | Unfiltered bill search (cross-department) |
-| `InwardSettleFinalBillUnrestricted` | Inward Settle Final Bill Without Restricted | Settle final bills without standard checks |
-| `InwardReport` | Inward Report | Inpatient reports |
-| `InwardFinalBillReportEdit` | Inward Final Bill Report Edit | Edit final bills from the report side |
-| `InwardAdministration` | Inward Administration | All `Admin → Manage Inpatient Services` pages |
-| `InwardAdditionalPrivilages` | Inward Additional Privileges | Container for the powerful overrides below |
-| `InwardBillSearch` | Inward Bill Search | General bill search |
-| `InwardBillItemSearch` | Inward Bill Item Search | Bill-item level search |
-| `InwardBillReprint` | Inward Bill Reprint | Reprint any inward bill |
-| `InwardCancel` | Inward Cancel | Generic bill cancellation |
-| `InwardReturn` | Inward Return | Process a return |
-| `InwardReactivate` | Inward Reactivate | Reactivate a cancelled bill |
-| `InwardCheck` / `InwardUnCheck` | Inward Check / Uncheck | Checked-bill flag toggling |
-| `InwardAdmissionCancel` | Inward Admission Cancel | Cancel an entire admission |
-| `InwardFinalBillCancel` | Inward Final Bill Cancel | Cancel a finalised final bill |
-| `InwardBillSettleWithoutCheck` | Inward Bill Settle Without Check | Bypass pre-settle validation |
-| `InwardOutSideMarkAsUnPaid` | Inward Outside Mark As Unpaid | Toggle outside-charge paid status |
-| `ShowInwardFee` | Show Inward Fee | Display fee breakdown on screens that hide it by default |
-| `InwardPharmacyMenu` | Inward Pharmacy Menu | Inward → Pharmacy submenu |
-| `InwardPharmacyIssueRequest` | Inward Pharmacy Issue Request | Raise a nurse-side BHT request |
-| `InwardPharmacyIssueRequestCancel` | Inward Pharmacy Issue Request Cancel | Cancel a request |
-| `InwardPharmacyIssueRequestSearch` | Inward Pharmacy Issue Request Search | View pharmacy request search |
-| `PharmacyInwardBilling` | Pharmacy Inward Billing | Direct issue to BHT |
-| `PharmacyInwardBillingCancel` | Pharmacy Inward Billing Cancel | Cancel a direct issue |
-| `PharmacyInwardBillingReturn` | Pharmacy Inward Billing Return | Direct issue return |
-| `LabInwardBilling` | Lab Inward Bill | Lab billing for inpatients |
-| `LabInwardSearchServiceBill` | Lab Inward Bill Search | Lab inward bill search |
-| `StoreIssueInwardBilling` | Inward Billing (Store) | Store issue against BHT |
+| `InwardRoomPatientAccept` | Inward Room Patient Accept | Accept incoming transfer requests |
 
-Clinical / EHR privileges:
+---
 
-| Privilege | Gates |
-|---|---|
-| `InpatientClinicalAssessment` | Clinical Assessment & Notes, Ward Medications, Discharge Medications |
-| `InpatientClinicalDischarge` | Clinical Discharge (PR #19658); also gates Discharge Conditions admin |
-| `NursingWorkBench` | Nursing Workbench page |
+## Services & Items
 
-## Typical role bundles
+| Privilege | Display Name | Controls |
+|---|---|---|
+| `InwardServicesAndItems` | Inward Services and Items | Access to the Services & Items sub-menu |
+| `InwardServicesAndItemsAddServices` | Inward Add Services | Add services and investigations to a BHT |
+| `InwardServicesAndItemsAddOutSideCharges` | Inward Add Outside Charges | Add outside charges to a BHT |
+| `InwardServicesAndItemsAddProfessionalFee` | Inward Add Professional Fee | Add professional fees to a BHT |
+| `InwardServicesAndItemsAddTimedServices` | Inward Add Timed Services | Add timed services to a BHT |
 
-| Role | Privileges |
-|---|---|
-| Admission Clerk | `Inward`, `InwardAdmissions`, `InwardAdmissionsAdmission`, `InwardAdmissionsEditAdmission`, `InwardSearch` |
-| Ward Clerk / Nurse | All of admission clerk + `InwardRoom`, `InwardRoomRoomChange`, `InwardRoomDischarge`, `NursingWorkBench`, `InpatientClinicalAssessment`, `InwardPharmacyIssueRequest` |
-| Consultant | `Inward`, `InwardSearch`, `InpatientClinicalAssessment`, `InpatientClinicalDischarge` |
-| Billing Clerk | `Inward`, `InwardBilling`, `InwardBillingInterimBill`, `InwardServicesAndItems*`, `InwardSearch*`, deposit/payment-related |
-| Cashier (Credit) | `Inward`, `InwardSearch`, plus credit-company privileges (`CreditCompanyBill*`) |
-| Pharmacy on BHT | `InwardPharmacyMenu`, `PharmacyInwardBilling`, `PharmacyInwardBillingCancel`, `PharmacyInwardBillingReturn`, `InwardPharmacyIssueRequestSearch` |
-| Inpatient Administrator | `InwardAdministration` + all admission/billing privileges for daily life |
-| Transfer-receiving nurse | `InwardRoomPatientAccept` (in addition to ward-nurse base) |
+---
 
-## Privilege wiring rules
+## Billing
 
-When adding a new inpatient privilege, follow the [Privilege System Guide](https://github.com/hmislk/hmis/blob/development/developer_docs/security/privilege-system.md):
+| Privilege | Display Name | Controls |
+|---|---|---|
+| `InwardBilling` | Inward Billing | Access to billing functions |
+| `InwardBillingInterimBill` | Inward Interim Bill | View the interim bill |
+| `InwardBillingInterimBillSearch` | Inward Interim Bill Search | Search interim bills |
+| `InwardSearch` | Inward Search | Search admissions and bills |
+| `InwardSearchServiceBill` | Inward Search Service Bill | Search service bills |
+| `InwardSearchProfessionalBill` | Inward Search Professional Bill | Search professional fee bills |
+| `InwardSearchFinalBill` | Inward Search Final Bill | Search final bills |
+| `InwardSettleFinalBillUnrestricted` | Inward Settle Final Bill Without Restricted | Settle final bills without restriction |
+| `InwardFinalBillReportEdit` | Inward Final Bill Report Edit | Edit final bill report |
+| `InwardBillReprint` | Inward Bill Reprint | Reprint bills |
+| `InwardCancel` | Inward Cancel | Cancel bills |
+| `InwardReturn` | Inward Return | Process returns/refunds |
+| `InwardFinalBillCancel` | Inward Final Bill Cancel | Cancel a final bill |
+| `ShowInwardFee` | Show Inward Fee | Display fee amounts on inward screens |
 
-1. Add the enum to `Privileges.java` with a friendly label.
-2. Add the `getCategory()` case.
-3. Add the privilege as a node in `UserPrivilageController` so it appears in the admin UI tree.
+---
 
-Skipping step 3 hides the privilege from administrators — exactly the bug that bit `InpatientClinicalDischarge` in PR #19658 / issue #19677.
+## Pharmacy (Inpatient)
 
-## See also
+| Privilege | Display Name | Controls |
+|---|---|---|
+| `InwardPharmacyMenu` | Inward Pharmacy Menu | Access to the pharmacy sub-menu in Inpatient |
+| `InwardPharmacyIssueRequest` | Inward Pharmacy Issue Request | Nurse creates a pharmacy BHT request |
+| `InwardPharmacyIssueRequestCancel` | Inward Pharmacy Issue Request Cancel | Cancel a pending pharmacy request |
+| `InwardPharmacyIssueRequestSearch` | Inward Pharmacy Issue Request Search | Search pharmacy requests |
 
-- [User Privileges Guide](https://github.com/hmislk/hmis/wiki/Administration/User-Privileges-Guide)
-- [Add Privileges To Users By Role](Add-Privileges-To-Users-By-Role)
-- [Privilege System Guide (developer)](https://github.com/hmislk/hmis/blob/development/developer_docs/security/privilege-system.md)
+---
+
+## Clinical / EHR
+
+| Privilege | Display Name | Controls |
+|---|---|---|
+| `InpatientClinicalAssessment` | Inpatient Clinical Assessment | Access clinical assessment, ward medications, medicine timeline |
+| `InpatientClinicalDischarge` | Inpatient Clinical Discharge | Record clinical discharge — see [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge) |
+
+---
+
+## Nursing
+
+| Privilege | Display Name | Controls |
+|---|---|---|
+| `NursingWorkBench` | Nursing Work Bench | Access to the Nursing Workbench |
+
+---
+
+## Administration
+
+| Privilege | Display Name | Controls |
+|---|---|---|
+| `InwardAdministration` | Inward Administration | Access all admin/configuration sub-pages |
+| `InwardReport` | Inward Report | Access inpatient reports |
+
+---
+
+## Assigning Privileges
+
+Privileges are assigned to users through Roles. See [Add Privileges To Users By Role](Add-Privileges-To-Users-By-Role) and the [Administration Navigation Guide](Administration/Administration-Navigation-Guide).
+
+> **Note:** Adding only the enum value is not sufficient — the privilege must also be registered in `getCategory()` and the `UserPrivilageController` tree node. See the [Privilege System Guide](https://github.com/hmislk/hmis/wiki) for the three-step process.

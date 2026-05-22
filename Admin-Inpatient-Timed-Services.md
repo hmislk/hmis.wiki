@@ -1,70 +1,74 @@
 # Admin — Inpatient Timed Services
 
-Three pages that define services charged by time-of-use (e.g., oxygen therapy by the hour, monitoring by the day, ventilator support per hour). Reached from [Admin — Manage Inpatient Services](Admin-Inpatient-Module-Configuration-Overview) → **Services** tab.
+Timed services are charges that accrue continuously over time while a patient is admitted — room rent, oxygen therapy, IV fluid administration, special nursing care, ventilator use. The system calculates the total charge based on the duration of use.
 
-| Page | URL | Controller | What it defines |
-|---|---|---|---|
-| Time-based Service Categories | `/inward/inward_timed_item_category.xhtml` | `TimedItemCategoryController` | Grouping for timed services (Respiratory, Monitoring, etc.). |
-| Time-based Services | `/inward/inward_timed_item.xhtml` | `TimedItemController` | Individual timed services (Oxygen Therapy, Pulse Oximeter Monitoring, …). |
-| Time-based Service Charges | `/inward/inward_timed_item_fee.xhtml` | `TimedItemFeeController` | Per-service fee records per fee plan. |
+**Pages:** `Admin → Manage Inpatient Services → Services`  
+**XHTML:**  
+- `/inward/inward_timed_item_category.xhtml` — categories  
+- `/inward/inward_timed_item.xhtml` — timed items  
+- `/inward/inward_timed_item_fee.xhtml` — fees  
+**Controllers:** `TimedItemCategoryController`, `TimedItemController`, `TimedItemFeeController`  
+**Privilege:** `InwardAdministration`
 
-Privilege: `InwardAdministration`.
+---
 
-## How a timed service charges
+## Three-level Structure
 
-A timed service has:
-
-- A **start time** (when the patient is put on the service).
-- An **end time** (when it is stopped).
-- A **rate unit** (per minute, per hour, per 3 hours, per day).
-- A **rate** (amount per unit).
-
-When the user adds a timed service from [Add Timed Services](Add-TImed-Services-‐-Inward), they set start and end. The billing engine then computes `units × rate` and writes one bill item.
-
-## 1. Time-based Service Categories
-
-A small list — Respiratory, Monitoring, Nursing Care, Equipment, etc. Each timed service belongs to one category. Used purely for grouping in the bill and on reports.
-
-Per row: **Name**, **Description**, **Retired** flag.
-
-## 2. Time-based Services
-
-The actual service records. For each service:
+### Timed Item Categories
+Group timed services by type — e.g., Room Charges, Oxygen Therapy, Special Nursing.
 
 | Field | Notes |
 |---|---|
-| **Name** | "Oxygen Therapy", "Pulse Oximeter Monitoring", "Mechanical Ventilation", "Cardiac Monitor". |
-| **Category** | From the categories page. |
-| **Unit** | Per minute / hour / 3 hours / day. Drives how units are computed from the start/end timestamps. |
-| **Theatre Only** | If true, the service is only available inside the theatre workbench, not on general inward timed services. See `inward_timed_item_theatre_only.xhtml`. |
-| **Active From / To** | Optional. |
-| **Retired** | Soft delete. |
+| Name | Category name |
+| Code | Short code |
 
-Most timed services are per-hour or per-3-hours. Per-minute is used for short procedures; per-day for things like daily monitoring rounds.
+### Timed Items
+Individual services within a category — e.g., "Single AC Room per day", "Oxygen — continuous", "Ventilator support per hour".
 
-## 3. Time-based Service Charges
+| Field | Notes |
+|---|---|
+| Name | Service name |
+| Category | Parent timed item category |
+| Code | Short code |
+| Unit | Time unit (e.g., per Day, per Hour) |
 
-For each service, one charge row per fee plan (cash / credit / foreigner / scheme). Per row:
+### Timed Item Fees
+The charge associated with a timed item. Multiple fees can be configured per item (for different patient types or institutions).
 
-- **Service** (link back to a Time-based Service).
-- **Fee plan**.
-- **Rate** — amount per unit. (If the service's unit is "per hour", rate is per hour. The engine uses the service's unit.)
-- **Fee components** — split the rate across staff / hospital / consultant if needed.
-- **Active From / To**.
+| Field | Notes |
+|---|---|
+| Timed Item | The service this fee applies to |
+| Fee | Charge per unit of time |
+| Fee Type | Patient category (Cash, Credit, etc.) |
 
-The billing engine multiplies *(end − start, in the service's unit) × rate* and writes a `BillItem`.
+---
 
-## Department / institution / site filtering
+## Adding Timed Services to a BHT
 
-The timed-service report uses the patient encounter's `institution` / `department` / `site` to filter. This was firmed up in [#19715](https://github.com/hmislk/hmis/issues/19715) — see the developer guide `developer_docs/navigation/inward_navigation.md` for the JPQL filter pattern.
+From the Admission Profile or Nursing Workbench, use **Add Timed Services** to record the start (and optionally end) of a timed service for the patient. The controller `InwardTimedItemController.navigateToAddInwardTimedServicesFromInpatientProfile()` opens the timed service entry form.
 
-## Operational pattern — daily room rent
+Each timed service entry records:
+- Start time (when the service began)
+- End time (when it stopped, or current time if still running)
+- Duration auto-calculated
+- Charge = duration × fee per unit
 
-Room rent itself is **not** a timed-service entry on this page. Room rent is computed from the `RoomFacilityCharge` (see [Admin — Room Categories, Rooms and Fees](Admin-Inpatient-Room-Categories-Rooms-Fees)) on a fixed 3-hour granularity. Timed services here are the *additional* time-of-use charges layered on top.
+---
 
-## See also
+## Room Fees as Timed Services
 
-- [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview)
-- [Admin — Room Categories, Rooms and Fees](Admin-Inpatient-Room-Categories-Rooms-Fees)
-- [Add Timed Services](Add-TImed-Services-‐-Inward)
-- [Inpatient — Room Discharge](Inpatient-Room-Discharge)
+Room occupancy charges are implemented as timed services. When a patient is admitted to a room, a timed service entry starts. On room change, the entry is closed at the change time and a new one opens for the new room. On discharge, all open timed services close automatically.
+
+---
+
+## Timed Service Report
+
+The timed service report (`/inward/inward_report_timed_service.xhtml`) shows timed service consumption filtered by date range, timed item, institution, site, and department. See the developer reference at [Inward Navigation & Reference](https://github.com/hmislk/hmis/wiki) for filter details.
+
+---
+
+## Related Articles
+
+- [Admin — Room Categories, Rooms, and Room Fees](Admin-Inpatient-Room-Categories-Rooms-Fees) — room fees use timed services
+- [Inpatient — Room Change and Guardian Room Change](Inpatient-Room-Change-and-Guardian-Room-Change) — fee split on room change
+- [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) — navigation overview

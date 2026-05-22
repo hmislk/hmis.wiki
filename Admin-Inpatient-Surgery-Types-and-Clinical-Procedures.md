@@ -1,52 +1,47 @@
 # Admin — Surgery Types and Clinical Procedures
 
-Two related master-data pages for the surgical / theatre side of inpatient care.
+Surgery Types and Clinical Procedures define the catalogue of surgical and procedural items that can be recorded on a BHT through the Theatre Workbench.
 
-| Page | URL | Controller | What it defines |
-|---|---|---|---|
-| Surgery Types | `/inward/inward_surgery_type.xhtml` | `SurgeryTypeController` | Categories / classifications of surgery (e.g., Major, Minor, Day Case, Emergency). |
-| Surgeries (Clinical Procedures) | `/clinical/clinical_procedures.xhtml` | — | The catalogue of actual surgical procedures (Appendectomy, Cholecystectomy, etc.). |
-
-Reached from [Admin — Manage Inpatient Services](Admin-Inpatient-Module-Configuration-Overview) → **Surgery Types** tab and **Services** tab → **Surgeries**.
-Privilege: `InwardAdministration`.
+---
 
 ## Surgery Types
 
-A simple list. Each type has:
+**Page:** `Admin → Manage Inpatient Services → Surgery Types → Surgery Types`  
+**XHTML:** `/inward/inward_surgery_type.xhtml`  
+**Controller:** `SurgeryTypeController`  
+**Privilege:** `InwardAdministration`
 
-- **Name** — Major / Minor / Day Case / Emergency / Elective / etc.
-- **Description**.
-- **Fee multipliers** or **default fee components** where configured — some institutions use surgery type to drive theatre and assistant fees.
-- **Retired** flag.
+Surgery types classify procedures — e.g., Major Surgery, Minor Surgery, Emergency Surgery, Endoscopy. They are used to group surgery bills in reports and to control fee structures.
 
-Surgeries (procedures) are tagged with one surgery type. The type is used for reporting and to drive default fee/charge behaviour.
+| Field | Notes |
+|---|---|
+| Name | Surgery type name |
+| Code | Short identifier |
+| Description | Optional description |
 
-## Surgeries (Clinical Procedures)
+---
 
-The catalogue of bookable procedures. Each procedure is an `Item` (surgery sub-type) with:
+## Clinical Procedures (Surgeries Catalogue)
 
-- **Name** — Appendectomy, Lap Cholecystectomy, Caesarean Section, etc.
-- **Surgery Type** — links to one of the types above.
-- **Item Fees** — surgeon fee, anaesthetist fee, theatre fee, nurse fee, etc. Each component is recorded as a separate `BillFee`.
-- **Department** — owning department.
-- **Pre-op / Post-op default items** — packs of timed services or consumables that are auto-applied when this procedure is booked.
+**Page:** `Admin → Manage Inpatient Services → Services → Surgeries`  
+**XHTML:** `/clinical/clinical_procedures.xhtml`  
+**Privilege:** `InwardAdministration`
 
-When a surgery is added on the [Surgery workbench](https://github.com/hmislk/hmis/wiki/) for an admission, these defaults populate the bill; the surgeon can then add/remove items per case.
+Clinical procedures are the individual surgery and procedure items — e.g., "Appendicectomy", "Total Knee Replacement", "Colonoscopy". These are linked to item master entries and can carry fees.
 
-## Surgeries bulk upload
+A bulk upload option is available via **Surgeries upload** (`/clinical/surgeries_upload?faces-redirect=true`) for loading procedure catalogues from a file.
 
-`/clinical/surgeries_upload.xhtml` (available from the same admin tab) lets an admin import / update procedures from a spreadsheet. Useful when a new fee structure is rolled out across hundreds of procedures.
+---
 
-## How this connects to the rest of inward
+## How Surgery Billing Works
 
-- A surgery booked on a BHT shows on the [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) → Surgeries panel.
-- Pre-op / post-op timed services configured here become bill items on the BHT.
-- Professional fees for surgeons / assistants / anaesthetist are driven by the procedure's `BillFee` rows — see [Inward Professional and Surgery Payments](Inward-Professional-and-Surgery-Payments) and [Add Professional Fee](Add-Professional-Fee).
-- Theatre pharmacy issues against the surgery are tracked separately — see [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy).
+On the Theatre Workbench, the surgeon selects a clinical procedure from the catalogue. The system creates a surgery bill (`BillType.InwardSurgery`) linked to the BHT. Professional fees for each participating clinician are then recorded as separate professional fee bills (`BillType.InwardProfessional`), each linked back to the surgery bill via `bill.forwardReferenceBill`.
 
-## See also
+See [Inward Professional and Surgery Payments](Inward-Professional-and-Surgery-Payments) for the settlement workflow.
 
-- [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview)
-- [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix)
-- [Inward Professional and Surgery Payments](Inward-Professional-and-Surgery-Payments)
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
+---
+
+## Related Articles
+
+- [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) — navigation overview
+- [Inward Professional and Surgery Payments](Inward-Professional-and-Surgery-Payments) — surgeon fee settlement

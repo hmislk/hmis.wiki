@@ -1,0 +1,114 @@
+# Theatre — Surgery Workbench
+
+## Overview
+
+The Surgery Workbench is the central screen for managing all activity related to a single surgery. From one place, staff can see the patient's details, the surgery name, running charge totals, and quickly navigate to add any type of theatre charge — services, medicines, timed services, or professional fees.
+
+## When to Use
+
+- After adding a surgery to an inpatient, to begin recording charges
+- During the surgical episode to add services or issue medicines
+- After the procedure to add professional fees and review the surgery summary
+- Any time you need to review what has been charged against a surgery
+
+## Required Privilege
+
+**TheatreAddSurgery** or **TheatreBilling**
+
+## Navigating to the Surgery Workbench
+
+**From the Theatre menu:**
+1. Click **Theatre** → **Add Surgeries**
+2. Search for and select the patient
+3. If a surgery already exists, click on it — the Workbench opens for that surgery
+
+**After adding a surgery:**
+- The Workbench opens automatically when a new surgery is saved
+
+**From the Inpatient Dashboard:**
+- Click the **Theatre** or **Surgery Workbench** button on the admission profile
+
+## Workbench Layout
+
+The Surgery Workbench is divided into three panels:
+
+### Left Panel — Patient and Surgery Summary
+Shows read-only patient and admission information:
+- Patient name, age, gender
+- Mobile number, NIC
+- BHT number, room, discharge status
+- Surgery name (procedure)
+- Surgery start and end times (once recorded)
+
+### Centre Panel — Quick Actions
+When a surgery is selected, the action buttons appear:
+
+| Button | Action |
+|---|---|
+| **Add Services & Investigations** | Charge theatre services to this surgery |
+| **Direct Issue Medicines** | Issue pharmacy items to this surgery |
+| **Add Timed Services** | Record duration-based charges (OT time, etc.) |
+| **Add Professional Fees** | Add surgeon, assistant, or anaesthetist fees |
+| **View Professional Fees List** | See all professional fee bills for this surgery |
+| **Clinical Details** | Record operative notes and surgical team |
+| **Edit Surgery** | Change the surgery procedure name |
+
+### Right Panel — Surgery Summary Tabs
+Shows all charges already recorded, organised by type:
+
+| Tab | What It Shows |
+|---|---|
+| **Professional Fees** | All fee bills with role, doctor name, and amount |
+| **Timed Services** | Timed service records with start/stop times and totals |
+| **Services** | Theatre service items grouped by department |
+| **Pharmacy Issues** | Medicines and consumables issued to this surgery |
+
+The running **Bill Total** is displayed at the bottom of the summary panel.
+
+## Working with the Workbench
+
+### To Add Services
+Click **Add Services & Investigations** → the theatre service billing page opens with the surgery pre-loaded. See [Adding Theatre Services to a Surgery](Theatre-Adding-Services-to-Surgery).
+
+### To Issue Medicines
+Click **Direct Issue Medicines** → the pharmacy issue page opens. See [Pharmacy Issues for Theatre](Theatre-Pharmacy-Issues).
+
+### To Add Timed Services
+Click **Add Timed Services** → the timed service entry page opens. See [Timed Services in Theatre](Theatre-Timed-Services).
+
+### To Add Professional Fees
+Click **Add Professional Fees** → the professional fee entry page opens. See [Managing Professional Fees](Theatre-Professional-Fees).
+
+### To Record Clinical Information
+Click **Clinical Details** → the clinical details page opens where you can record operative notes, surgery timing, and the surgical team. See [Recording Clinical Details](Theatre-Clinical-Details).
+
+### To Edit the Surgery Name
+Click **Edit Surgery** → you can change the procedure. This is disabled once the admission is finalised.
+
+## Navigation Links
+
+From the Workbench, you can also navigate to:
+- **Inpatient Dashboard** — return to the full admission profile
+- **Nursing Workbench** — switch to the nursing management screen
+- **Patient Profile** — view the patient's full history
+
+## Understanding Messages
+
+- **"Admission has been finalised"** — Charges can no longer be added. The patient's bill has been closed.
+- Surgery action buttons are hidden when the admission is finalised.
+
+## Best Practices
+
+- Use the Surgery Workbench as your starting point for all theatre activity — it keeps all charges visible in one place
+- Check the **Summary tabs** before settling any bill to ensure all charges have been captured
+- Record **Clinical Details** early — operative notes should be entered while the procedure is still fresh
+
+## Related Features
+
+- [Theatre — Adding a Surgery](Theatre-Adding-a-Surgery) — How to create the surgery first
+- [Recording Clinical Details](Theatre-Clinical-Details)
+- [Adding Theatre Services to a Surgery](Theatre-Adding-Services-to-Surgery)
+- [Timed Services in Theatre](Theatre-Timed-Services)
+- [Pharmacy Issues for Theatre](Theatre-Pharmacy-Issues)
+- [Managing Professional Fees](Theatre-Professional-Fees)
+- [Theatre Management Module Overview](Theatre-Management-Module-Overview)

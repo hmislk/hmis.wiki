@@ -1,66 +1,108 @@
 # Inpatient EHR — Ward Medications
 
-**Capture page**: `/inward/inward_ward_medicines.xhtml` (also: `/inward/inward_assessment_inward_medicines.xhtml` for the assessment-linked view)
-**Timeline view**: `/inward/inward_ward_medicines_timeline.xhtml`
-**Reached from**: [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) → Clinical Data → **Ward Medications**, or from inside a [Clinical Assessment](Inpatient-EHR-Clinical-Assessment-and-Notes) using the **Inward Medicines** button.
-**Privilege**: `InpatientClinicalAssessment`
-**Controller**: `InpatientClinicalDataController`
+Ward medications are the prescriptions written for a patient during their inpatient stay — the drugs they receive while admitted in the ward. They are distinct from discharge medications (take-home) and from pharmacy direct-issue records (which are the dispensing events).
 
-This is where ward medications (the patient's inpatient prescription list) are recorded.
+**Page (admission-wide):** Admission Profile → Clinical Data → **Ward Medications**  
+**Page (per-assessment):** Clinical Assessment → **Inward Medicines**  
+**Page (timeline):** Admission Profile → Clinical Data → **Medicine Timeline**  
+**XHTML:** `/inward/inward_ward_medicines.xhtml`, `/inward/inward_assessment_inward_medicines.xhtml`, `/inward/inward_ward_medicines_timeline.xhtml`  
+**Controller:** `InpatientClinicalDataController`  
+**Field:** `admissionWardMedicine` / `admissionWardMedicines`  
+**Privilege:** `InpatientClinicalAssessment`
 
-## Add a medication
+---
 
-The capture form has one row of inputs:
+## Adding a Ward Medication
 
-| Field | Notes |
+From the Ward Medications page:
+
+| Field | Required | Notes |
+|---|---|---|
+| Medicine | Yes | Auto-complete search across the pharmaceutical item master (minimum 4 characters). Search returns VMP/AMP/generic items. |
+| Dose | No | Numeric value |
+| Dose Unit | No | Selected from units available for the chosen medicine |
+| Frequency | No | e.g., Once daily, Twice daily, 8-hourly |
+| Duration | No | Numeric value |
+| Duration Unit | No | Days, weeks, etc. |
+
+Click **Add**. Before saving, the system runs `getAllergyWarning()` — if the prescribed drug's VTM matches any recorded patient allergy, a yellow **ALLERGY ALERT** growl message is shown. The prescriber can still proceed.
+
+The prescription is saved as a `ClinicalFindingValue` with:
+- `clinicalFindingValueType = WardMedicine`
+- `prescription.indoor = true` (marks it as an inpatient ward prescription)
+- `prescription.prescribedBy` = current user
+- `prescription.prescribedAt` = current timestamp
+
+---
+
+## Active Ward Medications List
+
+The **Active Ward Medications** panel shows all current prescriptions:
+
+| Column | Content |
 |---|---|
-| Medicine | Autocomplete against the pharmaceutical item list (`pharmaceuticalItemController.completeItem`). Minimum 4 characters; up to 10 results. |
-| Dose | Numeric. The value as the clinician wrote it (e.g., 500, 10, 1). |
-| Dose unit | mg / ml / tablet / drop / etc. — populated based on the selected medicine where defined. |
-| Route | Oral / IV / IM / SC / PR / Inhaled / etc. (where present in the form). |
-| Frequency | bd / tds / qid / prn / specific times, depending on what the form supports. |
-| Duration / Quantity | Total days or total quantity to issue. |
-| Comments | Free text — "after food", "withhold if BP < 100/60", etc. |
+| Medicine | Formatted prescription string (drug name, dose, frequency, duration) |
+| Prescribed By | Clinician who wrote the prescription |
+| Prescribed At | Date and time of prescribing |
+| Changed From | If this prescription replaced a previous one, the original is noted |
+| Action | Edit (change dose/frequency) · Omit (stop the medication) |
 
-Press **Add Medicine** to append the row to the medication list. The new row appears in the medications table below.
+---
 
-## Editing and removing
+## Changing Dose or Frequency
 
-- Each row in the medication table has an inline remove (×) link to take it out of the prescription.
-- To change a dose / frequency / duration, remove the row and add a fresh one — there is no in-place edit of an existing prescribed medicine.
+Click the **Edit** (pencil) icon on an active medication. A dialog opens to enter the new dose and/or frequency. On save:
 
-## Save
+- The original prescription is marked omitted with reason "Dose/frequency changed" and `omittedAt` / `omittedBy` timestamps
+- A new prescription is created with the updated values and a `parent` reference pointing to the original
+- The active list shows the new prescription; the past list shows the original with a note to "see active list for updated prescription"
 
-The ward medication list is part of the parent clinical assessment / admission encounter, so it persists when you save the surrounding assessment (or when you press the explicit Save button on the medications page).
+---
 
-## Timeline view
+## Omitting a Medication
 
-The timeline page (`inward_ward_medicines_timeline.xhtml`) gives a chronological view of all ward medications across the admission — useful for handover, ward rounds, or pre-discharge review. It is read-only and lists each medication with the date/time first prescribed.
+Click the **Omit** (×) icon on an active medication. A dialog prompts for an omission reason. On confirm:
 
-## Issuing to the patient (pharmacy)
+- `prescription.omittedAt` = current timestamp
+- `prescription.omittedBy` = current user
+- `prescription.omissionReason` = reason entered
+- The medication moves from the Active list to the Past Ward Medications list
 
-Recording a ward medication on this page is **only the prescription** — the drug is not deducted from pharmacy stock until it is issued.
+---
 
-Two issue flows are available:
+## Past Ward Medications List
 
-- **Nurse-initiated request to pharmacy** — see [Request Medicine from Pharmacy](Request-Medicine-from-Pharmacy) (ward staff raise the request; pharmacy issues against it).
-- **Pharmacy direct issue to BHT** — see [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy).
+The **Past Ward Medications** panel (collapsed by default) shows all stopped/omitted medications for the admission with:
+- Medicine name and prescription details
+- Prescribed By / At
+- Omitted At / By
+- Omission reason
 
-Both add a billable line to the BHT and reduce stock.
+---
 
-## What is **not** captured
+## Medicine Timeline
 
-- **A Medication Administration Record (MAR)** — when each dose is actually given to the patient. The ward medication list says "Frusemide 40 mg bd"; the system does **not** then track that the 8am dose was given by nurse X at 08:05 and the 8pm dose by nurse Y at 20:10.
-- **Allergy / interaction checks** — adding a medicine here does not check against the patient's allergy list or against existing medications.
-- **Stop dates / auto-archive** — there is no automatic "drug stopped on day N" timer; you remove rows manually when the order is discontinued.
+The **Medicine Timeline** view (`inward_ward_medicines_timeline.xhtml`) shows all ward medications for the admission on a PrimeFaces Timeline component. Medications are colour-coded:
 
-These are planned improvements — see [Inpatient EHR Overview](Inpatient-EHR-Overview).
+| Colour | Status |
+|---|---|
+| Green | Active (currently prescribed) |
+| Grey | Expired (duration elapsed) |
+| Red | Omitted (manually stopped) |
 
-## See also
+Each timeline event is selectable to view the full prescription details.
 
-- [Inpatient EHR Overview](Inpatient-EHR-Overview)
-- [Inpatient EHR — Clinical Assessment and Notes](Inpatient-EHR-Clinical-Assessment-and-Notes)
-- [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications)
-- [Inpatient EHR — Allergies](Inpatient-EHR-Allergies)
-- [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy)
-- [Request Medicine from Pharmacy](Request-Medicine-from-Pharmacy)
+---
+
+## Relationship to Pharmacy Dispensing
+
+Ward medication prescriptions are **clinical records** — they represent what the doctor has ordered. Pharmacy dispensing (what was actually issued) is tracked separately through the Pharmacy BHT Issue workflow. Both records are visible on the Admission Profile and contribute to the full medication history, but they are managed by different teams (clinical vs pharmacy).
+
+---
+
+## Related Articles
+
+- [Inpatient EHR — Allergies](Inpatient-EHR-Allergies) — allergy check fires when adding a ward medication
+- [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications) — take-home prescriptions at discharge
+- [Inpatient EHR — Clinical Assessment and Notes](Inpatient-EHR-Clinical-Assessment-and-Notes) — ward medications can also be added per assessment
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — entry point

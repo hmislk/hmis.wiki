@@ -1,41 +1,49 @@
 # Inpatient — Room Reservations
 
-**Page**: `/inward/inward_reservations_schedule_calendar.xhtml`
-**Menu**: Inpatient → Appointment → **Room Reservations**
-**Privilege**: `InwardRoomRoomOccupency`
-**Controller**: `InwardReservationController`
+Room reservations allow staff to pre-book a specific room for a planned admission before the patient physically arrives. The reservation is visible on a calendar so that overlapping bookings are avoided.
 
-This page shows pre-booked room reservations on a calendar so the front desk can avoid double-booking rooms when an inward appointment is converted to an admission.
+**Page:** `Inpatient → Appointment → Room Reservations`  
+**XHTML:** `/inward/inward_reservations_schedule_calendar.xhtml`  
+**Controller:** `InwardReservationController`  
+**Privilege:** `InwardRoomRoomOccupency`
 
-## How the page is organised
+---
 
-The screen is a single full-width calendar (PrimeFaces `<p:schedule>`).
+## Reservation Calendar
 
-A toolbar at the top:
+The page displays a date-range calendar view of all room reservations. Filters:
 
-- **From / To** date-time pickers — the window to load reservations for.
-- **Status** dropdown — Any Status, or one of the reservation/appointment statuses (Pending, Confirmed, Cancelled, etc.).
-- **Find Reservations** button — reloads the calendar with the chosen filters.
+- **From Date / To Date** — view reservations within a time window
+- **Status** — filter by appointment status (Scheduled, Confirmed, Cancelled, etc.)
 
-Each calendar event represents one room reservation, drawn as a coloured block across the day(s) it covers. Clicking an event opens a popup with the patient, BHT (if already admitted), room, and reservation status.
+Each reservation block shows the patient name, room, and time slot.
 
-## Where reservations come from
+---
 
-Reservations are created from the [Inward Appointments](Inward-Appointments) flow when a patient is pre-booked for an inpatient stay. The appointment carries a target room and a target admission date/time; that pair appears here as one calendar event.
+## Creating a Reservation
 
-A reservation is consumed (closed) when:
+Reservations are created through the **Add Appointment** / **Appointment Admission** flow in the Appointment sub-menu. The calendar view is used to check availability before booking and to manage existing reservations.
 
-- The patient is admitted through [Appointment Admission](Inward-Appointments) — the reservation links to the new BHT.
-- The appointment is cancelled — see [#20187](https://github.com/hmislk/hmis/issues/20187) for a historical issue where reservations were not showing in this calendar.
+---
 
-## Visibility limits
+## Reservation Status Values
 
-- The calendar shows only the reservations the logged-in user is allowed to see (typically scoped by department / institution).
-- The status filter is the only built-in way to focus on, e.g., only Confirmed bookings.
-- The calendar does **not** flag overlap conflicts — two reservations on the same room at the same time are both drawn, side by side. There is no automated overlap-blocking rule today.
+| Status | Meaning |
+|---|---|
+| Scheduled | Reservation made; patient not yet admitted |
+| Confirmed | Reservation confirmed by ward |
+| Cancelled | Reservation cancelled |
 
-## See also
+---
 
-- [Inward Appointments](Inward-Appointments)
-- [Inpatient — Room Occupancy and Vacancy](Inpatient-Room-Occupancy-and-Vacancy)
-- [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient)
+## Converting a Reservation to an Admission
+
+When the patient arrives, use `Inpatient → Appointment → Appointment Admission` to convert the reservation into an active admission. This picks up the pre-selected room and converts the status accordingly.
+
+---
+
+## Related Articles
+
+- [Inpatient — Room Occupancy and Vacancy](Inpatient-Room-Occupancy-and-Vacancy) — live view of what is occupied
+- [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) — standard admission without a prior reservation
+- [Admin — Room Categories, Rooms, and Room Fees](Admin-Inpatient-Room-Categories-Rooms-Fees) — room setup

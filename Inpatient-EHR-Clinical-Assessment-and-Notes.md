@@ -1,77 +1,69 @@
 # Inpatient EHR — Clinical Assessment and Notes
 
-**List page**: `/inward/inward_clinical_assessment_list.xhtml`
-**Capture page**: `/inward/inward_clinical_assessment.xhtml`
-**Reached from**: [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) → Clinical Data → **Clinical Notes**.
-**Privilege**: `InpatientClinicalAssessment`
-**Controller**: `InpatientClinicalDataController`
+Clinical Assessment is the doctor's ward-round note for an inpatient. Each assessment is a structured encounter record that can carry a clinical narrative, diagnoses, medications, investigations, images, and procedures. Multiple assessments can be created for a single admission — one per ward round or clinical event.
 
-Each ward round / clinician visit creates one **clinical assessment** record against the admission. The list page shows them in chronological order; the capture page is where you record a new one.
+**Page (new/edit):** Admission Profile → Clinical Data → **Clinical Notes** → New Assessment  
+**Page (list):** Admission Profile → Clinical Data → **Clinical Notes**  
+**XHTML:** `/inward/inward_clinical_assessment.xhtml` (new/edit), `/inward/inward_clinical_assessment_list.xhtml` (list)  
+**Controller:** `InpatientClinicalDataController.saveClinicalAssessment()`  
+**Privilege:** `InpatientClinicalAssessment`
 
-## The list page
+---
 
-The Assessment List shows every assessment recorded against the current BHT:
+## Assessment Form
 
-| Column | Meaning |
-|---|---|
-| Date / Time | When the assessment was recorded. |
-| Department | Where the assessment was made (the user's logged-in department). |
-| BP | Blood pressure as captured (free text, e.g., "120/80"). |
-| Temp (°C) | Temperature. |
-| PR | Pulse rate. |
-| SpO₂ (%) | Oxygen saturation. |
-| Summary | First 80 characters of the notes. |
-| Actions | **View** opens the assessment in read-only mode. |
+The assessment form is tabbed. Tabs visible depending on what has been entered:
 
-Header buttons:
+### Clinical Notes Tab
+- **Free-text notes area** — the main clinical narrative. Supports abbreviation-aware autocomplete: when the cursor is after `Hx:`, completions are drawn from history terms; after `Ex:`, from examination terms; after `Ix:`, from investigation terms; after `Rx:`, from treatment terms.
+- **Height, Weight** — recorded and BMI is auto-calculated
+- **Blood Pressure, Pulse Rate, Respiratory Rate, SpO₂, Temperature** — vital signs
+- **Diagnoses** — structured diagnosis items (linked to the item master)
+- **Procedures** — procedures performed during this encounter
 
-- **Back to Inpatient Dashboard** — returns to the BHT dashboard.
-- **New Clinical Assessment** — opens a blank capture page for a fresh assessment.
+### Medicines Tab (Ward Medications)
+Available after saving the assessment. Add ward medications linked to this specific encounter. See also [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) for admission-wide ward medications.
 
-## The capture page
+### Discharge Medicines Tab
+Available after saving the assessment. Add take-home prescriptions. See [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications).
 
-A single form that records:
+---
 
-- **Vitals** — BP, temperature, pulse rate, SpO₂, weight, height, respiratory rate (where fields exist on the form).
-- **Notes** — free-text clinical findings, examination, plan. There is no required structure — write the way your service writes ward-round notes.
-- **Linked diagnoses** — diagnoses captured during this assessment (autocomplete against the diagnosis vocabulary).
+## Assessment List
 
-Header buttons on the capture page:
+The list page (`inward_clinical_assessment_list.xhtml`) shows all assessments for the current BHT in reverse chronological order. Each row shows:
 
-- **Save** — persists the assessment (disabled if you opened the page in read-only / `viewOnly` mode).
-- **Back to Assessment List** — return to the list.
-- **Inpatient Dashboard** — quick return to the dashboard.
-- **Patient History** — opens the EHR patient profile.
-- **Inward Medicines** — opens [Ward Medications](Inpatient-EHR-Ward-Medications) for the *current assessment*. Disabled until the assessment is saved (the medications need an existing assessment to attach to).
-- **Discharge Medicines** — same, for [Discharge Medications](Inpatient-EHR-Discharge-Medications). Also disabled until the assessment is saved.
+- Assessment date and time
+- Clinician name
+- Summary of diagnoses
+- Actions: View, Edit (if not view-only)
 
-## How "Save" behaves
+Past assessments can be viewed but not edited if the `viewOnly` flag is set.
 
-- Saving a new assessment creates a `PatientEncounter` of type `Clinical_Assessment` linked to the parent admission.
-- The created-by user, department, and timestamp are recorded automatically — you don't type those.
-- Editing an existing assessment updates the same record; an audit trail of who saved last is kept.
+---
 
-## Read-only mode
+## Templates
 
-When you open an assessment from the list as **View**, the controller sets `viewOnly = true`. The **Save** button is disabled. Use this mode to inspect older assessments without risk of accidentally overwriting them.
+The assessment form supports **Document Templates** — pre-defined text templates that can be loaded and modified. Templates are managed by the `DocumentTemplateController` and are type `DocumentTemplateType` records. Selecting a template pre-fills the notes area with the template text, which the clinician then personalises.
 
-## What you can do *from* an assessment
+---
 
-The assessment page is a hub:
+## Navigation
 
-- Add ward medications (linked to this assessment) — see [Ward Medications](Inpatient-EHR-Ward-Medications).
-- Add discharge medications — see [Discharge Medications](Inpatient-EHR-Discharge-Medications).
+From the assessment page, the following navigation is available:
 
-## What is **not** captured here
+- **Save** — save the assessment (disabled in view-only mode; requires `InpatientClinicalAssessment`)
+- **Back to Assessment List** — return to the assessment list for this BHT
+- **Inpatient Dashboard** — return to the Admission Profile
+- **Patient History** — open the patient's full OPD clinical history
+- **Inward Medicines** — navigate to the ward medications page for this encounter (disabled until the assessment is saved)
+- **Discharge Medicines** — navigate to the discharge medications page (disabled until the assessment is saved)
 
-- A formal Glasgow-coma-scale / pain-score / structured nursing template — the assessment is single vital-signs + free-text.
-- A medication administration record (which doses were given, by whom, at what time) — that is currently not separately captured. See [Inpatient EHR Overview](Inpatient-EHR-Overview).
-- An allergy check on any medications added — see [Allergies](Inpatient-EHR-Allergies).
+---
 
-## See also
+## Related Articles
 
-- [Inpatient EHR Overview](Inpatient-EHR-Overview)
-- [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications)
-- [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications)
-- [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge)
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
+- [Inpatient EHR — Overview](Inpatient-EHR-Overview) — full EHR section list
+- [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) — inpatient prescriptions
+- [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications) — take-home prescriptions
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — dashboard entry point

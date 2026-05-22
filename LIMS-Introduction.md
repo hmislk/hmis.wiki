@@ -1,20 +1,56 @@
 # Introduction to LIMS
 
-LIMS is capable of handling virtually any number of tests or investigations. The configuration can be changed so that all the institutions/departments of the system share the same set of investigations or each department have a separate set of investigations. Each investigation can have properties like category, name, printing name, department, and so on. The total charge for an investigation depends on different fees related to each investigation. Each investigation can have a report format. The report format is the key point in data managed by the test. It dictates the data captured during the analysis, how to automate, how to generate reference ranges depending on the age and sex and how the hard copy be generated. When the automation is not available, the data entry to results of tests performed on each patient has made it easy by entering [possible values for fields] of data capture. The reference ranges can be configured initially so that they will be added to the report with the start of the result entering depending on the age and sex. The calculations can be designed initially so that at the point of data entry to reports, the calculations are performed by the LIMS. Once an order is made for a certain test, it may be necessary to issues a different test result for the same order, for example, it may be a WBC/DC that is requested, yet some occasion, it may be necessary to issue an FBC instead. This facility can be managed through replacable investigations.
- 
-The LIMS daily routine starts with the ordering process. Tests may be ordered from OPD or Wards.
-A bill will be generated with details of the order along with a barcode. At the phlebotomy area, a computer with a barcode reader will identify the order and [generate stickers](https://github.com/hmislk/hmis/wiki/LIMS-Sampling) needed to be pasted in each container. The samples are then [received at the relevant laboratory](https://github.com/hmislk/hmis/wiki/LIMS-Receiving-Samples-at-the-Lab). When required, the MLT can print [worksheets](https://github.com/hmislk/hmis/wiki/LIMS-Printing-Worksheets).
+The Laboratory Information Management System (LIMS) handles the complete lifecycle of laboratory investigations — from the moment a doctor orders a test through to report delivery to the patient. It is designed to be flexible enough to serve a single small lab or a network of departments and collecting centres sharing the same patient database.
 
-Automated tests will order tests and get results from the analyzers through bi-directional communication. Tests not automated need to be searched by criteria like name, id, etc. and enter data. When data is entered automatically or manually, the results needed to be approved to printing a hard copy. Depending on the configuration, an SMS and/or Email will be sent to the patient with a link to the report.
+---
 
-Once a report is approved by an authorized user, no more data entry for the report is possible. If the report needed to be changed, authorized users can cancel the authorization. After the cancellation, data can be entered again. Depending on the configuration, the lab manager will get an email for each cancellation of an authorisation. 
+## What LIMS Does
 
-When handing over the hard copies, it can be marked in the system. As the signature is inserted to the report during authorization, even collecting centres located away from the lab, can print hard copies and handover to patients.
+### Test Configuration
+Every investigation is configured with its name, category, sample type, container, and fee structure. Each investigation can have its own **report format** — a layout that defines which parameters are measured, what reference ranges apply (adjustable by patient age and sex), and how the printed report looks. Calculated results (for example, MCH derived from RBC and HGB) are configured once and computed automatically during data entry.
 
-Patients can click on the link in the SMS and view the report. If email is given, the patient will get a pdf file of the report as an attachment. The patient can also view the reports through the Mobile App or Web Portal for the patients. Web portal and the mobile app allow the patient to see charts plotted with serial results when appropriate. 
+### Daily Workflow
+The standard daily routine follows this sequence:
 
-An analysis of different aspects of the lab performance is available through the Menu > Lab > Summeries.
+1. **Ordering** — Tests are ordered from OPD, wards, or a collecting centre. A bill is raised and a barcode assigned.
+2. **Barcode & sticker generation** — At the phlebotomy area, adhesive stickers are printed for each sample container.
+3. **Sample collection** — The phlebotomist collects the sample and marks it as collected.
+4. **Transport & reception** — Samples travel to the lab. The lab technician scans and accepts each sample. Unfit samples can be rejected and a recollection requested.
+5. **Worksheet printing** (optional) — The MLT prints a batch worksheet listing all samples to be run.
+6. **Analysis** — Automated analyzers receive test orders and return results via bi-directional middleware. Manual tests are searched by ID or name and results entered by the MLT.
+7. **Approval** — An authorised user reviews and approves the report. Approved reports are locked for editing; only an authorised cancellation can re-open them.
+8. **Distribution** — A hard-copy report is printed and/or an SMS/email is sent to the patient with a link to their results.
 
+### Special Workflows
+- **Microbiology** — Culture and sensitivity results are entered using a specialised layout with organism groups and antibiotic sensitivity dropdowns.
+- **Pathology / Haematology** — Uses a template-based report format separate from biochemistry.
+- **Collecting centres** — Remote collection points with their own fee schedules and credit arrangements.
+- **Courier / home collection** — Couriers collect samples from patients' homes using a mobile-friendly interface and barcode printer.
+- **Patient portal & mobile app** — Patients can view approved reports online. Serial results are displayed as trend charts.
 
-[Back](https://github.com/hmislk/hmis/wiki/LIMS)
+---
 
+## Key Concepts to Know
+
+| Concept | What it means |
+|---|---|
+| **Investigation** | A single test or panel ordered for a patient (e.g., Full Blood Count, Urine RE) |
+| **PatientInvestigation** | The specific order for a test linked to a patient, bill, and sample |
+| **Report format** | The template that defines which data items appear on the printed report and in what layout |
+| **Reference range** | The normal value range for a result parameter, configurable by age and sex |
+| **Flag** | An automatic alert triggered when a result falls outside a defined threshold — can carry a custom message such as "Show this to the doctor immediately" |
+| **Approval / Authorisation** | The sign-off step by an authorised MLT or pathologist that locks the report and allows printing |
+| **Collecting centre** | A remote sample collection point affiliated with the main lab |
+| **Analyzer middleware** | Software that bridges the analyzer hardware and the HMIS, sending test orders and receiving results automatically |
+
+---
+
+## Where to Go Next
+
+- New to the lab workflow? Start with [Lab Workflow Overview](https://github.com/hmislk/hmis/wiki/LIMS-Lab-Workflow-Overview).
+- Raising a bill? See [Laboratory Billing](https://github.com/hmislk/hmis/wiki/Laboratory-Billing).
+- Setting up investigations or report formats? See [Administration](https://github.com/hmislk/hmis/wiki/LIMS-Administration).
+
+---
+
+[Back to LIMS](https://github.com/hmislk/hmis/wiki/LIMS)

@@ -1,68 +1,56 @@
 # Inpatient — Room Occupancy and Vacancy
 
-Two related pages that give you the ward-clerk view of which beds are taken and which are free.
+These two views give ward staff and administrators an at-a-glance picture of which rooms are occupied and which are free across the hospital.
 
-| Page | URL | Menu |
-|---|---|---|
-| Room Occupancy | `/inward/inward_room_occupancy.xhtml` | Inpatient → Room → **Room Occupancy** |
-| Room Vacancy | `/inward/inward_room_vacant.xhtml` | Inpatient → Room → **Room Vacancy** |
-
-Both are under privilege `InwardRoomRoomOccupency` (Room Occupancy specifically gates discharge from this page with `InwardRoomDischarge`).
-
-> **Note** — this is a paginated table view, not a real-time color-coded bed-map / floor plan. A live ward board with color-coded statuses and reservation overlap detection is **not currently available**. The closest real-time-style view is the [Nursing Workbench](Inpatient-Nursing-Workbench) tabs for Rooms / BHTs.
+---
 
 ## Room Occupancy
 
-Shows every `PatientRoom` row — i.e., every room currently assigned to an admission. The table loads on demand; press **Fill** to load only your department's rooms, or **Fill All** to load every room in the institution.
+**Page:** `Inpatient → Room → Room Occupancy`  
+**XHTML:** `/inward/inward_room_occupancy.xhtml`  
+**Controller:** `AdmissionController.navigateToRoomOccupancy()` / `RoomOccupancyController`  
+**Privilege:** `InwardRoomRoomOccupency`
 
-### Columns
+Displays a list of all currently occupied rooms with:
 
-| Column | What it shows |
-|---|---|
-| Room No | Room name. A green ✓ icon means the BHT in this row has been discharged from this room; a red ✕ means still occupied. Discharged rows are coloured `discharged-color`. |
-| BHT No | Clickable link to the [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) for that BHT. |
-| Patient | Patient name. |
-| Guardian | Guardian name + phone. |
-| Credit Company | Insurer linked to the admission (if any). |
-| Payment Method | Cash / Card / Credit Company / etc. |
-| Action | **Discharge from Room** if not discharged; **Cancel Discharge from Room** if discharged in error. Only rendered to users with `InwardRoomDischarge`. |
+- Room name / number
+- Room category (e.g., Single AC, General Ward, ICU)
+- Patient name and BHT number
+- Consultant
+- Admission date and time
+- Number of days admitted
 
-### Use case patterns
+Staff use this view to verify room assignments, identify which rooms are in use, and navigate to the Admission Profile of a specific patient by clicking their row.
 
-- **Daily ward round** — Fill, scan for ✕ rows, click the BHT to open the dashboard.
-- **Pre-cleaning a room** — find the row by patient name, press **Discharge from Room** once the patient has actually left. This sets `PatientRoom.discharged = true` so the bed becomes available to other admissions.
-- **Undo a wrong discharge** — **Cancel Discharge from Room** flips `discharged` back to false, re-opening the room to this admission. Important when the room has not yet been reassigned. See [#20183](https://github.com/hmislk/hmis/issues/20183) for a historical issue where `discharged=0` left rooms looking occupied.
+---
 
 ## Room Vacancy
 
-Shows every `RoomFacilityCharge` (i.e., every room that exists in the master data with at least one fee plan), not just occupied ones. Useful when you want to see *what's available* before admitting.
+**Page:** `Inpatient → Room → Room Vacancy`  
+**XHTML:** `/inward/inward_room_vacant.xhtml`  
+**Controller:** `AdmissionController.navigateToRoomVacancy()`
 
-### Columns
+Displays a list of all rooms not currently assigned to an active admission:
 
-| Column | What it shows |
-|---|---|
-| Room | Room name. |
-| Category | Room category (Private, Semi-private, General Ward, etc.). |
-| Department | The department this room belongs to. |
-| Room Charges for 24 | Room charge × 8 — a quick approximation of a 24-hour room rate (the underlying timed charge is per 3 hours; 8 × 3-hour blocks = 24 hours). |
+- Room name / number
+- Room category
+- Floor / ward
+- Rate per day (where configured)
 
-> The 24-hour figure here is **room charge only** — it does not include linen, MO, nursing, administration, or medical care charges that may also apply for the same 24 hours. See [Admin — Room Categories, Rooms and Fees](Admin-Inpatient-Room-Categories-Rooms-Fees) for the full fee structure.
+Staff use this view to identify available beds before admitting a new patient or after a room change.
 
-Press **Fill** to load the table.
+---
 
-## Releasing a room from elsewhere
+## Relationship to Admission
 
-In addition to **Discharge from Room** on this page, a room is automatically released when:
+Both views reflect the `PatientRoom` records linked to active admissions. A room moves from Vacancy to Occupancy the moment an admission is saved with that room. It returns to Vacancy when the patient is room-discharged or when the room assignment is ended through a room change.
 
-- The admission is discharged through [Room Discharge](Inpatient-Room-Discharge).
-- The admission is cancelled through [Cancel Admission](Inpatient-Cancel-Admission).
-- A [Room Change](Inpatient-Room-Change-and-Guardian-Room-Change) closes the old `PatientRoom` and opens a new one.
-- A [Patient Transfer](Inpatient-Patient-Transfer-Between-Wards) is accepted by the receiving department.
+---
 
-## See also
+## Related Articles
 
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
-- [Inpatient — Room Reservations](Inpatient-Room-Reservations)
-- [Inpatient — Room Change and Guardian Room Change](Inpatient-Room-Change-and-Guardian-Room-Change)
-- [Inpatient — Patient Transfer Between Wards](Inpatient-Patient-Transfer-Between-Wards)
-- [Admin — Room Categories, Rooms and Fees](Admin-Inpatient-Room-Categories-Rooms-Fees)
+- [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) — room is selected at admission time
+- [Inpatient — Room Change and Guardian Room Change](Inpatient-Room-Change-and-Guardian-Room-Change) — moving a patient changes occupancy
+- [Inpatient — Room Reservations](Inpatient-Room-Reservations) — pre-booking rooms before admission
+- [Inpatient — Room Discharge](Inpatient-Room-Discharge) — discharge frees the room
+- [Admin — Room Categories, Rooms, and Room Fees](Admin-Inpatient-Room-Categories-Rooms-Fees) — setting up rooms

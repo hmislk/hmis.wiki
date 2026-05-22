@@ -1,63 +1,64 @@
 # Inpatient EHR — Discharge Medications
 
-**Page**: `/inward/inward_assessment_discharge_medicines.xhtml`
-**Reached from**: [Clinical Assessment](Inpatient-EHR-Clinical-Assessment-and-Notes) capture page → **Discharge Medicines** button, or from the [Clinical Discharge](Inpatient-EHR-Clinical-Discharge) page.
-**Privilege**: `InpatientClinicalAssessment`
+Discharge medications are the take-home prescriptions written for the patient at the time of discharge. They are distinct from ward medications (drugs given during the stay) and appear on the printed discharge summary.
 
-Discharge medications are the prescription the patient leaves the hospital with — what they should take at home for the next N days. They are recorded separately from **Ward Medications** because:
+**Page:** Admission Profile → Clinical Data → **Discharge Medications**, or from inside a Clinical Assessment → **Discharge Medicines** tab  
+**XHTML:** `/inward/inward_assessment_discharge_medicines.xhtml`  
+**Controller:** `InpatientClinicalDataController`  
+**Field:** `dischargeMedicine` / `dischargeMedicines`  
+**Privilege:** `InpatientClinicalAssessment`
 
-- Ward meds are what the patient gets while still in the ward.
-- Discharge meds are what the patient picks up from the discharge pharmacy and takes home.
+---
 
-The two lists usually overlap (continue some ward meds at home) but not always (stop antibiotics on discharge, start a new step-down drug).
+## Adding a Discharge Medication
 
-## Pre-conditions
+| Field | Required | Notes |
+|---|---|---|
+| Medicine | Yes | Auto-complete search across the pharmaceutical item master (minimum 4 characters) |
+| Dose | No | Numeric value |
+| Dose Unit | No | Selected from units available for the chosen medicine |
+| Frequency | No | e.g., Once daily, Three times daily |
+| Duration | No | Numeric value |
+| Duration Unit | No | Days, weeks, etc. |
+| Indoor / Outdoor | Auto | Discharge medications are marked `indoor = false` (outdoor prescription) |
 
-You can record discharge medications only when:
+Click **Add**. The allergy check fires — if the prescribed drug's VTM matches a recorded patient allergy, a yellow **ALLERGY ALERT** growl is shown.
 
-- The clinical assessment (or clinical discharge record) has been **saved at least once** — the page needs an existing parent record to attach the medications to. The button is disabled with a tooltip until you save.
-- The user has `InpatientClinicalAssessment` privilege.
+The prescription is saved as a `ClinicalFindingValue` with `clinicalFindingValueType = DischargeMedicine`.
 
-## Add a discharge medication
+---
 
-Same fields as ward medications:
+## Discharge Medications List
 
-| Field | Notes |
+The page shows all discharge medications added so far:
+
+| Column | Content |
 |---|---|
-| Medicine | Autocomplete (`pharmaceuticalItemController.completeItem`). |
-| Dose / Dose unit | Numeric + unit (mg, ml, tablet, drop, …). |
-| Route | Oral / IV / IM / SC / PR / Inhaled / etc. |
-| Frequency | bd / tds / qid / prn / specific times. |
-| Duration / Quantity | Often differs from ward orders — typically the take-home supply in days. |
-| Comments | "After meals", "complete the course", etc. |
+| Medicine | Formatted prescription (drug name, dose, frequency, duration) |
+| Prescribed By | Clinician who added the prescription |
+| Prescribed At | Date and time |
+| Action | Remove |
 
-Press **Add** to append the row.
+---
 
-## Header buttons
+## On the Discharge Summary
 
-| Button | Goes to |
-|---|---|
-| Back to Assessment | The clinical assessment that owns the discharge meds. |
-| Assessment List | The list of all assessments for this BHT. |
-| Inpatient Dashboard | BHT dashboard. |
-| Inward Medicines | The matching [Ward Medications](Inpatient-EHR-Ward-Medications) page (so you can cross-reference). |
+Discharge medications appear in the **Discharge Summary Letter** and the printed **Diagnosis Card** under the "Discharge Rx" section. The template uses the `{drx}` placeholder which is populated by the discharge medicines list.
 
-## Pharmacy fulfilment
+---
 
-Recording the discharge prescription on this page **does not** automatically issue anything from pharmacy. To actually issue the discharge supply:
+## Navigation
 
-- Use the standard pharmacy retail / direct-issue page against the patient and BHT.
-- The cost flows to the inward final bill in the usual way.
+- **Back to Assessment** — return to the parent clinical assessment
+- **Assessment List** — return to the assessment list
+- **Inpatient Dashboard** — return to the Admission Profile
+- **Inward Medicines** — switch to the ward medications view
 
-See [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy) for the issue flow.
+---
 
-## Printing
+## Related Articles
 
-Discharge medications are included on the discharge summary and on the diagnosis card — see [Inpatient — Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card).
-
-## See also
-
-- [Inpatient EHR Overview](Inpatient-EHR-Overview)
-- [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications)
-- [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge)
-- [Inpatient — Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card)
+- [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) — medications during the stay
+- [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge) — formal clinical discharge with diagnoses
+- [Inpatient — Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card) — printing the discharge summary
+- [Inpatient EHR — Allergies](Inpatient-EHR-Allergies) — allergy check at prescribing

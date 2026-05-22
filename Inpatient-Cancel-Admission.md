@@ -1,47 +1,45 @@
 # Inpatient — Cancel Admission
 
-**Reached from**: [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) → **Cancel Admission** (red button under the Admission panel).
-**Controller method**: `BhtEditController.navigateToCancelAdmission`.
-**Privilege**: `InwardAdmissionsEditAdmission`.
+Cancelling an admission voids the BHT and removes the patient from the active admission list. This is used when an admission was created in error and no clinical or financial activity has occurred against it.
 
-Cancels an admission that was created in error. The admission record stays in the database (audit trail) but is marked retired so it disappears from active dashboards and search lists.
+**Entry point:** Admission Profile Dashboard → Edit Admission → Cancel Admission  
+**Controller:** `BhtEditController.navigateToCancelAdmission()`  
+**Privilege:** `InwardAdmissionsEditAdmission`
 
-## When to cancel
+---
 
-| Situation | Action |
-|---|---|
-| Admission created against the wrong patient, **no charges yet** | Cancel here, then re-admit under the correct patient. |
-| Admission created against the wrong patient, **charges already exist** | Use [Change Patient for Admission](Inpatient-Change-Patient-for-Admission) instead — cancelling here would leave the bills orphaned. |
-| Patient changed their mind and went home before any care was given | Cancel here. |
-| Patient was admitted but you now want to discharge them normally | Do **not** cancel — use [Room Discharge](Inpatient-Room-Discharge) → [Final Bill Generation](Inpatient-Final-Bill-Generation) instead. |
+## When Cancellation Is Allowed
 
-## Pre-conditions
+An admission can only be cancelled if:
 
-Before pressing Cancel Admission:
+- No service bills have been posted against the BHT
+- No pharmacy issues have been made to the BHT
+- No final bill has been generated
+- No deposit payments have been collected
 
-1. **No active bills** — service bills, professional fee bills, pharmacy issues, deposits, surgery bills. If any exist, cancel each one first (see [Bill Cancellations and Refunds](Inpatient-Bill-Cancellations-and-Refunds-Overview)).
-2. **No payments received** — refund any deposit collected; do not just cancel and leave money in limbo.
-3. **No baby admission linked to this admission** — cancel the baby's admission first or detach it.
+If any of these conditions are not met, the system will block the cancellation and display an appropriate message. Reverse or cancel the dependent transactions first before attempting to cancel the admission.
 
-The system will warn you if any of these are present, but **it is your responsibility** to make sure nothing is left dangling. Cancelling does not auto-cancel child records.
+---
 
-## What cancellation does
+## What Cancellation Does
 
-- Marks the admission as retired (`retired = true`, `retirer`, `retiredAt`).
-- Releases the room (`PatientRoom.discharged = true`) so it can be assigned to another patient.
-- Hides the admission from the standard inpatient search and dashboard lists.
-- Is **journalled** — the cancelling user and timestamp are kept on the admission record, and the row remains visible to admin tooling for audit.
+- Sets the admission (`PatientEncounter`) status to cancelled
+- Releases the room back to vacancy
+- Removes the patient from the room occupancy board
+- The BHT number is retired and will not be reused
 
-## What cancellation does **not** do
+The BHT record itself is retained in the database for audit purposes — cancellation does not delete data.
 
-- Does not delete the patient record.
-- Does not refund deposits — do that explicitly through the payment cancellation pages.
-- Does not cancel surgery bookings made against the BHT — cancel those in the theatre module first.
-- Does not unlink baby admissions — handle each baby separately.
+---
 
-## See also
+## Reason for Cancellation
 
-- [Inpatient — Change Patient for Admission](Inpatient-Change-Patient-for-Admission)
-- [Inpatient — Bill Cancellations and Refunds](Inpatient-Bill-Cancellations-and-Refunds-Overview)
-- [Inpatient — Room Discharge](Inpatient-Room-Discharge)
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
+The system prompts for a reason before completing the cancellation. The reason is recorded in the audit log along with the user's identity and timestamp.
+
+---
+
+## Related Articles
+
+- [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details) — correct admission fields without cancelling
+- [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) — create a new admission after cancelling an erroneous one
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — central dashboard for the BHT

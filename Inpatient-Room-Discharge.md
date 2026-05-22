@@ -1,62 +1,56 @@
 # Inpatient — Room Discharge
 
-**Page**: `/inward/inward_discharge.xhtml`
-**Menu**: Inpatient → Search / dashboard route → **Discharge** button.
-**Controller**: `DischargeController`
-**Privilege**: `InwardRoomDischarge`
+Room discharge formally ends the patient's room occupancy. It is performed by ward/nursing staff after the doctor has recorded a clinical discharge. Once room discharge is complete, the patient is no longer shown on the room occupancy board and the final bill can be generated.
 
-Room discharge is the **physical-bed-release** event: it marks the moment the patient leaves the room and the bed becomes available for another admission. It does not generate a final bill on its own — that is a separate step (see [Final Bill Generation](Inpatient-Final-Bill-Generation)).
+**Page:** Admission Profile → Discharge panel → **Room Discharge**  
+**XHTML:** `/inward/inward_discharge.xhtml`  
+**Controller:** `DischargeController` / `RoomOccupancyController.dischargeFromRoom()`  
+**Privilege:** `InwardRoom` (or equivalent discharge privilege)
 
-## When to do it
+---
 
-- The patient is medically fit (clinical discharge done — see [Clinical Discharge](Inpatient-EHR-Clinical-Discharge)).
-- The patient is leaving the bed *now*, or has just left.
-- Any pending bills, deposits, or pharmacy issues will be settled before the final bill is generated.
+## Prerequisites
 
-Do **not** room-discharge while the patient is still in the bed — timed services (room rent, oxygen, etc.) stop accruing the moment the room discharge timestamp is set.
+Before room discharge is allowed, the system may check (depending on configuration):
 
-## What room discharge does
+- Clinical discharge has been recorded by the doctor (Issue [#19307](https://github.com/hmislk/hmis/issues/19307))
+- No pending pharmacy requests are outstanding (Issue [#19308](https://github.com/hmislk/hmis/issues/19308))
+- No pending financial transactions
 
-1. Sets `PatientRoom.discharged = true` on the current room record, with discharge timestamp = now.
-2. Sets `admission.discharged = true`.
-3. Releases the bed — it now appears as vacant in [Room Occupancy and Vacancy](Inpatient-Room-Occupancy-and-Vacancy).
-4. Stops all **timed services** that were accruing against the BHT (room rent, oxygen, monitoring, etc.).
-5. Triggers any pending-payment / pending-transaction validation (see [#19307](https://github.com/hmislk/hmis/issues/19307) and [#19308](https://github.com/hmislk/hmis/issues/19308)) — the system warns you if there are unfinalised service bills or pending pharmacy issues that should be settled first.
+---
 
-## Where to do it from
+## Discharge Form
 
-Three entry points:
-
-| Entry point | Use when |
+| Field | Notes |
 |---|---|
-| [Room Occupancy](Inpatient-Room-Occupancy-and-Vacancy) → **Discharge from Room** button | You're managing several wards from the ward-clerk view. |
-| Inpatient Dashboard → Room Management → **Room Details** → discharge action | You're already in the admission. |
-| Inward search → open the admission → discharge | Coming from the admissions search list. |
+| Discharge Date/Time | Defaults to current timestamp; can be adjusted |
+| Discharge Condition | Optional — state in which patient left (if not already set in clinical discharge) |
 
-The underlying action is the same in all three.
+---
 
-## Cancel a room discharge
+## What Happens on Discharge
 
-If you discharged the wrong patient, or the patient was wheeled back into the bed, use **Cancel Discharge from Room** on the [Room Occupancy](Inpatient-Room-Occupancy-and-Vacancy) page. This:
+- `patientEncounter.discharged = true`
+- `patientEncounter.dateOfDischarge` = discharge timestamp
+- The current `PatientRoom` record's end time is set to the discharge timestamp
+- The room moves from Occupied to Vacant on the Room Occupancy board
+- Timed services (room rent, oxygen, etc.) stop accruing at the discharge timestamp
 
-- Sets `PatientRoom.discharged = false` again.
-- Removes the discharge timestamp.
-- Sets `admission.discharged = false`.
-- Resumes timed-service accrual.
+---
 
-This works only as long as no other patient has been admitted to the same room in the meantime.
+## After Room Discharge
 
-## What room discharge does **not** do
+Once room discharge is recorded:
 
-- It does not generate the final bill — see [Final Bill Generation](Inpatient-Final-Bill-Generation).
-- It does not collect any payment — see [Final Bill Payment](Inpatient-Final-Bill-Payment).
-- It does not mark `clinicallyDischarged` — that flag is set only via [Clinical Discharge](Inpatient-EHR-Clinical-Discharge).
-- It does not cancel pending pharmacy issue requests against the BHT. Resolve those separately.
+- **Final Bill Generation** becomes available from the Admission Profile
+- The BHT status on the billing screens shows as "Discharged"
+- The Admission Profile **Clinical Discharge** and **Room Discharge** buttons both reflect completed status
 
-## See also
+---
 
-- [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge)
-- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation)
-- [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment)
-- [Inpatient — Room Occupancy and Vacancy](Inpatient-Room-Occupancy-and-Vacancy)
-- [Inpatient — Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card)
+## Related Articles
+
+- [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge) — clinical discharge precedes room discharge
+- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) — next step after discharge
+- [Inpatient — Room Occupancy and Vacancy](Inpatient-Room-Occupancy-and-Vacancy) — room returns to vacancy after discharge
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — discharge controls

@@ -1,62 +1,47 @@
 # Admin — Inpatient Module Configuration Overview
 
-**Page**: `/inward/inward_administration.xhtml`
-**Menu**: Admin → **Manage Inpatient Services**
-**Privilege**: `InwardAdministration`
+The Inpatient Administration page is the central entry point for all inpatient module configuration. It organises all admin sub-pages into a left-side accordion panel with tab sections.
 
-A single side-bar administration page that bundles every piece of inpatient master data and configurable behaviour. The right pane is empty until you pick a tab and open one of its sub-pages.
+**Page:** `Admin → Manage Inpatient Services`  
+**XHTML:** `/inward/inward_administration.xhtml`  
+**Privilege:** `InwardAdministration`
 
-The tabs (left accordion):
+---
 
-| Tab | Sub-pages | Wiki article |
-|---|---|---|
-| **Admission Types** | Admission Types, Admission Items and Fees | [Admin — Admission Types](Admin-Inpatient-Admission-Types), [Admin — Admission Items and Fees](Admin-Inpatient-Admission-Items-and-Fees) |
-| **Surgery Types** | Surgery Types | [Admin — Surgery Types and Clinical Procedures](Admin-Inpatient-Surgery-Types-and-Clinical-Procedures) |
-| **Rooms** | Facility Categories, Rooms, Room Fees | [Admin — Room Categories, Rooms and Fees](Admin-Inpatient-Room-Categories-Rooms-Fees) |
-| **Services** | Time-based Service Categories / Services / Charges, Surgeries, Surgeries upload | [Admin — Timed Services](Admin-Inpatient-Timed-Services), [Admin — Surgery Types and Clinical Procedures](Admin-Inpatient-Surgery-Types-and-Clinical-Procedures) |
-| **Price Matrix** | Inward Price Adjustment — Service / Investigation / Pharmacy / Store | [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments) |
-| **Discount Matrix** | Discount Matrix — Services & Investigations / Pharmacy / Room Facility Charges | [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix) |
-| **Analytics** | Inward Prices (analytics view) | — |
-| **Diagnosis Cards** | Add / list diagnosis-card templates | [Inpatient — Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card) |
-| **Appointment Schedules** | Schedule Templates, Date Overrides | [Inward Appointments](Inward-Appointments) |
-| **Charge Type Labels** | Manage Charge Type Labels | [Admin — Inpatient Charge Type Labels](Admin-Inpatient-Charge-Type-Labels) |
-| **Troubleshooting** | Errors in Admissions | — |
+## Navigation Structure
 
-Other inpatient-adjacent admin pages live outside this hub:
+The administration page uses a two-column layout: the left column (25%) shows the accordion navigation panel; the right column (75%) displays the selected sub-page.
 
-| Where | Page | Wiki article |
-|---|---|---|
-| EHR admin | Discharge Conditions | [Admin — Inpatient EHR Discharge Conditions](Admin-Inpatient-EHR-Discharge-Conditions) |
-| User Management | Privilege tree | [Admin — Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access) |
-| Application Options | Configurable behaviour keys | [Admin — Inpatient Module Behaviour (Config Keys)](Admin-Inpatient-Module-Behaviour-Config-Keys) |
+### Accordion Sections
 
-## Master data ordering
-
-When setting up a fresh institution, build the master data in this order:
-
-1. **Facility Categories** → **Rooms** → **Room Fees**. Without these, admission types cannot reference a default room.
-2. **Time-based Service Categories** → **Time-based Services** → **Charges**. These underpin the timed-service charging engine.
-3. **Admission Types**. Each type references a default room (optional) and the items+fees that fire on admission.
-4. **Admission Items and Fees** per admission type.
-5. **Surgery Types** and clinical procedures.
-6. **Discount Matrix** entries — only after all the above exist (the matrix references item categories).
-7. **Price Adjustments** — only after items / investigations / pharmacy items are loaded.
-8. **Charge Type Labels** — purely for report headers, can be done any time.
-9. **Discharge Conditions** in the EHR admin (Stable / Improved / DAMA / Deceased / Transferred Out).
-10. **Diagnosis Card Templates** — last, once the format is finalised.
-
-## Daily-driver vs once-at-go-live
-
-| Frequency | Pages |
+| Tab | Sub-pages |
 |---|---|
-| Once at go-live, rarely change | Facility Categories, Charge Type Labels, Admission Types skeleton |
-| Quarterly / yearly review | Room Fees, Timed Service Charges, Discount Matrix, Price Adjustments |
-| As-needed | Diagnosis Card Templates, Discharge Conditions, Surgery Types |
+| **Admission Types** | Admission Types, Admission Items and Fees, BHT Number Management |
+| **Surgery Types** | Surgery Types |
+| **Rooms** | Facility Categories, Rooms, Room Fees |
+| **Services** | Time-based Service Categories, Time-based Services, Time-based Services Charges, Surgeries, Surgeries upload |
+| **Price Matrix** | Price Adjustment — Service, Investigation, Pharmacy, Store |
+| **Discount Matrix** | Discount Matrix — Services & Investigations, Pharmacy, Room Facility Charges |
+| **Analytics** | Inward Prices |
+| **Diagnosis Cards** | Add Diagnosis Card Template, Uploaded Diagnosis Card Templates |
+| **Appointment Schedules** | Appointment Schedule Templates, Appointment Date Overrides |
+| **Charge Type Labels** | Manage Charge Type Labels |
+| **Troubleshooting** | Errors in Admissions |
 
-## See also
+---
 
-- [Inpatient Module Overview](Inpatient-Module-Overview)
-- [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types)
-- [Admin — Room Categories, Rooms and Fees](Admin-Inpatient-Room-Categories-Rooms-Fees)
-- [Admin — Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access)
-- [Admin — Inpatient Module Behaviour (Config Keys)](Admin-Inpatient-Module-Behaviour-Config-Keys)
+## Sub-page Articles
+
+| Area | Article |
+|---|---|
+| Admission Types | [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types) |
+| Admission Items and Fees | [Admin — Inpatient Admission Items and Fees](Admin-Inpatient-Admission-Items-and-Fees) |
+| Room Categories, Rooms, Room Fees | [Admin — Room Categories, Rooms, and Room Fees](Admin-Inpatient-Room-Categories-Rooms-Fees) |
+| Timed Services | [Admin — Inpatient Timed Services](Admin-Inpatient-Timed-Services) |
+| Surgery Types & Clinical Procedures | [Admin — Surgery Types and Clinical Procedures](Admin-Inpatient-Surgery-Types-and-Clinical-Procedures) |
+| Discount Matrix | [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix) |
+| Price Adjustments | [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments) |
+| Charge Type Labels | [Admin — Inpatient Charge Type Labels](Admin-Inpatient-Charge-Type-Labels) |
+| EHR Discharge Conditions | [Admin — Inpatient EHR Discharge Conditions](Admin-Inpatient-EHR-Discharge-Conditions) |
+| Privileges and Access | [Admin — Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access) |
+| Module Behaviour Config Keys | [Admin — Inpatient Module Behaviour Config Keys](Admin-Inpatient-Module-Behaviour-Config-Keys) |

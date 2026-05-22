@@ -1,63 +1,79 @@
 # Inpatient — Final Bill Payment
 
-**Page**: `/inward/inward_bill_payment.xhtml`
-**Reached from**: [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) → Billing → **Payments**, or via [Final Bill Search](Final-Bill-Search-by-Discharge-date).
-**Controller**: `InwardPaymentController`
-**Privilege**: `InwardBilling`
+Final bill payment collects the patient's outstanding balance after the final bill has been generated and settled. Deposits collected during the admission are automatically applied; the patient pays the remaining balance.
 
-Once the [Final Bill](Inpatient-Final-Bill-Generation) has been generated, the patient share of the bill is collected on this page.
+**Page:** `Inpatient → Billing → Final Bill Payment`, or Admission Profile → Billing → **Payments**  
+**XHTML:** `/inward/inward_bill_payment.xhtml`  
+**Controller:** `InwardPaymentController`  
+**Privilege:** `InwardBilling`
 
-## What this page is for
+---
 
-The final bill page (Generation) produces the figure to collect. This page *collects* it — typically a mix of:
+## Finding the BHT
 
-- Cash.
-- Card (POS).
-- Cheque.
-- Patient deposits (already on the BHT — applied automatically on the bill).
-- Credit company payment (the insurer's share — typically collected separately later through the credit company settlement pages).
+If not already navigated from the Admission Profile, search for the patient by typing their name or BHT number in the auto-complete field. The dropdown shows:
 
-The page shows the outstanding patient share at the top and a payment-method picker.
+- BHT number
+- Patient name
+- Current room (or blank if discharged)
+- Discharge status badge (red = Discharged, blue = Not Discharged)
+- Payment Finalized indicator
 
-## How to record a payment
+---
 
-1. Open the final bill payment page from the Inpatient Dashboard or the Final Bill Search.
-2. Confirm the patient and BHT in the header.
-3. Pick the **payment method** — cash, card, cheque, or a combination via the multi-method composite.
-4. Enter the amount for each method. Total entered must equal (or exceed, for cash with change) the outstanding patient share.
-5. Save / Settle.
+## Payment Screen
 
-The resulting payment bill is of type `INWARD_PAYMENT` (and one row per method when multiple are used). It links back to the final bill via `referenceBill`.
+The payment screen shows:
 
-## Multi-method payments
+| Section | Content |
+|---|---|
+| Patient summary | Name, BHT, room, admission date |
+| Bill total | Final bill amount |
+| Deposits applied | Total deposits collected during the stay |
+| Net payable | Bill total minus deposits |
+| Payment method | Cash, Card, Cheque, Credit Company, etc. |
+| Amount tendered | Amount entered by cashier |
+| Change | Auto-calculated |
 
-The page supports splitting one settlement across several methods — e.g., 50,000 cash + 30,000 card + 20,000 cheque. Use the composite payment-method panel. The total of the split rows must reconcile to the outstanding amount.
+---
 
-## Cancelling a payment
+## Payment Methods
 
-If a wrong payment is recorded, cancel it through the [Bill Cancellations and Refunds](Inpatient-Bill-Cancellations-and-Refunds-Overview) flow (`inward_cancel_bill_payment.xhtml`). The cancellation creates an opposite-signed bill that nets out the original. The admission's outstanding amount becomes payable again.
+Inpatient payments support the full range of configured payment methods — cash, multiple card types, cheque, credit company, online payment, and others. Multiple payment methods can be used for a single bill (split payment).
 
-## Credit company share
+When the payment mode is **Credit** (insurance), the credit company settlement process is handled separately. See [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details).
 
-The credit-company share of the bill is **not** collected on this page. Instead:
+---
 
-- At final-bill generation, the credit-company allocation is recorded as a `INWARD_FINAL_BILL_PAYMENT_BY_CREDIT_COMPANY` commitment bill per insurer.
-- Later, when the insurer actually pays, the credit-cashier records the receipt through the credit company settlement pages.
+## Deposits
 
-See [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details) and the developer guide on [Inward Credit Company Settlement Tracking](https://github.com/hmislk/hmis/blob/development/developer_docs/billing/inward-cc-settlement-tracking.md).
+Any deposits collected via [Inpatient — Patient Deposits](Inpatient-Patient-Deposits) are automatically deducted from the net payable amount. The payment screen shows the deposit total and the remaining balance clearly.
 
-## After payment
+---
 
-Once the patient share is fully paid:
+## Professional and Surgery Payments
 
-- The admission is fully settled financially.
-- A discharge bill receipt is printed.
-- The discharge summary / diagnosis card can be issued — see [Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card).
+Professional fee bills (consultant fees) and surgery payment bills are settled on separate pages:
 
-## See also
+- `/inward/inward_bill_professional_payment.xhtml` — professional fee payment
+- `/inward/inward_bill_surgery_payment.xhtml` — surgery fee payment
+- `/inward/inward_bill_staff_payment.xhtml` — staff payment
 
-- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation)
-- [Inpatient — Patient Deposits](Inpatient-Patient-Deposits)
-- [Inpatient — Bill Cancellations and Refunds](Inpatient-Bill-Cancellations-and-Refunds-Overview)
-- [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details)
-- [Inpatient — Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card)
+These are typically handled by finance staff after the main final bill is settled.
+
+---
+
+## After Payment
+
+- `patientEncounter.paymentFinalized = true` (already set at Settle step)
+- A payment receipt is printed
+- The admission is fully closed
+
+---
+
+## Related Articles
+
+- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) — the step before payment
+- [Inpatient — Patient Deposits](Inpatient-Patient-Deposits) — deposits collected during the stay
+- [Inpatient — Bill Cancellations and Refunds](Inpatient-Bill-Cancellations-and-Refunds-Overview) — reversing a payment
+- [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details) — insurance/credit settlement

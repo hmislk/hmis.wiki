@@ -1,67 +1,70 @@
 # Inpatient EHR — Overview
 
-The Inpatient EHR (Electronic Health Record) section captures clinical information on an admitted patient: allergies, vital signs, clinical assessments / progress notes, prescriptions (ward medications), discharge medications, the clinical discharge record, and supporting clinical data (investigations, images, drug chart, diagnosis card).
+The Inpatient Electronic Health Record (EHR) is the clinical documentation layer of the BHT. It stores all clinical information recorded during the admission — allergies, assessments, ward medications, discharge medications, clinical discharge, and supporting clinical data such as investigations, images, and the diagnosis card.
 
-All EHR pages here are scoped to one admission (one BHT). They are reached from the **Clinical Data** panel of the [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard).
+All EHR data is linked to a single BHT (`PatientEncounter`). Access is from the **Admission Profile Dashboard** → Clinical Data panel.
 
-## What's stored where
+**Controller:** `InpatientClinicalDataController` (`@SessionScoped`)
 
-| EHR record | Underlying entity | Created from |
+---
+
+## EHR Sections
+
+| Section | What it stores | Article |
 |---|---|---|
-| Allergies | `ClinicalFindingValue` on the patient (not the admission) | Admission form, dashboard "Manage Allergies", or the patient's EHR profile |
-| Clinical assessment (vitals + notes) | `PatientEncounter` of type `Clinical_Assessment` linked to the parent admission | [Clinical Assessment](Inpatient-EHR-Clinical-Assessment-and-Notes) page |
-| Ward medications | `Prescription` rows linked to a clinical assessment | [Ward Medications](Inpatient-EHR-Ward-Medications) page |
-| Discharge medications | `Prescription` rows linked to the clinical-discharge record | [Discharge Medications](Inpatient-EHR-Discharge-Medications) page |
-| Clinical discharge | One `PatientEncounter` of type `Clinical_Discharge` plus diagnoses + summary text | [Clinical Discharge](Inpatient-EHR-Clinical-Discharge) page |
-| Investigations, images, drug chart, diagnosis card | Generated views over existing bills / orders / EHR entities | [Clinical Data — Investigations, Images, Diagnosis Card](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card) page |
+| Allergies | Drug/substance allergies recorded for the patient | [Inpatient EHR — Allergies](Inpatient-EHR-Allergies) |
+| Clinical Assessment & Notes | Doctor notes, ward rounds, clinical observations | [Inpatient EHR — Clinical Assessment and Notes](Inpatient-EHR-Clinical-Assessment-and-Notes) |
+| Ward Medications | Inpatient prescriptions (medications during the stay) | [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) |
+| Discharge Medications | Take-home prescriptions at discharge | [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications) |
+| Clinical Discharge | Doctor's decision to clinically discharge the patient | [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge) |
+| Investigations | Lab results and investigation items linked to the BHT | [Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card) |
+| Images | Clinical photographs and radiology images | [Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card) |
+| Drug Chart | Medication administration record (dispensed and administered) | [Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card) |
+| Diagnosis Card | Structured diagnosis summary, printable | [Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card) |
 
-The same patient's longitudinal record (across all admissions and visits) is the **EMR / EHR patient profile** — see [Electronic Health Record (EHR)](Electronic-Health-Record-(EHR)) and [EHR — Introduction](EHR-‐-Introduction).
+---
 
-## Privileges
+## Data Model
 
-| Privilege | Gates |
-|---|---|
-| `InpatientClinicalAssessment` | Creating / editing clinical assessments, ward medications, discharge medications |
-| `InpatientClinicalDischarge` | Recording / confirming clinical discharge ([PR #19658](https://github.com/hmislk/hmis/pull/19658)) |
-| `NursingWorkBench` | Nursing workbench (a single page that surfaces several of the above) |
+EHR data is stored as `ClinicalFindingValue` records. Each record carries:
 
-Read-only viewing of the same pages is implicitly available to anyone with the Inpatient privileges (`Inward`, `InwardAdmissions`) — they will see the data but the **Save** button is disabled (`viewOnly` mode in `InpatientClinicalDataController`).
+- `clinicalFindingValueType` — the type of finding (e.g., `PatientAllergy`, `WardMedicine`, `DischargeMedicine`, `EncounterDiagnosis`)
+- `patientEncounter` — the BHT this record belongs to
+- `patient` — the patient
+- `itemValue` — the drug or item (linked to the `Item` entity, which participates in the VTM/VMP/AMP hierarchy for medications)
+- `prescription` — for medication records: dose, frequency, duration, route, indoor/outdoor flag
+- `stringValue` — free-text notes associated with the finding
+- `lobValue` — long text (for clinical notes, diagnosis narrative)
+- `createdAt` / `createdBy` — audit fields
 
-## Typical EHR flow during a stay
+---
 
-```
-On admission   →  Allergies, primary reason, initial assessment.
-During stay    →  New Clinical Assessment per ward round (vitals + notes).
-                 Ward Medications attached to each assessment when prescribed.
-                 Investigation orders + results captured (see Clinical Data view).
-Approaching    →  Discharge Medications drafted.
-discharge      →  Clinical Discharge record: condition, diagnoses, summary.
-                 Once saved, admission.clinicallyDischarged = true.
-After discharge→  Room Discharge → Final Bill (see Inpatient-Room-Discharge).
-                 Diagnosis Card / Discharge Summary print
-                 (see Inpatient-Discharge-Summary-and-Diagnosis-Card).
-```
+## Allergy Checking at Prescribing
 
-## What is **not** in the EHR today
+When a prescriber adds a ward medication or discharge medication, the system checks the new drug against the patient's recorded allergies at the **VTM (Virtual Therapeutic Moiety)** level:
 
-These appear in inpatient-EHR product brochures elsewhere but are **not** present in HMIS as working features. Do not promise them to end users.
+- If the drug's VTM matches any recorded allergen VTM → a yellow **ALLERGY ALERT** growl message is shown
+- The prescriber can still proceed, but the alert is visible and logged
 
-- **Drug-drug interaction (DDI) checking** — adding a medication does not look up interactions against the patient's current medication list.
-- **Allergy auto-check** — the allergy list is shown to clinicians but the system does not block or warn when a prescribed drug overlaps with a recorded allergy.
-- **Critical value alerts** — investigations carry results, but there is no automatic flag/alert when a result is outside a critical threshold.
-- **Care protocol reminders** — there is no protocol-library / decision-support layer that pushes reminders to the user.
-- **Structured Medication Administration Record (MAR)** — prescriptions exist; per-dose-administered timestamps are not separately captured.
-- **Structured nursing care plan** — assessments accept free-text and basic vitals, but there is no formal nursing care-plan template.
+This is implemented in `InpatientClinicalDataController.getAllergyWarning()` and fires from `addAdmissionWardMedicine()`, `addEncounterMedicine()`, and `addPatientMedicine()`.
 
-A user-friendly way to describe the current state: HMIS captures clinical *records* but does not yet perform clinical *checks*. The clinician remains the gatekeeper.
+See [GitHub Issue #20831](https://github.com/hmislk/hmis/issues/20831) for implementation details and [Issue #20832](https://github.com/hmislk/hmis/issues/20832) for the planned ATC/VMP/AMP hierarchy upgrade.
 
-## See also
+---
 
-- [Inpatient EHR — Allergies](Inpatient-EHR-Allergies)
-- [Inpatient EHR — Clinical Assessment and Notes](Inpatient-EHR-Clinical-Assessment-and-Notes)
-- [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications)
-- [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications)
-- [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge)
-- [Inpatient EHR — Clinical Data (Investigations / Images / Diagnosis Card)](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card)
-- [Inpatient Nursing Workbench](Inpatient-Nursing-Workbench)
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
+## Features Not Yet Implemented
+
+The following capabilities are on the roadmap but not yet available in the current codebase:
+
+- Drug-drug interaction (DDI) checking engine
+- Allergy auto-check at ATC / VMP / AMP hierarchy level (Issue #20832)
+- Structured nursing care-plan template library
+- Discharge TAT monitoring dashboard
+
+---
+
+## Related Articles
+
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — EHR is accessed from Column 3
+- [Inpatient — Nursing Workbench](Inpatient-Nursing-Workbench) — nursing-side EHR access
+- [Electronic Health Record (EHR)](Electronic-Health-Record-(EHR)) — EHR overview across all modules

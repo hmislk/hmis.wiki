@@ -1,92 +1,147 @@
 # Inpatient Module — Overview
 
-The Inpatient (Inward) module manages the full lifecycle of a hospital stay, from admission through bed allocation, clinical care, billing, and discharge. It is built around one central concept:
+The Inpatient module (also called the **Inward** module) manages the complete lifecycle of a hospital admission from the moment a patient is booked in through to final billing and discharge. It is the central hub that coordinates clinical documentation, room management, pharmacy dispensing, laboratory requests, professional fees, and financial settlement for every admitted patient.
 
-> **BHT (Bed Head Ticket)** — the unique identifier for one admission episode. One BHT = one admission = one eventual final bill.
+---
 
-A patient may have many BHTs across multiple admissions; each is independent and produces its own interim bill, professional fees, pharmacy issues, deposits and final bill.
+## Core Concept — The BHT
 
-## Top-level menu
+Every admission is identified by a **BHT (Bed Head Ticket)** number. The BHT is unique per admission episode: one patient can have multiple BHTs over time (one per stay), but each BHT represents one continuous admission and will generate exactly one final bill. All services, medications, outside charges, professional fees, and deposits are linked to the BHT.
 
-The module is reached from the **Inpatient** menu (privilege: `Inward`). The submenus are:
+---
 
-| Submenu | Privilege | Purpose |
-|---|---|---|
-| Admissions | `InwardAdmissions` | Admit a patient, edit admission, change patient on a BHT |
-| Appointment | `InwardAppointmentMenu` | Pre-book and convert appointments into admissions; room reservations |
-| Room | `InwardRoom` | Room occupancy, vacancy, room change, guardian room change |
-| Services & Items | `InwardServicesAndItems` | Add services, investigations, outside charges, professional fees, timed services |
-| Billing | `InwardBilling` | Interim bill (and search), estimated interim bill |
-| Search | `InwardSearch` | Admissions, service bills, professional bills, provisional bills, final bills |
-| Pharmacy | `InwardPharmacyMenu` | Ward requests, direct issues to BHT, theatre issues, returns |
-| Inpatient Reports | — | Admission book, discharge book, room income, charge type, doctor payment |
-
-Most clinical and financial actions converge on the **Inpatient Dashboard** (`admission_profile.xhtml`) — see [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard).
-
-## End-to-end workflow
+## Admission Lifecycle
 
 ```
-Admit a Patient (BHT generated)
-      ↓
-Room Assignment (same step or after admission, depending on config)
-      ↓
-Clinical Care
-   • Services & investigations    • Outside charges
-   • Professional fees            • Timed services (room rent, O₂, etc.)
-   • Surgeries                    • Ward medications
-   • Pharmacy issues (request / direct)
-      ↓
-Room Change(s) if needed
-      ↓
-Patient Transfer between wards if needed
-      ↓
-Clinical Discharge  (privilege: InpatientClinicalDischarge — in progressive rollout)
-      ↓
-Room Discharge   (the bed is released)
-      ↓
-Final Bill   (charges totalled, deposits / credit company allocations applied)
-      ↓
-Final Bill Payment   (cash, card, deposits, credit company)
-      ↓
-Professional / Staff / Surgery payments to consultants
+Patient Search / Registration
+        ↓
+Admission (BHT assigned, room allocated)
+        ↓
+Clinical Phase (services · pharmacy · lab · EHR · timed services)
+        ↓
+Room Change (optional) · Transfer Between Wards (optional)
+        ↓
+Clinical Discharge (by doctor)
+        ↓
+Room Discharge (by ward/nursing)
+        ↓
+Final Bill Generation → Payment
+        ↓
+Discharge Complete
 ```
 
-The same BHT also drives:
+---
 
-- **Interim bills** at any point during the stay (running total).
-- **Estimated bills** projecting the final bill while the patient is still admitted.
-- **Deposits** collected during the stay and reduced from the final bill.
-- **Credit-company settlements** when one or more insurers pay parts of the bill.
+## Menu Structure
 
-## Who does what
+The top-level menu entry is **Inpatient** (requires privilege `Inward`).
 
-| Role | Typical pages |
+### Admissions
+Privilege: `InwardAdmissions`
+
+- **Patient Admit** — open the admission form to admit a new patient
+- **Edit Admission Details** — correct BHT details after admission
+- **Change Patient for Admission** — reassign a BHT to a different patient record
+
+### Appointment
+Privilege: `InwardAppointmentMenu`
+
+- **Add Appointment** — pre-register an inpatient appointment before admission
+- **Appointment Admission** — convert an existing appointment into an active admission
+- **Manage Appointment** — edit pre-admission appointment details
+- **Room Reservations** — reserve a room in advance using the calendar view
+
+### Room
+Privilege: `InwardRoom`
+
+- **Admit Room** — assign a room to an already-admitted patient (used when admission and room allocation are configured as separate steps)
+- **Room Occupancy** — view which rooms are currently occupied
+- **Room Vacancy** — view which rooms are currently free
+- **Room Change** — move a patient to a different room with full timestamp tracking
+- **Guardian Room Change** — move a guardian to a different room
+
+### Services & Items
+Privilege: `InwardServicesAndItems`
+
+- **Add Services & Investigations** — record ordered procedures, investigations, and professional services against the BHT
+- **Add Outside Charges** — enter charges incurred at external providers
+- **Add Professional Fee** — record consultant and specialist fees for the admission
+- **Add Estimated Professional Fee** — record fee estimates before final settlement
+- **Add Timed Services** — record ongoing charges that accrue over time (room rent, oxygen, IV fluids)
+
+### Billing
+Privilege: `InwardBilling`
+
+- **Interim Bill** — view the running total of all charges against the BHT at any point during the stay
+- **Interim Bill — Estimated Professional Fees** — interim view including estimated professional fees
+
+### Search
+Privilege: `InwardSearch`
+
+- **Admissions Search** — search active and past admissions by patient, BHT, or date
+- **Service Bill / Professional Bill / Provisional Bill / Final Bill search** — locate specific bill types
+
+### Pharmacy
+Privilege: `InwardPharmacyMenu`
+
+Two parallel dispensing workflows:
+- **Request-based** — nurse creates a medicine request from the ward; pharmacist views the queue, picks, and issues
+- **Direct issue** — pharmacist issues medicines directly to a BHT without a prior request
+
+### Inpatient Administration
+Privilege: `InwardAdministration`
+
+Configuration of admission types, room categories, rooms, timed services, surgery types, price adjustments, and module behaviour. Covered in the [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) article.
+
+---
+
+## Admission Profile (Central Dashboard)
+
+Once a patient is admitted, the **Admission Profile** (`/inward/admission_profile.xhtml`) is the single-page dashboard for that BHT. From this page, authorised staff can:
+
+- View patient demographics and current room
+- Navigate to all clinical documentation panels (allergies, assessments, medications, discharge)
+- Launch service ordering, pharmacy, and lab request screens
+- Check the interim bill and deposit summary
+- Initiate room discharge and final bill generation
+
+All inpatient actions branch from or return to the Admission Profile.
+
+---
+
+## Key Articles
+
+| Area | Article |
 |---|---|
-| Admission counter | [Admit a Patient](Inpatient-Admit-a-Patient), [Edit Admission Details](Inpatient-Edit-Admission-Details), Patient Lookup |
-| Ward clerk | [Room Occupancy](Inpatient-Room-Occupancy-and-Vacancy), [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard), [Room Change](Inpatient-Room-Change-and-Guardian-Room-Change) |
-| Nurse | [Nursing Workbench](Inpatient-Nursing-Workbench), [Allergies](Inpatient-EHR-Allergies), [Ward Medications](Inpatient-EHR-Ward-Medications), Pharmacy BHT requests |
-| Consultant / MO | [Clinical Assessment](Inpatient-EHR-Clinical-Assessment-and-Notes), [Discharge Medications](Inpatient-EHR-Discharge-Medications), [Clinical Discharge](Inpatient-EHR-Clinical-Discharge) |
-| Billing | Add services, [Interim Bill](Intrim-Bill), [Final Bill Generation](Inpatient-Final-Bill-Generation), [Final Bill Payment](Inpatient-Final-Bill-Payment), [Patient Deposits](Inpatient-Patient-Deposits) |
-| Cashier (credit) | Credit company settlements (see [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details)) |
-| Pharmacy | [Direct Issue to BHTs](Direct-Issue-to-BHTs-from-Pharmacy), BHT issue requests, returns |
-| Theatre | Surgery workbench, surgery professional fees |
+| Admitting a patient | [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) |
+| Baby admission | [Inpatient — Baby Admission](Inpatient-Baby-Admission) |
+| Edit admission details | [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details) |
+| Change patient on a BHT | [Inpatient — Change Patient for Admission](Inpatient-Change-Patient-for-Admission) |
+| Cancel an admission | [Inpatient — Cancel Admission](Inpatient-Cancel-Admission) |
+| Admission profile dashboard | [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) |
+| Room occupancy / vacancy | [Inpatient — Room Occupancy and Vacancy](Inpatient-Room-Occupancy-and-Vacancy) |
+| Room reservations | [Inpatient — Room Reservations](Inpatient-Room-Reservations) |
+| Room change | [Inpatient — Room Change and Guardian Room Change](Inpatient-Room-Change-and-Guardian-Room-Change) |
+| Transfer between wards | [Inpatient — Patient Transfer Between Wards](Inpatient-Patient-Transfer-Between-Wards) |
+| EHR overview | [Inpatient EHR — Overview](Inpatient-EHR-Overview) |
+| Allergies | [Inpatient EHR — Allergies](Inpatient-EHR-Allergies) |
+| Clinical assessment & notes | [Inpatient EHR — Clinical Assessment and Notes](Inpatient-EHR-Clinical-Assessment-and-Notes) |
+| Ward medications | [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) |
+| Discharge medications | [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications) |
+| Clinical discharge | [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge) |
+| Clinical data / investigations / images | [Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card) |
+| Nursing workbench | [Inpatient — Nursing Workbench](Inpatient-Nursing-Workbench) |
+| Room discharge | [Inpatient — Room Discharge](Inpatient-Room-Discharge) |
+| Final bill generation | [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) |
+| Final bill payment | [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment) |
+| Deposits | [Inpatient — Patient Deposits](Inpatient-Patient-Deposits) |
+| Cancellations & refunds | [Inpatient — Bill Cancellations and Refunds](Inpatient-Bill-Cancellations-and-Refunds-Overview) |
+| Admissions search | [Inpatient — Admissions Search](Inpatient-Admissions-Search) |
+| Discharge summary & diagnosis card | [Inpatient — Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card) |
+| Module administration | [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) |
 
-## What is **not** in the module today
+---
 
-These features are sometimes assumed to be present. They are **not** in the current code and are not documented as working features:
+## Required Privilege
 
-- A real-time, color-coded ward board with reservation overlap detection. Only a basic occupancy table exists — see [Room Occupancy and Vacancy](Inpatient-Room-Occupancy-and-Vacancy).
-- A clinical decision support engine that auto-checks **drug-drug interactions, allergy conflicts, critical lab values, or care-protocol reminders**. Allergies are recorded as a list on the admission and shown to the user; no automatic blocking or pop-up is generated.
-- A structured Medication Administration Record (MAR) capturing every dose at bedside with timestamps. Ward medications exist as prescriptions; the **act of administering each dose** is not separately captured.
-- A formal nursing care-plan template / library.
-- A discharge TAT (turnaround time) monitoring dashboard for Medical Discharge / Billing / Pharmacy. Individual timestamps exist on records but no aggregate dashboard is exposed.
-
-## See also
-
-- [Admit a Patient](Inpatient-Admit-a-Patient)
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
-- [Inpatient EHR — Overview](Inpatient-EHR-Overview)
-- [Inpatient — Room Discharge](Inpatient-Room-Discharge)
-- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation)
-- [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview)
-- [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details)
+To access any inpatient screen the user must hold the **`Inward`** privilege. Each sub-section has its own granular privilege as noted in the menu structure above. See [Admin — Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access) for the full list.

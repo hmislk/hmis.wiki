@@ -1,52 +1,44 @@
 # Admin — Inpatient Charge Type Labels
 
-**Page**: `/inward/inward_charge_type_labels.xhtml`
-**Reached from**: [Admin — Manage Inpatient Services](Admin-Inpatient-Module-Configuration-Overview) → **Charge Type Labels** tab.
-**Controller**: `InwardChargeTypeLabelController`
-**Privilege**: `InwardAdministration`
+Charge Type Labels allow administrators to customise the display names of inpatient charge categories on bills and reports. Instead of showing the internal enum name (e.g., `RoomFacilityCharge`), the bill can show a human-readable label (e.g., "Room Charges").
 
-This page lets an institution **rename the charge-type buckets** that appear on the inward final bill, the interim bill, and the charge-type breakdown / summary reports.
+**Page:** `Admin → Manage Inpatient Services → Charge Type Labels → Manage Charge Type Labels`  
+**XHTML:** `/inward/inward_charge_type_labels.xhtml`  
+**Controller:** `InwardChargeTypeLabelController`  
+**Privilege:** `InwardAdministration`
 
-Out-of-the-box buckets include: *Pharmacy*, *Lab Investigations*, *Services*, *Outside Charges*, *Room Charges*, *Professional Fees*, *Theatre*, *Timed Services*. Different hospitals call them different things — this is where you alias them.
+---
 
-## What you can change
+## Background
 
-For each charge type (`ChargeType` enum value) you can set:
+The `InwardChargeType` enum has over 100 values representing different categories of inpatient charges (room rent, timed services, surgery, professional fees, pharmacy, lab, etc.). By default these appear on bills using their internal names. The Charge Type Labels feature maps each enum value to a custom display string.
 
-- **Display label** — the name shown to patients and staff on bills and reports.
-- **Display order** — controls the order of rows on the breakdown.
-- **Hidden** flag — to suppress a bucket entirely if it does not apply to your hospital.
-- **Description / note** — internal note for administrators.
+This is particularly useful when:
+- The hospital uses different terminology than the system default
+- Labels need to be in a local language
+- Multiple enum values should be grouped under one label on a printed bill
 
-The label change is applied wherever the bill is rendered, including:
+---
 
-- Final bill print.
-- Interim bill print.
-- The Inward Charge Type Summary by BHT report ([#19928](https://github.com/hmislk/hmis/issues/19928)).
-- The Inward Charge Type Breakdown by BHT report ([#19930](https://github.com/hmislk/hmis/issues/19930)).
+## Configuration
 
-## Examples
+Each label record maps:
 
-| Default label | Common alias |
+| Field | Notes |
 |---|---|
-| Pharmacy | Medications |
-| Lab Investigations | Laboratory |
-| Outside Charges | External Services |
-| Professional Fees | Doctors' Fees |
-| Theatre | Operating Theatre |
-| Timed Services | Special Services |
+| Charge Type | The `InwardChargeType` enum value |
+| Label | Custom display text to show instead |
+| Institution | Optional — apply the label only at a specific institution |
 
-Pick aliases that match the language your patients see on every other hospital document — consistency reduces billing-counter queries.
+---
 
-## What you cannot change
+## Context
 
-- The **underlying charge type** that a bill item maps to. That mapping is driven by item-type configuration elsewhere and by `BillType` / `BillTypeAtomic`.
-- The **order in which items are summed**. The display order changes the row order on reports, but bills are still computed correctly.
-- **Historical bills' labels**. Already-rendered final bills (where the patient kept a paper copy) used the labels active at print time; changing labels here does not invalidate history.
+Issues [#19928](https://github.com/hmislk/hmis/issues/19928) and [#19930](https://github.com/hmislk/hmis/issues/19930) introduced the charge type label system to support customised bill layouts across multiple deployment sites.
 
-## See also
+---
 
-- [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview)
-- [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix)
-- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation)
-- [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details)
+## Related Articles
+
+- [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) — navigation overview
+- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) — labels appear on the final bill

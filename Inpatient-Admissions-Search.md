@@ -1,75 +1,53 @@
 # Inpatient — Admissions Search
 
-**Page**: `/inward/inpatient_search.xhtml`
-**Menu**: Inpatient → Search → **Admissions**
-**Privilege**: `InwardSearch`
-**Controller**: `AdmissionController` (search method)
+The Admissions Search page is the central hub for finding any active or past inpatient admission. It is the most common entry point for looking up an existing BHT.
 
-The Admissions Search is the main "find a BHT" tool — it lists admissions filtered by date range and several optional attributes, and links each row through to the [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard).
+**Page:** `Inpatient → Search → Admissions`  
+**XHTML:** `/inward/inpatient_search.xhtml`  
+**Controller:** `AdmissionController` (search method)  
+**Privilege:** `InwardSearch`
 
-## Filters
+---
 
-The left-hand panel is a stack of filters:
+## Search Filters
 
-| Filter | Notes |
+| Filter | Type | Notes |
+|---|---|---|
+| Patient name | Text | Partial match |
+| BHT number | Text | Exact or partial match |
+| PHN (Patient Health Number) | Text | Exact or partial match |
+| Admission date range | Date range | From / To dates |
+| Institution | Dropdown | Filter to one institution in multi-site deployments |
+| Discharge status | Dropdown | All / Active (not discharged) / Discharged |
+
+Leave all filters blank and click **Search** to list all recent admissions.
+
+---
+
+## Search Results
+
+Results are displayed in a data table with columns:
+
+| Column | Content |
 |---|---|
-| From Date / To Date | Required. Defaults to today / this week. The system uses **admission date** as the date basis. Use the time picker to narrow within a day. |
-| BHT No | Exact match. Leave blank to ignore. |
-| Patient Name | Substring match against the patient's full name. |
-| MRN / PHN No | Patient identifier. |
-| Admission Type | Dropdown — limits to one admission type. |
-| Payment Method | Cash / Card / Credit Company / Scheme / etc. |
-| Credit Company | Autocomplete — limit to one insurer. |
-| Consultant | Autocomplete on consultants. |
-| Department / Site | Department of admission, or wider Site. |
-| Discharged status | All / Discharged / Not Discharged. |
-| Payment Finalised status | All / Finalised / Not Finalised. |
+| BHT | BHT number |
+| Patient | Patient name with title |
+| Room | Current room (empty if discharged) |
+| Consultant | Referring consultant |
+| Admission Date | Date and time of admission |
+| Discharge Date | Date and time of discharge (empty if still admitted) |
+| Status | Discharged / Not Discharged |
+| Payment | Payment Finalized indicator |
 
-Press **Search**. The right-hand grid loads matching admissions.
+---
 
-## Result columns
+## Navigating to a Patient
 
-Standard columns include:
+Click any row to navigate to the **Admission Profile Dashboard** for that BHT. All clinical and billing actions are accessible from there.
 
-- BHT — clickable link to the [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard).
-- Patient (name with title, age, gender).
-- PHN / MRN.
-- Admission date / time.
-- Current room.
-- Consultant / MO.
-- Payment method.
-- Discharged / Clinically Discharged / Payment Finalised status flags.
+---
 
-Click the BHT to open that admission's dashboard.
+## Related Articles
 
-## Common queries
-
-- **Yesterday's discharges** — From = yesterday 00:00, To = yesterday 23:59, Discharged = Yes.
-- **All pending final bills** — Discharged = Yes, Payment Finalised = No.
-- **Consultant case-load this week** — Consultant = X, From = start of week.
-- **All open admissions in ward 3** — Department = Ward 3, Discharged = No, no date filter.
-
-## Performance note
-
-Wide-open searches (no BHT / patient / date narrowing) can be slow on large datasets. Add at least a date narrowing or a BHT / patient identifier to keep results snappy.
-
-The historic NullPointerException in this search was fixed in [#18550](https://github.com/hmislk/hmis/issues/18550).
-
-## Related searches
-
-The Search submenu also has dedicated views for specific bill types:
-
-| Page | Looks for |
-|---|---|
-| `/inward/inward_search_service.xhtml` | Service bills against admissions |
-| `/inward/inward_search_professional.xhtml` | Professional fee bills |
-| `/inward/inward_search_professional_estimate.xhtml` | Estimated professional fee bills |
-| `/inward/inward_search_provisional.xhtml` | Provisional bills |
-| `/inward/inward_search_final.xhtml` | Final bills |
-| `/inward/inward_search_final_check.xhtml` | Final bills by discharge date — see [Final Bill Search by Discharge date](Final-Bill-Search-by-Discharge-date) |
-
-## See also
-
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
-- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation)
-- [Final Bill Search by Discharge date](Final-Bill-Search-by-Discharge-date)
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — the page opened after selecting a patient
+- [Inpatient Module — Overview](Inpatient-Module-Overview) — module navigation overview

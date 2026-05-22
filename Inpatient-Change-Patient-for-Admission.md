@@ -1,42 +1,38 @@
 # Inpatient — Change Patient for Admission
 
-**Reached from**: Inpatient → Admissions → **Change Patient for Admission**.
-**Controller**: `AdmissionPatientChangeController`.
-**Privilege**: `InwardAdmissionsEditAdmission`.
+This function reassigns a BHT from one patient record to a different patient record. It is used when an admission was entered under the wrong patient — for example, when two patients with similar names were confused at the time of admission.
 
-Use this page when an admission was created against the **wrong patient record** and you need to point it to the correct one — without losing the BHT number, the room, the bills already raised, or any pharmacy issues.
+**Controller:** `AdmissionPatientChangeController`  
+**Entry point:** Admission Profile Dashboard → Edit Admission → Change Patient  
+**Privilege:** `InwardAdmissionsEditAdmission`
 
-## When you actually need this
+---
 
-- The clerk picked the wrong row in the patient autocomplete at admission time, and the admission has since accumulated charges, a room, deposits, or pharmacy issues.
-- Two patient records were merged after admission and the admission needs to point to the surviving record.
-- The patient was registered twice (duplicate) and the admission must move to the deduplicated record.
+## When to Use
 
-If the admission has **no charges yet** and was just created in error, it is usually cleaner to:
+Use this function only when the BHT was created under the **wrong patient**. All services, medications, and bills already posted against the BHT will be transferred to the correct patient record. Do not use this if the patient details need minor corrections — use [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details) instead.
 
-1. [Cancel the admission](Inpatient-Cancel-Admission).
-2. Re-admit against the correct patient.
+---
 
-## How it works
+## Process
 
-1. Search for and open the admission (by BHT number).
-2. Search for and select the **correct patient**.
-3. Confirm and save.
+1. Open the Admission Profile for the incorrectly-admitted BHT.
+2. Navigate to the change-patient function via the edit controls.
+3. Search for the correct patient record.
+4. Confirm the change.
 
-What changes on save:
+The BHT and all its associated records (bills, clinical data, deposits) are relinked to the new patient. The original patient record retains no link to this BHT after the change.
 
-- The admission's `patient` reference is updated to the new patient.
-- The BHT number, room assignment, all bills, pharmacy issues, deposits, professional fee bills, clinical notes, and allergies recorded against this admission remain attached to the same admission record.
-- The original patient record is **not** deleted; if it was a duplicate, deduplicate or retire it separately through the patient module.
-- The change is journalled (changed-by user and timestamp).
+---
 
-## What this is **not**
+## Audit Trail
 
-- It is **not** a patient merge — it only re-points one admission. Other historical bills, channelling appointments, OPD visits, etc. against the wrong patient are not touched.
-- It is **not** a way to transfer charges between two admissions of different patients — for that, the wrong admission must be cancelled and the charges re-billed under the correct admission.
+The change is recorded in the audit log with the user's identity, timestamp, original patient, and new patient.
 
-## See also
+---
 
-- [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details)
-- [Inpatient — Cancel Admission](Inpatient-Cancel-Admission)
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
+## Related Articles
+
+- [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details) — correct admission fields without changing the patient
+- [Inpatient — Cancel Admission](Inpatient-Cancel-Admission) — void an admission that should not exist
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — central dashboard for the BHT

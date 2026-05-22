@@ -1,71 +1,67 @@
 # Inpatient — Bill Cancellations and Refunds (Overview)
 
-Inward bills are not edited in place — once saved, the way to "fix" a bill is to **cancel** it (which creates an opposite-signed bill that nets out the original) and re-bill correctly. Refunds work the same way.
+The inpatient module provides dedicated cancellation and refund pages for each bill type. All cancellations require privilege and record a reason; cancelled bills are retained in the database for audit purposes.
 
-This article is an index of the cancel / refund pages and when to use each one. Each row links to the underlying page; behaviour is consistent across them — they ask for a reason and then write a paired cancellation bill.
+---
 
-## When to cancel vs. when to leave alone
+## Cancellation Pages
 
-| Situation | Action |
-|---|---|
-| Wrong service / investigation billed | Cancel that service bill. Re-bill correctly. |
-| Wrong consultant on professional fee | Cancel the professional fee bill. Re-bill under the right consultant. |
-| Wrong dose / wrong drug issued | Cancel the pharmacy issue. Re-issue correctly. The drug returns to stock. |
-| Deposit collected by mistake | Cancel the deposit payment. The deposit balance on the BHT returns to zero. |
-| Wrong final bill (after settle) | Cancel the final bill (admin-level action). The admission re-opens for editing. |
-| Cash refund to patient (over-deposit / change) | Use the refund flow (creates a `BILL_REFUND` bill). |
-
-Don't cancel as a shortcut just because a typo is hard to fix — every cancellation leaves a paired row in the audit trail. Cancel because the underlying transaction was wrong, not to clean up the bill list.
-
-## The pages
-
-### Cancelling
-
-| Page | URL | Cancels |
+| Bill Type | Page | Notes |
 |---|---|---|
-| Cancel Final Bill | `/inward/inward_cancel_bill_final.xhtml` | `INWARD_FINAL_BILL` |
-| Cancel Payment Bill | `/inward/inward_cancel_bill_payment.xhtml` | `INWARD_PAYMENT` (a patient-share payment after final bill) |
-| Cancel Professional Bill | `/inward/inward_cancel_bill_professional.xhtml` | A professional / consultant fee bill |
-| Cancel Provisional Bill | `/inward/inward_cancel_bill_provisional.xhtml` | A pre-final provisional bill |
-| Cancel Refund Bill | `/inward/inward_cancel_bill_refund.xhtml` | A refund (cancels the refund — re-asserts the original amount as owing) |
-| Cancel Service Bill | `/inward/inward_cancel_bill_service.xhtml` | A service / investigation bill against the BHT |
-| BHT Bill Cancel | `/inward/bht_bill_cancel.xhtml` | A generic BHT bill cancellation page |
-| Cancel Deposit Payment Bill | `/inward/inward_deposit_cancel_bill_payment.xhtml` | A patient deposit |
-| Pharmacy BHT Retail Bill Cancel | `/inward/pharmacy_cancel_bill_retail_bht.xhtml` | A pharmacy direct issue to BHT (see [Inward Issue Cancellation](Inward-Issue-Cancellation)) |
-| Pharmacy BHT Return Bill Cancel | `/inward/pharmacy_cancel_bill_return_bht.xhtml` | A pharmacy return bill |
-| Theatre Surgery Professional Fee Cancel | `/theater/surgery_professional_fees_cancel.xhtml` | A surgery professional fee — see [Inward Professional and Surgery Payments](Inward-Professional-and-Surgery-Payments) |
+| Final bill | `/inward/inward_cancel_bill_final.xhtml` | Cancels the final bill; returns BHT to pre-settlement state |
+| Payment bill | `/inward/inward_cancel_bill_payment.xhtml` | Cancels a collected payment |
+| Professional fee bill | `/inward/inward_cancel_bill_professional.xhtml` | Cancels a professional fee bill |
+| Provisional bill | `/inward/inward_cancel_bill_provisional.xhtml` | Cancels a provisional bill |
+| Refund bill | `/inward/inward_cancel_bill_refund.xhtml` | Cancels an already-issued refund |
+| Service bill | `/inward/inward_cancel_bill_service.xhtml` | Cancels a services & investigations bill |
+| BHT bill (general) | `/inward/bht_bill_cancel.xhtml` | General BHT bill cancellation |
+| Deposit payment | `/inward/inward_deposit_cancel_bill_payment.xhtml` | Cancels a deposit collection |
 
-### Refunding
+---
 
-| Page | URL | Issues a refund for |
+## Refund Pages
+
+| Refund Type | Page | Notes |
 |---|---|---|
-| Inward Refund | `/inward/inward_bill_refund.xhtml` | General inward refund (e.g., excess deposit). |
-| Service Bill Refund | `/inward/inward_bill_service_refund.xhtml` | A service bill (`InwardServiceController`). |
-| Pharmacy direct-issue return | `/inward/pharmacy_bill_return_bht_issue.xhtml` | A pharmacy issue — returns stock and refunds the line. |
+| General inpatient refund | `/inward/inward_bill_refund.xhtml` | Refund against a settled bill |
+| Service bill refund | `/inward/inward_bill_service_refund.xhtml` | Refund for a specific service bill item — `InwardServiceController` |
 
-## What a cancellation actually does
+---
 
-For every cancellable bill type, cancellation:
+## Pharmacy Cancellations
 
-1. Creates a new `Bill` of the matching cancellation type (e.g., `INWARD_PAYMENT_CANCELLATION`).
-2. Copies the bill items with **negated** `netValue`.
-3. Sets `referenceBill` on the cancellation bill back to the original.
-4. Updates running balances on the BHT (paid amount, settled amount, deposit balance) via the `BillBeanController.updateInwardDipositList` family of methods.
-5. Leaves the original bill intact and visible — it is **not** deleted. The cancellation bill sits next to it, signed opposite.
+Pharmacy-related inpatient cancellations (issue cancellations, reprint) are handled by the pharmacy module. See:
 
-This pattern means any report that sums signed `netValue` is automatically correct — see the developer guide [Inward Credit Company Settlement Tracking](https://github.com/hmislk/hmis/blob/development/developer_docs/billing/inward-cc-settlement-tracking.md).
-
-## Audit trail
-
-- The cancelling user and timestamp are stored on the cancellation bill.
-- The reason captured at cancel time is kept on both the cancellation bill and (where applicable) on the cancelled bill.
-- Reports filtered on `cancelled = false` will miss cancellations of cross-period payments — see the same developer guide for the recommended `billTypeAtomic IN (RECEIVED, CANCELLATION)` query pattern.
-
-## See also
-
-- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation)
-- [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment)
-- [Inpatient — Patient Deposits](Inpatient-Patient-Deposits)
 - [Inward Issue Cancellation](Inward-Issue-Cancellation)
 - [Inward Issue Reprint](Inward-Issue-Reprint)
-- [Inward Professional and Surgery Payments](Inward-Professional-and-Surgery-Payments)
+
+---
+
+## How Cancellations Work
+
+When a bill is cancelled:
+
+- The bill record is flagged `cancelled = true` and a `CancelledBill` record is created — the bill itself is **not** deleted
+- Bill items and fee lines remain `retired = false` so that cancellation print-outs display correctly
+- A new contra-bill may be created depending on the cancellation type
+- The BHT totals are recalculated
+
+> **Note:** Cancellation does NOT set `retired = true` on bill fee lines. This distinction is important for reports and print-outs — cancelled bills remain queryable.
+
+---
+
+## Audit Trail
+
+Every cancellation records:
+
+- Cancelling user
+- Cancellation timestamp
+- Reason for cancellation
+
+---
+
+## Related Articles
+
+- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) — the bill being cancelled
+- [Inpatient — Patient Deposits](Inpatient-Patient-Deposits) — deposit cancellations
+- [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment) — payment cancellations

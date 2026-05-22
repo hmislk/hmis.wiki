@@ -1,44 +1,72 @@
 # Inpatient — Baby Admission
 
-**Page**: `/inward/inward_admission_child.xhtml`
-**Reached from**: Inpatient Dashboard of the mother → **Add Baby Admission** button (under the Admission panel).
-**Privilege**: `InwardAdmissions` (the mother's admission must exist first).
+Baby admission creates a **child BHT** linked to the mother's existing admission. It is used when a newborn needs to be formally admitted as a separate patient (with their own BHT, clinical record, and final bill) while remaining associated with the mother's admission episode.
 
-This page creates a **separate BHT for a newborn** that is linked to the mother's admission. Each baby has its own admission record, room assignment, charges, and final bill — but is also reachable from the mother's profile, and vice versa.
+**Page:** `Inpatient Admission Profile → Admit Baby`  
+**XHTML:** `/inward/inward_admission_child.xhtml`  
+**Controller:** `AdmissionController.navigateToAddBabyAdmission()`  
+**Entry point:** Button on the mother's Admission Profile Dashboard
 
-## When to use
+---
 
-Open this page only **after the mother has been admitted**. The Inpatient Dashboard's "Add Baby Admission" button is only visible when:
+## When to Use
 
-- The current admission is **not** itself a baby admission (i.e., its `parentEncounter` is null).
-- The mother is not yet discharged (`discharged = false`).
+Use this flow when a newborn requires:
 
-## Fields
+- Their own BHT and billing record (e.g., NICU admission, paediatric specialist care)
+- Separate pharmacy dispensing (e.g., neonatal medications billed to the baby's account)
+- A distinct discharge date from the mother
 
-The form looks like a stripped-down version of the standard admit page:
+For a routine delivery where the baby shares the mother's room and has no independent charges, a separate baby admission may not be necessary.
+
+---
+
+## Relationship to the Mother's Admission
+
+The baby's `PatientEncounter` record carries a `parentEncounter` reference pointing to the mother's BHT. This link:
+
+- Is visible on the mother's Admission Profile as a "Baby Admissions" panel
+- Allows staff to navigate between the mother's and baby's dashboards
+- Ties both admissions together in clinical reporting
+
+---
+
+## Baby Admission Form Fields
+
+The form is identical to the standard admission form with the following differences:
 
 | Field | Notes |
 |---|---|
-| Admission Type | Pick the admission type appropriate for newborns (e.g., "Baby Admission"). Maintained in [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types). |
-| BHT | Auto-generated for the baby; editable only if the global config key allows it. |
-| Room No | Defaults to the mother's room when applicable; can be changed to a separate baby cot/room. |
-| Comments | Free text. |
-| Baby's demographics | A new `Patient` record is created. Date of birth defaults to today; sex is required. |
-| Guardian | Inherits the mother as the guardian unless overridden. |
-| Payment Method | Same picker as the mother's admit page; can match or differ from the mother. |
+| Patient | Select or register the baby as a separate patient record |
+| Admission Type | Usually a paediatric or neonatal type |
+| BHT | Auto-generated per the selected admission type's sequence |
+| Consultant | The paediatrician or neonatologist in charge |
+| Medical Officer | Admitting officer |
+| Room | The baby's room (may be the same physical room as the mother) |
+| Parent Admission | Pre-populated from the mother's BHT — links the records |
 
-> **Note on birth time** — capturing the exact birth time is a planned improvement; the current page records the admission date/time, which may not be the same as the time of birth. See [issue #19297](https://github.com/hmislk/hmis/issues/19297).
+---
 
-## After admission
+## Birth Time Capture
 
-- The baby's BHT is now an independent admission. Open its own [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) to add charges, ward medications, or do a room change.
-- The mother's dashboard shows a **"Baby Admissions"** panel listing each linked baby — clicking opens the baby's dashboard directly.
-- The baby's dashboard shows a **"Mother's Inpatient Profile"** button at the top of the Admission panel.
+> **Note:** Explicit birth time capture for the baby admission is a known pending improvement (Issue [#19297](https://github.com/hmislk/hmis/issues/19297)). Currently, the admission date/time field serves as the proxy for birth time.
 
-The two admissions are otherwise independent: each has its own interim and final bill, its own pharmacy issues, and its own room discharge timing.
+---
 
-## See also
+## Submitting the Baby Admission
 
-- [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient)
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
-- [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types)
+Click **Admit**. The controller calls `AdmissionController.saveSelected()`, which:
+
+1. Validates all required fields
+2. Creates the baby's `PatientEncounter` with `parentEncounter` set to the mother's BHT
+3. Assigns the room and records admission time
+4. Redirects to the baby's **Admission Profile Dashboard**
+
+The **Inpatient Dashboard** button on the form returns to the mother's profile without creating a baby admission.
+
+---
+
+## Related Articles
+
+- [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) — standard adult/paediatric admission flow
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — the dashboard opened after admission

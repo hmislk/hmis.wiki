@@ -1,55 +1,72 @@
 # Inpatient EHR — Allergies
 
-Patient allergies are recorded on the **patient** record (so they follow the patient across admissions, OPD visits, and channelling), but are displayed prominently on every admission's [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard).
+The allergies panel records drug and substance allergies for a patient in the context of their inpatient admission. Recorded allergies are displayed prominently on the Admission Profile Dashboard and are checked each time a medication is prescribed.
 
-## Where allergies appear
+**Entry point:** Admission Profile Dashboard → Admission Panel → **Manage Allergies**  
+**Controller:** `BhtEditController.navigateToManageAllergies()`  
+**Data type:** `ClinicalFindingValue` with `clinicalFindingValueType = PatientAllergy`
 
-- **Inpatient Dashboard → Patient context column → Allergies panel** — list of yellow warning banners, one per allergy. If empty, the panel reads "No known allergies".
-- **Admit a Patient page** — allergies section. Allergies added here are saved against the patient and are available on every future encounter.
-- **Patient EHR / OPD profile** — same list, editable from there as well.
-- **Clinical Discharge page** — read-only display alongside discharge diagnoses.
+---
 
-## Recording an allergy
+## Viewing Allergies
 
-From the dashboard click **Manage Allergies** (Admission panel) → opens the allergy editor.
+The Admission Profile Dashboard shows all recorded allergies as amber warning badges in the **Allergies** panel (Column 1). Each badge displays:
 
-For each allergy you can capture:
+- The drug/substance name (`itemValue.name`)
+- A free-text reaction note (`stringValue`), if recorded
 
-- **Item** (drug or substance) — autocomplete against the clinical items / drug list.
-- **Reaction / detail** — free text. Common entries: "Rash", "Anaphylaxis 2018", "Asthma exacerbation".
-- **Severity / status** — depends on what the configured clinical finding type allows.
+If no allergies are recorded, the panel shows "No known allergies".
 
-A single allergy can have:
+---
 
-- Only an item (e.g., "Penicillin"), or
-- Only free text (e.g., "Seafood — unknown ingredient"), or
-- Both (e.g., "Penicillin — Anaphylaxis").
+## Adding an Allergy
 
-Save returns you to the dashboard with the new banner visible.
+1. From the Admission Profile, click **Manage Allergies**.
+2. Search for the drug or substance using the autocomplete field. Allergies are recorded at the **VTM (Virtual Therapeutic Moiety)** level — search for the generic substance, not a branded product.
+3. Optionally enter a reaction description in the notes field.
+4. Click **Add**.
 
-## Removing an allergy
+The new allergy is saved as a `ClinicalFindingValue` record linked to the patient and the current admission.
 
-From the same Manage Allergies page, delete the row. The change applies immediately — the admission dashboard refreshes the allergy panel on the next page load.
+---
 
-> Removing a real allergy is a clinically serious action. Only do this when it is genuinely incorrect (wrong patient, mis-typed). Don't delete an allergy because the patient says "I don't have it anymore" — re-confirm with the consultant first.
+## Allergy Check at Prescribing
 
-## Important — no automatic checking
+When a prescriber adds a ward medication, encounter medication, or patient medication, the system automatically checks the newly selected drug against all recorded allergies:
 
-The current implementation:
+- **VTM-level match** — if the prescribed drug's VTM (`item.vtm`) matches the VTM of any recorded allergen, an alert fires
+- **Direct match** — if the prescribed item itself exactly matches a recorded allergen, an alert fires
 
-- **Displays** the allergy list everywhere the patient is seen.
-- **Does not** check prescribed drugs against the allergy list.
-- **Does not** generate any pop-up, dialog, or block when an allergen is prescribed.
-- **Does not** drive a CDS rule engine.
+When a match is found, a yellow **ALLERGY ALERT** growl notification is displayed:
 
-In other words, the allergies panel is informational. The clinician remains responsible for reading it before prescribing. An allergy-aware prescribing layer is a planned improvement — see [Inpatient EHR Overview](Inpatient-EHR-Overview).
+> ALLERGY ALERT: [Drug Name] matches recorded allergy: [Allergen Name]
 
-## Scope: per-patient, not per-admission
+The prescriber can still save the medication — the alert is advisory, not a hard block. The alert is visible to any user on the same session screen.
 
-If a patient is re-admitted six months later, the existing allergies are already on the new admission's dashboard. There is **no** per-admission allergy list; the list is the patient's lifelong allergy profile.
+This check runs in `InpatientClinicalDataController.getAllergyWarning()`, called from:
+- `addAdmissionWardMedicine()` — ward medications added from the ward medications page
+- `addEncounterMedicine()` — medications added within a clinical assessment encounter
+- `addPatientMedicine()` — medications added to the patient-level medicine list
 
-## See also
+> **Implementation note:** VTM-level allergy checking was implemented in [Issue #20831](https://github.com/hmislk/hmis/issues/20831). A planned upgrade ([Issue #20832](https://github.com/hmislk/hmis/issues/20832)) will extend checks to ATC class, VMP, and AMP levels.
 
-- [Inpatient EHR Overview](Inpatient-EHR-Overview)
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
-- [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications)
+---
+
+## Removing an Allergy
+
+From the Manage Allergies page, each recorded allergy has a **Remove** button. Removed allergies are retired (soft-deleted) and will no longer appear in the active allergy list or trigger alerts.
+
+---
+
+## Allergy Data Persistence
+
+Allergies are stored at the **patient** level (not the admission level), meaning allergies recorded during one admission persist across future admissions for the same patient. The `patientAllergies` list on the Admission Profile reflects all active allergies for that patient regardless of when they were first recorded.
+
+---
+
+## Related Articles
+
+- [Inpatient EHR — Overview](Inpatient-EHR-Overview) — full EHR section list
+- [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) — where allergy alerts appear during prescribing
+- [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications) — allergy check also applies at discharge prescribing
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — allergy badges in Column 1

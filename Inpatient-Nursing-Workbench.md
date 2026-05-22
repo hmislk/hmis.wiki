@@ -1,82 +1,61 @@
 # Inpatient — Nursing Workbench
 
-**Page**: `/nurse/index.xhtml`
-**Reached from**: Inpatient → top of the [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard), or directly via the menu (Inpatient → **Nursing WorkBench**).
-**Privilege**: `NursingWorkBench`
-**Controller**: `NursingWorkBenchController`
-**Status**: Active development — UI is functional and used in production wards; expect incremental changes. See [#19301](https://github.com/hmislk/hmis/issues/19301).
+The Nursing Workbench is a dedicated interface for nursing staff. It provides a ward-centric view — showing all rooms and BHTs assigned to the current department — and quick access to the most common nursing tasks without navigating the full inpatient menu.
 
-The Nursing Workbench is a single-screen "everything for this ward, right now" page designed for ward nurses. It avoids forcing the nurse to drill into the full Inpatient Dashboard for every action — common ward tasks are surfaced as buttons inline.
+**Page:** `Inpatient → Nursing WorkBench` (also accessible from the Admission Profile Dashboard header button)  
+**XHTML:** `/nurse/index.xhtml`  
+**Controller:** `NursingWorkBenchController`  
+**Privilege:** `NursingWorkBench`  
+**Template:** Uses `template_without_menu.xhtml` — the full application menu is hidden, keeping the interface clean for ward terminals.
+
+---
 
 ## Layout
 
-The screen is split into two panes via a resizable splitter:
+The workbench is divided by a PrimeFaces Splitter:
 
-| Pane | Content |
-|---|---|
-| Left (15%) | Department name, plus a tabbed list: **Rooms** (rooms currently occupied by admissions in the user's department) and **BHT** (the same admissions listed by BHT number). Each entry is a clickable button — selecting it loads that admission into the right pane. |
-| Right (85%) | The action panel for the selected admission. |
+### Left Panel — Patient List (15% width)
+A compact patient browser for the current department, with two tabs:
 
-The left pane filters automatically to the **user's logged-in department**. To work across departments, change the session department first; the workbench reloads on the next selection.
+- **Rooms tab** — lists all occupied rooms by room number (amber buttons). Click a room to load that patient in the right panel.
+- **BHT tab** — lists all active BHTs by BHT number (blue buttons). Click a BHT to load that patient.
 
-## Right pane — action panels
+The department name is shown at the top. If no department is set in the session, a red "No Department" warning is shown.
 
-Once an admission is selected, the right pane shows:
+### Right Panel — Patient Actions (85% width)
 
-- A **Selected Patient** header: Name, BHT, Age, Gender, NIC.
-- A grid of action panels grouped by function:
+When a patient is selected, the panel shows:
 
-### Edit panel
+- **Patient header** — name, BHT, age, gender, NIC
+- **Edit** panel — Edit Admission, Room Change, Guardian Room Change
+- **Service** panel — Add Services & Investigations, Add Outside Charges, Add Professional Fees, Add Estimated Professional Fee, Add Timed Services
+- **Clinical Data** panel — Clinical Notes, Ward Medications, Discharge Medications, Clinical Discharge, Drug Chart, Investigations, Images, Diagnosis Card
+- **Pharmacy** panel — Pharmacy BHT Request, View Pharmacy Requests, Search Direct Issues
+- **Billing** panel — Interim Bill, Deposits, Room Discharge
 
-- **Edit Admission** — opens [Edit Admission Details](Inpatient-Edit-Admission-Details).
-- **Room Change** / **Guardian Room Change** — opens [Room Change](Inpatient-Room-Change-and-Guardian-Room-Change).
-- **List Baby Admission** — list linked baby admissions (rendered conditionally).
+---
 
-### Service panel
+## Selecting a Patient
 
-- **Add Services & Investigations** — see [Add Services and Investigations](Add-services-and-Investigations).
-- **Add Outside Charges** — see [Add Outside Charges](Add-Outside-Charges).
-- **Add Professional Fees** / **Add Estimated Professional Fee** — see [Add Professional Fee](Add-Professional-Fee) / [Add Estimated Professional Fee](Add-Estimated-Professional-Fee).
-- **Add Timed Services** — see [Add Timed Services](Add-TImed-Services-‐-Inward).
+Click any room or BHT button in the left panel. The controller calls `NursingWorkBenchController.selectAdmission(admissionId)`, which loads the selected admission into `admissionController.current`. The right panel updates via AJAX — no full page reload.
 
-### Surgeries panel
+---
 
-- **Add Surgeries** (hidden if the admission is already payment-finalised).
-- **Manage Surgeries**.
+## Navigation
 
-### Pharmaceuticals & Consumables panel
+- **Inpatient Dashboard** — navigate to the full Admission Profile for the currently selected patient
+- **Back to Home** — return to the main application home screen
 
-- **Pharmacy BHT Request** — nurse-initiated request to the pharmacy.
-- **Direct Issue to BHTs** — for pharmacy users only (`PharmacySale`).
-- **Direct Issue to Theatre Cases** — for pharmacy users only.
-- **BHT Issue Requests** — for `PharmacyBHTIssueAccept` users, lists pending requests to action.
-- **View Pharmacy Requests** — search view (`InwardPharmacyIssueRequestSearch`).
-- **Search IP Direct Issues by Bill / by Item** — search views, pharmacy users only.
-- **Search IP Direct Issue Returns by Bill / by Item** — same, for returns.
+---
 
-### Reports panel
+## Open Issues
 
-- **Pharmacy Issue Summary (Entity)** — traditional entity-based pharmacy issue summary for the selected BHT.
-- **Pharmacy Issue Summary (DTO - Fast)** — high-performance DTO-based version. Recommended.
-- **Lab Bill Summary** — bill summary of lab investigations on the BHT.
+The Nursing Workbench functionality is under active development. Issue [#19301](https://github.com/hmislk/hmis/issues/19301) tracks the workbench roadmap.
 
-## How selection works
+---
 
-Clicking a room or BHT in the left pane triggers an AJAX update of the right pane (`update=":nurseForm:patientPanel"`) so the new admission's actions appear without a full page reload. The controller calls `selectAdmission` to set `AdmissionController.current` — this means any action that depends on "current admission" picks up the right BHT automatically.
+## Related Articles
 
-## "Back to Inpatient Dashboard"
-
-The header has a **Inpatient Dashboard** button that opens the full [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) for the currently selected BHT — useful when the nurse needs a feature not surfaced in the workbench (e.g., insurance details, deposits).
-
-## What the workbench is **not**
-
-- **Not a real-time bed map** — the room list is the user's current rooms; it does not refresh automatically when colleagues change rooms.
-- **Not a CDS interface** — no alerts, no DDI / allergy checks, no critical-value flags.
-- **Not a vitals charting page** — vitals are still captured through [Clinical Assessment](Inpatient-EHR-Clinical-Assessment-and-Notes).
-
-## See also
-
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
-- [Inpatient — Room Occupancy and Vacancy](Inpatient-Room-Occupancy-and-Vacancy)
-- [Inpatient EHR Overview](Inpatient-EHR-Overview)
-- [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy)
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — full patient dashboard
+- [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) — accessible from the workbench
+- [Admin — Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access) — `NursingWorkBench` privilege

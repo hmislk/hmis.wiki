@@ -1,127 +1,98 @@
 # Inpatient — Admit a Patient
 
-**Page**: `/inward/inward_admission.xhtml`
-**Menu**: Inpatient → Admissions → **Patient Admit**
-**Privilege**: `InwardAdmissions`
+Admitting a patient creates a **BHT (Bed Head Ticket)** — the unique identifier for the admission episode. All subsequent clinical and financial records are linked to this BHT.
 
-This page creates a new admission and generates a unique **BHT (Bed Head Ticket)** number for the stay.
+**Page:** `Inpatient → Admissions → Patient Admit`  
+**XHTML:** `/inward/inward_admission.xhtml`  
+**Controller:** `AdmissionController.checkBeforeAdmit()`  
+**Privilege:** `InwardAdmissions`
 
-## Header actions
+---
 
-| Button | What it does |
+## Before You Admit
+
+The patient must already exist in the system. Use the **Patient Lookup** button on the admission page to search, or the **Patient Profile** button to review the patient before admitting. If the patient is new, register them first via the Patient Registration module.
+
+---
+
+## Admission Form Fields
+
+| Field | Required | Notes |
+|---|---|---|
+| Admission Type | Yes | Controls BHT number prefix and which items are auto-charged; see [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types) |
+| BHT Number | Auto / Editable | Auto-generated from the admission type's numbering sequence. Editable if config key `BHT Number can be edited at the time of admission` is enabled |
+| Room No | Yes | Auto-complete search of available rooms. Disabled if the admission type itself carries a fixed room assignment |
+| Admission Time | Yes | Date-time picker, defaults to current time; can be backdated if required |
+| Consultant | Yes | Referring consultant (the specialist in charge of care) |
+| Medical Officer | Yes | OPD doctor or admitting medical officer |
+| Referring Doctor | No | Doctor who referred the patient from outside the hospital |
+| Referred From Institution | No | External institution that referred the patient |
+| Payment Mode | Yes | Cash, Credit (insurance), or other configured payment modes |
+| Credit Company | Conditional | Required when payment mode is Credit/Insurance |
+| Claimable | Conditional | Whether the admission is claimable against insurance; controlled by config keys |
+| Comments / Reference | No | Free-text field; often used for external reference numbers |
+| Patient demographics | Reviewed | Patient's name, NIC, gender, age, mobile, phone, address are shown for confirmation |
+
+Additional mandatory fields can be enabled per deployment via the **Mandatory Fields Enabled** configuration key (see [Admin — Inpatient Module Behaviour Config Keys](Admin-Inpatient-Module-Behaviour-Config-Keys)):
+
+- Referred From (institution or ward)
+- NIC / Passport
+- Address, district, province
+- Emergency contact name and phone
+
+---
+
+## BHT Number Calculation
+
+When an admission type is selected, the system calls `AdmissionController.bhtNumberCalculation()`:
+
+1. Reads the admission type's BHT prefix and sequence settings
+2. Queries the last BHT in that series
+3. Proposes the next sequential number in the field
+
+If the config key `BHT Number can be edited at the time of admission` is true, the generated number can be overridden.
+
+---
+
+## Room Assignment at Admission
+
+When the selected admission type does not carry a pre-assigned room, the user searches for an available room using the auto-complete field. The room list is filtered to show only rooms that are currently vacant.
+
+If the hospital configures admission and room assignment as **separate processes** (config key: `Patient admission and room assignment are simultaneous processes` = false), room assignment appears as a separate **Admit Room** menu item and is not done on this form.
+
+---
+
+## Simultaneous vs Separate Room Assignment
+
+| Config Value | Behaviour |
 |---|---|
-| Admit | Validates the form and saves the admission. The next page is the print preview of the ward admission slip. |
-| Patient Lookup | Search and select an existing patient before filling in the rest of the form. |
-| Patient Profile | Open the selected patient's OPD/EHR profile in another tab. |
-| Config | (Admin only) Opens the admission configuration panel. |
+| `true` (default) | Room is assigned on the same admission form |
+| `false` | Admission is saved without a room; room is assigned later via **Inpatient → Room → Admit Room** |
 
-## Step-by-step
+---
 
-### 1. Pick the Admission Type
+## Submitting the Admission
 
-Top-left dropdown. The list is maintained in **Admin → Manage Inpatient Services → Admission Types** (see [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types)).
+Click **Admit**. The controller runs `checkBeforeAdmit()`, which validates:
 
-Selecting an admission type:
+- All required fields are filled
+- The patient is not already admitted (unless multiple simultaneous admissions are enabled)
+- The selected room is not already occupied
 
-- Recalculates the suggested BHT number, with the prefix and sequence configured for that type.
-- Disables the **Room No** field if the admission type has its own pre-set room/facility charge (e.g., a day case that always uses one specific room).
+On success, the BHT is created and the screen redirects to the **Admission Profile Dashboard** for the new admission.
 
-### 2. Confirm or edit the BHT number
+---
 
-The BHT field is editable only if the configuration key **"BHT Number can be edited at the time of admission"** is `true`. Otherwise it is read-only and shows the system-generated number.
+## Config Button
 
-### 3. Select the Room
+Administrators can reach the Inpatient Admission configuration screen directly from this page using the **Config** button (visible to users with the `Admin` privilege). This opens the application options filtered to "Admission" keys. See [Admin — Inpatient Module Behaviour Config Keys](Admin-Inpatient-Module-Behaviour-Config-Keys).
 
-Type to search. The autocomplete is driven by `RoomFacilityCharge` records — only rooms with at least one matching facility-charge entry appear. See [Admin — Room Categories, Rooms and Fees](Admin-Inpatient-Room-Categories-Rooms-Fees).
+---
 
-If the admission type already has a room locked in, this field is disabled.
+## Related Articles
 
-### 4. Comments / reference number (optional)
-
-Free text — typically used for a referral letter number or short remark.
-
-### 5. Patient details (left panel)
-
-You can either:
-
-- **Search and pick** an existing patient (phone number, name, or PHN), or
-- **Register a new patient** inline: title, name, sex, date of birth (or estimated age), NIC/passport, address, mobile, phone.
-
-If the patient already exists in the system, picking them auto-fills every field. Editing fields after selecting an existing patient updates the saved patient record on Admit.
-
-### 6. Admission details (centre panel)
-
-- **Admitted Time** (`dateOfAdmission`) — date + time picker, defaults to now.
-- **Consultant** *(required)* — the consultant under whose care the patient is admitted.
-- **Medical Officer** *(required)* — the on-duty doctor or OPD doctor.
-- **Doctor / Staff / Person who referred the patient** — optional referrer trail.
-- **Referral Institution** — outside hospital or clinic that referred the patient.
-- **Workplace** — the patient's employer, where relevant (e.g., scheme-linked admissions).
-- **Referral Number** — free text.
-
-### 7. Guardian details (right panel, "Other" tab)
-
-Title, name, NIC, address, mobile, home phone, **relationship to patient**. Two paste-buttons copy the patient's address and mobile across.
-
-### 8. Appointment tab (right panel)
-
-If an inward appointment has already been booked for this patient, search and pick it here. Many demographic fields auto-fill from the appointment. See [Inward Appointments](Inward-Appointments).
-
-### 9. Additional info
-
-- **Primary reason** — autocomplete against the symptoms vocabulary.
-- **Referred From** — appears only if `Patient Admit - Enable Referred From in Patient Admission` is enabled in admin. The options come from the custom list `Patient Admit - Referred From Methods`.
-
-### 10. Payment details (bottom panel)
-
-- **Mark as Foreigner** — switches pricing to the foreigner fee plan where one is defined.
-- **Claimable** — toggles whether this admission is claimable against a credit company / scheme. Visible only when `Inward Admission - Show Claimable Field` = true. See [Inward Admission Claimable Configuration](Inward-Admission-Claimable-Configuration).
-- **Payment Method** — Cash, Card, Cheque, Credit Company, Staff, Scheme, etc. See [Allowed Payment Methods](Allowed-Payment-Methods).
-- **Credit Company / Scheme / Policy details** — appear conditionally when the payment method requires them. See [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details).
-
-### 11. Allergies
-
-You can add patient allergies inline at admission. They appear immediately on the Inpatient Dashboard and remain on the patient record for future visits. See [Inpatient EHR — Allergies](Inpatient-EHR-Allergies).
-
-### 12. Admit
-
-Pressing **Admit** runs validation (`checkBeforeAdmit`) and, if everything is valid:
-
-1. Persists the patient (creating or updating).
-2. Creates the `Admission` record with the generated BHT number.
-3. Creates the `PatientRoom` link to the chosen room (unless the room is assigned later — see "Admission vs room assignment" below).
-4. Renders the **print preview** of the ward admission slip. From there you can re-print or close.
-
-If validation fails (missing required fields, BHT conflict, room not available), a red message appears at the top of the form and nothing is saved.
-
-## Admission vs room assignment
-
-These can be one step or two, controlled by the configuration key:
-
-> **"Patient admission and room assignment are simultaneous processes."**
-
-- **True (default)** — the room is picked on this page and assigned immediately.
-- **False** — the room field is hidden / not required here, and a separate **Inpatient → Room → Admit Room** menu item is used to assign the bed after admission. Useful when admission and bed allocation are done by different desks.
-
-## Baby admissions
-
-Babies born during the mother's admission are added through a separate page that links the baby's BHT to the mother's. See [Inpatient — Baby Admission](Inpatient-Baby-Admission).
-
-## After admission
-
-The natural next steps from the Inpatient Dashboard are:
-
-- Confirm / change the room — [Room Change](Inpatient-Room-Change-and-Guardian-Room-Change).
-- Add the first set of charges — see the linked billing articles below.
-- Record allergies and clinical assessments — [EHR overview](Inpatient-EHR-Overview).
-- Open the interim bill — [Interim Bill](Intrim-Bill).
-
-## See also
-
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
-- [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details)
-- [Inpatient — Cancel Admission](Inpatient-Cancel-Admission)
-- [Inpatient — Baby Admission](Inpatient-Baby-Admission)
-- [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types)
-- [Admin — Inpatient Admission Items and Fees](Admin-Inpatient-Admission-Items-and-Fees)
-- [Admin — Inpatient Module Behaviour (Config Keys)](Admin-Inpatient-Module-Behaviour-Config-Keys)
+- [Inpatient — Baby Admission](Inpatient-Baby-Admission) — admitting a newborn linked to the mother's BHT
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — what opens after a successful admission
+- [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details) — correcting admission fields after the fact
+- [Inpatient — Cancel Admission](Inpatient-Cancel-Admission) — voiding an admission created in error
+- [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types) — configuring admission types and BHT sequences

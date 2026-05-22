@@ -1,61 +1,52 @@
 # Admin — Inpatient EHR Discharge Conditions
 
-**Page**: `/emr/admin/discharge_conditions.xhtml`
-**Controller**: `DischargeConditionController`
-**Privilege**: `InpatientClinicalDischarge`
+Discharge Conditions are the configurable list of patient status values that can be recorded at clinical discharge — for example, Improved, Cured, LAMA (Left Against Medical Advice), Referred, Expired. They appear as an auto-complete field on the Clinical Discharge page.
 
-The list of **clinical discharge conditions** that consultants pick from on the [Clinical Discharge](Inpatient-EHR-Clinical-Discharge) page (e.g., "Stable", "Improved", "Deceased", "Transferred Out", "DAMA").
+**Page:** Admin → EMR / EHR configuration  
+**XHTML:** `/emr/admin/discharge_conditions.xhtml`  
+**Privilege:** `InwardAdministration` (or equivalent EMR admin privilege)
 
-## Page layout
+---
 
-Left pane:
+## Managing Discharge Conditions
 
-- **Add** — start a new condition.
-- **Delete** — remove the selected condition (only allowed if no clinical discharge has ever used it).
-- **Download as Excel** — export the current list.
-- A filterable list of all conditions.
-
-Right pane:
-
-- The detail form for the selected condition.
-
-## Per-condition fields
+The page shows a list of all currently configured discharge conditions. Each condition has:
 
 | Field | Notes |
 |---|---|
-| **Name** | The label shown in the consultant's discharge-condition autocomplete. Keep it short — typical labels are 1–3 words. |
-| **Description / Note** | Internal note for administrators (optional). |
-| **Retired** | Soft delete. Retired conditions disappear from the consultant's picker but remain on historical records. |
+| Name | Display name (e.g., "Improved", "Expired", "LAMA") |
+| Code | Short code used in reports |
+| Active | Toggle to deactivate without deleting |
 
-## A starter list
+Use **Add** to create a new condition, **Edit** to modify an existing one, and **Delete** (or deactivate) to remove one.
 
-Most hospitals end up with a list close to:
+---
 
-- Stable.
-- Improved.
-- Recovered.
-- Unchanged.
-- Worsened.
-- Discharged Against Medical Advice (DAMA).
-- Transferred Out — to another hospital.
-- Transferred Out — to higher care.
-- Absconded.
-- Deceased.
+## Where Discharge Conditions Are Used
 
-Pick the wording your medical records department uses; do not invent new wording here that breaks downstream reporting.
+- **Clinical Discharge page** — the clinician selects a condition from the auto-complete when recording clinical discharge. See [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge).
+- **Discharge Book report** — discharge conditions can be used as a filter to count discharges by condition (e.g., number of LAMA discharges in a period).
+- **Diagnosis Card** — the discharge condition may appear on printed discharge documents.
 
-## Where the conditions appear
+---
 
-- [Clinical Discharge](Inpatient-EHR-Clinical-Discharge) — the **Discharge Condition** autocomplete on the form.
-- Diagnosis card / discharge summary print — displayed alongside the discharge date.
-- Inpatient analytics / reports that group by discharge condition.
+## Recommended Conditions
 
-## Privilege
+Common discharge conditions used in Sri Lankan hospitals:
 
-The page is gated by `InpatientClinicalDischarge` — only users who can clinically discharge patients can also manage the list. This is intentional: the list is medical content, not pure admin metadata.
+| Condition | Meaning |
+|---|---|
+| Improved | Patient improved on treatment |
+| Cured | Fully recovered |
+| Not Improved | No improvement observed |
+| Referred | Referred to another facility |
+| LAMA | Left Against Medical Advice |
+| Expired | Patient died during admission |
+| Day Case Completed | Day case procedure completed |
 
-## See also
+---
 
-- [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge)
-- [Inpatient — Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card)
-- [Admin — Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access)
+## Related Articles
+
+- [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge) — where discharge conditions are selected
+- [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) — navigation overview

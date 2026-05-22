@@ -1,80 +1,87 @@
 # Inpatient — Final Bill Generation
 
-**Page**: `/inward/inward_bill_final.xhtml`
-**Breakdown page**: `/inward/inward_bill_final_break_down.xhtml`
-**Reached from**: [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) → Billing → **Final Bill** (visible once the admission is discharged and payment-finalised), or from the Final Bill Search.
-**Controllers**: `BhtSummeryController`, `InwardBeanController`
-**Privilege**: `InwardBilling`
+The final bill consolidates all charges accumulated during the admission into a single billable document. It is generated after room discharge and must be settled before the admission is fully closed.
 
-The final bill is the closing financial document of an admission: every charge that hit the BHT, totalled, with discounts, deposits, and credit-company allocations applied. Once settled, the admission's books are closed.
+**Page:** Admission Profile → Billing panel → **Final Bill** (shown after discharge), or via menu search  
+**XHTML:** `/inward/inward_bill_final.xhtml` (generation), `/inward/inward_bill_final_break_down.xhtml` (breakdown)  
+**Controller:** `BhtSummeryController` / `InwardBeanController`  
+**Privilege:** `InwardBilling`
 
-## Pre-conditions
+---
 
-Before generating a final bill:
+## What the Final Bill Includes
 
-1. **Room discharge** is done — see [Room Discharge](Inpatient-Room-Discharge).
-2. **Clinical discharge** is preferably done, but is not technically required to print the final bill.
-3. All **service / professional / outside / timed-service** charges that should be on the bill have been added.
-4. All **pharmacy issues** for the stay have been raised (and returns processed).
-5. **Deposits** have been recorded and are reflected on the BHT — see [Patient Deposits](Inpatient-Patient-Deposits).
-6. The **credit-company allocations** (if any) are recorded — see [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details).
+The final bill aggregates every charge posted to the BHT:
 
-If any of these are pending, the **Process** / **Process Bill** action will warn — see issues [#19307](https://github.com/hmislk/hmis/issues/19307) and [#19308](https://github.com/hmislk/hmis/issues/19308) for the validation pattern.
+| Charge Category | Examples |
+|---|---|
+| Room charges | Room rent, guardian room rent |
+| Timed services | Oxygen, IV fluids, nursing procedures |
+| Services & investigations | Lab tests, radiology, physiotherapy |
+| Outside charges | External provider fees |
+| Pharmacy issues | Medicines dispensed to the BHT |
+| Professional fees | Consultant and specialist fees |
+| Surgery fees | Theatre and surgery charges |
+| Admission items | Auto-charged items configured on the admission type |
 
-## Flow on the page
+---
 
-The header has several buttons; which appear depends on config keys:
+## Bill Generation Steps
 
-| Button | When shown | What it does |
-|---|---|---|
-| **Process** | Default | Re-totals the BHT and refreshes the on-screen breakdown. |
-| **Process Bill** (with "Show an Intermediate Bill on Final Bill Edit" enabled) | Alt to Process | Same as Process, plus generates an intermediate printable bill. |
-| **Check Final Bill** | "Show Print Button For Intermediate Bill on Final Bill Edit" | Prints the intermediate bill — a draft for the cashier / patient to verify before settle. |
-| **Save Provisional Bill** | "Show Save Provisional on Final Bill Edit" | Saves a provisional snapshot of the bill (no settlement). The admission gets a provisional bill that can later be promoted to final. |
-| **Settle** | Always | Closes the bill — see "Settling" below. |
+1. Open the Final Bill page for the discharged BHT.
+2. Click **Process** — the system calculates all charges and updates totals.
+3. Review the line items in the bill breakdown panel.
+4. Optionally adjust line items (if permitted).
+5. Click **Settle** — this locks the bill and redirects to payment.
 
-A provisional bill is useful when the final amount needs to be reviewed (by the patient, by the credit company, by management) before money changes hands.
+Depending on configuration, additional options appear:
+- **Show an Intermediate Bill on Final Bill Edit** — if enabled, Process shows a preliminary printable bill before Settle
+- **Save Provisional Bill** — saves a draft without settling (if config key enabled)
 
-## The breakdown
+---
 
-The body of the page shows the bill broken down by charge type (e.g., Pharmacy, Lab Investigations, Services, Outside Charges, Room, Professional Fees, Theatre, Timed Services). Each line shows:
+## Bill Breakdown
 
-- The charge-type label (configured per institution — see [Admin — Inpatient Charge Type Labels](Admin-Inpatient-Charge-Type-Labels)).
-- Gross amount.
-- Discount applied (matrix-driven — see [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix)).
-- Tax / VAT where applicable.
-- Net amount.
+The breakdown view (`inward_bill_final_break_down.xhtml`) shows charges grouped by category with subtotals. This view is useful for:
 
-Below the breakdown:
+- Itemised review before settlement
+- Printing a pre-settlement itemised statement for the patient or their insurance company
 
-- **Sub-total**.
-- **Deposits** — sum of recorded patient deposits, subtracted.
-- **Credit-company allocations** — split per insurer when more than one; each insurer becomes a separate "commitment bill" linked back to this final bill. See the developer guide [Inward Credit Company Settlement Tracking](https://github.com/hmislk/hmis/blob/development/developer_docs/billing/inward-cc-settlement-tracking.md) for the data model.
-- **Patient share** — what the patient (or guardian) is expected to pay in cash / card.
+---
 
-## Settling
+## Discounts
 
-Pressing **Settle** writes the final bill:
+Discounts can be applied to the final bill through the Discount Matrix configuration. See [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix).
 
-- A `Bill` of type `INWARD_FINAL_BILL` is created (or an existing provisional is promoted to final).
-- One `INWARD_FINAL_BILL_PAYMENT_BY_CREDIT_COMPANY` is created per credit-company allocation.
-- The admission's `paymentFinalized` flag is set to `true`.
-- The Inpatient Dashboard now shows the **Final Bill** button instead of Interim Bill.
+---
 
-After settle, the bill is **immutable**:
+## Price Adjustments
 
-- New service / professional / outside charges cannot be added to this BHT (the dashboard's Add… buttons disable).
-- Cancelling the final bill to make further edits requires admin-level intervention through [Bill Cancellations](Inpatient-Bill-Cancellations-and-Refunds-Overview).
+Per-BHT price adjustments (overrides to standard fees) can be applied for services, investigations, pharmacy, and store items. See [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments).
 
-## Print
+---
 
-A print preview is rendered automatically after Settle. You can also re-print from the [Final Bill reprint page](https://github.com/hmislk/hmis/wiki/Final-Bill-Search) — see [Final Bill Search by Discharge date](Final-Bill-Search-by-Discharge-date) for finding past bills.
+## After Settlement
 
-## See also
+Once **Settle** is clicked:
 
-- [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment)
-- [Inpatient — Patient Deposits](Inpatient-Patient-Deposits)
-- [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details)
-- [Inpatient — Bill Cancellations and Refunds](Inpatient-Bill-Cancellations-and-Refunds-Overview)
-- [Admin — Inpatient Charge Type Labels](Admin-Inpatient-Charge-Type-Labels)
-- [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix)
+- `patientEncounter.paymentFinalized = true`
+- The final bill is locked — no further charges can be added
+- The Admission Profile Billing panel switches from "Interim Bill" to "Final Bill"
+- Proceed to [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment)
+
+---
+
+## Interim Bill (During Admission)
+
+Before discharge, an **Interim Bill** (running total) is available from the Admission Profile at any time. It shows the current total without finalising anything. See also the **Estimated Bill** which includes professional fee estimates.
+
+---
+
+## Related Articles
+
+- [Inpatient — Room Discharge](Inpatient-Room-Discharge) — must be done before generating the final bill
+- [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment) — collecting payment after settling
+- [Inpatient — Patient Deposits](Inpatient-Patient-Deposits) — deposits collected earlier are applied here
+- [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix) — configuring discounts
+- [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments) — per-BHT price overrides

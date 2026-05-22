@@ -1,72 +1,70 @@
 # Inpatient EHR — Clinical Discharge
 
-**Page**: `/inward/inward_clinical_discharge.xhtml`
-**Reached from**: [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) → Clinical Data → **Clinical Discharge**.
-**Privilege**: `InpatientClinicalDischarge` — added in PR [#19658](https://github.com/hmislk/hmis/pull/19658) / issue #19677.
-**Controller**: `InpatientClinicalDataController`
+Clinical discharge is the doctor's formal decision that the patient is medically fit to leave. It is a separate step from room discharge (which is performed by nursing/ward staff) and must be recorded before the room discharge can proceed.
 
-This page records the **consultant's clinical sign-off** that the patient is medically fit for discharge. It is independent from the financial / room discharge — the patient may be clinically discharged in the morning and physically leave the room in the afternoon after the final bill is settled.
+**Page:** Admission Profile → Clinical Data → **Clinical Discharge**  
+**XHTML:** `/inward/inward_clinical_discharge.xhtml`  
+**Controller:** `InpatientClinicalDataController.navigateToClinicalDischargeFromAdmission()`  
+**Privilege:** `InpatientClinicalDischarge`  
+**Fields on `PatientEncounter`:** `clinicallyDischarged` (boolean), `clinicalDischargedBy` (Person), `clinicalDischargeDateTime` (Date)
 
-## Why a separate clinical discharge?
+---
 
-Hospitals have three different discharge events that often happen at different times:
+## Access Control
 
-1. **Clinical discharge** — the consultant says "the patient may go home". Recorded here.
-2. **Room discharge** — the patient physically leaves the bed and the room is released. Recorded on [Room Discharge](Inpatient-Room-Discharge).
-3. **Financial discharge** — final bill is generated and paid. Recorded on [Final Bill Generation](Inpatient-Final-Bill-Generation).
+The Clinical Discharge page is only accessible to users holding the **`InpatientClinicalDischarge`** privilege. If this privilege is absent, the page shows an access-denied message instead of the form.
 
-Keeping them separate lets the consultant document fitness-to-discharge early in the day without waiting for billing / pharmacy.
+On the Admission Profile Dashboard, the **Clinical Discharge** button colour indicates status:
+- **Amber** — not yet clinically discharged
+- **Green** — clinical discharge recorded
 
-## What you record
+---
 
-### Discharge details panel
+## Status Banner
 
-- **Discharge Condition** — autocomplete against the configurable list of conditions. Examples: "Stable", "Improved", "Transferred Out", "Discharged Against Medical Advice", "Deceased". The list is maintained in admin — see [Admin — Inpatient EHR Discharge Conditions](Admin-Inpatient-EHR-Discharge-Conditions).
-- **Discharge Date / Time** — date and time of clinical fitness. Defaults to now; can be backdated.
+If the patient has already been clinically discharged, a green success banner is shown at the top of the page:
 
-Once the clinical discharge is **confirmed** (see below), both fields become read-only.
+> Clinically discharged by **[Doctor Name]** on **[Date/Time]**
 
-### Discharge diagnoses panel
+All form fields are disabled — the record cannot be changed once saved.
 
-Add the final list of diagnoses the patient is being discharged with. The autocomplete is against the diagnosis vocabulary (`diagnosisController.completeDiagnosis`).
+---
 
-- Pick a diagnosis → press **Add** → it appears in the table below.
-- Each row shows the diagnosis name plus a details/comment column.
-- An × link on each row removes it (only while not yet confirmed).
+## Clinical Discharge Form
 
-The diagnoses you add here drive the diagnosis card and discharge summary print (see [Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card)).
+| Field | Notes |
+|---|---|
+| Discharge Condition | Auto-complete from configured discharge conditions (see [Admin — Inpatient EHR Discharge Conditions](Admin-Inpatient-EHR-Discharge-Conditions)). Examples: Improved, Cured, LAMA (Left Against Medical Advice), Referred, Expired |
+| Discharge Date/Time | Defaults to the current date/time; can be adjusted |
+| Discharge Diagnoses | Structured diagnoses (auto-complete from the diagnosis master). Multiple diagnoses can be added. |
+| Clinical Notes / Comments | Free-text discharge narrative |
 
-### Discharge summary panel
+**Discharge Diagnoses** cannot be added until the record has been saved once (the **Add** button is disabled before first save).
 
-- **Discharge Summary / Clinical Notes** — a multi-line free-text area. Typical contents: course in hospital, key investigations, treatments given, follow-up plan, advice. Up to several paragraphs.
+---
 
-### Discharge medications
+## Saving Clinical Discharge
 
-Captured on a separate page — see [Discharge Medications](Inpatient-EHR-Discharge-Medications).
+Click **Save Clinical Discharge** (or equivalent). On success:
 
-## Confirming the clinical discharge
+- `patientEncounter.clinicallyDischarged = true`
+- `patientEncounter.clinicalDischargedBy = current user`
+- `patientEncounter.clinicalDischargeDateTime = selected date/time`
 
-When the form is complete, the consultant presses **Confirm Clinical Discharge** (or the equivalent save-and-confirm action). Effects:
+The Admission Profile Dashboard button turns green.
 
-- `admission.clinicallyDischarged` becomes `true`.
-- `admission.clinicalDischargedBy` is set to the current user.
-- `admission.clinicalDischargeDateTime` is set.
-- A green confirmation banner appears at the top of the page: *"Clinically discharged by Dr X on dd/MMM/yyyy hh:mm"*.
-- All the form fields become read-only — the discharge condition, diagnoses, summary, and date/time can no longer be edited.
+---
 
-To correct a mistakenly confirmed clinical discharge, the consultant can undo / un-confirm the record (where permitted by privilege). The room discharge and final bill flow are not affected by this state — clinical discharge is purely a documentary event.
+## Discharge Medications Link
 
-## What this page does **not** do
+From the Clinical Discharge page, the **Discharge Medications** button navigates to the discharge medications page so that take-home prescriptions can be added in the same workflow. This button is disabled until the clinical discharge record has been saved.
 
-- It does not release the room. Use [Room Discharge](Inpatient-Room-Discharge) for that.
-- It does not generate the final bill. Use [Final Bill Generation](Inpatient-Final-Bill-Generation).
-- It does not block further charges from being added — the BHT remains open until the financial flow closes it.
+---
 
-## See also
+## Related Articles
 
-- [Inpatient EHR Overview](Inpatient-EHR-Overview)
-- [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications)
-- [Inpatient — Room Discharge](Inpatient-Room-Discharge)
-- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation)
-- [Inpatient — Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card)
-- [Admin — Inpatient EHR Discharge Conditions](Admin-Inpatient-EHR-Discharge-Conditions)
+- [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications) — take-home prescriptions
+- [Inpatient — Room Discharge](Inpatient-Room-Discharge) — room discharge follows clinical discharge
+- [Admin — Inpatient EHR Discharge Conditions](Admin-Inpatient-EHR-Discharge-Conditions) — configure discharge condition values
+- [Admin — Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access) — `InpatientClinicalDischarge` privilege
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — status indicator button

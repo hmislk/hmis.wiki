@@ -1,97 +1,123 @@
 # Inpatient Admission Profile (Dashboard)
 
-**Page**: `/inward/admission_profile.xhtml`
-**Reached from**: any page that selects a BHT (room occupancy, admission search, baby admission link, etc.), or directly via the URL after picking an admission.
-**Controller method**: `BhtSummeryController.navigateToInpatientProfile()`.
+The **Admission Profile** is the central dashboard for a single BHT (admission episode). It brings together patient information, clinical actions, billing controls, room management, pharmacy, and reports in one screen. Almost every inpatient workflow is launched from or returns to this page.
 
-This is the **central hub** for one admission. From here the user navigates out to every action that can be taken on the BHT — clinical, financial, pharmacy, surgical, reporting. After most workflows the user is returned to this page.
+**Page:** `Inpatient → Admissions Search → select patient` or navigated to automatically after admitting a patient  
+**XHTML:** `/inward/admission_profile.xhtml`  
+**Controller:** `BhtSummeryController.navigateToInpatientProfile()`
 
-## Header
+---
 
-- **Back to Search Admission** (privilege `InwardSearch`) — back to the admissions search list.
-- **Nursing WorkBench** (privilege `NursingWorkBench`) — opens the nursing workbench prefilled with this admission.
+## Layout Overview
 
-## Panels
+The dashboard is organised into four columns:
 
-The dashboard is a grid of panels. They are not all visible to every role; rendering depends on privileges, payment method, and discharge state.
-
-### Column 1 — Patient context
-
-| Panel | Contents |
+| Column | Contents |
 |---|---|
-| Patient Details | Name with title, gender, age, mobile, phone, NIC. |
-| Admission Details | BHT number, admission date/time, admission type, consultant, MO, room, payment method, claimable flag. |
-| Allergies | Banner list. "No known allergies" if empty. Manage with the **Manage Allergies** button (see [Allergies](Inpatient-EHR-Allergies)). |
+| 1 — Patient | Patient details, admission details, allergies panel |
+| 2 — Admission / Billing / Services / Room | Admission actions, billing actions, service ordering, room management |
+| 3 — Surgeries / Clinical Data | Surgery list, clinical notes and EHR navigation |
+| 4 — Pharmaceuticals / Reports / Discharge | Pharmacy actions, lab/radiology, report generation, deposit and discharge controls |
 
-### Column 2 — Admission, Billing, Services, Rooms
+---
 
-**Admission panel**
+## Column 1 — Patient Details
 
-- Edit Admission — see [Edit Admission Details](Inpatient-Edit-Admission-Details).
-- Edit Patient Details — opens the patient edit page.
-- Edit Payment Details — payment method / credit company / claimable.
-- Manage Allergies — see [Allergies](Inpatient-EHR-Allergies).
-- Cancel Admission — see [Cancel Admission](Inpatient-Cancel-Admission).
-- Add Baby Admission (only on mother admissions where the mother is not yet discharged) — see [Baby Admission](Inpatient-Baby-Admission). If baby admissions already exist, each one is listed and clickable here.
-- Mother's Inpatient Profile (only on baby admissions).
+- **Patient name, gender, age, mobile, phone, NIC** — demographics at a glance
+- **Admission details panel** — admission type, BHT number, consultant, medical officer, payment mode, admission time
+- **Allergies panel** — lists all recorded allergies as amber alert badges. If no allergies are recorded, displays "No known allergies". See [Inpatient EHR — Allergies](Inpatient-EHR-Allergies)
 
-**Billing panel** (hidden for baby admissions whose parent has not been billed)
+---
 
-- Interim Bill / Provisional Bill (depending on stage) — see [Interim Bill](Intrim-Bill).
-- Final Bill — appears once the admission is discharged **and** payment finalised.
-- Payments — opens the inward payment page.
-- Estimated Bill — see Interim Bill estimate page.
+## Column 2 — Admission, Billing, Services, Room
 
-**Services panel**
+### Admission Panel
+- **Edit Admission** — correct admission details ([Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details))
+- **Edit Patient Details** — update patient demographics
+- **Edit Payment Details** — change payment mode or credit company
+- **Manage Allergies** — add/remove allergy records ([Inpatient EHR — Allergies](Inpatient-EHR-Allergies))
+- **Cancel Admission** — void the admission ([Inpatient — Cancel Admission](Inpatient-Cancel-Admission))
+- **Add Baby Admission** — create a linked newborn admission ([Inpatient — Baby Admission](Inpatient-Baby-Admission)) — only shown when the current BHT is not a baby admission itself
+- **Mother's Inpatient Profile** — navigate to the mother's dashboard — only shown when the current BHT has a parent admission
 
-- Add Services & Investigations — see [Add Services and Investigations](Add-services-and-Investigations).
-- Add Outside Charges — see [Add Outside Charges](Add-Outside-Charges).
-- Add Professional Fees — see [Add Professional Fee](Add-Professional-Fee).
-- Add Estimated Professional Fee — see [Add Estimated Professional Fee](Add-Estimated-Professional-Fee).
-- Add Timed Services — see [Add Timed Services](Add-TImed-Services-‐-Inward).
+### Billing Panel (hidden for baby admissions that have a parent BHT)
+- **Interim Bill** — view the running total of all charges ([Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation))
+- **Provisional Bill** — shown instead of Interim Bill when a provisional bill exists
+- **Final Bill** — shown after discharge and payment finalisation
+- **Payments** — view payment history
+- **Estimated Bill** — view an estimate including professional fees
 
-**Room Management panel**
+### Services Panel
+- **Add Services & Investigations** — order procedures and diagnostics
+- **Add Outside Charges** — enter external charges
+- **Add Professional Fees** — record consultant fees
+- **Add Estimated Professional Fee** — record fee estimates
+- **Add Timed Services** — record ongoing time-based charges (room rent, oxygen)
 
-- Room Details — current room and history of room moves.
-- Room Change — see [Room Change](Inpatient-Room-Change-and-Guardian-Room-Change).
-- Guardian Room Change — same article.
-- Initiate Transfer (privilege `InwardRoomTransferInitiate`) — start a transfer to another ward / department. See [Patient Transfer Between Wards](Inpatient-Patient-Transfer-Between-Wards).
-- Accept Patients (privilege `InwardRoomPatientAccept`) — accept patients transferred in to the current user's department.
+### Room Management Panel
+- **Room Details** — view current room assignment and history
+- **Room Change** — move patient to a different room ([Inpatient — Room Change and Guardian Room Change](Inpatient-Room-Change-and-Guardian-Room-Change))
+- **Guardian Room Change** — move the patient's guardian
+- **Initiate Transfer** — transfer the patient to another ward or department ([Inpatient — Patient Transfer Between Wards](Inpatient-Patient-Transfer-Between-Wards)) — visible only with `InwardRoomTransferInitiate` privilege
+- **Accept Patients** — accept incoming transfer requests — visible only with `InwardRoomPatientAccept` privilege; disabled when no pending requests exist
 
-### Column 3 — Surgeries, Clinical Data
+---
 
-**Surgeries panel**
+## Column 3 — Surgeries and Clinical Data
 
-- Lists existing surgeries on the BHT, each with a "View" eye icon that opens the theatre [surgery workbench](https://github.com/hmislk/hmis/wiki/) for that surgery.
-- Add Surgeries — visible only while the admission is not finalised.
-- Manage Surgeries — opens the surgery list.
+### Surgeries Panel
+- Lists all surgery bills linked to this BHT
+- **Add Surgeries** — create a new surgery record on the theatre workbench (disabled after payment is finalised)
+- **Manage Surgeries** — view and manage the surgery list
 
-**Clinical Data panel**
+### Clinical Data Panel
+- **Patient History** — open the patient's OPD history profile
+- **Clinical Notes** — view the list of clinical assessments ([Inpatient EHR — Clinical Assessment and Notes](Inpatient-EHR-Clinical-Assessment-and-Notes))
+- **Ward Medications** — prescribe and view inpatient ward medications ([Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications))
+- **Medicine Timeline** — colour-coded timeline of ward medications (Active = green, Expired = grey, Omitted = red); requires `InpatientClinicalAssessment` privilege
+- **Discharge Medications** — manage take-home prescriptions ([Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications))
+- **Clinical Discharge** — record the doctor's clinical discharge decision; button turns green when done, amber when pending; requires `InpatientClinicalDischarge` privilege ([Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge))
+- **Drug Chart** — view the medication administration record
+- **Investigations** — view lab investigation results linked to this BHT
+- **Images** — view radiology and clinical images
+- **Diagnosis Card** — view/print the diagnosis card ([Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card))
 
-- Patient History — opens the patient's longitudinal record.
-- Clinical Notes — opens the [Clinical Assessment list](Inpatient-EHR-Clinical-Assessment-and-Notes).
-- Ward Medications — [Ward Medications](Inpatient-EHR-Ward-Medications).
-- Plus jump-offs to the [Clinical Discharge](Inpatient-EHR-Clinical-Discharge), [Investigations / Images / Drug Chart / Diagnosis Card](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card).
+---
 
-## Field meanings
+## Column 4 — Pharmaceuticals, Reports, Deposits, Discharge
 
-A few fields on the dashboard are signal-bearing and not just display:
+### Pharmaceuticals & Consumables Panel
+- **Pharmacy BHT Request** — nurse raises a medicine request to the pharmacy
+- **Direct Issue to BHTs** — pharmacist issues medicines directly (requires `PharmacySale`)
+- **Direct Issue to Theatre Cases** — pharmacy issues to the theatre
+- **BHT Issue Requests** — pharmacist views pending requests (requires `PharmacyBHTIssueAccept`)
+- **View Pharmacy Requests** — search/view request history (requires `InwardPharmacyIssueRequestSearch`)
+- **Search Direct Issues by Bill / by Item** — locate pharmacy issue bills
+- **Search Issue Returns by Bill** — find pharmacy return records
 
-- **`discharged`** — true once the patient is discharged from the room. Drives the "Final Bill" vs "Interim Bill" button toggle.
-- **`paymentFinalized`** — true once the final bill payment has been settled. Once true, most "Add …" buttons disable themselves.
-- **`clinicallyDischarged`** — true once the consultant has clinically discharged the patient (see [Clinical Discharge](Inpatient-EHR-Clinical-Discharge)). Independent from `discharged`.
-- **`parentEncounter`** — set on baby admissions; links them back to the mother's admission.
+### Reports Panel
+- **Discharge Summary** — generate the discharge summary letter ([Inpatient — Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card))
+- **Inpatient Analytics** — BHT-level analytics
 
-## What's intentionally not on this page
+### Deposits Panel
+- **Collect Deposit** — record a deposit payment against the BHT ([Inpatient — Patient Deposits](Inpatient-Patient-Deposits))
+- **Deposit Summary** — view all deposits collected
 
-- A real-time bed-map view with colors — not available; bed visibility is provided by the [Room Occupancy and Vacancy](Inpatient-Room-Occupancy-and-Vacancy) tables instead.
-- A MAR (medication administration record). Ward medications are recorded as prescriptions; per-dose-given timestamps are not captured.
-- A clinical decision support alert area (drug-drug interaction, lab critical values, protocol reminders). The Allergies panel is purely display.
+### Discharge Panel
+- **Room Discharge** — formally discharge the patient from the room ([Inpatient — Room Discharge](Inpatient-Room-Discharge))
+- Navigation to final bill and payment is available from the Billing panel once discharge is complete
 
-## See also
+---
 
-- [Inpatient Module Overview](Inpatient-Module-Overview)
-- [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient)
-- [Inpatient EHR Overview](Inpatient-EHR-Overview)
-- [Inpatient — Room Discharge](Inpatient-Room-Discharge)
-- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation)
+## Navigation Buttons (Header)
+
+- **Back to Search Admission** — return to the admissions search (requires `InwardSearch`)
+- **Nursing WorkBench** — jump to the nursing workbench for this patient (requires `NursingWorkBench`)
+
+---
+
+## Related Articles
+
+- [Inpatient Module — Overview](Inpatient-Module-Overview) — module-level orientation
+- [Inpatient — Admissions Search](Inpatient-Admissions-Search) — finding a BHT
+- [Inpatient EHR — Overview](Inpatient-EHR-Overview) — overview of EHR sections
