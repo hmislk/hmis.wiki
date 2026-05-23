@@ -144,6 +144,18 @@ Once the physical proof document is recovered (or a replacement is accepted), a 
 
 ---
 
+## 6a. Non-Cash Items Across Multiple Handovers
+
+Cash and non-cash payments behave differently once handed over:
+
+* **Cash** payments collected during a shift are aggregated and handed over by **denomination count**. After the handover is accepted, those individual cash `Payment` records are no longer re-listed in subsequent handovers — cash flows through the Drawer balance.
+
+* **Non-cash** payments (Card, Cheque, Slip, eWallet) are physical documents with their own identity. They **continue to appear** in the holder's next handover until they are formally **settled** with the bank or processor. This is by design — the holder is physically responsible for each document until external confirmation.
+
+Once a non-cash payment is settled (see [Non-Cash Settlement](Non-Cash-Settlement)), it leaves the cashier system entirely and never re-appears in any handover.
+
+---
+
 ## 7. History & Reporting
 
 ### For Cashiers:

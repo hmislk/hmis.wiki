@@ -36,7 +36,7 @@ Cashbook entries are generated in the following events:
 
 ### ✅ Bank Deposits / Safe Deposits
 
-* When funds are deposited to bank or safe, a separate entry is added.
+* When **cash** is deposited to bank or safe, a separate entry is added.
 * These entries allow downstream tracking of fund movements from drawer to secure holding.
 
 ---
@@ -45,6 +45,7 @@ Cashbook entries are generated in the following events:
 
 * **User-to-user float or re-handover** transactions do **not** create new cashbook entries.
 * The payment is only recorded **once**, at the point of the **original shift handover**.
+* **Non-cash settlement** (card processor settlement, cheque clearance, eWallet remittance) does **not** create a new cashbook entry either. The payment is already in the cashbook from first handover — settlement is a status change only. See [Non-Cash Settlement](Non-Cash-Settlement).
 
 ---
 
