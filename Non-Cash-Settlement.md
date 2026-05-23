@@ -27,9 +27,15 @@ After Settlement, `currentHolder` is set to `null` and the payment is excluded f
 
 ## How Settlement Works
 
-### Step 1 — Identify Pending Items
+### Step 1 — Pick a Department
 
-Open **Settle Non-Cash** from the Financial Transaction Manager menu. The page lists every non-cash payment that:
+Open **Settle Non-Cash** from the Financial Transaction Manager menu. The page first asks you to choose a **department**. The dropdown lists only departments where you currently hold pending non-cash payments.
+
+> A single settlement bill always covers **one department**. If you hold payments from several departments, you settle each department separately. This keeps each department's cash book and audit trail clean.
+
+### Step 2 — Identify Pending Items
+
+After picking a department, the page lists every non-cash payment in that department that:
 
 - Is currently held by you (`currentHolder` = you)
 - Has not yet been settled (`paymentSettled` = false)
@@ -37,7 +43,7 @@ Open **Settle Non-Cash** from the Financial Transaction Manager menu. The page l
 
 Items are grouped by payment method (Card, Cheque, Slip, eWallet, Online Settlement).
 
-### Step 2 — Select and Enter References
+### Step 3 — Select and Enter References
 
 Tick the payments you are settling in this batch. Enter the external reference number for each (or for the whole batch if your bank/processor lodges them as one):
 
@@ -48,7 +54,7 @@ Tick the payments you are settling in this batch. Enter the external reference n
 | Slip | Bank deposit slip number |
 | eWallet | Provider's remittance reference number |
 
-### Step 3 — Submit
+### Step 4 — Submit
 
 The system creates a **Payment Settlement Bill** linking all selected payments. For each payment:
 
