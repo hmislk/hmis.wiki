@@ -66,6 +66,22 @@ These payments no longer appear in any cashier's handover or "Pending Settlement
 
 > **The Cash Book is NOT updated by Settlement.** The payment was already recorded in the cash book at first handover. Settlement is a status transition, not a financial movement.
 
+### Step 5 — Print the Settlement Bill
+
+Immediately after submitting, the page switches to a **print preview** showing the newly created Payment Settlement Bill:
+
+- Institution, department, bill number, date, settled-by user, reference number, and any comments
+- A table of every payment included in the settlement (method, originating bill, reference, bank, amount)
+- The total settled amount
+- Two signature lines: **Settled By** and **Verified By**
+
+Two buttons are available at the top of the preview:
+
+- **Print** — opens the browser's print dialog with only the bill preview region
+- **Prepare New Settlement** — returns to the form to start another settlement
+
+When you leave the page and come back later, the print preview is **not** shown again — the page always opens in form mode, ready for a new settlement.
+
 ---
 
 ## What Settlement is Not
