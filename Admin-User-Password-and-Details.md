@@ -1,3 +1,5 @@
+> **Language:** **English** · [සිංහල](මුරපද-යළි-පිහිටුවීම-සහ-පරිශීලක-තොරතුරු-වෙනස්-කිරීම)
+
 # Resetting Passwords and Changing User Details
 
 ## Overview

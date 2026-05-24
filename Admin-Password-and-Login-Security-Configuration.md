@@ -1,3 +1,5 @@
+> **Language:** **English** · [සිංහල](පරිශීලක-මුරපද-සහ-පිවිසුම්-ආරක්ෂණ-වින්‍යාසය)
+
 # Password and Login Security Configuration
 
 ## Overview

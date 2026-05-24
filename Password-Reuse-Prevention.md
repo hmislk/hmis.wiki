@@ -1,3 +1,5 @@
+> **Language:** **English** · [සිංහල](මුරපද-නැවත-භාවිතය-වැළැක්වීම)
+
 # Password Reuse Prevention
 
 ## Overview
