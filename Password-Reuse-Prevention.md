@@ -6,16 +6,18 @@ To enhance security, HMIS includes functionality to prevent users from reusing o
 
 ## Configuration
 
-The behaviour is controlled via an **Application Config Option**:
+The behaviour is controlled by two **Application Config Options**:
 
-* **Key:** `Prevent Password Reuse`
-* **Type:** Boolean
-* **Default:** `true`
+| Key | Type | Default | Effect |
+|---|---|---|---|
+| `prevent_password_reuse` | Boolean | `false` | When `true`, blocks reuse of any password in the user's recent history |
+| `password_history_limit` | Integer | `5` | How many of the most recent previous passwords are checked |
 
-When set to `true`, users are **not allowed** to reuse any of their previously used passwords.
-When set to `false`, the system allows users to reset to an old password.
+> The key is **all-lowercase with underscores** (`prevent_password_reuse`). It is not the friendlier "Prevent Password Reuse" form sometimes shown in screenshots.
 
-The option can be managed through the **ConfigOptionApplicationController** or directly via the administration interface.
+Edit these from **Administration → Manage Institutions → Application Options**, then click **Reload Config**.
+
+For the full list of password and login security keys (strength, expiration, forced reset, session timeout), see [Password and Login Security Configuration](Admin-Password-and-Login-Security-Configuration).
 
 ## How It Works
 
@@ -51,9 +53,12 @@ The option can be managed through the **ConfigOptionApplicationController** or d
 
 ## Related Features
 
-* **Username Check**: Passwords cannot be the same as the username.
-* **Complexity Rules**: Uppercase, lowercase, number, and special character are mandatory.
-* **Expiration**: Passwords expire after 30 days and require renewal.
+* **Username Check** — controlled by `Prevent matching password with username`
+* **Complexity Rules** — controlled by `Enforce password complexity` (default regex requires uppercase, lowercase, digit, and special character, min 8 chars)
+* **Expiration** — controlled by `Enable password expiration` + `Set password expiration period (days)` (default 30 days when enabled)
+* **Admin-Forced Reset** — controlled by `Allow admin to force password change`
+
+See [Password and Login Security Configuration](Admin-Password-and-Login-Security-Configuration) for the full configuration reference.
 
 ## References
 

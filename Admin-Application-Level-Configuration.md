@@ -75,3 +75,4 @@ Application options are stored as `ConfigOption` entities with `optionScope = Op
 - [Configuration Overview](Admin-Configuration-Overview)
 - [Institution-Level Configuration](Admin-Institution-Level-Configuration)
 - [Department-Level Configuration](Admin-Department-Level-Configuration)
+- [Password and Login Security Configuration](Admin-Password-and-Login-Security-Configuration) — all keys controlling password strength, expiration, reuse, forced reset, and session timeout

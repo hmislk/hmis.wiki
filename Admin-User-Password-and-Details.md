@@ -69,3 +69,5 @@ Users with the **ChangeMyPassword** privilege can change their own password:
 
 - [Creating and Managing Users](Admin-Creating-and-Managing-Users)
 - [Application-Level Configuration](Admin-Application-Level-Configuration)
+- [Password and Login Security Configuration](Admin-Password-and-Login-Security-Configuration) — strength, expiration, reuse, and forced-reset configuration keys
+- [Password Reuse Prevention](Password-Reuse-Prevention)
