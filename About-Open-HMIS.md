@@ -118,4 +118,4 @@ Our contributors and Open Source Community for their knowledge and time. Healthc
 
 
 ## License
-MIT License details are attached as the [LICENSE.md](https://github.com/hmislk/hmis/blob/master/LICENSE.md)
+This software is licensed under the **GNU General Public License v3 (GPL v3)**. Full licence details are in [LICENSE.md](https://github.com/hmislk/hmis/blob/master/LICENSE.md)
