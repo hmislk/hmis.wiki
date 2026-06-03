@@ -102,6 +102,8 @@ The PHN is stored in the `Patient.phn` field and is printed on patient registrat
 
 Sri Lanka has two active PHN standard versions. The system supports both.
 
+> **Default:** The system ships with `PHN Standard Version = V2` (National Digital Health Guidelines and Standards). This is the current standard mandated by the Ministry of Health. Change to `V1` only if the HIU specifically instructs you to use the older format.
+
 #### Version 1 — National eHealth Guidelines and Standards (NeGS)
 
 Format: **`PPPP`** + **`NNNNNNNNNN`** + **`C`**
@@ -136,17 +138,38 @@ Key constraints for Version 2:
 
 The standard Luhn algorithm only handles numeric characters. Version 2 PHNs are alphanumeric, so the system uses the **Regenstrief modification** which converts each character to a numeric value via its ASCII code (minus 48) before applying the standard Luhn doubling-and-summing procedure. This allows check-digit calculation and validation on identifiers that contain letters.
 
+#### Version 1 — Worked Example
+
+Institution POI: `1042`
+Sequential count for that POI: `1523`
+Zero-padded to 10 digits: `0000001523`
+Concatenated before check digit: `10420000001523`
+Modified Luhn check digit calculated: `7`
+**Final PHN: `104200000015237`**
+
+#### Version 2 — Worked Example
+
+Institution POI: `H04B` (alphanumeric)
+10-character random segment generated: `3KX7MQ2P9R`
+Concatenated before check digit: `H04B3KX7MQ2P9R`
+Modified Luhn (Regenstrief) check digit calculated: `5`
+**Final PHN: `H04B3KX7MQ2P9R5`**
+
+The system verifies `H04B3KX7MQ2P9R5` is not already stored in any patient record before assigning it. If a collision is found, a new random segment is generated (up to 10 attempts).
+
+---
+
 ### PHN Configuration Keys
 
 Go to **Administration → Configuration → Application Options** and search for **PHN**.
 
-| Configuration Key | Type | Description |
-|---|---|---|
-| `PHN Standard Version` | Enum | `V1` / `V2` / `EXTERNAL` / `NONE` |
-| `PHN Auto-generate on Registration` | Boolean | Assign a PHN automatically when a new patient is saved |
-| `PHN POI Number Scope` | Enum | `GLOBAL` — single POI for all registrations; `PER_INSTITUTION` — each institution uses its own POI (from Institution master) |
-| `PHN POI Number` | Short text | The 4-character POI code (used when scope is `GLOBAL`) |
-| `PHN Sequential Start` | Integer | Starting sequential number for Version 1 (default `1`) |
+| Configuration Key | Type | Default | Description |
+|---|---|---|---|
+| `PHN Standard Version` | Enum | **`V2`** | `V1` / `V2` / `EXTERNAL` / `NONE` |
+| `PHN Auto-generate on Registration` | Boolean | `true` | Assign a PHN automatically when a new patient is saved |
+| `PHN POI Number Scope` | Enum | `GLOBAL` | `GLOBAL` — single POI for all registrations; `PER_INSTITUTION` — each institution uses its own POI (from Institution master) |
+| `PHN POI Number` | Short text | _(empty)_ | The 4-character POI code (used when scope is `GLOBAL`) — obtain from the Sri Lanka HIU |
+| `PHN Sequential Start` | Integer | `1` | Starting sequential number for Version 1 |
 
 ### Externally Provided PHN
 
