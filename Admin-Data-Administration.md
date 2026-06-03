@@ -95,8 +95,29 @@ Navigate via the Search & Lists section or directly from the metadata index.
 
 The hub is managed by `DataAdministrationController.navigateToAdminDataAdministration()`. Schema audit is implemented in `DataAdministrationController.checkMissingFields()`. The DDL version check compares `configOptionApplicationController.getShortTextValueByKey('DATABASE_DDL_VERSION')` against the wiki page version string. Tools in the "Search & Lists" and "Data" sections access the `Bill`, `Payment`, `BillItem`, and related entities directly.
 
+## Patient Data Management
+
+The **Patient Data Management** section is a dedicated hub for patient record quality and deduplication tools. It is accessible from the Data Administration page and contains:
+
+| Tool | Description |
+|---|---|
+| **Manual Merge** | Merge two specific patient records into one |
+| **Deterministic Scan** | Find patients sharing an identical NIC, PHN, or MRN |
+| **Probabilistic Scan** | Surface likely duplicates by fuzzy name, DOB, and phone matching |
+| **Merge History** | View all past merges; unmerge (reverse) any active merge |
+| **Inactive Patients** | View deactivated records and reactivate them |
+
+See [Patient Data Management](https://github.com/hmislk/hmis/wiki/Patient-Data-Management) and [Patient Merge and De-merge](https://github.com/hmislk/hmis/wiki/Patient-Merge-and-Demerge) for full details.
+
+> **Required privileges:** `MergePatients` for merge/scan/unmerge; `AdminInactivePatients` for the Inactive Patients section.
+
+---
+
 ## Related Features
 
+- [Patient Data Management](https://github.com/hmislk/hmis/wiki/Patient-Data-Management) — patient deduplication and lifecycle tools
+- [Patient Merge and De-merge](https://github.com/hmislk/hmis/wiki/Patient-Merge-and-Demerge) — merge, scan, unmerge guide
+- [Inactive Patients](https://github.com/hmislk/hmis/wiki/Inactive-Patients) — managing deactivated records
 - [Audit Events — Overview and Viewing](Admin-Audit-Events-Overview)
 - [Application-Level Configuration](Admin-Application-Level-Configuration)
 - [OPD Services Overview](Admin-OPD-Services-Overview)
