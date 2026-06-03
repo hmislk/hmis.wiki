@@ -55,10 +55,18 @@ Select **Save** to register the patient.
 
 ---
 
+## Registration Source
+
+When a new patient record is saved, the system automatically records the **Registration Source** — how the patient was first entered into the system. For patients registered via OPD billing, pharmacy sale, or the EMR registration form, the source is recorded as **Walk-in**.
+
+The Registration Source is a permanent, read-only label on the patient record. It is displayed as a badge on the Patient Profile page. See [Patient Registration Source](https://github.com/hmislk/hmis/wiki/Patient-Registration-Source) for the full list of source values and their meaning.
+
+---
+
 > **Option not in the list?** If a required Religion, Blood Group, Civil Status, Occupation, or Race does not appear in the dropdown, ask your system administrator (super user) to add it.
 > See [Manage Patient Demographic Reference Data](https://github.com/hmislk/hmis/wiki/Manage-Patient-Demographic-Reference-Data) for the full steps:
 > **Main Menu → Administration → Manage Items / Services → Metadata tab**
 
-See also: [Blacklist a Patient](https://github.com/hmislk/hmis/wiki/Blacklist-a-Patient)
+See also: [Blacklist a Patient](https://github.com/hmislk/hmis/wiki/Blacklist-a-Patient) | [Patient Registration Source](https://github.com/hmislk/hmis/wiki/Patient-Registration-Source)
 
 [Back](https://github.com/hmislk/hmis/wiki/Electronic-Health-Record-(EHR))
