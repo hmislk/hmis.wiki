@@ -238,6 +238,7 @@ No. Version 2 uses local random generation within the system. The Ministry assig
 
 ## Related Articles
 
+- [Patient Identifiers — MRN and PHN (End User Guide)](../Patient-Identifiers-MRN-and-PHN)
 - [System Configuration Guide](System-Configuration-Guide.md)
 - [Application Options Reference](Application-Options-Reference.md)
 - [Add a New Patient](../Add-new-patient.md)
