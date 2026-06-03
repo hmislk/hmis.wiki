@@ -15,10 +15,10 @@ The Registration Source serves as an **identity-trust indicator**: a patient reg
 | `WALK_IN` | Walk-in | Registered by counter or cashier staff during an OPD visit, pharmacy sale, or EMR entry |
 | `INWARD_ADMISSION` | Inward Admission | New patient registered at the time of an inpatient admission |
 | `NEWBORN` | Newborn | Baby registered via the Baby Admission workflow from the mother's admission profile |
-| `CALL_CENTRE` | Call Centre | Registered by staff over the phone |
+| `CALL_CENTRE` | Call Centre | Registered by staff over the phone via a channel (OnCall) booking |
 | `KIOSK` | Kiosk | Patient self-registered at a physical kiosk terminal in the facility |
-| `ONLINE_SELF` | Online (Legacy) | Patient portal or mobile app self-registration — deprecated channel, shown on legacy records only |
-| `THIRD_PARTY_AGENT` | 3rd-Party Agent | Registration submitted by an external referral agent or partner |
+| `ONLINE_SELF` | Online / Self | Patient portal or mobile app self-registration; also set for online channel bookings where the patient creates their own record |
+| `THIRD_PARTY_AGENT` | 3rd-Party Agent | Registration submitted by an external referral agent or online booking partner |
 | `ON_ADMISSION_DEATH` | On Admission Death | Patient found dead and registered posthumously at the time of admission |
 
 Patients registered before this feature was introduced will show no Registration Source badge (blank / unrecorded).
@@ -49,6 +49,11 @@ The Registration Source is set **automatically** by the system at the point of p
 | New patient entered during standard Inpatient Admission | Inward Admission |
 | Baby registered via Baby Admission on mother's profile | Newborn |
 | New patient registered via "On Admission Death" button on the admission form | On Admission Death |
+| New patient registered via Kiosk self-registration terminal | Kiosk |
+| New patient registered via the Patient Portal (online self-registration) | Online / Self |
+| New patient created during an OnCall channel booking (phone / call-centre) | Call Centre |
+| New patient created during an Agent or Online Booking Agent channel booking | 3rd-Party Agent |
+| New patient created during an OnlineSettlement channel booking (online portal booking) | Online / Self |
 
 ---
 
@@ -66,6 +71,7 @@ The Registration Source is set **automatically** by the system at the point of p
 
 - [VIP, VVIP and Staff Patient Status](https://github.com/hmislk/hmis/wiki/VIP-VVIP-and-Staff-Patient-Status)
 - [Add New Patient](https://github.com/hmislk/hmis/wiki/Add-new-patient)
+- [Kiosk Patient Self-Registration](https://github.com/hmislk/hmis/wiki/Kiosk-Patient-Self-Registration)
 - [Admit a Patient](https://github.com/hmislk/hmis/wiki/Admit-a-Patient)
 - [On Admission Death](https://github.com/hmislk/hmis/wiki/On-Admission-Death)
 - [Rapid Temporary A&E Admission](https://github.com/hmislk/hmis/wiki/Rapid-Temporary-AE-Admission)

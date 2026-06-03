@@ -9,6 +9,7 @@ A new patient can be registered from several places in the system:
 | **During OPD billing** | Start a new OPD bill → search for patient → "Add New Patient" if not found |
 | **During Pharmacy billing** | Start a pharmacy sale → search for patient → "Add New Patient" if not found |
 | **During Inpatient admission** | Main Menu → Inward → Admit a Patient → enter patient details in the admission form |
+| **Kiosk self-registration** | Navigate to `/faces/kiosk/kiosk_registration.xhtml` on a kiosk terminal — no staff login required |
 
 > **Quick registration:** When billing (OPD, Pharmacy) or admitting a patient, you can register a new patient on the spot by entering basic details (Name, NIC, Mobile, DOB). Full demographic details can be completed later by editing the patient record.
 
@@ -67,6 +68,6 @@ The Registration Source is a permanent, read-only label on the patient record. I
 > See [Manage Patient Demographic Reference Data](https://github.com/hmislk/hmis/wiki/Manage-Patient-Demographic-Reference-Data) for the full steps:
 > **Main Menu → Administration → Manage Items / Services → Metadata tab**
 
-See also: [Blacklist a Patient](https://github.com/hmislk/hmis/wiki/Blacklist-a-Patient) | [Patient Registration Source](https://github.com/hmislk/hmis/wiki/Patient-Registration-Source)
+See also: [Blacklist a Patient](https://github.com/hmislk/hmis/wiki/Blacklist-a-Patient) | [Patient Registration Source](https://github.com/hmislk/hmis/wiki/Patient-Registration-Source) | [Kiosk Patient Self-Registration](https://github.com/hmislk/hmis/wiki/Kiosk-Patient-Self-Registration)
 
 [Back](https://github.com/hmislk/hmis/wiki/Electronic-Health-Record-(EHR))
