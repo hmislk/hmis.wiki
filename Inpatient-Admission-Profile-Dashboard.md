@@ -82,6 +82,7 @@ The dashboard is organised into four columns:
 - **Images** — view radiology and clinical images
 - **Diagnosis Card** — view/print the diagnosis card ([Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card))
 - **Documents** — upload, view, download, and remove documents (consent forms, insurance letters, referral letters) attached to this admission ([Inpatient — Document Upload](Inpatient-Document-Upload)); requires `InwardDocumentUpload` privilege
+- **Forms** — fill, edit and delete the hospital's custom dynamic forms for this admission ([Inpatient Dynamic Forms](Inpatient-Dynamic-Forms)); requires `InwardFormFill` privilege
 
 ---
 
@@ -122,3 +123,4 @@ The dashboard is organised into four columns:
 - [Inpatient Module — Overview](Inpatient-Module-Overview) — module-level orientation
 - [Inpatient — Admissions Search](Inpatient-Admissions-Search) — finding a BHT
 - [Inpatient EHR — Overview](Inpatient-EHR-Overview) — overview of EHR sections
+- [Inpatient Dynamic Forms](Inpatient-Dynamic-Forms) — creating and filling custom forms
