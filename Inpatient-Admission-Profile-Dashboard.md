@@ -81,6 +81,7 @@ The dashboard is organised into four columns:
 - **Investigations** — view lab investigation results linked to this BHT
 - **Images** — view radiology and clinical images
 - **Diagnosis Card** — view/print the diagnosis card ([Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card))
+- **Documents** — upload, view, download, and remove documents (consent forms, insurance letters, referral letters) attached to this admission ([Inpatient — Document Upload](Inpatient-Document-Upload)); requires `InwardDocumentUpload` privilege
 
 ---
 

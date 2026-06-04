@@ -99,6 +99,7 @@ This page lists all privileges that control access to inpatient module features.
 |---|---|---|
 | `InpatientClinicalAssessment` | Inpatient Clinical Assessment | Access clinical assessment, ward medications, medicine timeline |
 | `InpatientClinicalDischarge` | Inpatient Clinical Discharge | Record clinical discharge — see [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge) |
+| `InwardDocumentUpload` | Inward Document Upload | Upload, view, download, and remove documents attached to an admission — see [Inpatient — Document Upload](Inpatient-Document-Upload) |
 
 ---
 
