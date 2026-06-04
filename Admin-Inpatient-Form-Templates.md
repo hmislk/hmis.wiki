@@ -124,5 +124,6 @@ Creating and managing form templates requires the **Inpatient Form Template Admi
 ## Related Features
 
 - [Inpatient Forms](Inpatient-Forms)
+- [Admin — Custom Layouts for Form Templates](Admin-Inpatient-Form-Template-Custom-Layouts)
 - [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview)
 - [Admin — Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access)
