@@ -74,7 +74,7 @@ Surfaces likely duplicates using fuzzy matching on name, date of birth, and phon
 |---|---|---|
 | Full name | Jaro-Winkler similarity | 40% |
 | Date of birth | Exact/near-exact day match | 35% |
-| Phone / mobile | Last 9 digits exact match | 25% |
+| Phone / mobile | Last 7–9 digits match across all phone/mobile combinations | 25% |
 
 5. For each pair, review the score breakdown, select the primary, and click **Merge** or **Dismiss**
 
