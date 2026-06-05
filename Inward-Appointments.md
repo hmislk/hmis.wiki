@@ -2,6 +2,8 @@
 
 **Path:** Inward > Appointments > Inward Appointments
 
+Use this page to reserve a ward bed for a patient in advance and collect an appointment fee or advance payment at the time of booking.
+
 ![screencapture-qa-carecode-org-coop-test-faces-inward-inward-appointment-xhtml-2025-03-18-00_16_31](https://github.com/user-attachments/assets/c8c20655-f3bc-4858-9936-2c3c39826a64)
 
 ## Steps
@@ -18,6 +20,8 @@
 ---
 
 ## Appointment Fee in Reports
+
+Appointment fees are grouped with inward deposits in all cashier and financial reports.
 
 | Report | Section |
 |---|---|

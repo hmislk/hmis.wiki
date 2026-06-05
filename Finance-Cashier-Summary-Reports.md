@@ -1,5 +1,7 @@
 # Finance - Cashier Summary Reports
 
+Cashier summary reports show what each cashier collected during a selected period, broken down by transaction category and payment method.
+
 **Path:** Cashier > Reports
 
 | Report | Page | Who uses it |
