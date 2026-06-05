@@ -31,13 +31,25 @@ Results are displayed in a data table with columns:
 | Column | Content |
 |---|---|
 | BHT | BHT number |
-| Patient | Patient name with title |
-| Room | Current room (empty if discharged) |
-| Consultant | Referring consultant |
-| Admission Date | Date and time of admission |
-| Discharge Date | Date and time of discharge (empty if still admitted) |
-| Status | Discharged / Not Discharged |
-| Payment | Payment Finalized indicator |
+| Patient | Patient name with title, plus a registration flag badge if applicable (see below) |
+| Phone/Mobile | Patient contact numbers |
+| Address | Patient address |
+| Status | Discharged / Not Discharged; Payment Finalized indicator |
+| Current Room | Assigned room name |
+| Admission Date | Date of admission |
+| Discharge Date | Date of discharge (empty if still admitted) |
+| Actions | Quick-action buttons for this BHT |
+
+### Registration flag badges
+
+Some admissions display a coloured badge next to the patient name:
+
+| Badge | Colour | Meaning |
+|---|---|---|
+| **Provisional Emergency** | Amber (🟡) with truck-medical icon | Patient demographics are incomplete; follow-up required. See [Provisional Emergency Admission](Provisional-Emergency-Admission) |
+| **On Admission Death** | Dark grey with cross icon | Patient arrived dead or died before registration was completed. See [On Admission Death](On-Admission-Death) |
+
+Standard admissions show no badge.
 
 ---
 

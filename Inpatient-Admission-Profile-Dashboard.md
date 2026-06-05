@@ -111,6 +111,25 @@ The dashboard is organised into four columns:
 
 ---
 
+## Provisional Emergency Banner
+
+When a BHT was admitted as a **Provisional Emergency Admission** (demographics were incomplete at the time of admission), an amber warning banner is displayed at the top of the profile:
+
+> *Provisional Emergency Admission — patient demographics may be incomplete. Please add the patient data, or change to the correct patient if this is a duplicate record.*
+
+Four action buttons are shown in the banner:
+
+| Button | Purpose |
+|---|---|
+| **Add Patient Data** | Navigate to the Patient Edit page to fill in NIC, name, address, date of birth, and contact details |
+| **Edit Admission Details** | Navigate to the Admission Edit page to add consultant, medical officer, payment method, room, and referral details |
+| **Change Patient** | Reassign this BHT to a different (existing) patient record — used when the provisional patient turns out to be a duplicate. Goes directly to the change-patient form with this admission pre-selected |
+| **Mark as Verified** | Clear the Provisional Emergency flag once all details have been confirmed. The banner disappears and the admission becomes a standard admission |
+
+The banner is hidden automatically once **Mark as Verified** is clicked. See [Provisional Emergency Admission](Provisional-Emergency-Admission) for the full workflow.
+
+---
+
 ## Navigation Buttons (Header)
 
 - **Back to Search Admission** — return to the admissions search (requires `InwardSearch`)

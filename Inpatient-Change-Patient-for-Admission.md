@@ -17,9 +17,13 @@ Use this function only when the BHT was created under the **wrong patient**. All
 ## Process
 
 1. Open the Admission Profile for the incorrectly-admitted BHT.
-2. Navigate to the change-patient function via the edit controls.
-3. Search for the correct patient record.
-4. Confirm the change.
+2. Click **Change Patient** — either from the **Admission Panel** (Edit Admission section) or from the **Provisional Emergency banner** if the BHT was created as a provisional admission.
+3. The Change Patient page opens with the current admission already pre-selected — no need to search for the BHT again.
+4. Search for the correct patient record by name, PHN, or phone number.
+5. Select the correct patient and click **Prepare to Change Patient**.
+6. Review the change summary (current patient → new patient).
+7. Click **Confirm & Change Patient** and confirm the browser prompt.
+8. You are returned automatically to the **Admission Profile** for the updated admission.
 
 The BHT and all its associated records (bills, clinical data, deposits) are relinked to the new patient. The original patient record retains no link to this BHT after the change.
 
