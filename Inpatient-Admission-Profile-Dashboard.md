@@ -55,7 +55,7 @@ The dashboard is organised into four columns:
 - **Add Timed Services** — record ongoing time-based charges (room rent, oxygen)
 
 ### Room Management Panel
-- **Room Details** — view current room assignment and history
+- **Room Details** — view current room assignment and history ([Inpatient — Patient Room Details](Inpatient-Patient-Room-Details))
 - **Room Change** — move patient to a different room ([Inpatient — Room Change and Guardian Room Change](Inpatient-Room-Change-and-Guardian-Room-Change))
 - **Guardian Room Change** — move the patient's guardian
 - **Initiate Transfer** — transfer the patient to another ward or department ([Inpatient — Patient Transfer Between Wards](Inpatient-Patient-Transfer-Between-Wards)) — visible only with `InwardRoomTransferInitiate` privilege
