@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Inpatient Document Upload feature allows hospital staff to attach documents — such as consent forms, insurance pre-authorisation letters, and referral letters — directly to a patient's inpatient admission record. Uploaded files can be viewed, downloaded, and removed at any time during or after the admission.
+The Inpatient Document Upload feature allows hospital staff to attach documents — such as consent forms, insurance pre-authorisation letters, and referral letters — directly to a patient's inpatient admission record. Uploaded files can be viewed inline, downloaded, and removed at any time during or after the admission.
 
 ## When to Use
 
@@ -23,7 +23,7 @@ Use this feature when you need to:
 
 ### Uploading a New Document
 
-1. On the **Admission Documents** page, locate the **Upload New Document** section at the bottom
+1. On the **Admission Documents** page, locate the **Upload New Document** section at the top
 2. Select the document type from the **Document Type** dropdown:
    - **Consent Form** — signed consent forms for procedures or treatment
    - **Insurance Document** — insurance cards, pre-auth letters, TPA approvals
@@ -35,20 +35,29 @@ Use this feature when you need to:
    - Maximum file size: 10 MB
 5. Click **Upload** to attach the document to the admission
 
-> **Note:** The document is immediately linked to the current admission. You do not need to save separately.
+> **Note:** The document is immediately linked to the current admission. You do not need to save separately. The page will refresh and the new document will appear in the list below.
 
-### Viewing and Downloading a Document
+### Viewing a Document Inline
 
 1. In the documents list, find the document you want to view
-2. Click the **Download** button (arrow-down icon) next to the document
-3. The file will open in your browser or download to your computer depending on your browser settings
-   - PDF files typically open directly in the browser for viewing and printing
-   - Images open in the browser and can be saved or printed from there
+2. Click the **View** button (eye icon, green) next to the document
+3. A dialog window opens showing the document directly on screen:
+   - **Images** (JPEG, PNG) are displayed as a full-width picture inside the dialog
+   - **PDFs** are displayed using the browser's built-in PDF viewer — you can scroll through pages, zoom in, and print from inside the dialog
+4. Click the **X** in the top-right corner of the dialog, or press **Escape**, to close it
+
+> **Tip:** Use the View button for a quick check without downloading the file. Use the Download button when you need to save or print the document outside the system.
+
+### Downloading a Document
+
+1. In the documents list, find the document you want to download
+2. Click the **Download** button (arrow-down icon, blue) next to the document
+3. The file will download to your computer
 
 ### Removing a Document
 
 1. In the documents list, find the document you want to remove
-2. Click the **Remove** button (trash icon) next to the document
+2. Click the **Remove** button (trash icon, red) next to the document
 3. A confirmation prompt will appear — click **Yes** to confirm
 4. The document is removed from the list
 
@@ -63,8 +72,9 @@ Each row in the document list shows:
 | **Type** | The document category (Consent Form, Insurance Document, etc.) |
 | **File Name** | The original name of the uploaded file |
 | **Comments** | Any notes entered at the time of upload |
-| **Uploaded On** | Date and time the document was attached |
+| **Uploaded At** | Date and time the document was attached |
 | **Uploaded By** | The staff member who uploaded the document |
+| **Actions** | View, Download, and Remove buttons |
 
 ## Understanding Messages
 
@@ -76,6 +86,7 @@ Each row in the document list shows:
 - **"File size exceeds 10 MB limit"** — The file is too large. Compress the PDF or scan the image at a lower resolution and try again
 - **"File type not supported"** — Only PDF, JPEG, JPG, and PNG files are accepted. Convert the file to one of these formats before uploading
 - **"Please select a document type"** — You must choose a category from the **Document Type** dropdown before uploading
+- **"Please select a file"** — You must choose a file using the **Choose File** button before clicking Upload
 
 ## Best Practices
 
@@ -83,6 +94,7 @@ Each row in the document list shows:
 - Add a meaningful comment, especially for insurance documents, to include the approval reference number or date
 - Upload consent forms before the procedure begins, not after
 - If a document has multiple pages, combine them into a single PDF before uploading rather than uploading separate image files
+- Use the **View** button to verify the document is legible after uploading before closing the page
 
 ## Permissions
 
@@ -94,16 +106,20 @@ Access to the document upload page requires the **Inpatient Document Upload** pr
 **Cause:** Your user role does not have the **Inpatient Document Upload** privilege.
 **Solution:** Ask your system administrator to assign this privilege to your role.
 
-### The file upload fails with no error message
-**Cause:** The file may be corrupted or in an unsupported format.
-**Solution:** Try opening the file on your computer first to confirm it is not corrupted, then re-upload. If the problem continues, try converting to PDF and uploading again.
+### The Upload button does not seem to do anything
+**Cause:** Either no file was selected, or the Document Type was not chosen.
+**Solution:** Make sure you have selected a Document Type from the dropdown AND clicked **Choose File** to select a file before clicking **Upload**.
+
+### The View button opens a blank or empty dialog
+**Cause:** The file may have been stored with an unrecognised format, or the browser blocked the inline viewer for PDFs.
+**Solution:** Use the **Download** button instead to save the file and open it locally.
 
 ### A document I uploaded is not appearing in the list
 **Cause:** The page may not have refreshed after upload.
-**Solution:** Click the **Refresh** button or navigate away and return to the Documents page.
+**Solution:** Navigate away and return to the Documents page.
 
 ## Related Features
 
-- [Inpatient Dashboard](Inpatient-Dashboard)
+- [Inpatient Admission Profile Dashboard](Inpatient-Admission-Profile-Dashboard)
 - [Edit Admission Details](Edit-Admission-Details)
-- [Inpatient Forms](Inpatient-Forms)
+- [Inward](Inward)
