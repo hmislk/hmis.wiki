@@ -13,19 +13,18 @@ Any user with access to **Lab Analytics** can view this report. No special admin
 ## How to Access
 
 1. Log in to the system.
-2. From the top navigation menu, click **Lab Analytics**.
-3. In the left sidebar, expand the **Reference** accordion tab (the last tab in the list).
-4. Click **Price List**.
-
-![Lab Analytics left sidebar showing the Reference tab](images/lab-price-list-navigation.png)
+2. In the **top navigation bar**, click the **flask icon** (🧪) to open the **Lab** menu.
+3. In the dropdown, click **Lab Analytics**.
+4. The Lab Analytics page opens with an accordion panel on the left side.
+5. Expand the **Reference** tab (the last tab in the accordion).
+6. Click **Price List**.
 
 ---
 
 ## Generating the Price List
 
-1. On the Price List page, click the **Department** dropdown.
-2. Type a few letters to filter the list, then select your department.
-3. Click **Generate**.
+1. On the Price List page, use the **Department** dropdown to select a lab department (type to filter).
+2. Click **Generate**.
 
 The table will display all active investigations and services for that department with their prices.
 
