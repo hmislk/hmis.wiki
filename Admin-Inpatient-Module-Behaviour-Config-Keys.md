@@ -17,7 +17,7 @@ The Inpatient module behaviour is controlled by Application Option (config key) 
 
 | Config Key | Default | Effect |
 |---|---|---|
-| `Patient admission and room assignment are simultaneous processes.` | `true` | When true, the room is assigned on the same admission form. When false, room assignment is a separate step via **Inpatient → Room → Admit Room** |
+| `Patient admission and room assignment are simultaneous processes.` | `true` | When `true`, the room is accepted at the time of admission and room billing starts immediately. When `false`, the room must be accepted by ward staff before billing begins. See [Inpatient — Room Assignment Modes and Billing](Inpatient-Room-Assignment-Modes-and-Billing) for full details. |
 
 ---
 
@@ -107,3 +107,4 @@ The Inpatient module behaviour is controlled by Application Option (config key) 
 - [Application Options](Application-Options) — how to set config keys
 - [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) — all admin sub-pages
 - [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) — admission form affected by most of these keys
+- [Inpatient — Room Assignment Modes and Billing](Inpatient-Room-Assignment-Modes-and-Billing) — full explanation of simultaneous vs deferred room acceptance and billing start time
