@@ -22,8 +22,19 @@ If you want to start over press "New Bill"
 
 ![screencapture-qa-carecode-org-coop-test-faces-inward-pharmacy-bill-issue-bht-xhtml-2025-01-31-08_19_00](https://github.com/user-attachments/assets/3be913cf-f463-4b64-84fd-85473f5b8534)
 
+---
 
+## Direct Issue vs Issue Discharge Medicines
 
+These two pages look similar but charge differently:
+
+| | **Direct Issue to BHTs** (this page) | **Issue Discharge Medicines** |
+|---|---|---|
+| Used for | Medicines given **during** the ward stay | **Take-home** medicines at discharge |
+| Charge | Retail rate **plus** the inward price-matrix service charge (margin) | Retail rate only — **no service charge** |
+| Privilege | Direct Issue to BHT | Pharmacy Discharge Medicine Issue |
+
+Both draw stock from your logged-in pharmacy and both appear in the inward/pharmacy reports and the interim bill. See [Issue Discharge Medicines](Inpatient-Issue-Discharge-Medicines) for the discharge workflow.
 
 
 [Back ](https://github.com/hmislk/hmis/wiki/Pharmacy-Inward-Issue)
