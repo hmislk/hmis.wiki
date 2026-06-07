@@ -14,14 +14,12 @@ All EHR data is linked to a single BHT (`PatientEncounter`). Access is from the 
 |---|---|---|
 | Allergies | Drug/substance allergies recorded for the patient | [Inpatient EHR — Allergies](Inpatient-EHR-Allergies) |
 | Clinical Assessment & Notes | Doctor notes, ward rounds, clinical observations | [Inpatient EHR — Clinical Assessment and Notes](Inpatient-EHR-Clinical-Assessment-and-Notes) |
-| Ward Medications | Inpatient prescriptions (medications during the stay), plus the Medicine Timeline and "Request Selected from Pharmacy" | [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) |
-| Discharge Medications | Take-home prescriptions at discharge, with one-click "Create Discharge Issue Bill" | [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications) |
+| Ward Medications | Inpatient prescriptions during the stay, the Medicine Timeline, and Request Selected from Pharmacy | [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) |
+| Discharge Medications | Take-home prescriptions at discharge, with Create Discharge Issue Bill | [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications) |
 | Clinical Discharge | Doctor's decision to clinically discharge the patient | [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge) |
 | Investigations | Lab results and investigation items linked to the BHT | [Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card) |
 | Images | Clinical photographs and radiology images | [Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card) |
 | Diagnosis Card | Structured diagnosis summary, printable | [Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card) |
-
-> **Note:** the old standalone **Drug Chart** button has been removed. Ward prescriptions are managed under **Ward Medications** and viewed over time on the **Medicine Timeline**.
 
 ---
 

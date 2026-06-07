@@ -41,8 +41,6 @@ The page shows all discharge medications added so far in a single list:
 | Comment | Any note entered when the medication was added |
 | (remove) | The **×** button removes that prescription from the list |
 
-Adding or removing a medicine refreshes this list in place — there is no need to leave the page and come back.
-
 ---
 
 ## Issuing Discharge Medicines from a Pharmacy

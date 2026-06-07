@@ -1,6 +1,6 @@
 # Issue Discharge Medicines
 
-**Issue Discharge Medicines** dispenses take-home (discharge) medicines to an inpatient at the **retail rate with no inward service charge**. It is the discharge counterpart of [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy) — but where Direct Issue to BHTs adds the inward price-matrix margin (a service charge), discharge medicines are issued at the plain retail rate with **no margin added**.
+**Issue Discharge Medicines** dispenses take-home (discharge) medicines to an inpatient at the **retail rate with no inward service charge**. Medicines come out of your logged-in pharmacy's stock.
 
 **Path:** Pharmacy → Inpatient Medication Management → **Issue Discharge Medicines**
 **Also from:** Inpatient Dashboard → *Pharmaceuticals & Consumables* → **Issue Discharge Medicines**
@@ -11,22 +11,20 @@
 
 ## When to use this
 
-Use this page when a patient is going home and you are dispensing their **discharge (take-home) medicines**. The medicines come out of **your logged-in pharmacy's** stock and are charged at the retail rate only — the patient is not charged the inward dispensing service charge for take-home drugs.
+Use this page when a patient is going home and you are dispensing their **discharge (take-home) medicines**, charged at the retail rate with no inward dispensing service charge.
 
-For medicines given **during** the ward stay, use [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy) (which applies the inward margin) instead.
+For medicines given during the ward stay, use [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy).
 
 ---
 
 ## Two ways to start
 
-### A. From the discharge prescription (recommended)
-
-If the ward team has already written the discharge medicines, you do not need to re-type them.
+### A. From the discharge prescription
 
 1. Open the patient's **Inpatient Dashboard** → **Discharge Medicines**.
 2. **Tick** the discharge medicines to dispense (one, several, or all).
 3. Click **Create Discharge Issue Bill**.
-4. The system converts each ticked prescription into an issue line and opens this page with the lines **pre-filled** — batch chosen automatically (earliest expiry first) and quantity calculated from the prescription.
+4. Each ticked prescription becomes an issue line and this page opens with the lines **pre-filled** — batch chosen automatically (earliest expiry first) and quantity calculated from the prescription.
 
 ### B. Entering medicines directly
 
@@ -52,7 +50,7 @@ Use **New Bill** to start over for another patient.
 
 ## Prescription → Dispensing report
 
-When you arrive from a discharge prescription (option A), a **Prescription → Dispensing report** is shown above the bill items. It lists, for each prescribed medicine:
+When you arrive from a discharge prescription (option A), a **Prescription → Dispensing report** appears above the bill items. It lists, for each prescribed medicine:
 
 | Column | Meaning |
 |---|---|
@@ -72,7 +70,7 @@ When you arrive from a discharge prescription (option A), a **Prescription → D
 | **Partial — low stock** (amber) | Only part of the required quantity was in stock | Issue the rest from another batch/pharmacy, or omit |
 | **Not available** (red) | No stock in your pharmacy, or the medicine could not be resolved | Add it manually from another source, or omit |
 
-If any line needs attention, the report opens expanded with a warning banner. **Review it before settling** so a patient is never sent home short of a medicine without you knowing. Medicines that could not be issued are always shown here — they are never silently dropped.
+If any line needs attention, the report opens expanded with a warning banner. **Review it before settling** so a patient is not sent home short of a medicine. Medicines that could not be issued are listed here with their status.
 
 ---
 
@@ -88,7 +86,7 @@ All of these are **editable** on this page before you settle.
 
 ## How discharge issues appear in reports
 
-Discharge medicine issues are counted **exactly like regular inward medicine issues** in every report — including the **interim bill**, BHT summaries, inward charge-type breakdowns, pharmacy and stock reports. The only difference is the absence of the service-charge margin. Cancellations and returns of a discharge issue are tracked as discharge cancellations/returns.
+Discharge medicine issues are counted like inward medicine issues in every report — including the **interim bill**, BHT summaries, inward charge-type breakdowns, and pharmacy and stock reports — without the service-charge margin. Cancellations and returns of a discharge issue are tracked as discharge cancellations/returns.
 
 ---
 

@@ -26,7 +26,7 @@ From the Ward Medications page:
 | Duration Unit | No | Days, weeks, etc. |
 | Comment | No | Free-text note / special instruction (e.g. "with food", "withhold if BP low"). Shown on the Active and Past lists. |
 
-Click **Add**. Before saving, the system runs an allergy check — if the prescribed drug matches any recorded patient allergy, a yellow **ALLERGY ALERT** message appears at the top of the page. The prescriber can still proceed. Whether the medication was added (or why it was not) is now shown as a single clear message.
+Click **Add**. Before saving, the system runs an allergy check — if the prescribed drug matches any recorded patient allergy, a yellow **ALLERGY ALERT** message appears at the top of the page. The prescriber can still proceed.
 
 The prescription is saved as a `ClinicalFindingValue` with:
 - `clinicalFindingValueType = WardMedicine`
@@ -76,7 +76,7 @@ Click the **Omit** (×) icon on an active medication. A dialog prompts for an om
 
 ## Past Ward Medications List
 
-The **Past Ward Medications** panel is shown expanded with a **count** in its header (e.g. "Past Ward Medications (Omitted / Completed) - 3"), so stopped medicines are clearly listed rather than appearing to "disappear". It shows all stopped/omitted medications for the admission with:
+The **Past Ward Medications** panel shows a **count** in its header (e.g. "Past Ward Medications (Omitted / Completed) - 3") and lists all stopped/omitted medications for the admission with:
 - Medicine name and prescription details
 - Prescribed By / At
 - Omitted At / By
@@ -87,7 +87,7 @@ The **Past Ward Medications** panel is shown expanded with a **count** in its he
 
 ## Requesting Selected Medicines from Pharmacy
 
-Nurses can request the medicines a patient needs directly from this page instead of re-keying them on the pharmacy request form.
+Nurses can request the medicines a patient needs directly from this page.
 
 1. In the **Active Ward Medications** list, **tick** the medicines to be requested (one, several, or all).
 2. Click **Request Selected from Pharmacy** (in the Active panel header).
@@ -116,13 +116,7 @@ Each timeline event is selectable to view the full prescription details.
 
 ## Relationship to Pharmacy Dispensing
 
-Ward medication prescriptions are **clinical records** — they represent what the doctor has ordered. Pharmacy dispensing (what was actually issued) is tracked separately through the Pharmacy BHT Issue workflow. Both records are visible on the Admission Profile and contribute to the full medication history, but they are managed by different teams (clinical vs pharmacy). The **Request Selected from Pharmacy** action above is the bridge between the two — it turns the clinical order into a pharmacy request without re-typing.
-
----
-
-## Note on the old Drug Chart
-
-A separate **Drug Chart** button used to appear in the Clinical Data section of the Inpatient Dashboard. It was an unused copy of the OPD visit drug chart and has been **removed**. Ward prescriptions are now managed entirely through **Ward Medications** (this page) and viewed over time on the **Medicine Timeline** — together these replace the old Drug Chart.
+Ward medication prescriptions are **clinical records** — they represent what the doctor has ordered. Pharmacy dispensing (what was actually issued) is tracked separately through the Pharmacy BHT Issue workflow. Both records are visible on the Admission Profile and contribute to the full medication history, but they are managed by different teams (clinical vs pharmacy). The **Request Selected from Pharmacy** action turns a clinical order into a pharmacy request.
 
 ---
 
