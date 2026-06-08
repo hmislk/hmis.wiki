@@ -1,58 +1,52 @@
 # Software Engineering Principles
 
-A curated series of articles covering the core concepts, patterns, and practices that underpin the CareCode HMIS platform and modern software development in general.
+A structured series of articles covering the core principles, patterns, and practices of professional software development. Each article is self-contained and cross-linked for sequential or reference reading.
 
 ---
 
-## Foundations
+## Series Articles
 
-| Article | Summary |
-|---------|---------|
-| [Object-Oriented Programming (OOP) – Overview](Object‐Oriented-Programming-(OOP)-–-Overview) | Core OOP concepts: encapsulation, inheritance, polymorphism, abstraction |
-| [SOLID Principles](SOLID-Principles) | Five design principles for maintainable, flexible OO design (Single Responsibility, Open/Closed, Liskov, Interface Segregation, Dependency Inversion) |
-| [Software Design Pattern](Software-Design-Pattern) | Common patterns including MVC — separating concerns for maintainability and testability |
-
----
-
-## Architecture
-
-| Article | Summary |
-|---------|---------|
-| [Architecture](Architecture) | Single-tier through multi-tier architectural styles explained |
-| [Migration from Monolithic Architecture to Microservices](Migration-from-Monolithic-Architecture-to-Microservices) | Why and how to break apart a monolith — concepts and strategy |
-| [Converting Tightly Coupled Application into Loosely Coupled and Pluggable Modules](Converting-Tightly-Coupled-Application-into-Loosely-Coupled-and-Pluggable-Modules) | Practical patterns for reducing coupling |
-| [Transitioning CareCode HIMS from a Monolithic Architecture to Mini‐Services](Transitioning-CareCode-HIMS-from-a-Monolithic-Architecture-to-Mini‐Services) | CareCode-specific roadmap from monolith to mini-services |
-| [Business Process Reengineering (BPR)](Business-Process-Reengineering-(BPR)) | Radically redesigning business processes for dramatic performance improvements |
-
----
-
-## Technology Stack
-
-| Article | Summary |
-|---------|---------|
-| [Tech Stack](Tech-Stack) | Languages, frameworks, and tools used in the CareCode platform |
-| [Introduction to Technologies](Instiduction-to-Technologies) | Orientation to the technologies involved |
-| [Java](Java) | The Java version in use and links to deeper Java articles |
-| [Overview of Java Editions and Usage in CareCode](Overview-of-Java-Editions-and-Usage-in-CareCode) | SE vs EE vs ME — which editions are used and why |
-| [Overview of Java Specifications, Implementations, and Instances](Overview-of-Java-Specifications,-Implementations,-and-Instances) | JCP specifications, reference implementations, and runtime instances explained |
+| # | Article | Topics covered |
+|---|---------|---------------|
+| 01 | [Introduction to Software Engineering](SE-01-Introduction-to-Software-Engineering) | What SE is, history, the engineering mindset, why it matters |
+| 02 | [Software Development Life Cycle](SE-02-Software-Development-Life-Cycle) | SDLC phases, Waterfall, Iterative, Spiral, Agile, V-Model, requirements quality |
+| 03 | [Object-Oriented Programming](SE-03-Object-Oriented-Programming) | Encapsulation, inheritance, polymorphism, abstraction, composition |
+| 04 | [SOLID Principles](SE-04-SOLID-Principles) | SRP, OCP, LSP, ISP, DIP — with code examples and pitfalls |
+| 05 | [Design Patterns](SE-05-Design-Patterns) | Creational, Structural, Behavioural patterns (GoF); patterns in Java EE |
+| 06 | [Clean Code](SE-06-Clean-Code) | Naming, functions, comments, formatting, error handling, code smells |
+| 07 | [Software Architecture](SE-07-Software-Architecture) | Layering, MVC, Hexagonal, Microservices vs Monolith, quality attributes |
+| 08 | [Refactoring](SE-08-Refactoring) | What refactoring is, core techniques, safe process, what it is not |
+| 09 | [Testing Principles](SE-09-Testing-Principles) | Testing pyramid, unit tests, integration tests, TDD, FIRST properties |
+| 10 | [Version Control and Git Workflows](SE-10-Version-Control-and-Git-Workflows) | Git concepts, branching strategies, commit messages, PR workflow |
+| 11 | [API Design Principles](SE-11-API-Design-Principles) | REST, resource design, HTTP methods, status codes, versioning |
+| 12 | [Security Principles](SE-12-Security-Principles) | OWASP Top 10, injection, access control, cryptography, audit logging |
+| 13 | [Database Design Principles](SE-13-Database-Design-Principles) | Normalisation, relationships, constraints, indexing, migrations |
+| 14 | [Agile and Scrum](SE-14-Agile-and-Scrum) | Agile values, Scrum roles/events/artefacts, user stories, estimation |
 
 ---
 
-## Training & Development Path
+## Reading Paths
 
-| Article | Summary |
-|---------|---------|
-| [26-Week Training Schedule for Software Trainee Engineers](26‐Week-Training-Schedule-for-Software-Trainee-Engineers) | Structured 26-week onboarding covering SDLC, OOP, design patterns, architecture, and the CareCode stack |
+**New to software engineering?** Read in order from SE-01 through SE-14.
+
+**Building or reviewing a feature?**
+- Writing new classes → [SE-03 OOP](SE-03-Object-Oriented-Programming) + [SE-04 SOLID](SE-04-SOLID-Principles) + [SE-06 Clean Code](SE-06-Clean-Code)
+- Designing a new module → [SE-07 Architecture](SE-07-Software-Architecture) + [SE-05 Design Patterns](SE-05-Design-Patterns)
+- Touching existing code → [SE-08 Refactoring](SE-08-Refactoring)
+- Writing tests → [SE-09 Testing](SE-09-Testing-Principles)
+- Working on the database → [SE-13 Database Design](SE-13-Database-Design-Principles)
+- Working on an API → [SE-11 API Design](SE-11-API-Design-Principles) + [SE-12 Security](SE-12-Security-Principles)
+- Estimating / planning a Sprint → [SE-14 Agile and Scrum](SE-14-Agile-and-Scrum)
+- Starting on a new project → [SE-02 SDLC](SE-02-Software-Development-Life-Cycle)
 
 ---
 
 ## Related Developer Resources
 
-- [Developer Manual](Developer-Manual) — Hands-on guide for developers working on the codebase
-- [Developer Guidelines](Developer-Guidelines) — Coding standards and conventions
-- [Code Concepts for Developers](Code-Concepts-for-Developers) — Key concepts used throughout the project
-- [Design Documentation](Design-Documentation) — System-level design documents
-- [Database Migration Development](Database-Migration-Development) — How to write and apply DB migrations
+- [Developer Manual](Developer-Manual)
+- [Developer Guidelines](Developer-Guidelines)
+- [26-Week Training Schedule for Software Trainee Engineers](26‐Week-Training-Schedule-for-Software-Trainee-Engineers)
+- [Tech Stack](Tech-Stack)
 
 ---
 
