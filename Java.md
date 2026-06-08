@@ -5,4 +5,4 @@ The Java Version Currently User is JDK 11
 
 
 
-[Back](https://github.com/hmislk/hmis/wiki/Tech-Stack/_edit)
+[Back to Software Engineering Principles](Software-Engineering-Principles) | [Tech Stack](Tech-Stack)

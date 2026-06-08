@@ -62,4 +62,4 @@ This principle reverses the traditional flow of dependencies. Instead of a high-
 **Goal:** To decouple high-level and low-level modules, making the system more flexible. This allows you to easily swap out low-level implementations (e.g., change from a database logger to a file logger) without changing the high-level business logic.
 
 
-[Back](https://github.com/hmislk/hmis/wiki/Developer-Guidelines)
+[Back to Software Engineering Principles](Software-Engineering-Principles) | [Developer Guidelines](Developer-Guidelines)

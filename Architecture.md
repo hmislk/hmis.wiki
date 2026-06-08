@@ -22,3 +22,7 @@ Extends the three-tier model by adding more specialised layers, such as:
 - API Layer  
 - Integration Layer  
 This improves scalability, flexibility, and maintenance in large systems.
+
+---
+
+[Back to Software Engineering Principles](Software-Engineering-Principles)
