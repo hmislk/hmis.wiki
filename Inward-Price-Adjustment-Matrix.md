@@ -30,6 +30,14 @@ Use this page when you need to:
 11. Change the **Credit Company** in the table when an existing record needs a different company.
 12. Click the pencil button to update the selected row.
 
+After using **Fill**, the matrix shows existing rules with editable fields and action buttons.
+
+![Loaded price matrix rows with editable credit company fields](images/inward_price_adjustment_loaded_editable_rows.png)
+
+The pencil button saves changes made to the row.
+
+![Price matrix row after submitting the edit action](images/inward_price_adjustment_edit_submitted_row.png)
+
 ## Understanding Messages
 
 - **No records found.** No matching matrix rows are loaded for the current filters.
