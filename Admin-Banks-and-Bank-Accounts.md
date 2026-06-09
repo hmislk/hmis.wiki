@@ -22,8 +22,17 @@ The bank management screen is accessible from the administration index:
 
 ### Adding a Bank
 
-1. Click **Add** in the bank list panel
-2. Enter the **Name** of the bank
+1. Click **Add New** in the bank list panel — a blank detail form will appear on the right
+2. Enter the **Name** of the bank in the Name field
+3. Click **Save**
+4. A **"Saved Successfully"** message confirms the bank has been added and it will appear in the list immediately
+
+> **Important:** The Name field is mandatory. If you click **Save** without entering a name, the system will show **"Bank name is required."** and the record will not be saved.
+
+### Editing a Bank
+
+1. Select the bank from the list on the left — its details appear on the right
+2. Update the **Name** field as needed
 3. Click **Save**
 
 ### Deleting a Bank
@@ -50,6 +59,14 @@ To manage bank accounts, navigate to the **Bank Accounts** section in the instit
 Branches of a bank can be added separately. An institution can be linked to a specific branch (not just the bank) for precise identification on cheques and payment documents.
 
 Navigate to **Banking Branches** in the institutions management index to add or edit branches.
+
+## Understanding Messages
+
+| Message | Meaning |
+|---|---|
+| **"Saved Successfully"** | The bank record was created or updated. |
+| **"Bank name is required."** | You clicked Save without entering a name. Enter a name and try again. |
+| **"Deleted Successfully"** | The selected bank has been removed from the list. |
 
 ## Related Features
 
