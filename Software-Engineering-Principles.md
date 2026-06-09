@@ -22,15 +22,16 @@ A structured series of articles covering the core principles, patterns, and prac
 | 12 | [Security Principles](SE-12-Security-Principles) | OWASP Top 10, injection, access control, cryptography, audit logging |
 | 13 | [Database Design Principles](SE-13-Database-Design-Principles) | Normalisation, relationships, constraints, indexing, migrations |
 | 14 | [Agile and Scrum](SE-14-Agile-and-Scrum) | Agile values, Scrum roles/events/artefacts, user stories, estimation |
+| 15 | [Foundational Coding Principles](SE-15-Foundational-Coding-Principles) | KISS, YAGNI, DRY, Separation of Concerns, Cohesion/Coupling, Boy Scout Rule, Fail Fast, Defensive Programming, POLA, Automation, Immutability, Observability, Performance, Concurrency, Documentation, Feedback Loops |
 
 ---
 
 ## Reading Paths
 
-**New to software engineering?** Read in order from SE-01 through SE-14.
+**New to software engineering?** Read in order from SE-01 through SE-15.
 
 **Building or reviewing a feature?**
-- Writing new classes → [SE-03 OOP](SE-03-Object-Oriented-Programming) + [SE-04 SOLID](SE-04-SOLID-Principles) + [SE-06 Clean Code](SE-06-Clean-Code)
+- Writing new classes → [SE-03 OOP](SE-03-Object-Oriented-Programming) + [SE-04 SOLID](SE-04-SOLID-Principles) + [SE-06 Clean Code](SE-06-Clean-Code) + [SE-15 Foundational Coding Principles](SE-15-Foundational-Coding-Principles)
 - Designing a new module → [SE-07 Architecture](SE-07-Software-Architecture) + [SE-05 Design Patterns](SE-05-Design-Patterns)
 - Touching existing code → [SE-08 Refactoring](SE-08-Refactoring)
 - Writing tests → [SE-09 Testing](SE-09-Testing-Principles)

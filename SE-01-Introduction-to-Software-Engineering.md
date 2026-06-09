@@ -117,6 +117,7 @@ This series walks through the foundational principles that professional software
 | [SE-12: Security](SE-12-Security-Principles) | Writing software that protects its users |
 | [SE-13: Database Design](SE-13-Database-Design-Principles) | Structuring data for correctness and performance |
 | [SE-14: Agile & Scrum](SE-14-Agile-and-Scrum) | Iterative, collaborative delivery |
+| [SE-15: Foundational Coding Principles](SE-15-Foundational-Coding-Principles) | KISS, YAGNI, DRY, Cohesion/Coupling, Boy Scout Rule, Fail Fast, Observability, and more |
 
 ---
 

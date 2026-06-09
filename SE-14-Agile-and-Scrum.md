@@ -258,5 +258,6 @@ Agile delivery depends on strong technical practices. Without them, velocity deg
 ---
 
 *Previous: [SE-13: Database Design Principles](SE-13-Database-Design-Principles)*  
+*Next: [SE-15: Foundational Coding Principles](SE-15-Foundational-Coding-Principles)*
 
 *[Back to Software Engineering Principles](Software-Engineering-Principles)*
