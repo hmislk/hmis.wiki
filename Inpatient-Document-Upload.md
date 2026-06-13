@@ -11,6 +11,7 @@ Use this feature when you need to:
 - Attach a signed consent form to a patient's admission record before surgery or a procedure
 - Upload an insurance pre-authorisation or TPA approval document
 - Store a referral letter from a GP or specialist alongside the admission
+- Upload a Guarantee of Payment (GOP) letter from a credit company or insurer
 - Keep any other supporting document linked to a specific inpatient stay
 
 ## How to Use
@@ -18,7 +19,7 @@ Use this feature when you need to:
 ### Accessing the Documents Page
 
 1. Open the **Inpatient Dashboard** for the patient (search for the admission and click the patient's record)
-2. In the **Clinical Data** panel, click the **Documents** button
+2. In the **Documents** panel (right-hand column), click the **Documents** button
 3. The **Admission Documents** page will open, showing all documents already attached to this admission
 
 ### Uploading a New Document
@@ -28,6 +29,7 @@ Use this feature when you need to:
    - **Consent Form** — signed consent forms for procedures or treatment
    - **Insurance Document** — insurance cards, pre-auth letters, TPA approvals
    - **Referral Letter** — referral letters from GPs or specialists
+   - **GOP** — Guarantee of Payment letters from credit companies or insurers
    - **Other Document** — any document that does not fit the above categories
 3. In the **Comments** field, enter any notes about the document (e.g. "Pre-auth for MRI – approved 2026-06-04")
 4. Click **Choose File** and select the PDF or image file from your computer
