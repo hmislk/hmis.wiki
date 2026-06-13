@@ -68,6 +68,35 @@ This guide helps pharmacy staff navigate the HMIS Pharmacy module to perform dai
 **How to Access:** Pharmacy → Stock → Bin Card  
 **When to Use:** Viewing detailed transaction history for specific items
 
+## Returns and Cancellations
+
+### Disposal Returns
+**How to Access:** Pharmacy → Returns and Cancellations → Disposal Returns  
+**When to Use:** Returning items that were previously issued for disposal to departments or patients
+
+The Disposal Returns section provides four workflow stages:
+
+| Action | Purpose |
+|--------|---------|
+| **Create Disposal Return** | Start a new return from a disposal issue bill. Search for issued bills, select items to return, enter quantities, and save or finalize. |
+| **Finalize Returns** | Review and finalize saved draft returns. Once finalized, a return is submitted for approval. |
+| **Approve Returns** | Approve finalized returns (requires approval privileges). This updates stock and completes the transaction. |
+| **Completed Returns** | View and reprint completed/approved disposal returns for audit and records. |
+
+> **Note:** The return form includes a **Delete Selected** button to remove items from the return before saving. Check item checkboxes and click **Delete Selected** to remove items you do not want to include in the return.
+
+### GRN Returns
+**How to Access:** Pharmacy → Returns and Cancellations → GRN Returns  
+**When to Use:** Returning items received via Goods Receipt Notes back to suppliers
+
+### Purchase Returns
+**How to Access:** Pharmacy → Returns and Cancellations → Purchase Returns  
+**When to Use:** Processing returns of purchased items to suppliers
+
+### Issue Returns
+**How to Access:** Pharmacy → Returns and Cancellations → Issue Returns  
+**When to Use:** Processing returns of items issued to other departments or units
+
 ## Retail Sales
 
 ### Fast Sale Options

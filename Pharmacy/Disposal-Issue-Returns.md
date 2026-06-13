@@ -95,15 +95,68 @@ The return page displays all items from the original disposal issue:
 - **"You can't return over than balanced Qty"** - Attempted return exceeds available quantity
 - **"Return Quantity is Zero. Cannot Return"** - No quantities entered for return
 
+#### Step 3b: Managing Return Items (Delete Items)
+
+Sometimes you may need to remove items from the return — for example, if the wrong item was selected, or if you decide not to return certain items from the original disposal issue.
+
+The return form provides two ways to delete items:
+
+**Method 1: Delete a Single Item (Row Delete)**
+
+Each item row has a **Delete** button (trash can icon ) in the **Action** column:
+
+1. Click the trash can icon on the row you want to remove
+2. A confirmation dialog appears: **"Are you sure you want to delete this item?"**
+3. Click **Yes** to confirm, or **No** to cancel
+4. After clicking Yes:
+   - The item is removed from the table immediately (no page reload — smooth AJAX update)
+   - The **Receivable Amount** total recalculates automatically
+   - A success message appears: **"Item deleted successfully"**
+
+**Method 2: Delete Multiple Items (Delete Selected)**
+
+Use this when you need to remove several items at once:
+
+1. **Select items**: Check the checkbox in the first column of each row you want to remove
+2. **Click Delete Selected**: Find the **Delete Selected** button (red button with trash icon ) above the table
+3. The confirmation dialog appears: **"Are you sure you want to delete the selected items?"**
+4. Click **Yes** to confirm
+5. After confirmation:
+   - All selected items disappear from the table
+   - The **Receivable Amount** total updates to reflect only remaining items
+   - Success message: **"Selected items deleted successfully"**
+
+![Issue Return page showing Delete Selected button and item table](images/issue_return_page_overview.png)
+
+**What Happens If No Items Are Selected**
+
+If you click **Delete Selected** without checking any checkboxes:
+
+- An error message appears: **"No items selected for deletion"**
+- No items are removed
+- The table and totals remain unchanged
+
+**After Deleting Items**
+
+After removing items from the return:
+- The deleted items do **not** reappear even if you refresh the page
+- You can continue entering return quantities for the remaining items
+- You can save the return as a draft (the deleted items are permanently removed from this return)
+- You can delete additional items later even after saving multiple times
+- If you delete all items, the table shows **"No records found"** and the Receivable Amount shows **0.00**
+
+> **Tip:** If you accidentally delete the wrong items and haven't saved yet, you can close/abandon this return and start a new one from the original disposal issue bill. See [Closing/Abandoning a Return](#closingabandoning-a-return) below.
+
 #### Step 4: Save Your Work
 
 You have three options:
 
-**Option A: Save Draft**
-- Click **Save Draft** button
+**Option A: Save**
+- Click **Save** button
 - Use this when you want to save your work and continue later
 - You can save multiple times before finalizing
 - The return is saved but not yet submitted for approval
+- The system shows **"Saved"** message in green when successful
 
 **Option B: Finalize**
 - Click **Finalize** button
@@ -323,6 +376,10 @@ Click any button to quickly move between different stages of the return process.
 | "Return Quantity is Zero. Cannot Return" | No quantities entered | Enter at least one item quantity to return |
 | "Please Finalize Bill First. Cannot Return" | Trying to authorize unfinalised return | Finalize the return first |
 | "You are NOT authorized" | Insufficient privileges | Contact your administrator for access |
+| "No items selected for deletion" | Clicked Delete Selected without checking any checkboxes | Check at least one item checkbox before clicking Delete Selected |
+| "Selected items deleted successfully" | Items were deleted successfully | Continue with remaining items or save the return |
+| "Are you sure you want to delete the selected items?" | Confirmation prompt before deletion | Click Yes to delete, No to keep items |
+| "Are you sure you want to delete this item?" | Confirmation prompt for single item delete | Click Yes to delete, No to keep the item |
 
 ### Warning Messages
 
@@ -350,7 +407,7 @@ Click any button to quickly move between different stages of the return process.
 
 ### Workflow Recommendations
 
-1. **Save Frequently**: Use Save Draft if you need to pause your work
+1. **Save Frequently**: Use Save if you need to pause your work
 2. **Review Before Finalizing**: Double-check all quantities before finalizing
 3. **Print Immediately**: Print return bills right after finalization for records
 4. **Track Return Numbers**: Keep note of return bill numbers for reference
@@ -415,6 +472,24 @@ Click any button to quickly move between different stages of the return process.
 - Click Settings to select a different print format
 - Ensure your browser allows pop-ups from the system
 - Check with IT if print settings need adjustment
+
+### Cannot Delete Items
+
+**Problem**: Delete Selected button doesn't remove items
+
+**Solutions**:
+- Ensure you have checked at least one item checkbox before clicking Delete Selected
+- Click **Yes** on the confirmation dialog (clicking No cancels the operation)
+- If the button shows **"No items selected for deletion"**, check the checkboxes and try again
+- If items remain after deletion, refresh the page and try again — if the problem persists, report to IT
+
+**Problem**: Deleted items reappear after page refresh
+
+**Solutions**:
+- This may indicate a network or synchronization issue
+- Check that you received a "Selected items deleted successfully" message
+- If items consistently reappear, save the return first and then refresh
+- Contact IT support if the issue continues
 
 ## Configuration Options (Administrators)
 
@@ -496,6 +571,8 @@ Navigation buttons are shown based on your privileges:
 
 ## Related Features
 
+- **[Pharmacy Navigation Guide](Pharmacy-Navigation-Guide.md)** - Complete pharmacy module navigation reference
+- **[Disposal Issue Search](Disposal-Issue-Search.md)** - Finding disposal issue bills and items
 - **Pharmacy Disposal Issue** - Creating original disposal issues
 - **Stock Management** - Viewing and managing stock levels
 - **Reports** - Generating disposal and return reports
