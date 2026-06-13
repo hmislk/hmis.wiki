@@ -169,6 +169,65 @@ This means stock is always accounted for — it moves from the supplying departm
 
 ---
 
+## Partial Transfers
+
+### Issuing Less Than Requested
+
+You do not need to issue the full requested quantity at once. The system tracks **Remaining Qty** across multiple issues:
+
+1. On the issue page, the **Issued Qty** column defaults to the full requested amount
+2. Change the quantity to issue only what is currently available
+3. After issuing, the **Remaining Qty** on future issues reflects what's still needed
+4. You can issue the remaining quantity later — the system pre-fills with the outstanding amount
+
+**Example — Partial Issue:**
+- Request: 30 units of Gauze
+- First issue: 10 units → **Remaining Qty: 20**
+- Second issue: 20 units (auto-filled) → **Remaining Qty: 0**
+
+**Example — Partial Receive:**
+- Issued: 15 units of A4 Paper
+- You can receive less than was issued on the receive page
+- Remaining items remain "in transit" and appear on the Goods in Transit report
+
+### Tracking Partial Transfers
+
+Each partial issue creates a separate issue bill with its own bill number:
+
+| Request | Issue 1 | Issue 2 |
+|---------|---------|---------|
+| TREQ/RH/LBK/26/00082 (30 units) | TI/RH/GSK/26/00219 (10 units) | TI/RH/GSK/26/00220 (20 units) |
+
+All partial issue bills are linked to the same original request, and the remaining quantity tracks correctly across all of them.
+
+---
+
+## Insufficient Stock Handling
+
+When the supplying department does not have enough stock to fulfill a request:
+
+1. The system detects the shortage when you click **Issue**
+2. The item with insufficient stock is **removed** from the bill
+3. No partial stock deduction occurs — the entire item is rejected
+4. An error message appears: **"No Bill Items are added to Transfer"** (if all items fail)
+
+![Insufficient stock blocked on issue page](images/transfer_insufficient_stock_blocked.png)
+
+> **Important:** The system does NOT partially issue available stock when one item has insufficient quantity. The failing item is rejected entirely. If you have multiple items and some pass while others fail, only the passing items are included in the issue.
+
+**If Stock Runs Out Between Issues:**
+- If you issued some items earlier and stock for remaining items has been consumed, the new issue will fail with the same behavior
+- Add stock to the supplying department before attempting to issue again
+
+**Error Messages for Stock Issues:**
+
+| Message | Meaning |
+|---------|---------|
+| "[Item name] is not available in the stock" | The specific item has zero available stock |
+| "No Bill Items are added to Transfer" | All items were rejected due to stock issues |
+
+---
+
 ## Tips and Troubleshooting
 
 - **A list is empty after opening it:** Most transfer lists are filtered by date. Click **Search** (adjusting the date range if needed) to load records.
@@ -181,6 +240,7 @@ This means stock is always accounted for — it moves from the supplying departm
 
 ## Related Pages
 
+- [Goods in Transit Report](Pharmacy/Goods-in-Transit-Report.md) — Track issued-but-not-yet-received items
 - [Stores Stock Transfers](Stores-Stock-Transfers)
 - [Theatre Stock Transfers](Theatre-Stock-Transfers)
 - [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy)
