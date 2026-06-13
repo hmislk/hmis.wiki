@@ -72,16 +72,18 @@ The return form shows all items from the original GRN in a table with these colu
 
 | Column | Description |
 |--------|-------------|
-| **Checkbox** | Select items for multi-item operations |
-| **Item Name** | Medicine or supply name |
+| **Item Name** | Medicine or supply name (with View Item Details button) |
+| **Date of Expiry** | When the batch expires |
 | **Batch No** | Batch/lot number |
-| **Expiry Date** | When the batch expires |
 | **Current Stock** | Available stock in the pharmacy |
-| **Purchased Qty** | Original quantity received in the GRN |
+| **Purchased Quantity** | Original quantity received in the GRN |
+| **Free Quantity** | Free-of-charge quantity included |
 | **Already Returned Qty** | Quantity already returned previously |
-| **Remaining Qty** | Remaining quantity available to return |
-| **Returning Qty** | Enter the quantity you want to return |
+| **Remaining Total Qty** | Remaining quantity available to return |
+| **Return rate** | Cost per unit (total cost rate) |
+| **Returning Total Qty** | Enter the quantity you want to return |
 | **Return Value** | Calculated automatically (quantity × rate) |
+| **Action** | Remove this item from return button |
 
 #### Step 4: Enter Return Quantities
 
@@ -99,26 +101,14 @@ For each item you want to return:
 
 > **Tip:** You don't have to return every item. Leave the quantity at 0 for items you want to keep.
 
-#### Step 5: Removing Items from the Return (Delete)
+#### Step 5: Removing Items from the Return
 
-If you decide not to return certain items, you can remove them using the **Delete Selected** button:
+You can remove individual items you decide not to return:
 
-**Delete a Single Item:**
-1. Click the trash can icon () in the **Action** column on the item's row
-2. Confirm the dialog: **"Are you sure you want to delete this item?"**
-3. Click **Yes** — the item is removed from the return
+1. Click the **Remove this item from return** button () in the **Action** column on the item's row
+2. The item is removed from the return form immediately
 
-**Delete Multiple Items:**
-1. Check the checkboxes on the rows you want to remove
-2. Click the **Delete Selected** button (red button with trash icon ) above the table
-3. Confirm the dialog: **"Are you sure you want to delete the selected items?"**
-4. Click **Yes** — all selected items are removed
-5. Success message: **"Selected items deleted successfully"**
-
-**What Happens If No Items Are Selected:**
-- If you click **Delete Selected** without checking any checkboxes
-- Error message: **"No items selected for deletion"**
-- No items are removed
+> **Note:** The GRN Return form does not have a multi-select "Delete Selected" button with checkboxes like the Disposal Issue Return form. Each item is removed individually using its own Remove button.
 
 #### Step 6: Fill in Return Details
 
@@ -197,21 +187,21 @@ If you need to cancel a return and start fresh:
 
 | Message | Meaning | Action Required |
 |---------|---------|-----------------|
-| "Return saved successfully" | Draft saved | Continue editing or finalize later |
-| "Return finalized successfully" | Return submitted for approval | Wait for approval or approve if you have privileges |
+| "GRN Return Request Saved Successfully" | Draft saved | Continue editing or finalize later |
+| "GRN Return Request Finalized Successfully" | Return submitted for approval | View print preview, print, or wait for approval |
 | "Return approved successfully" | Return completed, stock updated | None — process complete |
-| "Selected items deleted successfully" | Items removed from return | Continue with remaining items |
 
 ### Error Messages
 
 | Message | Meaning | How to Fix |
 |---------|---------|-----------|
-| "No items selected for deletion" | Clicked Delete Selected with no checkboxes checked | Check at least one item checkbox first |
 | "There is already a pending return for this GRN" | A return already exists for this GRN | Complete, approve, or close the existing return |
 | "Please enter return comments" | Comment field is empty | Enter a reason for the return |
 | "Please select payment method" | Payment method not selected | Select Cash, Credit, or other from the dropdown |
 | "You can't return more than remaining quantity" | Return qty exceeds remaining | Reduce the quantity |
+| "Insufficient stock for [Item] (Batch: [batch]). Current stock: X. Total return quantity: Y" | Return quantity exceeds current physical stock | Reduce return quantity to current stock level or below |
 | "At least one item must have a return quantity" | All quantities are 0 | Enter return quantities for at least one item |
+| "Cannot finalize: Stock validation failed" | Return quantity exceeds available stock for one or more items | Correct quantities and try again |
 | "You are NOT authorized" | Insufficient privileges | Contact your administrator for access |
 
 ### Confirmation Dialogs
@@ -219,8 +209,7 @@ If you need to cancel a return and start fresh:
 | Dialog | When It Appears | Action |
 |--------|-----------------|--------|
 | "Are you sure you want to create a return for this GRN?" | After clicking Create Return | Click Yes to proceed |
-| "Are you sure you want to delete the selected items?" | After clicking Delete Selected | Click Yes to delete, No to keep |
-| "Are you sure you want to delete this item?" | After clicking single row delete | Click Yes to delete, No to keep |
+| "Are you sure you want to finalize this GRN return? Once finalized, it will require approval to complete." | After clicking Finalize | Click Yes to submit |
 
 ---
 
@@ -275,14 +264,14 @@ If you need to cancel a return and start fresh:
 - Ensure the return hasn't been approved already
 - Confirm you're in the correct department
 
-### Delete Selected Not Working
-**Problem**: Items not removed after clicking Delete Selected
+### Stock Validation Failed at Finalize
+**Problem**: "Insufficient stock for [Item]" error when finalizing
 
 **Solutions**:
-- Ensure at least one checkbox is checked
-- Click **Yes** on the confirmation dialog
-- If still not working, refresh the page and try again
-- If problem persists, save the return and contact IT support
+- Check the current stock shown for the item
+- Reduce return quantity to match or be below current stock
+- If stock was recently used, wait for stock levels to update and try again
+- The system checks physical stock, not original purchase quantity
 
 ---
 
@@ -318,7 +307,13 @@ A: Returned items are deducted from pharmacy stock, and a refund payment to the 
 A: No, each return must be for a single GRN. Process each GRN separately.
 
 **Q: Can I return partial quantities?**
-A: Yes, you can return any quantity up to the remaining available amount. You don't have to return everything.
+A: Yes, you can return any quantity up to the current stock level. However, you cannot return more than the current physical stock, even if the original GRN had higher quantities.
+
+**Q: How do I remove an item from the return I don't want to return?**
+A: Click the **Remove this item from return** button () in the Action column for that row. Note: the GRN Return form removes items individually — there is no multi-select delete function.
+
+**Q: Why can't I finalize even though I entered quantities?**
+A: Check for two common issues: (1) Return Comments field is empty — fill it in. (2) A return quantity exceeds current stock — the system checks physical stock, not original purchase quantity.
 
 **Q: How do I verify a return was processed?**
 A: Go to **Completed GRN Returns**, search by date range, and find your return with "Approved" status.
