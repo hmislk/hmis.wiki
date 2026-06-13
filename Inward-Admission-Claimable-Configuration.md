@@ -146,10 +146,19 @@ Administrators can reach these settings directly from the admission form:
 
 This configuration applies to:
 
-- **Admission entry** — `inward/inward_admission.xhtml` (`AdmissionController.errorCheck()`)
+- **Admission entry** — `inward/inward_admission.xhtml` (`AdmissionController.findLastUsedCreditCompanies()` + `saveSelected()`)
 - **Appointment to Admission Conversion** — `inward/convert_inward_admission.xhtml`
 - **Edit Admission Details** — `inward/inward_edit_bht.xhtml` (`BhtEditController.saveCurrent()`)
-- **Edit Payment Details** — `inward/inward_edit_admission_payment.xhtml`
+- **Edit Payment Details** — `inward/inward_edit_admission_payment.xhtml` (`BhtEditController.listnerForPaymentMethodChange()` + `saveCurrent()`)
+
+### Auto-Mark Behaviour by Page
+
+| Page | Trigger | Method |
+|---|---|---|
+| Admission entry | Dropdown change (AJAX) | `findLastUsedCreditCompanies()` |
+| Admission entry | Save (server-side) | `saveSelected()` |
+| Edit Payment Details | Dropdown change (AJAX) | `listnerForPaymentMethodChange()` |
+| Edit Payment Details | Save (server-side) | `saveCurrent()` |
 
 All pages share the same configuration keys, so changing a setting affects every entry point simultaneously.
 
