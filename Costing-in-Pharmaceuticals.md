@@ -79,12 +79,10 @@ Ensure the grid refreshes after bill-level edits so line mark-ups reflect alloca
 
 ## References
 
-* [[International Financial Reporting Standards (IFRS)](https://github.com/hmislk/hmis/wiki/International-Financial-Reporting-Standards-(IFRS))](https://github.com/hmislk/hmis/wiki/International-Financial-Reporting-Standards-%28IFRS%29)
-* [[Mark-up on Cost](https://github.com/hmislk/hmis/wiki/Mark%E2%80%90up-on-Cost)](https://github.com/hmislk/hmis/wiki/Mark%E2%80%90up-on-Cost)
-
+* [International Financial Reporting Standards (IFRS)](https://github.com/hmislk/hmis/wiki/International-Financial-Reporting-Standards-(IFRS))* [Mark-up on Cost](https://github.com/hmislk/hmis/wiki/Mark%E2%80%90up-on-Cost)
 ![GRN Costing Explained](https://github.com/user-attachments/assets/9db5ea28-1d54-435d-9bff-b011900eee42)
 
 [[🔍 View full-size image](https://github.com/user-attachments/assets/9db5ea28-1d54-435d-9bff-b011900eee42)](https://github.com/user-attachments/assets/9db5ea28-1d54-435d-9bff-b011900eee42)
 
 —
-[[Back](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Logistics)](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Logistics)
+[Back](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Logistics)

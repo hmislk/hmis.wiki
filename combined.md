@@ -17184,8 +17184,7 @@ Terms-Used-in-Pharmacy-Modules.md
   - Zithrox 250
   - Zithrox 500
   - Paramol 500  
-- For more details: [[AMP Wiki](https://github.com/hmislk/hmis/wiki/Actual-Medicinal-Products-(AMPs))](https://github.com/hmislk/hmis/wiki/Actual-Medicinal-Products-(AMPs))
-
+- For more details: [AMP Wiki](https://github.com/hmislk/hmis/wiki/Actual-Medicinal-Products-(AMPs))
 #### 4. **Virtual Medicinal Products (VMPs)**
 - Generic representations of medicinal products, grouping multiple AMPs with similar attributes.
 - Examples (corresponding to above AMPs):
@@ -17194,8 +17193,7 @@ Terms-Used-in-Pharmacy-Modules.md
   - Azithromycin 250mg tablet BP
   - Azithromycin 250mg tablet BP
   - Paracetamol 500mg tablet BP  
-- For more details: [[VMP Wiki](https://github.com/hmislk/hmis/wiki/Virtual-Medicinal-Products-(VMPs))](https://github.com/hmislk/hmis/wiki/Virtual-Medicinal-Products-(VMPs))
-
+- For more details: [VMP Wiki](https://github.com/hmislk/hmis/wiki/Virtual-Medicinal-Products-(VMPs))
 #### 5. **Virtual Therapeutic Moieties (VTMs)**
 - The therapeutic active ingredient without reference to strength or form.
 - Examples (corresponding to above VMPs):
@@ -17205,8 +17203,7 @@ Terms-Used-in-Pharmacy-Modules.md
   - Azithromycin
   - Azithromycin
   - Paracetamol  
-- For more details: [[VTM Wiki](https://github.com/hmislk/hmis/wiki/Virtual-Therapeutic-Moieties-(VTMs))](https://github.com/hmislk/hmis/wiki/Virtual-Therapeutic-Moieties-(VTMs))
-
+- For more details: [VTM Wiki](https://github.com/hmislk/hmis/wiki/Virtual-Therapeutic-Moieties-(VTMs))
 #### 6. **Strength**
 - The numeric component representing the amount of the primary active ingredient in one dispensing unit.
 - Examples: 500, 250, 125.
@@ -19232,7 +19229,7 @@ CareCode හි රෝහල් තොරතුරු පද්ධතිය (HIS
 * [ඇණවුම් කිරීම](https://github.com/hmislk/hmis/wiki/%E0%B6%87%E0%B6%AB%E0%B7%80%E0%B7%94%E0%B6%B8%E0%B7%8A-%E0%B6%9A%E0%B7%92%E0%B6%BB%E0%B7%93%E0%B6%B8)
 * [භාණ්ඩ ලබා ගැනීම](https://github.com/hmislk/hmis/wiki/%E0%B6%B7%E0%B7%8F%E0%B6%AB%E0%B7%8A%E0%B6%A9-%E0%B6%BD%E0%B6%B6%E0%B7%8F-%E0%B6%9C%E0%B7%90%E0%B6%B1%E0%B7%93%E0%B6%B8)
 * [විවිධ ඒකක අතර ගනුදෙනු](https://github.com/hmislk/hmis/wiki/%E0%B7%80%E0%B7%92%E0%B7%80%E0%B7%92%E0%B6%B0-%E0%B6%92%E0%B6%9A%E0%B6%9A-%E0%B6%85%E0%B6%AD%E0%B6%BB-%E0%B6%9C%E0%B6%B1%E0%B7%94%E0%B6%AF%E0%B7%99%E0%B6%B1%E0%B7%94)
-* [OPD අලෙවිය](https://github.com/hmislk/hmis/wiki/OPD-%E0%B6%85%E0%B6%BD%E0%B7%99%E0%B7%80%E0%B7%92%E0%B6%BAhttps://github.com/hmislk/hmis/wiki/OPD-%E0%B6%85%E0%B6%BD%E0%B7%99%E0%B7%80%E0%B7%92%E0%B6%BA)
+* [OPD අලෙවිය](https://github.com/hmislk/hmis/wiki/OPD-%E0%B6%85%E0%B6%BD%E0%B7%99%E0%B7%80%E0%B7%92%E0%B6%BA)
 * [වාට්ටු සඳහා නිකුත් කිරීම](https://github.com/hmislk/hmis/wiki/%E0%B7%80%E0%B7%8F%E0%B6%A7%E0%B7%8A%E0%B6%A7%E0%B7%94-%E0%B7%83%E0%B6%B3%E0%B7%84%E0%B7%8F-%E0%B6%B1%E0%B7%92%E0%B6%9A%E0%B7%94%E0%B6%AD%E0%B7%8A-%E0%B6%9A%E0%B7%92%E0%B6%BB%E0%B7%93%E0%B6%B8)
 * [කාර්ය මණ්ඩල විකිණීම](https://github.com/hmislk/hmis/wiki/%E0%B6%9A%E0%B7%8F%E0%B6%BB%E0%B7%8A%E0%B6%BA-%E0%B6%B8%E0%B6%AB%E0%B7%8A%E0%B6%A9%E0%B6%BD%E0%B6%BA-%E0%B7%83%E0%B6%B3%E0%B7%84%E0%B7%8F--%E0%B7%80%E0%B7%92%E0%B6%9A%E0%B7%92%E0%B6%AB%E0%B7%93%E0%B6%B8)
 * [සාරාංශ සහ වාර්තා](https://github.com/hmislk/hmis/wiki/%E0%B7%83%E0%B7%8F%E0%B6%BB%E0%B7%8F%E0%B6%82%E0%B7%81-%E0%B7%83%E0%B7%84-%E0%B7%80%E0%B7%8F%E0%B6%BB%E0%B7%8A%E0%B6%AD%E0%B7%8F)

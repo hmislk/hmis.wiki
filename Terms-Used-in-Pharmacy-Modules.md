@@ -17,8 +17,7 @@
   - Zithrox 250
   - Zithrox 500
   - Paramol 500  
-- For more details: [[AMP Wiki](https://github.com/hmislk/hmis/wiki/Actual-Medicinal-Products-(AMPs))](https://github.com/hmislk/hmis/wiki/Actual-Medicinal-Products-(AMPs))
-
+- For more details: [AMP Wiki](https://github.com/hmislk/hmis/wiki/Actual-Medicinal-Products-(AMPs))
 #### 4. **Virtual Medicinal Products (VMPs)**
 - Generic representations of medicinal products, grouping multiple AMPs with similar attributes.
 - Examples (corresponding to above AMPs):
@@ -27,8 +26,7 @@
   - Azithromycin 250mg tablet BP
   - Azithromycin 250mg tablet BP
   - Paracetamol 500mg tablet BP  
-- For more details: [[VMP Wiki](https://github.com/hmislk/hmis/wiki/Virtual-Medicinal-Products-(VMPs))](https://github.com/hmislk/hmis/wiki/Virtual-Medicinal-Products-(VMPs))
-
+- For more details: [VMP Wiki](https://github.com/hmislk/hmis/wiki/Virtual-Medicinal-Products-(VMPs))
 #### 5. **Virtual Therapeutic Moieties (VTMs)**
 - The therapeutic active ingredient without reference to strength or form.
 - Examples (corresponding to above VMPs):
@@ -38,8 +36,7 @@
   - Azithromycin
   - Azithromycin
   - Paracetamol  
-- For more details: [[VTM Wiki](https://github.com/hmislk/hmis/wiki/Virtual-Therapeutic-Moieties-(VTMs))](https://github.com/hmislk/hmis/wiki/Virtual-Therapeutic-Moieties-(VTMs))
-
+- For more details: [VTM Wiki](https://github.com/hmislk/hmis/wiki/Virtual-Therapeutic-Moieties-(VTMs))
 #### 6. **Strength**
 - The numeric component representing the amount of the primary active ingredient in one dispensing unit.
 - Examples: 500, 250, 125.
