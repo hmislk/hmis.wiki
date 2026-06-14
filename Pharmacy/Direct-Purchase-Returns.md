@@ -69,16 +69,18 @@ The return form shows all items from the original direct purchase in a table:
 
 | Column | Description |
 |--------|-------------|
-| **Checkbox** | Select items for multi-item operations |
-| **Item Name** | Medicine or supply name |
+| **Item Name** | Medicine or supply name (with View Item Details button) |
+| **Date of Expiry** | When the batch expires |
 | **Batch No** | Batch/lot number |
-| **Expiry Date** | When the batch expires |
 | **Current Stock** | Available stock in the pharmacy |
-| **Purchased Qty** | Original quantity purchased |
+| **Purchased Quantity** | Original quantity purchased |
+| **Free Quantity** | Free-of-charge quantity included |
 | **Already Returned Qty** | Previously returned quantity |
-| **Remaining Qty** | Remaining quantity available to return |
-| **Returning Qty** | Enter the quantity you want to return |
+| **Remaining Total Qty** | Remaining quantity available to return |
+| **Return rate** | Cost per unit (total cost rate) |
+| **Returning Total Qty** | Enter the quantity you want to return |
 | **Return Value** | Calculated automatically (quantity × rate) |
+| **Action** | Remove this item from return button |
 
 #### Step 4: Enter Return Quantities
 
@@ -96,24 +98,14 @@ For each item you want to return:
 
 > **Tip:** You don't have to return every item. Leave quantities at 0 for items to keep.
 
-#### Step 5: Removing Items from the Return (Delete)
+#### Step 5: Removing Items from the Return
 
-You can remove items you decide not to return:
+You can remove individual items you decide not to return:
 
-**Delete a Single Item:**
-1. Click the trash can icon () in the **Action** column
-2. Confirm the dialog: **"Are you sure you want to delete this item?"**
-3. Click **Yes** — item is removed from the return
+1. Click the **Remove this item from return** button () in the **Action** column on the item's row
+2. The item is removed from the return form immediately
 
-**Delete Multiple Items:**
-1. Check the checkboxes on items to remove
-2. Click **Delete Selected** (red button with trash icon ) above the table
-3. Confirm the dialog: **"Are you sure you want to delete the selected items?"**
-4. Click **Yes** — all selected items are removed
-5. Success message: **"Selected items deleted successfully"**
-
-**With No Selection:**
-- Clicking **Delete Selected** with no checkboxes checked shows: **"No items selected for deletion"**
+> **Note:** The Direct Purchase Return form does not have a multi-select "Delete Selected" button with checkboxes like the Disposal Issue Return form. Each item is removed individually using its own Remove button.
 
 #### Step 6: Fill in Return Details
 
@@ -186,21 +178,19 @@ In the right panel:
 
 | Message | Meaning | Action Required |
 |---------|---------|-----------------|
-| "Return saved successfully" | Draft saved | Continue editing or finalize later |
-| "Return finalized successfully" | Return submitted for approval | Wait for approval |
+| "Direct Purchase Return Request Saved Successfully" | Draft saved | Continue editing or finalize later |
+| "Direct Purchase Return Request Finalized Successfully" | Return submitted for approval | View print preview, print, or wait for approval |
 | "Return approved successfully" | Return completed | None — process complete |
-| "Selected items deleted successfully" | Items removed | Continue with remaining items |
 
 ### Error Messages
 
 | Message | Meaning | How to Fix |
 |---------|---------|-----------|
-| "No items selected for deletion" | Delete Selected clicked with no checkboxes | Check at least one item first |
 | "There is already a pending return for this purchase" | A return already exists | Complete or close the existing return |
-| "Please enter return comments" | Comment field empty | Enter a reason for the return |
+| "Please enter a reason for return to finalize" | Comment field empty | Enter a reason for the return |
 | "Please select payment method" | Payment method not selected | Select from the dropdown |
-| "You can't return more than remaining quantity" | Quantity too high | Reduce the return quantity |
-| "At least one item must have a return quantity" | All quantities are 0 | Enter at least one quantity |
+| "Insufficient stock for [Item] (Batch: [batch])" | Return qty exceeds current stock | Reduce return quantity to current stock or below |
+| "Cannot finalize: Stock validation failed" | Stock validation failed | Correct quantities and try again |
 | "You are NOT authorized" | Insufficient privileges | Contact administrator |
 
 ### Confirmation Dialogs
@@ -208,8 +198,7 @@ In the right panel:
 | Dialog | When It Appears | Action |
 |--------|-----------------|--------|
 | "Are you sure you want to create a return for this purchase?" | After clicking Create Return | Click Yes to proceed |
-| "Are you sure you want to delete the selected items?" | After clicking Delete Selected | Click Yes to delete, No to keep |
-| "Are you sure you want to delete this item?" | After clicking single row delete | Click Yes to delete, No to keep |
+| "Are you sure you want to finalize this return?" | After clicking Finalize | Click Yes to submit |
 
 ---
 
@@ -272,14 +261,14 @@ Enter some quantities, click **Save**, navigate away, then find the return via t
 - Check you have approval privileges
 - Ensure return hasn't already been approved
 
-### Delete Selected Not Working
+### Stock Validation Failed at Finalize
 
-**Problem**: Items not removed after clicking Delete Selected
+**Problem**: "Insufficient stock for [Item]" error when finalizing
 
 **Solutions**:
-- Check at least one checkbox
-- Click **Yes** on confirmation dialog
-- Refresh the page and retry if needed
+- Check the current stock shown for the item
+- Reduce return quantity to match or be below current stock
+- The system checks physical stock, not original purchase quantity
 
 ---
 
