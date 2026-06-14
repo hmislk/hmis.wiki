@@ -97,6 +97,12 @@ The Disposal Returns section provides four workflow stages:
 **How to Access:** Pharmacy → Returns and Cancellations → Issue Returns  
 **When to Use:** Processing returns of items issued to other departments or units
 
+### Accept Returns from Ward
+**How to Access:** Inward → Pharmacy → Accept Returns from Ward
+**When to Use:** Confirming receipt of unused ward medicines sent back via a porter, so the stock is moved from the porter back into pharmacy stock
+
+> See [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow) for the full request-to-return cycle, including how wards send returns via a porter and how pharmacy substitutes items when issuing.
+
 ## Retail Sales
 
 ### Fast Sale Options

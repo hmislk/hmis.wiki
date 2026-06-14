@@ -54,6 +54,8 @@ Inpatient Module
 
 * [View Requests from Pharmacy](https://github.com/hmislk/hmis/wiki/View-Pharmacy-Requests)
 
+* [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow)
+
 * [Diredt Issue to BHT from Pharmacy](https://github.com/hmislk/hmis/wiki/Direct-Issue-to-BHTs-from-Pharmacy)
 
 * [Search Inpatient Direct Issue By Bill](https://github.com/hmislk/hmis/wiki/Search-Inpatient-Direct-Issue-By-Bill)
