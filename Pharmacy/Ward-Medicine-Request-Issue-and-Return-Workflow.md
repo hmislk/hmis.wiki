@@ -27,6 +27,19 @@ Follow this workflow when:
 
 > For full details, see [Request Medicine from Pharmacy](https://github.com/hmislk/hmis/wiki/Request-Medicine-from-Pharmacy).
 
+**Alternative: Request directly from the patient's Ward Medications list**
+
+If the medicines have already been prescribed as ward medications for the patient, you can request them from pharmacy without re-entering them:
+
+1. Open the patient's admission profile (Inpatient Dashboard)
+2. Click **Ward Medications**
+3. In the **Active Ward Medications** table, tick the checkbox next to each medicine that needs to be requested from pharmacy
+4. Click **Request Selected from Pharmacy**
+5. You are taken to the pharmacy request page with the selected medicines already added
+6. Choose the requesting pharmacy (a default and recently-used pharmacies are offered as quick options), review the quantities, and click **Settle** to finalize the request
+
+> **Note:** Only medicines belonging to the current admission can be requested this way. If "Could not add any of the selected medicines to the request" appears, re-select the medicines and try again.
+
 ### Step 2: Pharmacy Issues the Requested Medicines (with Substitutes)
 
 1. From the pharmacy menu, go to **Inward** > **Pharmacy** > **BHT Issue Requests**
