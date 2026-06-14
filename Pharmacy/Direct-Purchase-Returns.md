@@ -162,6 +162,8 @@ In the right panel:
 - The return is marked as "Approved"
 - A printable receipt is shown
 
+![Direct Purchase Return print preview](images/direct_purchase_return_print_preview.png)
+
 ---
 
 ### Viewing Completed Returns
