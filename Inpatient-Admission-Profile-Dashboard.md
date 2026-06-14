@@ -82,6 +82,7 @@ The dashboard is organised into four columns:
 - **Images** — view radiology and clinical images
 - **Diagnosis Card** — view/print the diagnosis card ([Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card))
 - **Documents** — upload, view, download, and remove documents (consent forms, insurance letters, referral letters) attached to this admission ([Inpatient — Document Upload](Inpatient-Document-Upload)); requires `InwardDocumentUpload` privilege
+- **Letters** — generate, edit, save, print, and download covering letters using templates or AI ([Inpatient Covering Letters](Inpatient-Covering-Letters)); requires `InpatientLetter` privilege
 - **Forms** — fill, edit and delete the hospital's custom dynamic forms for this admission ([Inpatient Dynamic Forms](Inpatient-Dynamic-Forms)); requires `InwardFormFill` privilege
 
 ---
@@ -90,6 +91,8 @@ The dashboard is organised into four columns:
 
 ### Pharmaceuticals & Consumables Panel
 - **Pharmacy BHT Request** — nurse raises a medicine request to the pharmacy
+- **Receive Medicines from Pharmacy** — ward confirms receipt of medicines issued by the pharmacy and brought by a porter ([Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow))
+- **Return Medicines to Pharmacy** — ward returns unused medicines back to the pharmacy via a porter ([Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow))
 - **Direct Issue to BHTs** — pharmacist issues medicines directly (requires `PharmacySale`)
 - **Direct Issue to Theatre Cases** — pharmacy issues to the theatre
 - **BHT Issue Requests** — pharmacist views pending requests (requires `PharmacyBHTIssueAccept`)

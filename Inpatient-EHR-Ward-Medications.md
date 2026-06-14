@@ -100,6 +100,37 @@ See [Request Medicine from Pharmacy](Request-Medicine-from-Pharmacy) for the ful
 
 ---
 
+## Recording Medication Administration
+
+Once medicines have been received into the ward (see [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow)), nurses can record when each dose is administered to the patient. This is **Stage 1** of a two-stage process — it creates a clinical record of administration but does not immediately deduct stock.
+
+### How to Record an Administration
+
+1. In the **Active Ward Medications** list, find the medicine that was given
+2. Click **Mark as Administered** next to that medicine
+3. In the dialog that opens:
+   - Select the **stock batch** from which the medicine was taken (batches are sorted first-expiry-first-out)
+   - Enter the **quantity** administered
+   - Choose the **status**: Given, Not Given, Partially Given, or Refused
+   - Add optional **comments** (e.g., "Given with food", "Patient refused")
+4. Click **Save**
+
+The administration record is saved but ward stock is **not yet reduced**. Stock is deducted later, in bulk, using the **Deduct Administered Medicines from Ward Stock** page (Stage 2).
+
+### Administration History
+
+Past administration records for each prescription are shown below the active medication list. Each record shows the batch used, quantity, status, timestamp, and the staff member who recorded it.
+
+### Retiring an Administration Record
+
+If an administration was recorded in error, it can be retired (undone) as long as stock has not yet been deducted for it. Click the **Retire** button next to the record, enter a reason, and confirm.
+
+> **Important:** Once stock has been deducted (Stage 2), the administration record is final and cannot be retired.
+
+For the full two-stage workflow, see [Ward Medication Administration and Stock Deduction](Ward-Medication-Administration-and-Stock-Deduction).
+
+---
+
 ## Medicine Timeline
 
 The **Medicine Timeline** view (`inward_ward_medicines_timeline.xhtml`) shows all ward medications for the admission on a PrimeFaces Timeline component. Medications are colour-coded:
@@ -126,4 +157,6 @@ Ward medication prescriptions are **clinical records** — they represent what t
 - [Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications) — take-home prescriptions at discharge
 - [Inpatient EHR — Clinical Assessment and Notes](Inpatient-EHR-Clinical-Assessment-and-Notes) — ward medications can also be added per assessment
 - [Request Medicine from Pharmacy](Request-Medicine-from-Pharmacy) — the pharmacy request page the "Request Selected" action opens
+- [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow) — the full pharmacy-to-ward-to-pharmacy cycle
+- [Ward Medication Administration and Stock Deduction](Ward-Medication-Administration-and-Stock-Deduction) — recording administration events and deducting ward stock
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — entry point

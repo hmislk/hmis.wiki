@@ -50,17 +50,27 @@ Inpatient Module
 
 * [Final Bill Search by Discharge date](https://github.com/hmislk/hmis/wiki/Final-Bill-Search-by-Discharge-date)
 
+* [Provisional Bill Search](https://github.com/hmislk/hmis/wiki/Provisional-Bill-Search)
+
 * [Request Medicine from Pharmacy](https://github.com/hmislk/hmis/wiki/Request-Medicine-from-Pharmacy)
 
 * [View Requests from Pharmacy](https://github.com/hmislk/hmis/wiki/View-Pharmacy-Requests)
 
 * [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow)
 
-* [Diredt Issue to BHT from Pharmacy](https://github.com/hmislk/hmis/wiki/Direct-Issue-to-BHTs-from-Pharmacy)
+* [Ward Medication Administration and Stock Deduction](https://github.com/hmislk/hmis/wiki/Ward-Medication-Administration-and-Stock-Deduction)
+
+* [Direct Issue to BHT from Pharmacy](https://github.com/hmislk/hmis/wiki/Direct-Issue-to-BHTs-from-Pharmacy)
 
 * [Search Inpatient Direct Issue By Bill](https://github.com/hmislk/hmis/wiki/Search-Inpatient-Direct-Issue-By-Bill)
 
+* [Search Inpatient Direct Issue Returns](https://github.com/hmislk/hmis/wiki/Search-Inpatient-Direct-Issue-Returns)
+
 * [Trace Investigations](https://github.com/hmislk/hmis/wiki/Trace-Investigations)
+
+* [Inpatient Analytics](https://github.com/hmislk/hmis/wiki/Inpatient-Analytics)
+
+* [Inpatient Covering Letters](https://github.com/hmislk/hmis/wiki/Inpatient-Covering-Letters)
 
 [Back](https://github.com/hmislk/hmis/wiki/User-Manual)
 

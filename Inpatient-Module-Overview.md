@@ -84,9 +84,14 @@ Privilege: `InwardSearch`
 ### Pharmacy
 Privilege: `InwardPharmacyMenu`
 
-Two parallel dispensing workflows:
-- **Request-based** — nurse creates a medicine request from the ward; pharmacist views the queue, picks, and issues
+Three coordinated workflows cover the full medicine journey from pharmacy to ward and back:
+
+- **Request-based** — nurse creates a medicine request from the ward; pharmacist views the queue, picks, and issues. Pharmacists can substitute out-of-stock items with equivalent alternatives.
+- **Porter-mediated ward delivery** — after pharmacy issues medicines, a porter carries them to the ward. Ward staff confirm receipt into ward stock. Ward staff can later return unused medicines back to the pharmacy via a porter. Pharmacy staff confirm receipt of the returned goods.
 - **Direct issue** — pharmacist issues medicines directly to a BHT without a prior request
+- **Ward medication administration** — nurses record when medicines are administered to patients, then bulk-deduct the administered quantities from ward stock
+
+See [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow) for the full porter-mediated workflow, and [Ward Medication Administration and Stock Deduction](Ward-Medication-Administration-and-Stock-Deduction) for the administration workflow.
 
 ### Inpatient Administration
 Privilege: `InwardAdministration`
@@ -138,6 +143,10 @@ All inpatient actions branch from or return to the Admission Profile.
 | Cancellations & refunds | [Inpatient — Bill Cancellations and Refunds](Inpatient-Bill-Cancellations-and-Refunds-Overview) |
 | Admissions search | [Inpatient — Admissions Search](Inpatient-Admissions-Search) |
 | Discharge summary & diagnosis card | [Inpatient — Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card) |
+| Ward medicine request/issue/return | [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow) |
+| Ward medication administration | [Ward Medication Administration and Stock Deduction](Ward-Medication-Administration-and-Stock-Deduction) |
+| Covering letters | [Inpatient Covering Letters](Inpatient-Covering-Letters) |
+| Document upload | [Inpatient — Document Upload](Inpatient-Document-Upload) |
 | Module administration | [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) |
 
 ---
