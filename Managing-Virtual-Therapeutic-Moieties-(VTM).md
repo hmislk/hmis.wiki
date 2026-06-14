@@ -49,4 +49,4 @@ A warning message will prompt you to confirm the deletion. Once confirmed, the V
 This section of the user manual guides users through the process of managing VTMs, ensuring clarity and efficiency in maintaining this crucial aspect of the EMR’s pharmaceutical management system.
 
 
-[Back](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Management-in-EMR:-Configuration-and-Maintenance-Guide)
+[Back](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Management)

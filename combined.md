@@ -12413,7 +12413,7 @@ After entering the details, click 'Save'. A confirmation message will display, a
 To delete an ATM, select the desired item, and click the 'Delete' button.
 A warning message will prompt for confirmation. Upon confirming, the ATM will be permanently removed.
 
-[Back](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Management-in-EMR:-Configuration-and-Maintenance-Guide)
+[Back](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Management)
 
 Managing-Admission-Types-in-HIMS.md
 
@@ -12637,7 +12637,7 @@ A warning message will prompt you to confirm the deletion. Once confirmed, the V
 This section of the user manual guides users through the process of managing VTMs, ensuring clarity and efficiency in maintaining this crucial aspect of the EMR’s pharmaceutical management system.
 
 
-[Back](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Management-in-EMR:-Configuration-and-Maintenance-Guide)
+[Back](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Management)
 
 Manufacturers.md
 

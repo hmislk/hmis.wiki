@@ -32,4 +32,4 @@ After entering the details, click 'Save'. A confirmation message will display, a
 To delete an ATM, select the desired item, and click the 'Delete' button.
 A warning message will prompt for confirmation. Upon confirming, the ATM will be permanently removed.
 
-[Back](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Management-in-EMR:-Configuration-and-Maintenance-Guide)
+[Back](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Management)
