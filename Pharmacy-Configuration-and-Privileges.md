@@ -46,6 +46,28 @@ This section describes the configuration options and privileges required for man
 
 ---
 
+### Issue Medicines for Ward Requests (BHT Issue Requests)
+
+**Pages:** `/ward/ward_pharmacy_bht_issue_request_list_for_issue.xhtml`, `/ward/ward_pharmacy_bht_issue.xhtml`
+**Navigation:** Menu ▸ Pharmacy ▸ Inpatient Medication Management ▸ BHT Issue Requests
+
+**Configuration Options:**
+
+* Manage Costing
+
+**Privileges Required:**
+
+* PharmacyBhtIssueRequest
+* PharmacyBhtRequestForceComplete (optional — see below)
+
+**Behavior:**
+
+* Each request line shows how much remains to be issued (requested quantity minus quantities already issued, net of any cancellations/returns of earlier issues against the same request). Entering a quantity greater than what remains is automatically capped to the remaining amount, with a warning message.
+* When every line on a request has been fully issued, the request is automatically marked as **fully issued** (with a timestamp and the issuing user recorded) and no longer appears in the list of requests awaiting issue.
+* The **"Complete the Request"** checkbox lets a pharmacist manually mark a request as completed even if it has only been partially issued. This checkbox is only shown to users holding the **PharmacyBhtRequestForceComplete** privilege — without it, the checkbox is disabled (visible but greyed out) so staff can see the option exists but cannot use it.
+
+---
+
 ## Disposal
 
 ### Issue

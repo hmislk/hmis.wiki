@@ -44,6 +44,8 @@ See the full guides:
 - [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow) — Steps 1–5 of the porter-mediated cycle
 - [Ward Medication Administration and Stock Deduction](Ward-Medication-Administration-and-Stock-Deduction) — Recording administration and deducting stock
 
+A request is automatically marked as **fully issued** once every line has had its full requested quantity issued (taking into account any cancellations or returns of earlier issues). Pharmacists can also manually mark a partially-issued request as completed using the "Complete the Request" option, which requires the **PharmacyBhtRequestForceComplete** privilege. See [Issue Medicines for Ward Requests](https://github.com/hmislk/hmis/wiki/Pharmacy-Configuration-and-Privileges#issue-medicines-for-ward-requests-bht-issue-requests) for details.
+
 ### Direct Issue Workflow (Pharmacy → BHT)
 
 Pharmacists can issue medicines directly to a patient's admission without waiting for a ward request. This is useful for urgent medications, after-hours dispensing, or when pharmacy staff are managing the full dispensing workflow.
@@ -57,7 +59,7 @@ See [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy).
 | Page | Accessed From | Purpose |
 |---|---|---|
 | Request Medicines from Pharmacy | Admission Profile → Pharmacy BHT Request, or Ward Medications → Request Selected | Nurse creates a medicine request for a patient |
-| BHT Issue Requests | Inward → Pharmacy → BHT Issue Requests | Pharmacist views pending requests and issues medicines |
+| [BHT Issue Requests](https://github.com/hmislk/hmis/wiki/Pharmacy-Configuration-and-Privileges#issue-medicines-for-ward-requests-bht-issue-requests) | Inward → Pharmacy → BHT Issue Requests | Pharmacist views pending requests and issues medicines |
 | Receive Medicines from Pharmacy | Admission Profile → Receive Medicines from Pharmacy | Ward confirms receipt of medicines from porter |
 | Return Medicines to Pharmacy | Admission Profile → Return Medicines to Pharmacy | Ward sends unused medicines back via porter |
 | Accept Returns from Ward | Inward → Pharmacy → Accept Returns from Ward | Pharmacy confirms receipt of returned medicines |
