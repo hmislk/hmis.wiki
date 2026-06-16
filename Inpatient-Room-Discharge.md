@@ -1,6 +1,6 @@
 # Inpatient — Room Discharge
 
-Room discharge formally ends the patient's room occupancy. It is performed by ward/nursing staff after the doctor has recorded a clinical discharge. Once room discharge is complete, the patient is no longer shown on the room occupancy board and the final bill can be generated.
+Room discharge formally ends the patient's room occupancy. It is performed by ward/nursing staff after the doctor has recorded a clinical discharge. Once room discharge is complete, the patient is no longer shown on the room occupancy board. **Nursing discharge** (the next stage) can then be confirmed, after which the final bill becomes available.
 
 **Page:** Admission Profile → Discharge panel → **Room Discharge**  
 **XHTML:** `/inward/inward_discharge.xhtml`  
@@ -42,15 +42,17 @@ Before room discharge is allowed, the system may check (depending on configurati
 
 Once room discharge is recorded:
 
-- **Final Bill Generation** becomes available from the Admission Profile
-- The BHT status on the billing screens shows as "Discharged"
-- The Admission Profile **Clinical Discharge** and **Room Discharge** buttons both reflect completed status
+- The BHT status on the billing screens shows as "Discharged" (from room)
+- The Admission Profile **Room Discharge** button reflects completed status
+- **Nursing Discharge** becomes available as the next step — nursing staff confirm all rooms are cleared, pharmacy is resolved, and the patient is ready to leave
+- **Final Bill Generation** becomes available only after nursing discharge is also confirmed
 
 ---
 
 ## Related Articles
 
 - [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge) — clinical discharge precedes room discharge
-- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) — next step after discharge
+- [Inpatient — Nursing Discharge](Inpatient-Nursing-Discharge) — next stage after room discharge; required before billing
+- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) — available after nursing discharge
 - [Inpatient — Room Occupancy and Vacancy](Inpatient-Room-Occupancy-and-Vacancy) — room returns to vacancy after discharge
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — discharge controls

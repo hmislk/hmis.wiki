@@ -24,14 +24,18 @@ The department name is shown at the top. If no department is set in the session,
 
 ### Right Panel — Patient Actions (85% width)
 
-When a patient is selected, the panel shows:
+When a patient is selected, the panel shows two rows of command panels:
 
-- **Patient header** — name, BHT, age, gender, NIC
-- **Edit** panel — Edit Admission, Room Change, Guardian Room Change
-- **Service** panel — Add Services & Investigations, Add Outside Charges, Add Professional Fees, Add Estimated Professional Fee, Add Timed Services
-- **Clinical Data** panel — Clinical Notes, Ward Medications, Discharge Medications, Clinical Discharge, Drug Chart, Investigations, Images, Diagnosis Card
-- **Pharmacy** panel — Pharmacy BHT Request, View Pharmacy Requests, Search Direct Issues
-- **Billing** panel — Interim Bill, Deposits, Room Discharge
+**Row 1:**
+- **Edit** — Edit Admission, Room Change, Guardian Room Change
+- **Clinical Data** — Patient History, Clinical Notes, Ward Medications, Medicine Timeline, Discharge Medications, Investigations, Images, Diagnosis Card, Clinical Discharge, Nursing Discharge, Physical Discharge
+- **Room Management** — Room Details, Add New Room, Add Guardian Room, Initiate Transfer, Accept Patients
+- **Service** — Add Services & Investigations, Add Outside Charges, Add Professional Fees, Add Estimated Professional Fee, Add Timed Services
+- **Surgeries** — Add Surgeries, Manage Surgeries
+
+**Row 2:**
+- **Pharmaceuticals & Consumables** — Pharmacy BHT Request, Receive Medicines from Pharmacy, Return Medicines to Pharmacy, Issue Discharge Medicines, Direct Issue to BHTs, Direct Issue to Theatre Cases, BHT Issue Requests, View Pharmacy Requests, Search IP Direct Issues by Bill, Search IP Direct Issues by Item, Search IP Direct Issue Returns by Bill, Search IP Direct Issue Returns by Item
+- **Reports** — Pharmacy Issue Summary (Entity), Pharmacy Issue Summary (DTO - Fast), Lab Bill Summary
 
 ---
 
@@ -48,14 +52,38 @@ Click any room or BHT button in the left panel. The controller calls `NursingWor
 
 ---
 
+## Privilege-Gated Buttons
+
+Several buttons are visible only when the logged-in user holds the corresponding privilege:
+
+| Button | Privilege Required |
+|---|---|
+| Medicine Timeline | `InpatientClinicalAssessment` |
+| Clinical Discharge | `InpatientClinicalDischarge` |
+| Nursing Discharge | `InwardNursingDischarge` |
+| Physical Discharge | `InwardPhysicalDischarge` |
+| Room Details | `InwardRoomRoomOccupency` |
+| Add New Room | `InwardRoomRoomChange` |
+| Add Guardian Room | `InwardRoomGurdianRoomChange` |
+| Initiate Transfer | `InwardRoomTransferInitiate` |
+| Accept Patients | `InwardRoomPatientAccept` |
+| Issue Discharge Medicines | `PharmacyDischargeMedicineIssue` |
+| Direct Issue to BHTs | `PharmacySale` |
+| Direct Issue to Theatre Cases | `PharmacySale` |
+| BHT Issue Requests | `PharmacyBHTIssueAccept` |
+| View Pharmacy Requests | `InwardPharmacyIssueRequestSearch` |
+| Search IP Direct Issues | `PharmacySale` |
+| Search IP Direct Issue Returns | `PharmacySale` |
+
 ## Open Issues
 
-The Nursing Workbench functionality is under active development. Issue [#19301](https://github.com/hmislk/hmis/issues/19301) tracks the workbench roadmap.
+The Nursing Workbench functionality is under active development. Issue [#19301](https://github.com/hmislk/hmis/issues/19301) tracks the workbench roadmap. Issue [#21528](https://github.com/hmislk/hmis/issues/21528) added the missing command buttons from the Inpatient Dashboard in June 2026.
 
 ---
 
 ## Related Articles
 
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — full patient dashboard
+- [Inpatient — Nursing Discharge](Inpatient-Nursing-Discharge) — nursing discharge workflow, accessible from this workbench
 - [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) — accessible from the workbench
 - [Admin — Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access) — `NursingWorkBench` privilege

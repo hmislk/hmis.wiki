@@ -1,6 +1,6 @@
 # Inpatient — Final Bill Generation
 
-The final bill consolidates all charges accumulated during the admission into a single billable document. It is generated after room discharge and must be settled before the admission is fully closed.
+The final bill consolidates all charges accumulated during the admission into a single billable document. It is generated after **nursing discharge** is confirmed and must be settled before the admission is fully closed.
 
 **Page:** Admission Profile → Billing panel → **Final Bill** (shown after discharge), or via menu search  
 **XHTML:** `/inward/inward_bill_final.xhtml` (generation), `/inward/inward_bill_final_break_down.xhtml` (breakdown)  
@@ -80,7 +80,8 @@ Before discharge, an **Interim Bill** (running total) is available from the Admi
 
 ## Related Articles
 
-- [Inpatient — Room Discharge](Inpatient-Room-Discharge) — must be done before generating the final bill
+- [Inpatient — Nursing Discharge](Inpatient-Nursing-Discharge) — must be confirmed before settling the bill (replaces the old room-discharge gate as of PR #21553)
+- [Inpatient — Room Discharge](Inpatient-Room-Discharge) — must be done before nursing discharge
 - [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment) — collecting payment after settling
 - [Inpatient — Patient Deposits](Inpatient-Patient-Deposits) — deposits collected earlier are applied here
 - [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix) — configuring discounts
