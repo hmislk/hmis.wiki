@@ -1,3 +1,10 @@
+## Ward-Requested Medicines (BHT Requests)
+
+* [BHT Medicine Request](https://github.com/hmislk/hmis/wiki/Inward-BHT-Medicine-Request) — Ward staff submit a medicine request for a patient; pharmacy reviews and issues against it. Includes how to cancel a request before pharmacy acts.
+* [Ward Return to Pharmacy](https://github.com/hmislk/hmis/wiki/Inward-Ward-Return-to-Pharmacy) — Ward staff return unused medicines to the pharmacy via a porter. Includes how to cancel a return before pharmacy accepts.
+
+## Direct Issues from Pharmacy
+
 * [Inward Issue of items (Direct Issue to BHTs)](https://github.com/hmislk/hmis/wiki/Direct-Issue-to-BHTs-from-Pharmacy)
 * [Issue Discharge Medicines (no service charge)](https://github.com/hmislk/hmis/wiki/Inpatient-Issue-Discharge-Medicines)
 * [Inward Issue print](https://github.com/hmislk/hmis/wiki/Inward-Issue-print) 
