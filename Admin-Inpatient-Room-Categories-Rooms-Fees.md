@@ -58,6 +58,49 @@ Room fees are implemented as **Timed Services** — they accrue per unit of time
 
 ---
 
+## Duration-based Timed Item Charges (Additional Per-Room Charges)
+
+In addition to the seven fixed flat-rate fields on a Room Fee, you can attach one or more **Timed Items** to a Room Fee. These items are automatically billed based on the patient's duration of stay using the same block/overshoot calculation engine as standard timed services.
+
+**Example:** A "Service Charge" timed item configured at LKR 300 per 24-hour block — attached to Room 100's fee — will be automatically included in the patient's bill at LKR 300 per day of stay. If the stay runs over a block boundary by less than the configured overshoot hours, the partial block is ignored.
+
+### Configuring Timed Item Charges on a Room Fee
+
+1. Navigate to **Admin → Manage Inpatient Services → Room Fees** (`/inward/inward_room_facility.xhtml`).
+2. Select the Room Fee from the list on the left.
+3. Scroll down to the **Duration-based Timed Item Charges** panel.
+
+![Duration-based Timed Item Charges panel](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/21172-room-facility-timed-items-working.png)
+
+4. In the **Search Timed Item** field, type the name of the timed item to attach (e.g., "Service Charge", "ICU Hourly Charge").
+5. Select the item from the autocomplete dropdown.
+6. Click **Add Timed Item** and confirm.
+7. The item appears in the table below with its name and charge category (InwardChargeType).
+
+![ICU Hourly Charge attached to Room 100](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/21172-room100-icu-attached.png)
+
+To remove an attached item, click the **trash** icon next to it and confirm.
+
+### How It Works at Admission
+
+When a patient is admitted to a room, the system automatically creates a charge snapshot (`PatientRoomTimedItemCharge`) for each timed item attached to that room's fee. During billing calculation (discharge or BHT view), each snapshot is updated with the calculated charge using the block/overshoot engine. The resulting amounts are merged into the billing pipeline under the timed item's **Inward Charge Type** — the same category that appears in the itemized bill.
+
+| Aspect | Detail |
+|---|---|
+| Block duration | Taken from the Timed Item Fee's **Duration Hours** |
+| Overshoot tolerance | Taken from the Timed Item Fee's **Overshoot Hours** — partial blocks shorter than this are not billed |
+| Charge category | Taken from the Timed Item's **Inward Charge Type** |
+| Additive | These charges are in addition to the seven existing flat fields — no existing configuration is affected |
+
+### Prerequisites
+
+- The timed item must already exist under **Admin → Manage Inpatient Services → Services → Timed Items** with a fee configured.
+- The timed item's **Inward Charge Type** should be set correctly to ensure the charge appears under the right category in the bill.
+
+See [Admin — Inpatient Timed Services](Admin-Inpatient-Timed-Services) for how to create timed items and fees.
+
+---
+
 ## Related Articles
 
 - [Admin — Inpatient Timed Services](Admin-Inpatient-Timed-Services) — how room fees accrue over time
