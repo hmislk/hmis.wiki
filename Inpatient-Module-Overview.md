@@ -57,6 +57,7 @@ Privilege: `InwardRoom`
 - **Admit Room** — assign a room to an already-admitted patient (used when admission and room allocation are configured as separate steps)
 - **Room Occupancy** — view which rooms are currently occupied
 - **Room Vacancy** — view which rooms are currently free
+- **Bed Board** — a graphical, drill-down map of the hospital (site → building → floor → unit), with beds colour-coded by live status
 - **Room Change** — move a patient to a different room with full timestamp tracking
 - **Guardian Room Change** — move a guardian to a different room
 
@@ -125,6 +126,7 @@ All inpatient actions branch from or return to the Admission Profile.
 | Cancel an admission | [Inpatient — Cancel Admission](Inpatient-Cancel-Admission) |
 | Admission profile dashboard | [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) |
 | Room occupancy / vacancy | [Inpatient — Room Occupancy and Vacancy](Inpatient-Room-Occupancy-and-Vacancy) |
+| Graphical bed board | [Inpatient — Bed Board](Inpatient-Bed-Board) |
 | Room reservations | [Inpatient — Room Reservations](Inpatient-Room-Reservations) |
 | Room change | [Inpatient — Room Change and Guardian Room Change](Inpatient-Room-Change-and-Guardian-Room-Change) |
 | Transfer between wards | [Inpatient — Patient Transfer Between Wards](Inpatient-Patient-Transfer-Between-Wards) |
