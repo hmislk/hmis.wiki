@@ -54,7 +54,7 @@ The index is organised into four accordion sections:
 ## Staff Record Fields
 
 Each staff member has:
-- **Personal Details**: Name, code, NIC/Passport, full name, name with initials, initials, surname, date of birth
+- **Personal Details**: Name, code, NIC/Passport, full name, name with initials, initials, surname, date of birth (year range 1900 – present)
 - **Contact Details**: Address, fax, email, mobile, phone
 - **Employment Details**: Status, date joined, registration number, qualification, designation, staff category, order number, description, speciality, institution, department
 - **Welfare**: Credit limit qualified, current credit value, annual welfare qualified/utilized
@@ -68,3 +68,7 @@ Each staff member has:
 - [Staff Signatures](Admin-Staff-Signatures)
 - [Assigning Staff to Institutions](Admin-Staff-Institution-Assignment)
 - [Linking a User to a Staff Member](Admin-User-Staff-Linkage)
+
+---
+
+*Related: #21689*
