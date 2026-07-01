@@ -36,7 +36,7 @@ The list on the left shows all OPD services. Use the filter box to search by nam
 | **Institution** | The institution this service is primarily associated with |
 | **Department** | The department within that institution |
 | **Inward Charge Category** | For services that can also appear on inpatient bills — selects the charge grouping |
-| **Item Code** | A unique code for the service — click **Generate Item Code** to auto-generate |
+| **Item Code** | A unique code for the service. Leave blank to have the system generate one automatically on Save, or type a custom code. Click **Generate Item Code** to preview the code before saving. |
 
 3. Open the **Additional Details** tab and configure the service's behaviour:
 
@@ -78,7 +78,13 @@ If this service can also be charged to inpatient accounts, select the appropriat
 
 ## Generating an Item Code
 
-Click **Generate Item Code** in the Additional Details tab to have the system create a unique code for the service. Alternatively, type a custom code in the **Item Code** field.
+The system **automatically generates an item code on Save** if the Item Code field is left blank. The generated code combines the department code and a sequential number (e.g. `ALW-000042`).
+
+You can also:
+- Type a custom code in the **Item Code** field before saving — the typed code will be kept as-is
+- Click **Generate Item Code** to preview the auto-generated code before saving, then edit it if needed
+
+Related: #21392
 
 ## Technical Notes (Admin/Developer)
 
