@@ -8,5 +8,6 @@
 * [Reprint price adjustment](https://github.com/hmislk/hmis/wiki/Reprint-price-adjustment)
 * [Expiary date adjustment](https://github.com/hmislk/hmis/wiki/Expiary-date-adjustment)
 * [Create new batch](https://github.com/hmislk/hmis/wiki/Create-New-Batch)
+* [Large-Scale Stock Verification](https://github.com/hmislk/hmis/wiki/Pharmacy-Large-Scale-Stock-Verification) - Reconciling a full physical stock count against system records
 
 [Back to Pharmacy](https://github.com/hmislk/hmis/wiki/Pharmacy)
