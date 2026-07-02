@@ -66,6 +66,10 @@ Inpatient Module
 
 * [Search Inpatient Direct Issue Returns](https://github.com/hmislk/hmis/wiki/Search-Inpatient-Direct-Issue-Returns)
 
+* [Service and Item Requests (Approval Queue)](https://github.com/hmislk/hmis/wiki/Inward-Service-and-Item-Requests)
+
+* [Item Request API (for external systems)](https://github.com/hmislk/hmis/wiki/Inward-Item-Request-API)
+
 * [Trace Investigations](https://github.com/hmislk/hmis/wiki/Trace-Investigations)
 
 * [Inpatient Analytics](https://github.com/hmislk/hmis/wiki/Inpatient-Analytics)
