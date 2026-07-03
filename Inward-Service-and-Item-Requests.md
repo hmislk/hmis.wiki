@@ -82,6 +82,8 @@ Each row shows one pending request:
 ### Error Messages
 - **"Approval failed: Insufficient stock for item: …"** — your department does not have enough stock of the named item. Nothing was charged or deducted. Receive stock first, or reject the request.
 - **"Request is already approved/rejected/cancelled, cannot approve"** — another user (or the requesting system) acted on this request first. Refresh the queue.
+- **"Approval failed: No fee configured for service item: …"** — the named service item has no fee set up, so the system cannot price it. Ask your administrator to configure the item's fee, then approve again. Nothing was charged.
+- **"This request belongs to another department's queue."** — you are logged in to a different department than the one the request was sent to. Switch to the correct department and reopen the queue.
 - **"Rejection reason is required"** — you clicked Confirm Reject without typing a reason.
 - **"You do not have privileges to approve/reject item/service requests."** — ask your administrator to grant the privilege (see below).
 
@@ -105,7 +107,7 @@ The **Service/Item Requests** menu item is visible only to users holding at leas
 
 Before requests can flow, the requestable items must exist:
 
-1. **Service items** (Breakfast, Lunch, Dinner, …) — create them as inward services with fees configured. An item without fees will still be charged, but with a single generic fee line.
+1. **Service items** (Breakfast, Lunch, Dinner, …) — create them as inward services with fees configured. A service item **without any configured fee cannot be approved** — approval fails with a "No fee configured for service item" message until a fee is set up.
 2. **Stock items** (Water Bottle, Tea, Milk, Sugar, …) — create them as normal stock-tracked items and receive stock into the **target department** through the usual GRN flow. Approval deducts from that department's stock and charges the batch retail sale rate.
 3. **API key** — issue an API key to the external requesting system (Admin → API Key Management). See the [Inward Item Request API](Inward-Item-Request-API) page for the integration details.
 
