@@ -129,3 +129,4 @@ See [Pharmacy Batch Management and Expiry Tracking](Pharmacy-Batch-Management-an
 - [Pharmacy Procurement — Supplier Payments](Pharmacy-Procurement-Supplier-Payments)
 - [Pharmacy Batch Management and Expiry Tracking](Pharmacy-Batch-Management-and-Expiry-Tracking)
 - [Supply Chain and Procurement Overview](Supply-Chain-and-Procurement-Overview)
+- [Cross-Department PO Receiving](Cross-Department-PO-Receiving)
