@@ -37,19 +37,19 @@ Approving is the step that generates the permanent bill number, updates stock, a
 
 **Save Draft / Finalize buttons on a new bill:**
 
-![Save Draft and Finalize buttons](../images/21853-save-finalize-buttons.png)
+![Save Draft and Finalize buttons](images/21853-save-finalize-buttons.png)
 
 **After adding an item:**
 
-![Item added to draft](../images/21853-item-added.png)
+![Item added to draft](images/21853-item-added.png)
 
 **Direct Purchase List - To Approve:**
 
-![List of Direct Purchases pending approval](../images/21853-list-to-approve.png)
+![List of Direct Purchases pending approval](images/21853-list-to-approve.png)
 
 **After approval — bill number generated, stock updated:**
 
-![Approved Direct Purchase with bill number](../images/21853-approved-final.png)
+![Approved Direct Purchase with bill number](images/21853-approved-final.png)
 
 ## Related Privileges
 
@@ -59,4 +59,4 @@ Approving is the step that generates the permanent bill number, updates stock, a
 | `PharmacyDirectPurchaseFinalize` | Visibility of the **Finalize** button |
 | `PharmacyDirectPurchaseApprove` | Access to the **Approve Direct Purchase** list page and the **Approve** button |
 
-See [Admin: Assigning Privileges to a Role](../Admin-Assigning-Privileges-to-a-Role.md) if these privileges are missing from a user's role.
+See [Admin: Assigning Privileges to a Role](Admin-Assigning-Privileges-to-a-Role.md) if these privileges are missing from a user's role.
