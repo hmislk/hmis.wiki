@@ -8,24 +8,33 @@ The **Admission Profile** is the central dashboard for a single BHT (admission e
 
 ---
 
+## Patient Identity Banner
+
+A prominent strip directly under the page title always shows the patient's **Name, Age, Sex, and BHT No** in large text, so the most important identifying details are visible at a glance without scanning the smaller Patient Details panel. Any encounter flag (e.g. On Admission Death, Rapid/Temp A&E pending completion) is also shown here as a badge.
+
+![Patient identity banner and Actions/Reports panel layout](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/inpatient_dashboard_redesign_banner_and_panels.png)
+
+---
+
 ## Layout Overview
 
-The dashboard is organised into four columns:
+The dashboard is organised into four columns. Within each column, panels that mix stateful **actions** (things that change data) with read-only **reports/history** (things you look up) are split into separate sub-panels — Actions panels use a green accent, Reports/Status panels use a grey accent — so it's clear at a glance which buttons *do* something and which ones just *show* something.
 
 | Column | Contents |
 |---|---|
 | 1 — Patient | Patient details, admission details, allergies panel |
-| 2 — Admission / Billing / Services / Room | Admission actions, billing actions, service ordering, room management |
-| 3 — Surgeries / Clinical Data | Surgery list, clinical notes and EHR navigation |
-| 4 — Pharmaceuticals / Reports / Discharge | Pharmacy actions, lab/radiology, report generation, deposit and discharge controls |
+| 2 — Admission / Billing / Services / Room | Admission actions, billing actions, service ordering, Room Status (grey) + Room Actions (green) |
+| 3 — Surgeries / Clinical Data | Surgery list, Clinical Actions (green) + Clinical Reports & Records (grey) |
+| 4 — Pharmaceuticals / Reports / Discharge | Pharmacy Actions (green) + Pharmacy Reports & History (grey), other reports, deposit and discharge controls |
 
 ---
 
 ## Column 1 — Patient Details
 
-- **Patient name, gender, age, mobile, phone, NIC** — demographics at a glance
 - **Admission details panel** — admission type, BHT number, consultant, medical officer, payment mode, admission time
 - **Allergies panel** — lists all recorded allergies as amber alert badges. If no allergies are recorded, displays "No known allergies". See [Inpatient EHR — Allergies](Inpatient-EHR-Allergies)
+
+(Name, gender, age, mobile, phone, and NIC remain listed here too as secondary reference fields — the primary Name/Age/Sex/BHT No are in the banner above.)
 
 ---
 
@@ -54,8 +63,12 @@ The dashboard is organised into four columns:
 - **Add Estimated Professional Fee** — record fee estimates
 - **Add Timed Services** — record ongoing time-based charges (room rent, oxygen)
 
-### Room Management Panel
+### Room Status Panel (grey)
+- Shows the current room assignment(s), with admission time and a **View** link
 - **Room Details** — view current room assignment and history ([Inpatient — Patient Room Details](Inpatient-Patient-Room-Details))
+
+### Room Actions Panel (green)
+- **Add New Room** / **Add Guardian Room** — assign a room to the patient or their guardian
 - **Room Change** — move patient to a different room ([Inpatient — Room Change and Guardian Room Change](Inpatient-Room-Change-and-Guardian-Room-Change))
 - **Guardian Room Change** — move the patient's guardian
 - **Initiate Transfer** — transfer the patient to another ward or department ([Inpatient — Patient Transfer Between Wards](Inpatient-Patient-Transfer-Between-Wards)) — visible only with `InwardRoomTransferInitiate` privilege
@@ -70,35 +83,54 @@ The dashboard is organised into four columns:
 - **Add Surgeries** — create a new surgery record on the theatre workbench (disabled after payment is finalised)
 - **Manage Surgeries** — view and manage the surgery list
 
-### Clinical Data Panel
+### Clinical Actions Panel (green)
+Stateful workflow transitions — each button is colour-coded (amber = pending, green = done):
+- **Clinical Discharge** — record the doctor's clinical discharge decision; requires `InpatientClinicalDischarge` privilege ([Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge))
+- **Nursing Discharge** — requires `InwardNursingDischarge` privilege ([Inpatient — Nursing Discharge](Inpatient-Nursing-Discharge))
+- **Physical Discharge** — requires `InwardPhysicalDischarge` privilege
+
+### Clinical Reports & Records Panel (grey)
 - **Patient History** — open the patient's OPD history profile
 - **Clinical Notes** — view the list of clinical assessments ([Inpatient EHR — Clinical Assessment and Notes](Inpatient-EHR-Clinical-Assessment-and-Notes))
 - **Ward Medications** — prescribe and view inpatient ward medications ([Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications))
 - **Medicine Timeline** — colour-coded timeline of ward medications (Active = green, Expired = grey, Omitted = red); requires `InpatientClinicalAssessment` privilege
 - **Discharge Medications** — manage take-home prescriptions ([Inpatient EHR — Discharge Medications](Inpatient-EHR-Discharge-Medications))
-- **Clinical Discharge** — record the doctor's clinical discharge decision; button turns green when done, amber when pending; requires `InpatientClinicalDischarge` privilege ([Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge))
-- **Drug Chart** — view the medication administration record
 - **Investigations** — view lab investigation results linked to this BHT
 - **Images** — view radiology and clinical images
 - **Diagnosis Card** — view/print the diagnosis card ([Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card))
-- **Documents** — upload, view, download, and remove documents (consent forms, insurance letters, referral letters) attached to this admission ([Inpatient — Document Upload](Inpatient-Document-Upload)); requires `InwardDocumentUpload` privilege
+
+### Documents Panel
+- **Uploads** — upload, view, download, and remove documents (consent forms, insurance letters, referral letters) attached to this admission ([Inpatient — Document Upload](Inpatient-Document-Upload)); requires `InwardDocumentUpload` privilege
 - **Letters** — generate, edit, save, print, and download covering letters using templates or AI ([Inpatient Covering Letters](Inpatient-Covering-Letters)); requires `InpatientLetter` privilege
-- **Forms** — fill, edit and delete the hospital's custom dynamic forms for this admission ([Inpatient Dynamic Forms](Inpatient-Dynamic-Forms)); requires `InwardFormFill` privilege
+- **Fill Forms** — fill, edit and delete the hospital's custom dynamic forms for this admission ([Inpatient Dynamic Forms](Inpatient-Dynamic-Forms)); requires `InwardFormFill` privilege
 
 ---
 
 ## Column 4 — Pharmaceuticals, Reports, Deposits, Discharge
 
-### Pharmaceuticals & Consumables Panel
-- **Pharmacy BHT Request** — nurse raises a medicine request to the pharmacy
+### Pharmacy Actions Panel (green)
+- **Request from Pharmacy** — nurse raises a medicine request to the pharmacy
+- **Direct Issue to BHTs** — pharmacist issues medicines directly (requires `PharmacySale`)
+- **Issue Discharge Medicines** — issue take-home medicines at discharge (requires `PharmacyDischargeMedicineIssue`)
+- **Direct Issue to Theatre Cases** — pharmacy issues to the theatre
 - **Receive Medicines from Pharmacy** — ward confirms receipt of medicines issued by the pharmacy and brought by a porter ([Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow))
 - **Return Medicines to Pharmacy** — ward returns unused medicines back to the pharmacy via a porter ([Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow))
-- **Direct Issue to BHTs** — pharmacist issues medicines directly (requires `PharmacySale`)
-- **Direct Issue to Theatre Cases** — pharmacy issues to the theatre
-- **BHT Issue Requests** — pharmacist views pending requests (requires `PharmacyBHTIssueAccept`)
-- **View Pharmacy Requests** — search/view request history (requires `InwardPharmacyIssueRequestSearch`)
-- **Search Direct Issues by Bill / by Item** — locate pharmacy issue bills
-- **Search Issue Returns by Bill** — find pharmacy return records
+
+### Pharmacy Reports & History Panel (grey)
+
+Three buttons open dedicated, **encounter-scoped** history pages for this BHT only — the data for this patient is already loaded when the page opens, with no date range or department filter to fill in first (unlike the general pharmacy search pages reachable from the main Pharmacy menu, which are built for browsing across all patients and always require picking a date range).
+
+- **Pharmacy Requests** — every medicine request bill raised for this BHT, with an Issued/Not Issued status tag per request, an expandable row showing the bill(s) that fulfilled each request, a **View Request** button, and an **Issue Medicines** button on any request still awaiting fulfilment (requires `PharmacyBHTIssueAccept` or `InwardPharmacyIssueRequestSearch`). Replaces the former separate "BHT Issue Requests" and "View Pharmacy Requests" buttons.
+- **Direct Issues** — every direct pharmacy-issue bill for this BHT, with an expandable row showing the item-level breakdown (item, code, qty, net value) and a **View Bill** button that opens the reprint page (requires `PharmacySale`). Replaces the former separate "Search Direct Issues by Bill" and "by Item" buttons.
+- **Issue Returns** — every returned pharmacy-issue bill for this BHT, showing both the original sale bill number and the return bill number, with the same expandable item-level breakdown and **View Bill** action (requires `PharmacySale`). Replaces the former separate "Search Issue Returns by Bill" and "by Item" buttons.
+
+![Pharmacy Requests page — encounter-scoped, no filters needed](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/inpatient_dashboard_pharmacy_requests_page.png)
+
+![Direct Issues page with an expanded row showing item-level detail](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/inpatient_dashboard_direct_issues_expanded.png)
+
+![Issue Returns page with an expanded row showing the returned item](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/inpatient_dashboard_issue_returns_expanded.png)
+
+> For the general, all-patient pharmacy search pages (still available from the main **Pharmacy** menu for browsing across every BHT with date filters), see [Search Inpatient Direct Issue By Bill](Search-Inpatient-Direct-Issue-By-Bill) and [Search Inpatient Direct Issue Returns](Search-Inpatient-Direct-Issue-Returns).
 
 ### Reports Panel
 - **Discharge Summary** — generate the discharge summary letter ([Inpatient — Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card))
@@ -146,3 +178,5 @@ The banner is hidden automatically once **Mark as Verified** is clicked. See [Pr
 - [Inpatient — Admissions Search](Inpatient-Admissions-Search) — finding a BHT
 - [Inpatient EHR — Overview](Inpatient-EHR-Overview) — overview of EHR sections
 - [Inpatient Dynamic Forms](Inpatient-Dynamic-Forms) — creating and filling custom forms
+- [Inpatient — Nursing Workbench](Inpatient-Nursing-Workbench) — the equivalent all-patient view for nurses/pharmacists working across many BHTs at once
+- [Search Inpatient Direct Issue By Bill](Search-Inpatient-Direct-Issue-By-Bill) / [Search Inpatient Direct Issue Returns](Search-Inpatient-Direct-Issue-Returns) — the general, date-filtered, all-patient pharmacy search pages
