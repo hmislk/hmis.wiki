@@ -2,7 +2,7 @@
 
 ## Overview
 
-Use the Inward Price Adjustment Matrix to apply price margins for inpatient services, investigations, and pharmacy items. You can apply a rule to all companies or limit it to one credit company when the hospital uses separate insurance-company pricing.
+Use the Inward Price Adjustment Matrix to apply price margins (also called the service charge) for inpatient services, investigations, and pharmacy items. You can apply a rule to all companies or limit it to one credit company when the hospital uses separate insurance-company pricing. You can also make the margin depend on the **room facility category** the patient occupies, so a private-room patient and a general-ward patient can carry different service charges for the same service.
 
 ![Credit company selection on the service price adjustment matrix](images/inward_price_adjustment_credit_company_selected.png)
 
@@ -12,7 +12,9 @@ Use this page when you need to:
 
 - Add a price adjustment for inpatient services, investigations, or pharmacy items.
 - Apply a price margin only for a selected credit company.
+- Apply a different price margin depending on the patient's room facility category.
 - Keep a general rule that applies to all companies when no credit company is selected.
+- Keep a general rule that applies to all room categories when no room category is selected.
 - Review or update existing inpatient price adjustment rules.
 
 ## How to Use
@@ -25,10 +27,15 @@ Use this page when you need to:
 6. Enter the **From**, **To**, and **Margin** values.
 7. Select a **Credit Company** when the rule should apply only to that company.
 8. Leave **Credit Company** blank when the rule should apply to all companies.
-9. Click **Add** to save the new adjustment.
-10. Use **Fill** to load existing price matrix records.
-11. Change the **Credit Company** in the table when an existing record needs a different company.
-12. Click the pencil button to update the selected row.
+9. Select a **Room Category** when the margin should apply only to patients in that room category.
+10. Leave **Room Category** as **All Room Categories** when the margin should apply regardless of the room.
+11. Click **Add** to save the new adjustment.
+12. Use **Fill** to load existing price matrix records.
+13. Click the pencil button to update the selected row, including its Room Category, in the edit dialog.
+
+![Room Category selector and matrix column on the service price adjustment page](images/inward_price_adjustment_room_category_ui.png)
+
+The **Room Category** field appears in the add form alongside Admission Type, and a **Room Category** column is shown in the matrix table (defaulting to *All Room Categories*).
 
 After using **Fill**, the matrix shows existing rules with editable fields and action buttons.
 
@@ -38,11 +45,34 @@ The pencil button saves changes made to the row.
 
 ![Price matrix row after submitting the edit action](images/inward_price_adjustment_edit_submitted_row.png)
 
+## How the Room Category Rule Is Chosen
+
+When a service is added to an inpatient or a theatre case, the system looks up the margin using the
+patient's **current room category** (taken from the room the patient currently occupies):
+
+- A rule **with** a room category applies only to patients in that room category.
+- A rule **without** a room category (**All Room Categories**) applies to every patient — this is how all
+  existing rules continue to work.
+- When both a room-category-specific rule and an all-room-categories rule match the same
+  department, category, and price range, the **room-category-specific rule is used**.
+- If the patient is not yet in a room, only the **All Room Categories** rules apply.
+
+This means adding room-category rules never changes billing for admissions that don't match them — the
+general rule is always the fallback.
+
+> **Tie-break with Admission Type:** a rule can be specific on both Admission Type and Room Category. When
+> only one of those dimensions matches on competing rules, the deployment configuration option
+> *"Inward Matrix - Room Category takes priority over Admission Type"* decides which dimension wins.
+> By default (option off) Admission Type is the dominant dimension. A rule specific on **both** always
+> outranks a rule specific on only one.
+
 ## Understanding Messages
 
 - **No records found.** No matching matrix rows are loaded for the current filters.
 - A selected company name in **Credit Company** means the rule applies only to that company.
 - **All Companies** means no specific credit company is assigned to the rule.
+- A selected room category name means the rule applies only to patients in that room category.
+- **All Room Categories** means the rule applies regardless of the patient's room.
 
 ## Best Practices
 
@@ -75,3 +105,12 @@ Yes. Load the matrix, select the company in the row, and click the update button
 
 **Does this apply only to services?**  
 No. The same credit-company selection is available for the related inward price adjustment matrices.
+
+**What happens if I leave Room Category as All Room Categories?**  
+The margin applies to every patient regardless of the room they occupy — the same as before this option existed.
+
+**What if I add a room-category rule but the patient is not in a room yet?**  
+Only the All Room Categories rules apply until the patient is assigned a room with that room category.
+
+**Which rule wins when I have both a room-category rule and an all-room-categories rule?**  
+The room-category-specific rule wins for patients in that room category; everyone else uses the all-room-categories rule.
