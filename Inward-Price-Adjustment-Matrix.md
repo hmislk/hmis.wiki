@@ -37,6 +37,12 @@ Use this page when you need to:
 
 The **Room Category** field appears in the add form alongside Admission Type, and a **Room Category** column is shown in the matrix table (defaulting to *All Room Categories*).
 
+The **Pharmacy** price adjustment page (`Inward Price Adjustment Matrix - Pharmacy`) supports the same Room Category dimension: the add form, the matrix table column, and the edit dialog all expose Room Category, mirroring the service page. Pharmacy issues to an inpatient (ward BHT issue, theatre surgery issue, and inpatient pharmacy direct issues) resolve the margin using the patient's current room category, so a private-room patient and a general-ward patient can carry different pharmacy margins for the same item.
+
+![Room Category selector and matrix column on the pharmacy price adjustment page](images/21981-pharmacy-matrix-room-category-form.png)
+
+![Pharmacy price matrix with a room-category-specific row (A/C, 25%) beside an all-room-categories row (10%)](images/21981-pharmacy-matrix-two-rows.png)
+
 After using **Fill**, the matrix shows existing rules with editable fields and action buttons.
 
 ![Loaded price matrix rows with editable credit company fields](images/inward_price_adjustment_loaded_editable_rows.png)
