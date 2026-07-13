@@ -25,6 +25,8 @@ The following events are captured:
 
 Similar event types exist for institutions, sites, and other audited entities.
 
+**Person (practitioner) demographic edits** are also audited: editing a Staff, Doctor, or Consultant's underlying Person record raises a `createPerson` or `updatePerson` event with before/after values for name, date of birth, NIC, and other demographic fields. See [Audit Trail on Practitioner Records](Admin-Audit-Trail-on-Practitioner-Records) for details.
+
 ## Navigating to Audit Events
 
 **All audit events (system-wide):**
