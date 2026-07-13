@@ -146,6 +146,7 @@ Complete list of all wiki articles grouped by module. Links use the GitHub Wiki 
 - [Purchase GRN Search Report](Pharmacy/Purchase-GRN-Search-Report)
 - [Stock Ledger Report](Pharmacy/Stock-Ledger-Report)
 - [Ward Pharmacy BHT Substitute Functionality](Pharmacy/Ward-Pharmacy-BHT-Substitute-Functionality)
+- [Retail Sale Return — Day Limit and Approval](Pharmacy/Retail-Sale-Return-Day-Limit-and-Approval)
 
 ---
 

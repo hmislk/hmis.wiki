@@ -9,6 +9,7 @@ This directory contains comprehensive documentation for the Pharmacy module of t
 - [Pharmacy Issue Configuration](../Pharmacy-Issue-Configuration.md) - Administrator configuration guide
 - [Disposal Issue Returns](Disposal-Issue-Returns.md) - Processing returns for disposal items
 - [Direct Purchase Returns](Direct-Purchase-Returns.md) - Returning items from direct purchases
+- [Retail Sale Return — Day Limit and Approval](Retail-Sale-Return-Day-Limit-and-Approval.md) - Day-limit and supervisor approval rules for retail sale returns
 - [Bill Number Configuration Guide](Bill-Number-Configuration-Guide.md) - Complete guide for configuring yearly bill number generation
 
 ### Reports
