@@ -10,32 +10,42 @@ Main Menu → Financial Transaction Manager → **Handover** tab
 
 ## Creating a Handover
 
-1. In the Shift tab (or Handover tab), click **Handover Current Shift**.
-2. The system opens `cashier/handover_start.xhtml`.
-3. The page shows all payments from your current shift, grouped by payment method into bundles.
-4. Review each bundle and verify the total.
-5. Enter **denomination breakdown** for cash. Negative quantities are blocked (PR #20808).
-6. Review **Net Float** — the net value of all float transfers during the shift (PR #20798). The detail panel shows each transfer: Bill No, Date, Type, and Value (PR #20797).
-7. Shortage rows in the handover are labelled "Shift Shortage" (PR #20813).
-8. Float transfer comments are visible in the handover table (PR #20815).
-9. Click **Create Handover** to submit.
+1. In the **Shift** tab, click **Handover Current Shift**.
+2. The handover page opens showing your current shift details: your name, **Shift Start** date and bill number, **Total Collected Value**, and **Total Handed over Value**.
+3. Your shift's money is grouped by **Payment Method** with three columns — **To Handover**, **Handing Over**, and **Difference**.
+4. Review each row and verify the totals.
+5. Enter the **denomination breakdown** for cash in the quantity boxes on the right. Negative quantities are not allowed.
+6. Review the **float transactions** for the shift. Each float you sent or received during the shift is listed with its **From User**, **To User**, and amount.
+7. In the **Hand over to** field, search for and select the cashier who will receive the shift.
+8. Click **Handover**.
+9. Confirm the dialog **"Are you sure you want to handover this shift?"**. The handover summary print opens.
+
+![Shift Handover page showing the shift summary, payment-method rows, denomination entry, and the Hand over to selector](images/finance-shift-handover-form.png)
+
+> **Note:** You cannot hand over a shift to yourself. If you select your own name and click **Handover**, the system rejects it with **"Cannot handover to yourself. Please select a different user."** and no handover is created.
 
 ### Print Options
 
-| Page | Purpose |
+From the handover summary print, click **View Details** to open the detailed receipt.
+
+| Print | Purpose |
 |---|---|
-| `handover_creation_print_summary.xhtml` | Summary page |
-| `handover_creation_print_details.xhtml` | Detailed line-item print |
+| Handover Summary Print | One-line-per-payment-method summary |
+| Handover Details Print (**View Details**) | Full detailed receipt, including the **Float Transactions** table |
+
+The **Handover Details Print** lists every float transaction for the shift under **Float Transactions**, showing the **Direction** (Float Sent / Float Received), **From User**, **To User**, and **Amount**. Each Float Sent and Float Received row shows the correct recipient name in the **To User** column, so you can confirm exactly who each float went to or came from.
+
+![Handover Details Print showing the Float Transactions table with From User and To User populated for both Float Sent and Float Received rows](images/finance-handover-details-print-float-to-user.png)
 
 ## Accepting a Handover
 
-1. In the Handover tab, click **Shift Handovers to Accept**. A badge shows pending count.
-2. The system opens `cashier/handover_accept.xhtml`.
-3. Click a handover to open the detail view (`cashier/handover_accept_view.xhtml`).
-4. Review totals, float detail, and denomination breakdown.
-5. Click **Accept** — the handover is recorded and your drawer is credited.
-6. Click **Reject** — the handover is returned for correction.
-7. Print from `cashier/handover_accept_bill_print.xhtml`.
+1. In the **Handover** tab, click **Shift Handovers to Accept**.
+2. A list of handovers waiting for you appears, showing the handover **Number**, sender **Username** and **Staff Name**, **Created At**, and **Value**.
+3. For the handover you want to process, click **To Accept** to review and accept it, or **Reject** to return it to the sender for correction.
+4. On accepting, review the totals, float detail, and denomination breakdown, then confirm. Your drawer is credited with the handed-over amount.
+5. Print the acceptance receipt when prompted.
+
+> **Important:** A handover made up **only of float transfers** (for example, when the sending cashier's whole shift was sending or receiving floats, with no billed cash collection) currently cannot be accepted — clicking **To Accept** has no effect. In that situation the sending cashier should ensure the shift includes a normal collection, or contact an administrator. This limitation is being tracked for improvement.
 
 ## Viewing My Handovers
 

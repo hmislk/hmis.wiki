@@ -10,11 +10,15 @@ Main Menu → Financial Transaction Manager → **Shift** tab
 
 ## Starting a Shift
 
-1. In the Shift tab, click **Start Shift**.
-2. The system navigates to the Initial Fund Bill page.
-3. Enter the **opening float** — the cash handed to you at the start of your shift — broken down by denomination (see [Denomination Management](Finance-Denomination-Management)).
-4. Enter the total and confirm.
-5. Click **Save**. Your shift is now open and the drawer balance is set.
+1. In the **Shift** tab, click **Start Shift**. The Start Shift page opens.
+2. Under **Add Funds**, choose the **Payment Method** (usually **Cash**).
+3. Enter the **opening float** amount handed to you at the start of your shift. You may also enter the denomination breakdown (see [Denomination Management](Finance-Denomination-Management)).
+4. Click **+ Add** — the amount appears in the **Funds List** and **Total Funds** updates.
+5. Click **Start Shift**. Your shift is now open, the drawer balance is set, and the initial fund receipt prints.
+
+![Initial fund bill receipt printed after starting a shift with an opening cash float](images/finance-shift-start-initial-fund.png)
+
+> **Tip:** You can start a shift with a zero opening float, but the recommended practice is to record the actual cash you were handed so your drawer reconciles correctly at shift end.
 
 If you try to process a payment before starting a shift, the system displays a visual alert on the Financial Transaction Manager dashboard.
 
