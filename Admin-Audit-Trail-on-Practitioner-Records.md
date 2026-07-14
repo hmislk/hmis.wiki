@@ -100,8 +100,10 @@ Each event also records **who** made the change (the logged-in user), **when** (
 | **HR Staff (without doctors) — admin** | Selecting a staff member, editing demographic fields, and clicking **Save** |
 | **Doctors (including / excluding consultants)** | Selecting a doctor, editing details, and clicking **Save** |
 | **Doctors & Consultants (admin)** | Selecting a consultant, editing details, and clicking **Save** |
+| **Staff List → full staff edit form** | Editing a staff member's Personal Details tab (including Date of Birth) and clicking **Save** |
+| Any of the above | Adding a brand-new record instead of editing an existing one raises a *create* event rather than an *update* event |
 
-Selecting a different person in the list snapshots the current values so the "before" side of the next edit is accurate.
+Selecting a different person in the list snapshots the current values so the "before" side of the next edit is accurate. Saving with no actual field changes still raises an *update* event — the before and after values will simply be identical.
 
 ### Where to read these events
 
@@ -112,7 +114,17 @@ Person edit events appear in the **All Audit Events** viewer:
 
 *Example: a name change from "Nadeeka Damayanthi Senawirathna" to "…AUDITTEST" and a last name added, both captured with before/after values, attributed to the editing user and timestamp.*
 
+> **Tip:** The viewer is not filterable by person — search the date range that covers the change, then use your browser's find-in-page (Ctrl+F) on the practitioner's name to locate their events.
+
 > **Note for administrators.** These Person edit events are stored in the audit database, which is a **separate store** from the operational database. Treat the audit event as a record that *an edit was submitted by that user at that time* — always confirm the operational record itself when investigating, rather than assuming the value shown in the "after" column is the record's current live value.
+
+### Create events
+
+For newly **created** doctors, consultants, and staff, the *Differences* column lists the values that were saved under **"Created with:"**, and the event is linked to the record it created (its ID is stored on the event and appears as `personId` in the created values).
+
+![Create event showing the "Created with" field list, next to a correctly rendered update event](Admin-Audit-Trail-on-Practitioner-Records-createPerson.png)
+
+*Example: an `updatePerson` event (top) rendering its diff normally, next to a `createPerson` event (bottom) listing the fields that were set on the new record.*
 
 ## What audit fields do NOT capture
 
