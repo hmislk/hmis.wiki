@@ -44,7 +44,7 @@ See the full guides:
 - [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow) — Steps 1–5 of the porter-mediated cycle
 - [Ward Medication Administration and Stock Deduction](Ward-Medication-Administration-and-Stock-Deduction) — Recording administration and deducting stock
 
-A request is automatically marked as **fully issued** once every line has had its full requested quantity issued (taking into account any cancellations or returns of earlier issues). Pharmacists can also manually mark a partially-issued request as completed using the "Complete the Request" option, which requires the **PharmacyBhtRequestForceComplete** privilege. See [Issue Medicines for Ward Requests](https://github.com/hmislk/hmis/wiki/Pharmacy-Configuration-and-Privileges#issue-medicines-for-ward-requests-bht-issue-requests) for details.
+A request is automatically marked as **fully issued** and **completed** once every line has had its full requested quantity issued (taking into account any cancellations or returns of earlier issues) — no manual step is needed. Pharmacists holding the **PharmacyBhtRequestForceComplete** privilege can also force a partially-issued request straight to **Completed** status from the request's View Request page, using the **"Mark as Complete"** button — for example, to let a patient's discharge proceed when the remaining requested items are no longer needed. See [Issue Medicines for Ward Requests](https://github.com/hmislk/hmis/wiki/Pharmacy-Configuration-and-Privileges#issue-medicines-for-ward-requests-bht-issue-requests) for details.
 
 ### Direct Issue Workflow (Pharmacy → BHT)
 

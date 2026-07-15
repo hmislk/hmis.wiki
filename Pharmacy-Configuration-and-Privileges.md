@@ -48,7 +48,7 @@ This section describes the configuration options and privileges required for man
 
 ### Issue Medicines for Ward Requests (BHT Issue Requests)
 
-**Pages:** `/ward/ward_pharmacy_bht_issue_request_list_for_issue.xhtml`, `/ward/ward_pharmacy_bht_issue.xhtml`
+**Pages:** `/ward/ward_pharmacy_bht_issue_request_list_for_issue.xhtml`, `/ward/ward_pharmacy_bht_issue.xhtml`, `/ward/ward_pharmacy_reprint_bht_issue_request.xhtml`
 **Navigation:** Menu ▸ Pharmacy ▸ Inpatient Medication Management ▸ BHT Issue Requests
 
 **Configuration Options:**
@@ -63,8 +63,8 @@ This section describes the configuration options and privileges required for man
 **Behavior:**
 
 * Each request line shows how much remains to be issued (requested quantity minus quantities already issued, net of any cancellations/returns of earlier issues against the same request). Entering a quantity greater than what remains is automatically capped to the remaining amount, with a warning message.
-* When every line on a request has been fully issued, the request is automatically marked as **fully issued** (with a timestamp and the issuing user recorded) and no longer appears in the list of requests awaiting issue.
-* The **"Complete the Request"** checkbox lets a pharmacist manually mark a request as completed even if it has only been partially issued. This checkbox is only shown to users holding the **PharmacyBhtRequestForceComplete** privilege — without it, the checkbox is disabled (visible but greyed out) so staff can see the option exists but cannot use it.
+* When every line on a request has been fully issued, the request is automatically marked both **fully issued** and **completed** (with a timestamp and the issuing user recorded), and it no longer appears in the list of requests awaiting issue. There is no manual checkbox for this — it happens automatically as soon as the last item is issued.
+* A pharmacist holding the **PharmacyBhtRequestForceComplete** privilege can force a request straight to **Completed** status even when it has only been partially issued. This is done from the request's **View Request** page (`/ward/ward_pharmacy_reprint_bht_issue_request.xhtml`, reached via **View Pharmacy Requests** or **BHT Issue Request List**) using the **"Mark as Complete"** button — typically used to let a patient's discharge proceed when the remaining requested items are no longer needed. Users without the privilege see the button disabled (greyed out). Once a request is completed — whether automatically or by force-complete — the button stays disabled and a **"Completed"** tag appears next to the page title, and no further issuing is allowed against the request.
 
 ---
 
