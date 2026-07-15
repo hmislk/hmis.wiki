@@ -1,5 +1,7 @@
 # Pharmacy Disposal Issue Returns
 
+> **Note:** As of July 2026, the main menu item and page labels for this feature show "Consumption" instead of "Disposal" (e.g. the "Disposal Returns" tab is now labeled "Consumption Returns"), though the underlying feature/URLs and privilege names are unchanged.
+
 ## Overview
 
 The Disposal Issue Return feature allows pharmacy staff to process returns for items that were previously issued for disposal. This typically happens when:
@@ -28,13 +30,13 @@ Use the Disposal Return feature when:
 1. Click **Menu** in the top navigation
 2. Select **Pharmacy**
 3. Click **Returns and Cancellations**
-4. Navigate to the **Disposal** section
+4. Navigate to the **Consumption Returns** section
 
 You will see several options:
-- **Disposal Issue Return** - Create new disposal returns
-- **Disposal Return Finalize** - Finalize pending return requests
-- **Disposal Return Approve** - Approve finalized returns
-- **Completed Disposal Returns** - View completed returns
+- **Create Consumption Return** - Create new disposal returns
+- **Finalize Consumption Return** - Finalize pending return requests
+- **Approve Consumption Return** - Approve finalized returns
+- **Completed Returns** - View completed returns
 
 ## Step-by-Step Guide
 
@@ -42,8 +44,8 @@ You will see several options:
 
 #### Step 1: Find the Disposal Issue Bill
 
-1. From the **Disposal** section, click **Disposal Issue Return**
-2. The system displays the **Search Disposal Issue Bills** page
+1. From the **Consumption Returns** section, click **Create Consumption Return**
+2. The system displays the **Select Consumption Issue Bill for Return** page
 3. Use the search filters:
    - **From Date**: Select the start date for your search
    - **To Date**: Select the end date for your search
@@ -191,21 +193,21 @@ Close a return when:
 #### How to Close a Return
 
 **For Draft Returns (Not Yet Finalized)**:
-1. Go to **Disposal Return Finalize** page
+1. Go to **Finalize Consumption Return** page
 2. Search for your pending returns
 3. Find the return you want to close
 4. Click the **Close** button (red outlined button with X icon)
 5. Confirm the action when prompted
 
 **For Finalized Returns (Not Yet Approved)**:
-1. Go to **Disposal Return Approve** page
+1. Go to **Approve Consumption Return** page
 2. Search for finalized returns
 3. Find the return you want to close
 4. Click the **Close** button (red outlined button with X icon)
 5. Confirm the action when prompted
 
 **Confirmation Dialog**:
-- Message: "Are you sure you want to close this disposal return?"
+- Message: "Are you sure you want to close this consumption return?"
 - Details: "This will allow creating a new return for the same bill."
 - Click **Yes** to close or **No** to cancel
 
@@ -230,8 +232,8 @@ If you saved a return as draft and want to finalize it later:
 #### Step 1: Access Pending Returns
 
 1. From **Returns and Cancellations** menu
-2. Go to **Disposal** section
-3. Click **Disposal Return Finalize**
+2. Go to **Consumption Returns** section
+3. Click **Finalize Consumption Return**
 
 #### Step 2: Search for Your Returns
 
@@ -239,7 +241,7 @@ If you saved a return as draft and want to finalize it later:
    - **From Date**: Search start date
    - **To Date**: Search end date
    - **Patient Name**: Search by patient name (optional)
-2. Click **Search Disposal Returns**
+2. Click **Search Consumption Returns**
 
 #### Step 3: Review and Finalize
 
@@ -271,8 +273,8 @@ Users with approval privileges can approve finalized returns:
 #### Step 1: Access Returns to Approve
 
 1. From **Returns and Cancellations** menu
-2. Go to **Disposal** section
-3. Click **Disposal Return Approve**
+2. Go to **Consumption Returns** section
+3. Click **Approve Consumption Return**
 
 #### Step 2: Search for Returns Needing Approval
 
@@ -280,7 +282,7 @@ Users with approval privileges can approve finalized returns:
    - **From Date**: Search start date
    - **To Date**: Search end date
    - **Patient Name**: Search by patient name (optional)
-2. Click **Search Disposal Returns**
+2. Click **Search Consumption Returns**
 
 #### Step 3: Review and Approve
 
@@ -312,8 +314,8 @@ To view and reprint completed disposal returns:
 #### Step 1: Access Completed Returns
 
 1. From **Returns and Cancellations** menu
-2. Go to **Disposal** section
-3. Click **Completed Disposal Returns**
+2. Go to **Consumption Returns** section
+3. Click **Completed Returns**
 
 #### Step 2: Search for Completed Returns
 

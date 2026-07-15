@@ -1,5 +1,7 @@
 # Pharmacy Disposal Issue Search
 
+> **Note:** As of July 2026, the main Pharmacy menu item for this feature is labeled "Consumption" instead of "Disposal", though the underlying feature/URLs are unchanged.
+
 ## Overview
 The Disposal Issue Search feature allows pharmacy staff to quickly find and review disposal issue bills and their items. This is essential for tracking medicines and supplies that have been issued to departments, monitoring disposal patterns, and maintaining accurate inventory records.
 

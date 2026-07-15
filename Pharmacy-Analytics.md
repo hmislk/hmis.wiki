@@ -124,7 +124,7 @@
 * Adjustment Reports
 > * Item-vice adjustments
 
-* Disposal Reports
+* Consumption Reports _(labeled "Disposal Reports" prior to July 2026)_
 > * Unit Issue by bill
 > * Unit Issue by Department
 > * Unit Issue by Item (Batch)

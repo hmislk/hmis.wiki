@@ -70,10 +70,12 @@ This section describes the configuration options and privileges required for man
 
 ## Disposal
 
+> **Note:** As of July 2026, the main menu item and page labels for this feature show "Consumption" instead of "Disposal", though the underlying feature/URL and privilege names are unchanged.
+
 ### Issue
 
 **Page:** `/pharmacy/pharmacy_issue.xhtml`
-**Navigation:** Menu ▸ Pharmacy ▸ Disposal ▸ Issue
+**Navigation:** Menu ▸ Pharmacy ▸ Consumption ▸ Issue
 
 **Configuration Options:**
 

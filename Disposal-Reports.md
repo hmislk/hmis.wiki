@@ -1,5 +1,7 @@
 # Pharmacy Disposal Reports
 
+> **Note:** As of July 2026, the main menu item and page labels for this feature show "Consumption" instead of "Disposal" (e.g. the Analytics tab is now labeled "Consumption Reports"), though the underlying feature/URLs are unchanged.
+
 ## Overview
 The Disposal Reports feature provides comprehensive analytics and reporting capabilities for pharmacy disposal operations. These reports help pharmacy staff track disposal patterns, monitor department-wise distributions, and analyze item usage for audit and inventory management purposes.
 
@@ -14,18 +16,18 @@ The Disposal Reports feature provides comprehensive analytics and reporting capa
 
 ### Search Reports
 For searching specific disposal bills and items:
-- **Menu → Pharmacy → Disposal → Search Disposal Bills**
-- **Menu → Pharmacy → Disposal → Search Disposal Items**
+- **Menu → Pharmacy → Consumption → Search Disposal Bills**
+- **Menu → Pharmacy → Consumption → Search Disposal Items**
 
 ### Analytics Reports
 For comprehensive disposal analytics:
-- **Menu → Pharmacy → Analytics → Disposal Reports**
+- **Menu → Pharmacy → Analytics → Consumption Reports**
 
 ## Available Reports
 
 ### 1. Unit Issue by Bill
 **Purpose**: View disposal bills with summary information
-**Navigation**: Menu → Pharmacy → Analytics → Disposal Reports → Unit Issue by bill
+**Navigation**: Menu → Pharmacy → Analytics → Consumption Reports → Unit Issue by bill
 
 **How to Use**:
 1. Set date range (From/To dates)
@@ -42,7 +44,7 @@ For comprehensive disposal analytics:
 
 ### 2. Unit Issue by Department
 **Purpose**: Analyze disposal patterns by department
-**Navigation**: Menu → Pharmacy → Analytics → Disposal Reports → Unit Issue by Department
+**Navigation**: Menu → Pharmacy → Analytics → Consumption Reports → Unit Issue by Department
 
 **How to Use**:
 1. Set date range (From/To dates)
@@ -56,7 +58,7 @@ For comprehensive disposal analytics:
 
 ### 3. Unit Issue by Item (Batch)
 **Purpose**: Detailed item analysis with batch information
-**Navigation**: Menu → Pharmacy → Analytics → Disposal Reports → Unit Issue by Item (Batch)
+**Navigation**: Menu → Pharmacy → Analytics → Consumption Reports → Unit Issue by Item (Batch)
 
 **How to Use**:
 1. Set date range (From/To dates)
@@ -73,7 +75,7 @@ For comprehensive disposal analytics:
 
 ### 4. Unit Issue by Item
 **Purpose**: Item-level analysis without batch details
-**Navigation**: Menu → Pharmacy → Analytics → Disposal Reports → Unit Issue by Item
+**Navigation**: Menu → Pharmacy → Analytics → Consumption Reports → Unit Issue by Item
 
 **How to Use**:
 1. Set date range (From/To dates)
