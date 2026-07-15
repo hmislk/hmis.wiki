@@ -39,6 +39,10 @@
 - Use "New Issue" to start a new disposal process
 ![screencapture-qa-carecode-org-coop-test-faces-pharmacy-pharmacy-issue-xhtml-2025-02-02-19_46_28](https://github.com/user-attachments/assets/08f7f9e4-c47d-46f1-86b3-73d928b4011a)
 
+## Recent Fixes (July 2026)
+
+- **Menu/page labels changed from "Disposal" to "Consumption"** — the pharmacy disposal menu item, page headings, button captions, tooltips, and dialog titles now read "Consumption" instead of "Disposal" (user-facing labels only; underlying workflow and data are unchanged). ([Issue #9346](https://github.com/hmislk/hmis/issues/9346), [PR #22140](https://github.com/hmislk/hmis/pull/22140))
+- **Expired items can no longer be disposed/issued** — issuing an expired item via Disposal now blocks with a validation message instead of allowing the transaction. ([Issue #14081](https://github.com/hmislk/hmis/issues/14081), [PR #21734](https://github.com/hmislk/hmis/pull/21734))
 
 
 

@@ -11,3 +11,6 @@ Source: `/pharmacy/pharmacy_purhcase_order_list_to_approve.xhtml`
 - `Restrict Filter Reset of Cashier Summaries` - controls `restrict filter reset of cashier summaries` behaviour.
 ## Privileges
 - `PurchaseOrdersApprovel` - requires `PurchaseOrdersApprovel` permission.
+
+## Recent Fixes (July 2026)
+- **Item removal now requires confirmation, and double-click/duplicate removal is blocked** — the "Remove All" and per-item remove buttons on the PO approval page now show a confirm dialog before removing, and the underlying `removeSelected()`/`removeItem()` methods are synchronized with idempotency checks so a double-click (or two concurrent clicks) can no longer silently remove more items than intended. ([Issue #14846](https://github.com/hmislk/hmis/issues/14846), [PR #22135](https://github.com/hmislk/hmis/pull/22135))

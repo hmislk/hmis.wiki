@@ -81,6 +81,10 @@ The request will be marked as cancelled. The cancellation details (who cancelled
 
 The **Cancel Request** button is available to users who have been granted the **Inward Pharmacy Issue Request Cancel** privilege. Contact your system administrator if you need this access.
 
+## Recent Fixes (July 2026)
+
+- **Comments on IP pharmacy requests** — ward staff can now enter a comment on the BHT Issue Request, which prints on the settle receipt and shows consistently on the reprint page. Prescription-to-dispense request items are now filtered by VTM/ATM/VMP/AMP medicine type, and the from/to time calculation for inpatient medicine requests was completed. ([Issue #15381](https://github.com/hmislk/hmis/issues/15381), [PR #22043](https://github.com/hmislk/hmis/pull/22043))
+
 ## Related Features
 
 - [Inward Issue print](Inward-Issue-print) — Print pharmacy issues against BHT requests

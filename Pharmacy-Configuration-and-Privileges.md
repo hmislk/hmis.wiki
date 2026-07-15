@@ -207,6 +207,10 @@ This section describes the configuration options and privileges required for man
 * ChangeReceiptPrintingPaperTypes
 * PharmacySale
 
+## Recent Fixes (July 2026)
+
+Server-side privilege guards were added across the GRN/GRN-Return, Purchase Order, Disbursement/Transfer, and Discard/Disposal workflows — previously several of these controllers had **no** `hasPrivilege` checks at all, so a user without the page-level privilege could still trigger the underlying save/finalize/approve/cancel action directly. New privileges introduced: `PharmacyReceiveSave`, `PharmacyTransferIssueCancel`, `PharmacyTransferReceiveCancel`, `InwardPharmacyBhtReceive`, `InwardPharmacyReturnSubmit`. A user without the **Finalize** privilege on the Disbursement/Transfer request page can no longer finalize a save-only draft. ([Issue #21994](https://github.com/hmislk/hmis/issues/21994) and children #22019–#22022, [Issue #14869](https://github.com/hmislk/hmis/issues/14869); PRs [#22024](https://github.com/hmislk/hmis/pull/22024), [#22025](https://github.com/hmislk/hmis/pull/22025), [#22026](https://github.com/hmislk/hmis/pull/22026), [#22027](https://github.com/hmislk/hmis/pull/22027))
+
 ---
 
 [← Back to Pharmacy Administration](https://github.com/hmislk/hmis/wiki/Pharmacy-Administration)
