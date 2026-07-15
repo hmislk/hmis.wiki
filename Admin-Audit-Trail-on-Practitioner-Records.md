@@ -68,18 +68,77 @@ ORDER BY s.created_at DESC;
 
 (Column names may differ in your installation; verify against the schema.)
 
+## Person edit audit trail (name / date of birth / demographics)
+
+In addition to the creation and retirement stamps described above, HMIS now records a **full before-and-after audit event every time a practitioner's underlying Person record is edited** through the Staff, Doctor, or Consultant screens. This closes the long-standing gap where a name or date-of-birth change left no trace.
+
+Because a `Person` record is shared across Staff, Doctor, Consultant, and Patient roles, an unauthorised change to a name, NIC, or date of birth could previously alter multiple parts of the system with no record of who did it. The Person edit audit trail exists specifically to make those changes traceable for fraud investigation and data-integrity review.
+
+### What is captured
+
+When you edit and save a practitioner on any of these screens, an audit event is written with **before** and **after** values for the person's key demographic fields:
+
+| Field | Tracked |
+|---|---|
+| Name | Yes |
+| Full Name | Yes |
+| Name with Initials | Yes |
+| Surname / Last Name | Yes |
+| Title | Yes |
+| NIC / Passport No | Yes |
+| Date of Birth | Yes |
+| Gender | Yes |
+| Address | Yes |
+| Mobile / Phone / Email / Fax | Yes |
+
+Each event also records **who** made the change (the logged-in user), **when** (timestamp), the **IP address** of the device, and the **Person ID** it applied to. A first-time save of a brand-new person is recorded as a *create* event (no "before" values); every later edit is recorded as an *update* event showing both sides of the change.
+
+### Which screens raise these events
+
+| Screen | Action that raises the event |
+|---|---|
+| **HR Staff (without doctors) — admin** | Selecting a staff member, editing demographic fields, and clicking **Save** |
+| **Doctors (including / excluding consultants)** | Selecting a doctor, editing details, and clicking **Save** |
+| **Doctors & Consultants (admin)** | Selecting a consultant, editing details, and clicking **Save** |
+| **Staff List → full staff edit form** | Editing a staff member's Personal Details tab (including Date of Birth) and clicking **Save** |
+| Any of the above | Adding a brand-new record instead of editing an existing one raises a *create* event rather than an *update* event |
+
+Selecting a different person in the list snapshots the current values so the "before" side of the next edit is accurate. Saving with no actual field changes still raises an *update* event — the before and after values will simply be identical.
+
+### Where to read these events
+
+Person edit events appear in the **All Audit Events** viewer:
+**Administration → Manage Metadata → Audit → Audit Event History**. Set the date range and click **Search**. Look for events with the action **`updatePerson`** (edits) or **`createPerson`** (new records) and entity type **Person**. The *Differences* column shows each changed field as `Before: … , After: …`.
+
+![Person update audit event in the Audit Event History viewer](Admin-Audit-Trail-on-Practitioner-Records-updatePerson.png)
+
+*Example: a name change from "Nadeeka Damayanthi Senawirathna" to "…AUDITTEST" and a last name added, both captured with before/after values, attributed to the editing user and timestamp.*
+
+> **Tip:** The viewer is not filterable by person — search the date range that covers the change, then use your browser's find-in-page (Ctrl+F) on the practitioner's name to locate their events.
+
+> **Note for administrators.** These Person edit events are stored in the audit database, which is a **separate store** from the operational database. Treat the audit event as a record that *an edit was submitted by that user at that time* — always confirm the operational record itself when investigating, rather than assuming the value shown in the "after" column is the record's current live value.
+
+### Create events
+
+For newly **created** doctors, consultants, and staff, the *Differences* column lists the values that were saved under **"Created with:"**, and the event is linked to the record it created (its ID is stored on the event and appears as `personId` in the created values).
+
+![Create event showing the "Created with" field list, next to a correctly rendered update event](Admin-Audit-Trail-on-Practitioner-Records-createPerson.png)
+
+*Example: an `updatePerson` event (top) rendering its diff normally, next to a `createPerson` event (bottom) listing the fields that were set on the new record.*
+
 ## What audit fields do NOT capture
 
-The current schema captures *creation* and *retirement*. It does **not** capture:
+The on-record creation/retirement stamps and the Person edit audit trail together cover most demographic change tracking. They still do **not** capture:
 
 | Event | Captured? |
 |---|---|
-| Field-level edits (who changed the name, when) | No |
+| Field-level edits to name / DOB / demographics | **Yes** — see *Person edit audit trail* above |
 | Signature upload / removal | No (only the current image is stored) |
 | Linked-user change | No |
 | Re-instatement (clearing `retired`) | No — only the most recent retirement is recorded |
+| Edits made directly in the database (bypassing the UI) | No — audit events are only raised by the application screens |
 
-If you need full change history (who edited what when), you must implement an external audit layer or rely on database transaction logs.
+If you need change history for the events still marked "No", you must rely on database transaction logs or an external audit layer.
 
 ## Practical audit workflows
 

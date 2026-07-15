@@ -2,7 +2,9 @@
 
 ## Navigation
 
-**Path:** Pharmacy → Disposal → Issue
+**Path:** Pharmacy → Consumption → Issue
+
+> **Note:** As of July 2026, the main menu item and page labels for this feature show "Consumption" instead of "Disposal", though the underlying feature/URL are unchanged.
 
 ## Step-by-Step Process
 

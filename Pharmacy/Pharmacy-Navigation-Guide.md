@@ -70,17 +70,19 @@ This guide helps pharmacy staff navigate the HMIS Pharmacy module to perform dai
 
 ## Returns and Cancellations
 
-### Disposal Returns
-**How to Access:** Pharmacy → Returns and Cancellations → Disposal Returns  
+### Consumption Returns
+**How to Access:** Pharmacy → Returns and Cancellations → Consumption Returns  
 **When to Use:** Returning items that were previously issued for disposal to departments or patients
 
-The Disposal Returns section provides four workflow stages:
+> **Note:** As of July 2026, this section is labeled "Consumption Returns" instead of "Disposal Returns", though the underlying feature/URLs are unchanged.
+
+The Consumption Returns section provides four workflow stages:
 
 | Action | Purpose |
 |--------|---------|
-| **Create Disposal Return** | Start a new return from a disposal issue bill. Search for issued bills, select items to return, enter quantities, and save or finalize. |
-| **Finalize Returns** | Review and finalize saved draft returns. Once finalized, a return is submitted for approval. |
-| **Approve Returns** | Approve finalized returns (requires approval privileges). This updates stock and completes the transaction. |
+| **Create Consumption Return** | Start a new return from a disposal issue bill. Search for issued bills, select items to return, enter quantities, and save or finalize. |
+| **Finalize Consumption Return** | Review and finalize saved draft returns. Once finalized, a return is submitted for approval. |
+| **Approve Consumption Return** | Approve finalized returns (requires approval privileges). This updates stock and completes the transaction. |
 | **Completed Returns** | View and reprint completed/approved disposal returns for audit and records. |
 
 > **Note:** The return form includes a **Delete Selected** button to remove items from the return before saving. Check item checkboxes and click **Delete Selected** to remove items you do not want to include in the return.

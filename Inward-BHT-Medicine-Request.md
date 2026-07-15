@@ -38,6 +38,8 @@ Use this feature when:
 5. Find the request in the list and click **View Request** to open it
 6. Click **Reprint** to print the request slip
 
+> **Note:** Once every requested item has been fully issued, the request is automatically marked **Completed** and a "Completed" tag appears on the View Request page. If a patient needs to be discharged before every item has been issued, ask pharmacy staff to force the request to Completed status using the **Mark as Complete** button on this same page — this requires a pharmacy privilege, so the button appears disabled for most ward users.
+
 ### Cancelling a Medicine Request
 
 You can cancel a request **only if the pharmacy has not yet issued medicines against it**. Once pharmacy staff have issued, the request is locked and cannot be cancelled.

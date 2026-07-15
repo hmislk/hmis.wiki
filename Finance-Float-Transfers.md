@@ -12,14 +12,16 @@ Main Menu → Financial Transaction Manager → **Float Management** tab
 
 **Privilege required:** `IssueFundTransfer`
 
-1. In the Float Management tab, click **Float Transfer**.
-2. The system opens `cashier/fund_transfer_bill.xhtml`.
-3. Select the **recipient cashier** from the autocomplete.
-4. Enter the **amount** and **payment method** (cash is most common).
-5. Enter the **denomination breakdown** — quantities are pre-filled based on your drawer composition (PR #20664). Negative denomination quantities are blocked (PR #20808).
-6. Add an optional **comment** — comments appear in the recipient's handover view (PR #20815).
-7. Click **Send**. A float transfer bill is created.
-8. Print from `cashier/fund_transfer_bill_print.xhtml`.
+1. In the **Float Management** tab, click **Float Transfer**.
+2. In **Transfer To**, search for and select the **recipient cashier**.
+3. In **Add Cash to Transfer**, enter the **Cash Amount** (and optionally fill the denomination breakdown). Negative denomination quantities are not allowed.
+4. Click **+ Add** — the amount appears in the **Cash to Transfer** list and the running **Total** updates.
+5. Enter a **Comment** (required) describing the transfer. The comment appears in the recipient's view and on the handover.
+6. Click **Transfer Float Out**. A float transfer is created and the **Float Transfer Note** print opens.
+
+On the printed **Float Transfer Note**, the **Transfer To** / **To Staff** field shows the recipient cashier's name, and **Received At** shows **"Not yet received"** until the recipient accepts the transfer.
+
+![Float Transfer Note print showing Transfer From, Transfer To, Received At "Not yet received", and the Cash payment total](images/finance-float-transfer-note.png)
 
 ### Fields on the Float Transfer Page
 
@@ -35,12 +37,14 @@ Main Menu → Financial Transaction Manager → **Float Management** tab
 
 **Privilege required:** `ReceiveFundTransfer`
 
-1. In the Float Management tab, click **Float Transfers to Receive**. A badge shows the count of pending transfers.
-2. The system opens `cashier/fund_transfer_bills_for_me_to_receive.xhtml`.
-3. Review each pending transfer: sender, amount, denomination breakdown, comment.
-4. Click **Accept** to receive the float. Your drawer balance increases.
-5. Click **Decline** to reject the transfer (`cashier/fund_transfer_bill_decline.xhtml`).
-6. Print from `cashier/fund_transfer_receive_bill_print.xhtml`.
+1. In the **Float Management** tab, click **Float Transfers to Receive**.
+2. The **Incoming Float Transfers** list appears, showing each transfer's sender (**Transferred From**), **Transfer Date/Time**, **Payments** (e.g. Cash amount), and **Net Total**.
+
+![Incoming Float Transfers list showing a pending transfer from another cashier with a Receive Float button](images/finance-incoming-float-transfers.png)
+
+3. For the transfer you want, click **Receive Float**.
+4. On the **Receive Float Transfer** page, review the amount, enter a **Comment** (required), and click **Receive Float**.
+5. Confirm the dialog **"Are you sure you want to receive float?"**. Your drawer balance increases by the received amount and the received receipt print opens.
 
 ## Cancelling a Float Transfer
 
