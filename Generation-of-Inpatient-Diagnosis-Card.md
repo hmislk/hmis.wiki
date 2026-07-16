@@ -256,7 +256,7 @@ _❗ Medications prescribed for the current admission are NOT included here._
 
 ## 🤖 Step 5: Generate with AI
 
-<img width=”1917” height=”977” alt=”image (17)” src=”https://github.com/user-attachments/assets/4f19b2e9-af05-40ef-b188-a40a5b436792” />
+<img width="1917" height="977" alt="image (17)" src="https://github.com/user-attachments/assets/4f19b2e9-af05-40ef-b188-a40a5b436792" />
 
 ### Steps:
 
