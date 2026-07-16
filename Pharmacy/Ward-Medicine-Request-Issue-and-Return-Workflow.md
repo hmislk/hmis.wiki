@@ -27,6 +27,16 @@ Follow this workflow when:
 
 > For full details, see [Request Medicine from Pharmacy](https://github.com/hmislk/hmis/wiki/Request-Medicine-from-Pharmacy).
 
+**Substituting an item while requesting (before pharmacy sees it):**
+
+Before settling the request, you can swap a listed item for a different brand of the same generic medicine:
+
+1. Click the **Edit / Substitute Item** button next to the item's row
+2. In the **Edit / Substitute Item** dialog, use the **Substitute (same generic)** dropdown to pick another brand that shares the same generic (VMP) as the current item, and adjust the **Quantity** if needed
+3. Save the dialog to apply the change to the request line
+
+Note: this substitution only changes which item is being *requested* — it does not check pharmacy stock (that check happens when pharmacy issues the request in Step 2). It is a quick way for ward staff to request a preferred brand up front.
+
 **Alternative: Request directly from the patient's Ward Medications list**
 
 If the medicines have already been prescribed as ward medications for the patient, you can request them from pharmacy without re-entering them:
@@ -148,5 +158,6 @@ A: Pharmacy staff with permission to accept BHT issue requests can also access *
 - [View Requests from Pharmacy](https://github.com/hmislk/hmis/wiki/View-Pharmacy-Requests)
 - [Ward Pharmacy BHT Substitute Functionality](https://github.com/hmislk/hmis/wiki/Ward-Pharmacy-BHT-Substitute-Functionality)
 - [Direct Issue to BHTs from Pharmacy](https://github.com/hmislk/hmis/wiki/Direct-Issue-to-BHTs-from-Pharmacy)
+- [Retail Sale Alternatives (Substitute Medicines)](Retail-Sale-Alternatives-(Substitute-Medicines)) - the equivalent alternatives feature on the OPD retail sale pages
 
 [Back to Pharmacy](https://github.com/hmislk/hmis/wiki/Pharmacy)

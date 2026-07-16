@@ -7,7 +7,7 @@ First, search and select the items. After selecting the item, enter the quantity
 
 To remove an item that was already added select the "Remove" button.
 
-If any alternatives are available for an item they will be displayed under the section "Alternatives"
+If a brand is out of stock, click the **Alternatives** (🔄) button on that item's row to see other in-stock brands of the same generic medicine and swap one in. See [Retail Sale Alternatives (Substitute Medicines)](Pharmacy/Retail-Sale-Alternatives-(Substitute-Medicines)) for full details.
 
 **2. Enter Patient information**
 If the patient is already registered, a quick search using the phone number will fill in the patient details; if not patient information has to be entered.
