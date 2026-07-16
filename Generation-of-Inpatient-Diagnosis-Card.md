@@ -256,11 +256,83 @@ _❗ Medications prescribed for the current admission are NOT included here._
 
 ## 🤖 Step 5: Generate with AI
 
-<img width="1917" height="977" alt="image (17)" src="https://github.com/user-attachments/assets/4f19b2e9-af05-40ef-b188-a40a5b436792" />
+<img width=”1917” height=”977” alt=”image (17)” src=”https://github.com/user-attachments/assets/4f19b2e9-af05-40ef-b188-a40a5b436792” />
 
 ### Steps:
 
 - Click on “Generate with AI”
 - System auto-generates the Diagnosis Card using available data
-- Click on "Edit" if required to make changes on the generated content
+- Click on “Edit” if required to make changes on the generated content
 - Save the final version after modifications
+
+***
+
+## 📋 Built-in AI Instruction Templates
+
+The template content box does not hold a visual layout — it holds **AI instructions** that tell the AI how to format the card. The system sends these instructions together with the patient's clinical data to the AI, which produces the final HTML card.
+
+When no template is selected, the system uses a default general-purpose format. For specialised cards (e.g. surgery), create a template with the instructions below.
+
+***
+
+### Surgery Diagnosis Card Template
+
+**Template Name:** Surgery Diagnosis Card  
+**Template Type:** InpatientDiagnosisCard
+
+Copy the following text exactly into the **Template Content** box when creating the template:
+
+```
+SURGERY DIAGNOSIS CARD — AI GENERATION INSTRUCTIONS
+
+Use these instructions to generate a professional surgical diagnosis card in HTML format.
+
+OUTPUT RULES:
+- Output ONLY the HTML table markup. No markdown fencing, no explanations, no preamble.
+- Use inline CSS styles on every element. Self-contained, suitable for printing on A4.
+- Use a single <table> layout.
+- OMIT any section entirely if it has no meaningful data — do NOT leave empty rows.
+- NEVER fabricate, infer, or add any clinical data not explicitly provided.
+
+HEADING:
+- The main card title must be the surgery/procedure name (from SURGERIES / OPERATIONS), rendered in large bold text.
+- Below the procedure name, show the institution name in bold.
+- Do NOT use a generic title like “Diagnosis & Treatment Card”.
+
+CARD STRUCTURE (in this exact order, omit any section with no data):
+1. Header — Institution name (bold, centered), Procedure name as main title (large bold)
+2. Patient row — Name, Age, Sex, BHT, DOA, DOD, Ward
+3. Surgeon and Anaesthetist names (clearly labelled)
+4. Pre-operative Diagnosis
+5. Operation Performed — procedure name in <b>bold</b>
+6. Operative Findings / Notes
+7. Past Medical History — OMIT if “No significant past history”
+8. Past Surgical History — extract from past medical history data if any surgical history mentioned; OMIT if none
+9. Regular / Routine Medications — OMIT if none
+10. Allergies — OMIT COMPLETELY if “No known allergies”
+11. Post-operative Investigations — OMIT if none
+12. Post-operative Ward Medications (Rx) — OMIT if none
+13. Discharge Medications (DRx) — OMIT if none
+14. Discharge Condition, Follow-Up Plan, Activity Instructions, Diet Instructions — each as a separate labelled row; OMIT any that are empty
+15. Danger Signs — always include: “Return immediately if: Fever >38°C | Wound redness/swelling/discharge | Severe pain | Difficulty breathing | Bleeding”
+16. Footer row — Discharge Date, Surgeon Signature
+
+FORMATTING:
+- Section header cells: background #1a3a5c, white text, bold, font-size 11px
+- Allergies and Danger Signs header cells: background #c0392b, white text, bold
+- Procedure/surgery names: always wrapped in <b>...</b>
+- DOD showing “(still admitted)”: render in orange color
+- Alternating light background (#eef3f9) on patient demographic rows
+- Font: Arial, sans-serif, 12px base
+- Table border: 2px solid #1a3a5c, border-collapse: collapse, width 100%
+```
+
+#### How to add this template
+
+1. Navigate to: **EMR (🩺 icon) → Settings → Documents → Add New Document Template**
+2. Enter **Template Name:** `Surgery Diagnosis Card`
+3. Select **Template Type:** `InpatientDiagnosisCard`
+4. Paste the text above into the **Template Content** box
+5. Click **Save Template**
+
+Once saved, the template will appear in the **Select Template** dropdown on the Diagnosis Card page. When selected and **Generate** is clicked, the AI uses these instructions to produce a surgery-specific card with the procedure name as the heading, surgical team details, and all relevant sections.
