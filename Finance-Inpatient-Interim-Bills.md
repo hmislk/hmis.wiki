@@ -32,6 +32,28 @@ BHT Search → select admission → **Generate Interim Bill**
 
 All charges already included on a previously printed interim bill may appear again if not yet settled — verify with the billing team before collecting payment.
 
+## Charge Breakdown (Gross, Discount, Service Charge, VAT)
+
+For users with the **Show Service Charges** privilege, each Charges tab (Service Details, Professional Fees, Assisting Fees) and the "Charges" summary table show the full monetary breakdown per line, not just the net value:
+
+| Column | Meaning |
+|---|---|
+| Gross | The item's rate before any discount or VAT |
+| Discount | Discount applied to the line |
+| Service Charge | Margin/service charge component |
+| Net | Gross − Discount + Service Charge (the amount billed before VAT) |
+| VAT | VAT calculated on the net value, for items marked VATable with a VAT percentage set in Manage Items |
+
+The Summary panel mirrors the same breakdown at the whole-bill level — **Gross Total**, **Service Charge (Margin)**, **Bill Level Discount**, and **VAT** — alongside the existing **Total Charges** and **Paid By Patient** figures:
+
+![Interim bill summary and charges breakdown](images/interim-bill-summary-charges-breakdown.png)
+
+The Service Details tab breaks the same figures down per item/investigation:
+
+![Interim bill service details breakdown](images/interim-bill-service-details-breakdown.png)
+
+Users without the Show Service Charges privilege see only the Charge Type / Total columns and the plain Total Charges summary — the breakdown columns are hidden, not shown as zero.
+
 ## Partial Payment Against Interim Bill
 
 1. After generating the interim bill, click **Collect Payment**.
@@ -62,6 +84,6 @@ This means billing staff cannot close the bill until nursing staff have complete
 |---|---|
 | Page | `inward/inward_bill_intrim.xhtml` |
 | Print page | `inward/inward_bill_intrim_print.xhtml` |
-| Controller | `InwardPaymentController` |
+| Controller | `BhtSummeryController` |
 | BillType | `InwardBill` |
 | Charge model | `InwardChargeType` enum (~100+ values) |
