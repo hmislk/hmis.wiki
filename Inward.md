@@ -30,6 +30,8 @@ Inpatient Module
 
 * [Add Estimate Professional Fee](https://github.com/hmislk/hmis/wiki/Add-Estimated-Professional-Fee)
 
+* [Hold Professional Payments](https://github.com/hmislk/hmis/wiki/Inpatient-Hold-Professional-Payments)
+
 * [Add Timed Services](https://github.com/hmislk/hmis/wiki/Add-TImed-Services-%E2%80%90-Inward)
 
 * [Interim Bill](https://github.com/hmislk/hmis/wiki/Intrim-Bill)

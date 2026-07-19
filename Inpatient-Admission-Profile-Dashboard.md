@@ -88,6 +88,7 @@ Stateful workflow transitions — each button is colour-coded (amber = pending, 
 - **Clinical Discharge** — record the doctor's clinical discharge decision; requires `InpatientClinicalDischarge` privilege ([Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge))
 - **Nursing Discharge** — requires `InwardNursingDischarge` privilege ([Inpatient — Nursing Discharge](Inpatient-Nursing-Discharge))
 - **Physical Discharge** — requires `InwardPhysicalDischarge` privilege
+- **Hold Professional Payments** — blocks payout of professional/surgery fees for this BHT without affecting charge entry; requires `InwardHoldProfessionalPayments` privilege ([Inpatient — Hold Professional Payments](Inpatient-Hold-Professional-Payments))
 
 ### Clinical Reports & Records Panel (grey)
 - **Patient History** — open the patient's OPD history profile
@@ -179,4 +180,5 @@ The banner is hidden automatically once **Mark as Verified** is clicked. See [Pr
 - [Inpatient EHR — Overview](Inpatient-EHR-Overview) — overview of EHR sections
 - [Inpatient Dynamic Forms](Inpatient-Dynamic-Forms) — creating and filling custom forms
 - [Inpatient — Nursing Workbench](Inpatient-Nursing-Workbench) — the equivalent all-patient view for nurses/pharmacists working across many BHTs at once
+- [Inpatient — Hold Professional Payments](Inpatient-Hold-Professional-Payments) — block professional/surgery fee payout for this BHT without affecting charge entry
 - [Search Inpatient Direct Issue By Bill](Search-Inpatient-Direct-Issue-By-Bill) / [Search Inpatient Direct Issue Returns](Search-Inpatient-Direct-Issue-Returns) — the general, date-filtered, all-patient pharmacy search pages

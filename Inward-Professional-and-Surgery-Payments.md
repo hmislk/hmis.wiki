@@ -58,6 +58,8 @@ The right-hand totals show Total Due, Paying This Time, Withholding Tax, and Pay
 
 Click **Settle Professional Payment** in the panel header. Confirm the dialog. The system creates a payment bill (type Professional Payment for Staff) tagged for inward, links the selected bill fees to it, and switches to print-preview.
 
+> **BHT on hold?** If any selected fee belongs to an admission with an active [Hold Professional Payments](Inpatient-Hold-Professional-Payments) flag, its row carries an **"On Hold"** tag next to the BHT number, and clicking Settle rejects the whole submission with *"Cannot pay: professional payments are on hold for BHT `<BHT No>`."* — unless you hold the `InwardPayProfessionalFeesWhileOnHold` override privilege. Release the hold on the Admission Profile first, or ask someone with the override privilege to settle it.
+
 ### Step 5 — Print
 
 Use the standard print button in the preview header. The voucher includes the doctor's name, the period covered, the fees paid, the WHT deducted, and the net amount.
@@ -82,6 +84,7 @@ The workflow is the same four-step pattern: date range and professional → grid
 - Each surgery typically generates several fee lines (surgeon, anaesthetist, assistant). The grid shows them as separate rows; pay them together or separately as your hospital practice requires.
 - The Speciality dropdown filters by staff speciality; pick the speciality that applies to the recipient (e.g., Anaesthesia for the anaesthetist's payment run).
 - WHT applies in the same way as the professional payment screen.
+- The same [Hold Professional Payments](Inpatient-Hold-Professional-Payments) "On Hold" tag and settlement block apply here for held admissions.
 
 ## What this is **not** for
 
@@ -97,6 +100,7 @@ The workflow is the same four-step pattern: date range and professional → grid
 
 ## Related articles
 
+- [Inpatient — Hold Professional Payments](Inpatient-Hold-Professional-Payments) — how to block payout for a specific admission and what the "On Hold" tag means here
 - [OPD Doctor Payments — All Due](OPD-Doctor-Payments-All-Due)
 - [OPD Doctor Payments — Per Shift](OPD-Doctor-Payments-Per-Shift)
 - [Withholding Tax on Professional Payments](Withholding-Tax-on-Professional-Payments)
