@@ -99,6 +99,7 @@ Stateful workflow transitions — each button is colour-coded (amber = pending, 
 - **Investigations** — view lab investigation results linked to this BHT
 - **Images** — view radiology and clinical images
 - **Diagnosis Card** — view/print the diagnosis card ([Inpatient EHR — Clinical Data](Inpatient-EHR-Clinical-Data-Investigations-Images-Diagnosis-Card))
+- **Event History** — full chronological story of the admission: every bill plus every recorded action (edits, room changes, discharges, credit changes, transfers, documents, allergies) with user and time, and expandable before/after details ([Inpatient Event History](Inpatient-Event-History)); requires `InwardEventHistoryView` privilege
 
 ### Documents Panel
 - **Uploads** — upload, view, download, and remove documents (consent forms, insurance letters, referral letters) attached to this admission ([Inpatient — Document Upload](Inpatient-Document-Upload)); requires `InwardDocumentUpload` privilege
