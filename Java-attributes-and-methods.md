@@ -126,9 +126,41 @@ Reference attributes
 
 ### Primitive and Wrapper Attributes
 Primitive
-int
-long
-double
-boolean
-char
+* int
+* long
+* double
+* boolean
+* char
+* float
+* short
+* byte
+
+Wrapper
+* Integer
+* Long
+* Double
+* Boolean
+* Character
+* Float
+* Short
+* Byte
+
+Example:
+
+> private boolean retired;
+
+> private Boolean approved;
+
+retired can contain:
+* true
+* false
+
+approved can contain:
+* true
+* false
+* null
+
+Use primitive types when a value must always exist. And use wrapper types when the value may be unknown or nullable. For database query projections and DTO attributes, wrapper types are often safer.
+
+
 
