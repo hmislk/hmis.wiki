@@ -100,18 +100,35 @@ Attributes may use primitive types or reference types.
 
 Primitive attributes
 > private int patientCount; 
+
 > private long recordCount; 
+
 > private double total; 
+
 > private boolean retired; 
+
 > private char categoryCode;
+
 * Primitive types cannot contain null.
 
 Reference attributes
 > private String patientName; 
+
 > private Date createdAt; 
-> private Department department; 
+
+> private Department department;
+ 
 > private Investigation investigation; 
+
 > private List<Bill> bills;
+
 * Reference attributes can contain null.
 
+### Primitive and Wrapper Attributes
+Primitive
+int
+long
+double
+boolean
+char
 
