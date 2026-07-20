@@ -24,8 +24,8 @@ Use this feature when:
 
 The return is always tied to a specific admitted patient (BHT), so you start from that patient's record:
 
-- From the **Nursing Work Bench** / **Inpatient Dashboard**, select the patient, then click **Return Medicines to Pharmacy**, **or**
-- From the patient's **Admission Profile**, click **Return Medicines to Pharmacy**
+- From the patient's **Admission Profile** (Inpatient Dashboard), click **Return Medicines to Pharmacy**, **or**
+- From the **Nursing Workbench**, select the patient from the **Rooms** or **BHT** tab on the left, then click **Return Medicines to Pharmacy** in the **Pharmaceuticals & Consumables** panel — this button stays disabled until a patient is selected
 
 The screen header shows the patient's **BHT number and name** so you can confirm you are on the correct admission.
 

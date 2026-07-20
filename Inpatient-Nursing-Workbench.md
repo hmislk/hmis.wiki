@@ -34,8 +34,12 @@ When a patient is selected, the panel shows two rows of command panels:
 - **Surgeries** — Add Surgeries, Manage Surgeries
 
 **Row 2:**
-- **Pharmaceuticals & Consumables** — Pharmacy BHT Request, Receive Medicines from Pharmacy, Return Medicines to Pharmacy, Issue Discharge Medicines, Direct Issue to BHTs, Direct Issue to Theatre Cases, BHT Issue Requests, View Pharmacy Requests, Search IP Direct Issues by Bill, Search IP Direct Issues by Item, Search IP Direct Issue Returns by Bill, Search IP Direct Issue Returns by Item
+- **Pharmaceuticals & Consumables** — Pharmacy BHT Request, [Receive Medicines from Pharmacy](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow), [Return Medicines to Pharmacy](Inward-Ward-Return-to-Pharmacy), Issue Discharge Medicines, Direct Issue to BHTs, Direct Issue to Theatre Cases, BHT Issue Requests, View Pharmacy Requests, [Search IP Direct Issues by Bill](Search-Inpatient-Direct-Issue-By-Bill), Search IP Direct Issues by Item, [Search IP Direct Issue Returns by Bill](Search-Inpatient-Direct-Issue-Returns), Search IP Direct Issue Returns by Item
 - **Reports** — Pharmacy Issue Summary (Entity), Pharmacy Issue Summary (DTO - Fast), Lab Bill Summary
+
+> **Two things to know about the Pharmaceuticals & Consumables panel:**
+> - **Receive Medicines from Pharmacy** here shows *all* pending receipts for your department, not just the currently selected patient (unlike the same button on the [Admission Profile](Inpatient-Admission-Profile-Dashboard), which pre-filters to the selected admission). **Return Medicines to Pharmacy** stays disabled until you select a patient.
+> - **Search IP Direct Issue Returns by Item** currently opens a page that does not exist and will not load — use **Search IP Direct Issue Returns by Bill** instead, which is the only working return-search page (see [Search Inpatient Direct Issue Returns](Search-Inpatient-Direct-Issue-Returns)).
 
 ---
 
@@ -67,6 +71,9 @@ Several buttons are visible only when the logged-in user holds the corresponding
 | Add Guardian Room | `InwardRoomGurdianRoomChange` |
 | Initiate Transfer | `InwardRoomTransferInitiate` |
 | Accept Patients | `InwardRoomPatientAccept` |
+| Pharmacy BHT Request | `InwardPharmacyIssueRequest` |
+| Receive Medicines from Pharmacy | `InwardPharmacyBhtReceive` |
+| Return Medicines to Pharmacy | `InwardPharmacyReturnSubmit` |
 | Issue Discharge Medicines | `PharmacyDischargeMedicineIssue` |
 | Direct Issue to BHTs | `PharmacySale` |
 | Direct Issue to Theatre Cases | `PharmacySale` |
@@ -86,4 +93,7 @@ The Nursing Workbench functionality is under active development. Issue [#19301](
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — full patient dashboard
 - [Inpatient — Nursing Discharge](Inpatient-Nursing-Discharge) — nursing discharge workflow, accessible from this workbench
 - [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) — accessible from the workbench
+- [Inward Ward Return to Pharmacy](Inward-Ward-Return-to-Pharmacy) — Return Medicines to Pharmacy, in detail
+- [Direct Issue Return to Pharmacy](Direct-Issue-Return-to-Pharmacy) — returning items from a direct issue bill
+- [Search Inpatient Direct Issue By Bill](Search-Inpatient-Direct-Issue-By-Bill) / [Search Inpatient Direct Issue Returns](Search-Inpatient-Direct-Issue-Returns) — the search pages linked from this panel
 - [Admin — Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access) — `NursingWorkBench` privilege

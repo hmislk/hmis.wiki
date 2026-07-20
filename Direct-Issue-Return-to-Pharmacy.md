@@ -15,16 +15,18 @@ Use this feature when:
 
 ## How to Use
 
-### Step 1 — Open the Direct Issues List for the Patient
+### Step 1 — Find the Bill
 
-1. Open the patient's **Admission Profile** (Inpatient Dashboard)
-2. Under **Reports & History**, click **Direct Issues**
-3. The **Direct Issues** page lists every direct-issue and direct-issue-return bill for this admission — bill no, type (**Issue**/**Return**), billed-at date, billed-by user, total/margin/discount/net value, and status (cancelled/refunded)
+There are several equivalent starting points — use whichever is closest to where you're already working:
+
+- **From the patient's Admission Profile** (Inpatient Dashboard): under **Reports & History**, click **Direct Issues**. This lists every direct-issue and direct-issue-return bill for this admission — bill no, type (**Issue**/**Return**), billed-at date, billed-by user, total/margin/discount/net value, and status (cancelled/refunded)
+- **From the Nursing Workbench**: select the patient, then in the **Pharmaceuticals & Consumables** panel click **Search IP Direct Issues by Bill** (or **by Item**) and search — these open the same search pages described in [Search Inpatient Direct Issue By Bill](Search-Inpatient-Direct-Issue-By-Bill)
+- **From the main menu**: **Inward > Pharmacy > Search Inpatient Direct Issues by Bill** (or **by Item**)
 
 ### Step 2 — Open the Bill to Manage
 
 1. Find the issue bill you want to return items from
-2. Click **Manage Bill** on that row
+2. Click **Manage Bill** (from the Direct Issues list) or the **Bill No** / **View Bill** link (from a search results page)
 3. This opens the **Manage Direct Issue to BHT** page for that bill, where you can also **View Bill**, **Mark As Checked** / **Mark As Un Check**, or (with the right privilege) **To Cancel** the whole bill
 
 ### Step 3 — Start the Return
