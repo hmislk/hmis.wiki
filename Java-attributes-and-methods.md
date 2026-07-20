@@ -59,4 +59,5 @@ An attribute stores data inside a Java component. Attributes are also called:
 * Properties, especially when accessed through getters and setters
 
 General syntax : accessModifier dataType attributeName;
+
 Example        : private String patientName;
