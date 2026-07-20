@@ -219,7 +219,7 @@ The object is created, used once, and then becomes eligible for garbage collecti
 * **Multiple objects can be created from a single class.**
 * **Objects are managed by the JVM and automatically reclaimed by the Garbage Collector when no longer reachable.**
 
-[Go Back](../java-for-developers)
+[Go Back](../wiki/java-for-developers)
 
 
 
