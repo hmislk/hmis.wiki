@@ -80,3 +80,10 @@ An attribute can be declared without an initial value.
 
 It can also be declared with an initial value.
 > private boolean retired = false;
+
+A collection should often be initialized immediately.
+> private List<PatientInvestigation> results = new ArrayList<>();
+
+This is safer than:
+> private List<PatientInvestigation> results;
+because using an uninitialized list may cause a NullPointerException.
