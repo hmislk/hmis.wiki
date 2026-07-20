@@ -82,19 +82,19 @@ If the requested item is out of stock, expired, or a better-priced/longer-expiry
 
 ### Step 4: Ward Returns Unused Medicines to Pharmacy via Porter
 
-When a ward has unused medicines that need to be sent back to the pharmacy:
+When a ward has unused medicines that need to be sent back to the pharmacy, the return is always made against the specific received-medicine bill the items came in on — not picked freely from ward stock:
 
 1. Open the patient's admission profile
 2. Click **Return Medicines to Pharmacy**
-3. Under **Porter / Staff Carrying Medicines to Pharmacy**, search for and select the staff member who will physically carry the medicines to the pharmacy
-4. Under **Return to Pharmacy**, select the pharmacy that will receive the medicines
-5. Under **Medicines/Devices (from ward stock)**, search for and select the item and batch to return, enter the **Quantity**, and click **Add**
-6. Repeat for all items being returned. To remove an item, click the trash icon next to it
-7. Click **Confirm Return to Pharmacy**
-8. A confirmation dialog appears: *"Return the selected items to the pharmacy via the selected porter? This cannot be undone."* - click **OK** to proceed
-9. A return bill is generated and the items are deducted from the ward's stock and held against the porter until the pharmacy confirms receipt
+3. The page lists **Received Medicine Bills with a Returnable Balance** for this patient. Use **Preview** to check a bill's returnable quantities, or **Select** to load a bill's returnable lines into an editable table
+4. For each item you are returning, enter the **Return Quantity** (capped automatically at what is returnable)
+5. Select the **Porter / Staff** who will carry the medicines to the pharmacy and confirm the **Return to Pharmacy** destination pharmacy
+6. Click **Confirm Return to Pharmacy**, then confirm the prompt
+7. A return bill is generated and the items are deducted from the ward's stock and held against the porter until the pharmacy confirms receipt
 
-> **Important:** Once confirmed, the return cannot be undone from the ward side. Make sure the porter and item quantities are correct before confirming.
+> **Important:** Once confirmed, the ward's stock is reduced immediately, and the return can only be cancelled from the ward side before the pharmacy accepts it. Make sure the porter and item quantities are correct before confirming.
+
+> For full step-by-step details, screenshots, and the cancellation flow, see [Inward Ward Return to Pharmacy](https://github.com/hmislk/hmis/wiki/Inward-Ward-Return-to-Pharmacy).
 
 ### Step 5: Pharmacy Accepts the Returned Medicines from the Porter
 
@@ -124,7 +124,7 @@ When a ward has unused medicines that need to be sent back to the pharmacy:
 
 ## Best Practices
 
-- **Verify before confirming**: Both **Confirm Return to Pharmacy** (Step 4) and **Confirm Receipt** (Step 5) update stock immediately and cannot be undone - double-check items, batches, and quantities first
+- **Verify before confirming**: **Confirm Return to Pharmacy** (Step 4) and **Confirm Receipt** (Step 5) both update stock immediately - double-check items, batches, and quantities first. A Step 4 return can still be cancelled afterwards, but only until the pharmacy accepts it in Step 5; Step 5 itself cannot be undone
 - **Use Refresh on the pending list**: If a return sent from the ward does not immediately appear in **Accept Returns from Ward**, click **Refresh** to reload the list
 - **Match the porter**: Make sure the staff member selected as **Carried By** in Step 4 is the same person physically delivering the medicines, since the returned stock is held against that person until Step 5 is completed
 - **Review substitutions**: When an item has been auto-substituted in Step 2, check the highlighted row and the "Auto-sub" note before settling the issue bill
@@ -154,6 +154,8 @@ A: Pharmacy staff with permission to accept BHT issue requests can also access *
 
 ## Related Features
 
+- [Inward Ward Return to Pharmacy](https://github.com/hmislk/hmis/wiki/Inward-Ward-Return-to-Pharmacy) — full detail on Step 4 (receive-bill-scoped return, preview, and cancellation)
+- [Direct Issue Return to Pharmacy](https://github.com/hmislk/hmis/wiki/Direct-Issue-Return-to-Pharmacy) — the separate, immediately-settled return flow for medicines issued directly to a BHT (not via a request)
 - [Request Medicine from Pharmacy](https://github.com/hmislk/hmis/wiki/Request-Medicine-from-Pharmacy)
 - [View Requests from Pharmacy](https://github.com/hmislk/hmis/wiki/View-Pharmacy-Requests)
 - [Ward Pharmacy BHT Substitute Functionality](https://github.com/hmislk/hmis/wiki/Ward-Pharmacy-BHT-Substitute-Functionality)

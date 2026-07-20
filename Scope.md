@@ -1,0 +1,5 @@
+* [viewscope](https://github.com/hmislk/hmis/wiki/Scope/viewscope)
+* [sessionscope](https://github.com/hmislk/hmis/wiki/Scope/sessionscope)
+* [requestscope](https://github.com/hmislk/hmis/wiki/Scope/requestscope)
+* [customscope](https://github.com/hmislk/hmis/wiki/Scope/customscope)
+* [applicationscope](https://github.com/hmislk/hmis/wiki/Scope/applicationscope)

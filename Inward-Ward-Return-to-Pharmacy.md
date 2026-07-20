@@ -8,6 +8,8 @@ Returns are made **against the pharmacy receive bill** that originally brought t
 
 If the return was submitted in error and the pharmacy has not yet accepted the items, ward staff can cancel the return, which automatically restores the stock back to the ward.
 
+> This page covers returns of medicines that arrived on the ward via a pharmacy **request** (porter-mediated, requiring pharmacy acceptance). For medicines issued directly to a BHT (not via a request), see [Direct Issue Return to Pharmacy](Direct-Issue-Return-to-Pharmacy) instead — that return settles immediately with no acceptance step.
+
 ## When to Use
 
 Use this feature when:
@@ -22,8 +24,8 @@ Use this feature when:
 
 The return is always tied to a specific admitted patient (BHT), so you start from that patient's record:
 
-- From the **Nursing Work Bench** / **Inpatient Dashboard**, select the patient, then click **Return Medicines to Pharmacy**, **or**
-- From the patient's **Admission Profile**, click **Return Medicines to Pharmacy**
+- From the patient's **Admission Profile** (Inpatient Dashboard), click **Return Medicines to Pharmacy**, **or**
+- From the **Nursing Workbench**, select the patient from the **Rooms** or **BHT** tab on the left, then click **Return Medicines to Pharmacy** in the **Pharmaceuticals & Consumables** panel — this button stays disabled until a patient is selected
 
 The screen header shows the patient's **BHT number and name** so you can confirm you are on the correct admission.
 
@@ -69,7 +71,7 @@ The system deducts the quantities from the ward's stock, credits them to the por
 
 ![Return confirmed with print preview](images/22224_return_success.png)
 
-Pharmacy staff can now see this return in their pending acceptance list and receive the items from the porter.
+Pharmacy staff can now see this return in their pending acceptance list and receive the items from the porter. On the pharmacy side, this list is reached via **Inward > Pharmacy > Accept Returns from Ward** (also available at **Pharmacy > Inpatient Medication Management > Accept Returns from Ward**).
 
 ![Return appears on the pharmacy's Accept Returns from Ward list](images/22224_pharmacy_accept.png)
 
@@ -184,6 +186,7 @@ Contact your system administrator if you need this access.
 
 ## Related Features
 
+- [Direct Issue Return to Pharmacy](Direct-Issue-Return-to-Pharmacy) — the separate, immediately-settled return flow for medicines issued directly to a BHT (not via a request)
 - [Inward BHT Medicine Request](Inward-BHT-Medicine-Request) — Request medicines from pharmacy for a BHT patient
 - [Request Medicine from Pharmacy](Request-Medicine-from-Pharmacy) — Ward-side request workflow
 - [Inward Issue Cancellation](Inward-Issue-Cancellation) — Cancel a pharmacy issue (pharmacy side)
