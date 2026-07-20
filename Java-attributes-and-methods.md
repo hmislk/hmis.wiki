@@ -50,7 +50,7 @@ In this example:
 * patientCode, total, and retired are attributes.
 * getPatientCode(), setPatientCode(), and calculateNetTotal() are methods.
 
-1. ## Java Attributes
+## 1. Java Attributes
 
 An attribute stores data inside a Java component. Attributes are also called:
 * Fields
@@ -74,5 +74,5 @@ Exmples
 * private boolean retired;
 * private List<PatientInvestigation> results;
 
-###Attribute Declaration
+### Attribute Declaration
 
