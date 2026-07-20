@@ -75,4 +75,8 @@ Exmples
 * private List<PatientInvestigation> results;
 
 ### Attribute Declaration
+An attribute can be declared without an initial value.
+> private String patientName;
 
+It can also be declared with an initial value.
+> private boolean retired = false;
