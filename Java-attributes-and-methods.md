@@ -870,7 +870,7 @@ Even IDs should only be logged when operationally necessary.
 
 ---
 
-## Methods
+# 2. Methods
 
 A method is a named block of Java code that performs an operation.
 
