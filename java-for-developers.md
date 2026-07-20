@@ -4,4 +4,6 @@
 * [Attributes & Methods](https://github.com/hmislk/hmis/wiki/Java-attributes-and-methods)
 * [Constructors](https://github.com/hmislk/hmis/wiki/Java-constructors)
 * [Java CDI Beans and Scopes](https://github.com/hmislk/hmis/wiki/Java-Java-CDI-Beans-Scopes)
+* [Java Classes](https://github.com/hmislk/hmis/wiki/Java-Classes)
+
 
