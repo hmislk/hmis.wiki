@@ -49,3 +49,14 @@ In this example:
 
 * patientCode, total, and retired are attributes.
 * getPatientCode(), setPatientCode(), and calculateNetTotal() are methods.
+
+## Java Attributes
+
+An attribute stores data inside a Java component. Attributes are also called:
+* Fields
+* Member variables
+* Instance variables
+* Properties, especially when accessed through getters and setters
+
+General syntax : accessModifier dataType attributeName;
+                 private String patientName;
