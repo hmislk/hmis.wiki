@@ -1,237 +1,1196 @@
-# Constructors
+# Java Constructors 
 
-A constructor is a special method that runs when an object is created with
-`new`. It has the same name as the class, no return type, and its job is to
-put the new object into a valid initial state.
+> A complete guide to understanding Java constructors from beginner to advanced level.
+
+---
+
+# Table of Contents
+
+1. What is a Constructor?
+2. Why Do We Need Constructors?
+3. How Object Creation Works in Java
+4. Constructor Rules
+5. Types of Constructors
+6. Default Constructor
+7. No-Argument Constructor
+8. Parameterized Constructor
+9. Constructor Overloading
+10. Using `this` Keyword in Constructors
+11. Constructor Chaining
+12. Using `super()` in Constructors
+13. Constructor Execution Order
+14. Constructors and Inheritance
+15. Constructor Access Modifiers
+16. Private Constructors
+17. Copy Constructor in Java
+18. Constructor vs Method
+19. Initialization Blocks vs Constructors
+20. Common Constructor Mistakes
+21. Best Practices
+22. Real-World Examples
+23. Interview Questions
+24. Final Summary
+
+---
+
+# 1. What is a Constructor?
+
+A **constructor** is a special member of a class that is used to initialize objects.
+
+A constructor is automatically executed when an object is created using the `new` keyword.
+
+Example:
 
 ```java
-public class StockDTO implements Serializable {
-    private Long id;
-    private String itemName;
+class Student {
 
-    // This is a constructor
-    public StockDTO(Long id, String itemName) {
-        this.id = id;
-        this.itemName = itemName;
+    String name;
+
+    Student() {
+        name = "Unknown";
     }
 }
 ```
 
-This note uses real classes from the HMIS codebase (`com.divudi.core.data.dto.StockDTO`,
-`com.divudi.core.entity.BillItem`) to show how constructors are actually used
-here, and calls out one project-specific rule that does not apply in most
-other Java codebases: **constructors, once added, are never changed.**
-
-## The no-argument (default) constructor
-
-JPA entities and simple DTOs need a no-arg constructor because the
-persistence provider (EclipseLink) creates instances via reflection before
-populating fields — it cannot call a constructor that requires arguments.
-
-From `com.divudi.core.entity.BillItem`:
+Creating an object:
 
 ```java
-public BillItem() {
+Student student = new Student();
+```
+
+When the object is created, Java automatically calls:
+
+```java
+Student()
+```
+
+---
+
+# 2. Why Do We Need Constructors?
+
+Without constructors, object initialization becomes repetitive.
+
+Example without constructor:
+
+```java
+class Student {
+
+    String name;
+    int age;
+
 }
 ```
 
-If you write **any** other constructor for a class and still need the no-arg
-form (e.g. for JPA, or for `new BillItem()` call sites elsewhere), you must
-keep this one explicitly — Java only generates a no-arg constructor
-automatically when the class defines *no* constructors at all.
-
-## Parameterized constructors
-
-A parameterized constructor lets you build a fully-populated object in one
-step instead of calling setters one by one. From `StockDTO`:
+Creating objects:
 
 ```java
-public StockDTO(Long id, String itemName, String code, String genericName,
-                 Double retailRate, Double stockQty, Date dateOfExpire) {
-    this.id = id;
-    this.itemName = itemName;
-    this.code = code;
-    this.genericName = genericName;
-    this.retailRate = retailRate;
-    this.stockQty = stockQty;
-    this.dateOfExpire = dateOfExpire;
+Student s1 = new Student();
+
+s1.name = "John";
+s1.age = 20;
+```
+
+Every object requires manual initialization.
+
+With a constructor:
+
+```java
+class Student {
+
+    String name;
+    int age;
+
+    Student(String name, int age){
+
+        this.name = name;
+        this.age = age;
+
+    }
 }
 ```
 
-This exact constructor is also used as a **JPQL constructor-expression
-target** — see the DTO query pattern below.
-
-## Constructor overloading
-
-A class can declare several constructors with different parameter lists.
-Java picks the right one at compile time based on argument count and types.
-`StockDTO` has over a dozen overloads because different screens
-(pharmacy retail sale autocomplete, wholesale sale, stock adjustment, FEFO
-discharge issue, stock count generation, department stock report...) each
-need a different, minimal slice of fields for performance. For example:
+Now:
 
 ```java
-// Retail sale autocomplete
-public StockDTO(Long id, String itemName, String code, String genericName,
-                 Double retailRate, Double stockQty, Date dateOfExpire,
-                 Double totalStockQty) { ... }
-
-// Wholesale sale autocomplete (different fields, same arity as another overload —
-// see the "disambiguation" note below)
-public StockDTO(Long stockId, Long itemBatchId, Long itemId, String itemName, String code,
-                 String genericName, Double wholesaleRate, Double stockQty,
-                 Date dateOfExpire, String batchNo) { ... }
+Student s1 = new Student("John",20);
 ```
 
-Each overload exists because a specific JPQL `SELECT NEW ...` projection
-needs a constructor whose parameter list matches its selected columns
-exactly (see [Constructors for DTO/JPQL projections](#constructors-for-dtojpql-projections)).
+The object is created with valid data immediately.
 
-## Constructor chaining with `this(...)`
+---
 
-When one constructor is a superset of another, delegate to the smaller one
-with `this(...)` instead of repeating field assignments. `this(...)` must be
-the first statement in the constructor body. From `StockDTO`:
+# 3. How Object Creation Works in Java
+
+When Java executes:
 
 ```java
-// Base constructor
-public StockDTO(Long id, String itemName, String code, String genericName,
-                 Double retailRate, Double stockQty, Date dateOfExpire) {
-    this.id = id;
-    this.itemName = itemName;
-    this.code = code;
-    this.genericName = genericName;
-    this.retailRate = retailRate;
-    this.stockQty = stockQty;
-    this.dateOfExpire = dateOfExpire;
-}
+Student s = new Student();
+```
 
-// Adds one more field on top of the base constructor
-public StockDTO(Long id, String itemName, String code, String genericName,
-                 Double retailRate, Double stockQty, Date dateOfExpire,
-                 Boolean allowFractions) {
-    this(id, itemName, code, genericName, retailRate, stockQty, dateOfExpire);
-    this.allowFractions = allowFractions;
+The JVM performs:
+
+```
+1. Allocate memory for object
+
+        ↓
+
+2. Initialize variables with default values
+
+        ↓
+
+3. Execute constructor
+
+        ↓
+
+4. Return object reference
+```
+
+Example:
+
+```java
+class Student {
+
+    String name;
+    int age;
+
+    Student(){
+
+        name = "Alice";
+        age = 20;
+
+    }
 }
 ```
 
-`StockDTO` also uses chaining to normalize types — a `double`-primitive
-overload delegates to the `Double`-wrapper overload so the field-assignment
-logic exists in exactly one place:
+Before constructor:
+
+```
+name = null
+age = 0
+```
+
+After constructor:
+
+```
+name = Alice
+age = 20
+```
+
+---
+
+# 4. Constructor Rules
+
+A constructor must follow these rules:
+
+## Rule 1: Constructor name must match class name
+
+Correct:
 
 ```java
-// Primitive double variant for strict EclipseLink type matching
-public StockDTO(Long stockId, Long itemBatchId, Long itemId, String itemName, String code,
-                 String genericName, double retailRate, double stockQty, Date dateOfExpire) {
-    this(stockId, itemBatchId, itemId, itemName, code, genericName,
-         (Double) retailRate, (Double) stockQty, dateOfExpire);
+class Student {
+
+    Student(){
+
+    }
 }
 ```
 
-## 🚨 HMIS rule: never modify an existing constructor — only add
-
-This is a project-specific rule, not a general Java rule, and it is the most
-important thing to internalize from this note:
-
-> **Never change the parameter list, types, or removal of an existing
-> constructor.** Other code — controllers, JPQL `SELECT NEW` strings, other
-> callers — depends on that exact signature. If you break it, you get a
-> compile error at best, and a silently-wrong JPQL projection at worst.
-> Instead, **add a new constructor** for the new use case, and have it
-> delegate to the existing one with `this(...)` when possible.
+Wrong:
 
 ```java
-// ✅ KEEP existing constructor intact — do not touch this
-public StockDTO(Long id, String itemName, String code, String genericName,
-                 Double retailRate, Double stockQty, Date dateOfExpire) {
-    // ... original body, never edited ...
-}
+class Student {
 
-// ✅ ADD a new constructor for the new use case
-public StockDTO(Long id, String itemName, String code, String genericName,
-                 Double retailRate, Double stockQty, Date dateOfExpire,
-                 Double totalStockQty) {
-    this.id = id;
-    this.itemName = itemName;
-    this.code = code;
-    this.genericName = genericName;
-    this.retailRate = retailRate;
-    this.stockQty = stockQty;
-    this.dateOfExpire = dateOfExpire;
-    this.totalStockQty = totalStockQty;
+    student(){
+
+    }
 }
 ```
 
-**Watch out for same-arity overload collisions.** Two constructors with the
-same number and general shape of parameters can be ambiguous or can silently
-bind to the wrong overload at runtime when EclipseLink builds a DTO via
-reflection (it matches by argument count first). `StockDTO`'s wholesale
-autocomplete constructor is disambiguated from an existing 9-arg retail
-constructor with a trailing `batchNo` parameter specifically so the two
-don't collide:
+---
+
+## Rule 2: Constructor has no return type
+
+Correct:
 
 ```java
-// Retail (9 args)
-public StockDTO(Long stockId, Long itemBatchId, Long itemId, String itemName, String code,
-                 String genericName, Double retailRate, Double stockQty, Date dateOfExpire) { ... }
+Student(){
 
-// Wholesale — trailing batchNo makes this 10 args, avoiding ambiguity with the retail one
-public StockDTO(Long stockId, Long itemBatchId, Long itemId, String itemName, String code,
-                 String genericName, Double wholesaleRate, Double stockQty,
-                 Date dateOfExpire, String batchNo) { ... }
+}
 ```
 
-Similarly, never add two constructors of the same arity that differ only in
-a numeric wrapper type (e.g. one with `Double total` and another with
-`BigDecimal total`) — EclipseLink matches by argument count first and may
-bind the wrong one, silently reintroducing bugs. Keep exactly one
-constructor per arity.
-
-## Constructors for DTO/JPQL projections
-
-The main reason HMIS DTOs accumulate so many constructor overloads is the
-**"SELECT NEW" JPQL pattern**: instead of loading full entities and manually
-copying fields into a DTO in a loop, JPQL constructs the DTO directly at the
-database layer by calling a matching constructor:
+Wrong:
 
 ```java
-String jpql = "SELECT new com.divudi.core.data.dto.StockDTO("
-    + "s.id, s.itemBatch.item.name, s.itemBatch.item.code, "
-    + "s.itemBatch.retailsaleRate, s.stock, s.itemBatch.dateOfExpire, "
-    + "s.itemBatch.batchNo, s.itemBatch.purcahseRate, s.itemBatch.wholesaleRate) "
-    + "FROM Stock s WHERE ...";
+void Student(){
 
-List<StockDTO> dtos = (List<StockDTO>) facade.findLightsByJpql(jpql, params, TemporalType.TIMESTAMP);
+}
 ```
 
-For this to work, `StockDTO` must have a constructor whose parameter types
-and order match the selected columns **exactly** — this is why the class has
-so many overloads instead of one flexible one. A few rules that follow
-directly from this:
+The second one is a method, not a constructor.
 
-- **Match wrapper types to the entity's field type.** If the entity field is
-  primitive `double`, the constructor parameter must be `double` or `Double`
-  — never `BigDecimal`. EclipseLink builds the DTO via reflective
-  `Constructor.newInstance(...)` and does not perform numeric conversions
-  like `Double` → `BigDecimal`.
-- **Prefer wrapper types** (`Boolean`, `Integer`, `Long`, `Double`) over
-  primitives in DTO constructors for null-safety, since JPQL projections over
-  nullable/left-joined columns can produce `null`.
-- **Don't traverse nullable relationships inside the constructor call** (e.g.
-  `b.cancelledBill.createdAt`) — if the relationship is `null` for any row,
-  the entire query silently returns zero rows. Use a `LEFT JOIN` with
-  `COALESCE(...)` instead.
+---
 
-See `developer_docs/dto/implementation-guidelines.md` in the main repository
-for the full set of DTO/JPQL rules this constructor pattern is built on.
+## Rule 3: Constructor is called automatically
 
-## Summary
+You cannot call it like a normal method.
 
-| Concept | HMIS example |
-|---|---|
-| No-arg constructor | `BillItem()` — required for JPA entity instantiation |
-| Parameterized constructor | `StockDTO(Long id, String itemName, ...)` |
-| Overloading | `StockDTO` has 15+ constructors for different screens/queries |
-| Chaining with `this(...)` | `allowFractions` overloads delegating to their base constructor |
-| Project rule | Never change an existing constructor's signature — add a new one |
-| DTO/JPQL projection constructor | `SELECT new ...StockDTO(...)` must match a constructor exactly |
+Wrong:
+
+```java
+Student();
+```
+
+Correct:
+
+```java
+new Student();
+```
+
+---
+
+## Rule 4: Constructors can be overloaded
+
+A class can have multiple constructors.
+
+---
+
+## Rule 5: Constructors cannot be overridden
+
+Constructors belong to object creation, not inheritance.
+
+---
+
+# 5. Types of Constructors
+
+Java has three commonly used constructor types:
+
+| Type | Description |
+|-|-|
+| Default Constructor | Created automatically by compiler |
+| No-Argument Constructor | Programmer-created constructor without parameters |
+| Parameterized Constructor | Constructor that accepts values |
+
+---
+
+# 6. Default Constructor
+
+A default constructor is automatically created by Java if no constructor is written.
+
+Example:
+
+```java
+class Student {
+
+}
+```
+
+Compiler creates:
+
+```java
+Student(){
+
+}
+```
+
+Now:
+
+```java
+Student s = new Student();
+```
+
+works correctly.
+
+---
+
+## Important Note
+
+If you create any constructor, Java will not create a default constructor.
+
+Example:
+
+```java
+class Student {
+
+    Student(String name){
+
+    }
+
+}
+```
+
+Now:
+
+```java
+Student s = new Student();
+```
+
+causes:
+
+```
+Compile Error
+```
+
+---
+
+# 7. No-Argument Constructor
+
+A no-argument constructor is a constructor without parameters.
+
+Example:
+
+```java
+class Student {
+
+    String name;
+
+    Student(){
+
+        name = "Unknown";
+
+    }
+
+}
+```
+
+Usage:
+
+```java
+Student s = new Student();
+```
+
+---
+
+# 8. Parameterized Constructor
+
+A parameterized constructor accepts values.
+
+Example:
+
+```java
+class Student {
+
+    String name;
+    int age;
+
+
+    Student(String name, int age){
+
+        this.name = name;
+        this.age = age;
+
+    }
+
+}
+```
+
+Usage:
+
+```java
+Student s = new Student("John",21);
+```
+
+Object state:
+
+```
+name = John
+age = 21
+```
+
+---
+
+# 9. Constructor Overloading
+
+Constructor overloading means having multiple constructors with different parameters.
+
+Example:
+
+```java
+class Student {
+
+
+    Student(){
+
+    }
+
+
+    Student(String name){
+
+    }
+
+
+    Student(String name, int age){
+
+    }
+
+}
+```
+
+Java decides which constructor to call based on arguments.
+
+Example:
+
+```java
+new Student();
+
+new Student("John");
+
+new Student("John",20);
+```
+
+---
+
+# 10. Using `this` Keyword in Constructors
+
+`this` refers to the current object.
+
+It is commonly used to differentiate instance variables and constructor parameters.
+
+Example:
+
+```java
+class Student {
+
+    String name;
+
+
+    Student(String name){
+
+        this.name = name;
+
+    }
+
+}
+```
+
+Without `this`:
+
+```java
+name = name;
+```
+
+Both refer to the parameter.
+
+With `this`:
+
+```java
+this.name
+```
+
+means object variable.
+
+---
+
+# 11. Constructor Chaining
+
+Constructor chaining means calling one constructor from another constructor.
+
+It avoids duplicate code.
+
+Example:
+
+```java
+class Student {
+
+
+    Student(){
+
+        this("Unknown");
+
+    }
+
+
+    Student(String name){
+
+        System.out.println(name);
+
+    }
+
+}
+```
+
+Execution:
+
+```
+Student()
+
+    ↓
+
+Student(String)
+
+    ↓
+
+Print name
+```
+
+---
+
+## Rules of this()
+
+- Must be the first statement.
+- Can only call another constructor in the same class.
+- Cannot call multiple constructors.
+
+Example:
+
+```java
+Student(){
+
+    this("John");
+
+    System.out.println("Hello");
+
+}
+```
+
+Valid.
+
+---
+
+# 12. Using `super()` in Constructors
+
+`super()` calls the parent class constructor.
+
+Example:
+
+```java
+class Animal {
+
+    Animal(){
+
+        System.out.println("Animal Constructor");
+
+    }
+
+}
+
+
+class Dog extends Animal {
+
+
+    Dog(){
+
+        super();
+
+        System.out.println("Dog Constructor");
+
+    }
+
+}
+```
+
+Output:
+
+```
+Animal Constructor
+
+Dog Constructor
+```
+
+---
+
+# 13. Constructor Execution Order
+
+In inheritance, parent constructors execute before child constructors.
+
+Example:
+
+```java
+class A {
+
+    A(){
+
+        System.out.println("A");
+
+    }
+
+}
+
+
+class B extends A {
+
+    B(){
+
+        System.out.println("B");
+
+    }
+
+}
+
+
+class C extends B {
+
+    C(){
+
+        System.out.println("C");
+
+    }
+
+}
+```
+
+Creating:
+
+```java
+new C();
+```
+
+Output:
+
+```
+A
+
+B
+
+C
+```
+
+Order:
+
+```
+Parent
+  ↓
+Child
+  ↓
+Grand Child
+```
+
+---
+
+# 14. Constructors and Inheritance
+
+Constructors are not inherited.
+
+Example:
+
+```java
+class Parent {
+
+    Parent(){
+
+    }
+
+}
+
+
+class Child extends Parent {
+
+}
+```
+
+Child does not inherit the constructor.
+
+Instead, Java automatically calls:
+
+```java
+super();
+```
+
+---
+
+# 15. Constructor Access Modifiers
+
+Constructors can have access modifiers.
+
+## Public Constructor
+
+Accessible everywhere.
+
+```java
+public Student(){
+
+}
+```
+
+---
+
+## Protected Constructor
+
+Accessible in subclasses and same package.
+
+```java
+protected Student(){
+
+}
+```
+
+---
+
+## Package Private Constructor
+
+No modifier.
+
+```java
+Student(){
+
+}
+```
+
+---
+
+## Private Constructor
+
+Accessible only inside the class.
+
+```java
+private Student(){
+
+}
+```
+
+---
+
+# 16. Private Constructors
+
+Private constructors prevent object creation from outside the class.
+
+Common uses:
+
+- Singleton Pattern
+- Utility Classes
+- Factory Pattern
+
+Example:
+
+```java
+class Database {
+
+
+    private Database(){
+
+    }
+
+
+}
+```
+
+Now:
+
+```java
+new Database();
+```
+
+is impossible.
+
+---
+
+# Singleton Example
+
+```java
+class Database {
+
+
+    private static Database instance;
+
+
+    private Database(){
+
+    }
+
+
+    public static Database getInstance(){
+
+        if(instance == null){
+
+            instance = new Database();
+
+        }
+
+        return instance;
+
+    }
+
+}
+```
+
+Only one object can exist.
+
+---
+
+# 17. Copy Constructor in Java
+
+Java does not provide built-in copy constructors.
+
+But we can create our own.
+
+Example:
+
+```java
+class Student {
+
+    String name;
+
+
+    Student(String name){
+
+        this.name = name;
+
+    }
+
+
+    Student(Student other){
+
+        this.name = other.name;
+
+    }
+
+}
+```
+
+Usage:
+
+```java
+Student s1 = new Student("John");
+
+Student s2 = new Student(s1);
+```
+
+---
+
+# 18. Constructor vs Method
+
+| Constructor | Method |
+|-|-|
+| Initializes objects | Performs operations |
+| Same name as class | Any valid name |
+| No return type | Has return type |
+| Called automatically | Called manually |
+| Cannot be overridden | Can be overridden |
+| Runs during object creation | Runs when called |
+
+---
+
+# 19. Initialization Blocks vs Constructors
+
+Java initialization block:
+
+```java
+class Student {
+
+
+    {
+        System.out.println("Initialization Block");
+    }
+
+
+    Student(){
+
+        System.out.println("Constructor");
+
+    }
+
+}
+```
+
+Execution:
+
+```
+Initialization Block
+
+↓
+
+Constructor
+```
+
+---
+
+# 20. Common Constructor Mistakes
+
+## Mistake 1: Adding return type
+
+Wrong:
+
+```java
+void Student(){
+
+}
+```
+
+Correct:
+
+```java
+Student(){
+
+}
+```
+
+---
+
+## Mistake 2: Wrong class name
+
+Wrong:
+
+```java
+student(){
+
+}
+```
+
+Correct:
+
+```java
+Student(){
+
+}
+```
+
+---
+
+## Mistake 3: Forgetting constructor chaining rules
+
+Wrong:
+
+```java
+Student(){
+
+    System.out.println("Hello");
+
+    this("John");
+
+}
+```
+
+`this()` must be the first statement.
+
+---
+
+## Mistake 4: Creating unnecessary constructors
+
+Too many constructors make classes difficult to maintain.
+
+---
+
+# 21. Best Practices
+
+## 1. Initialize required fields in constructors
+
+Good:
+
+```java
+Student(String name){
+
+    this.name=name;
+
+}
+```
+
+---
+
+## 2. Use constructor validation
+
+Example:
+
+```java
+Student(int age){
+
+    if(age < 0){
+
+        throw new IllegalArgumentException();
+
+    }
+
+}
+```
+
+---
+
+## 3. Keep constructors simple
+
+Avoid:
+
+- Database calls
+- Network calls
+- Heavy calculations
+
+---
+
+## 4. Use final fields where possible
+
+Example:
+
+```java
+class Student {
+
+    private final int id;
+
+
+    Student(int id){
+
+        this.id=id;
+
+    }
+
+}
+```
+
+---
+
+# 22. Real-World Examples
+
+## User Class
+
+```java
+class User {
+
+    private String username;
+    private String email;
+
+
+    User(String username,String email){
+
+        this.username=username;
+        this.email=email;
+
+    }
+
+}
+```
+
+---
+
+## Bank Account
+
+```java
+class BankAccount {
+
+
+    private String accountNumber;
+
+    private double balance;
+
+
+    BankAccount(String accountNumber,double balance){
+
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+
+    }
+
+}
+```
+
+---
+
+## Product Class
+
+```java
+class Product {
+
+
+    String name;
+
+    double price;
+
+
+    Product(String name,double price){
+
+        this.name=name;
+        this.price=price;
+
+    }
+
+}
+```
+
+---
+
+# 23. Interview Questions
+
+## Q1. Can constructors be overloaded?
+
+Yes.
+
+---
+
+## Q2. Can constructors be overridden?
+
+No.
+
+---
+
+## Q3. Can constructors be inherited?
+
+No.
+
+---
+
+## Q4. Can constructors be static?
+
+No.
+
+---
+
+## Q5. Can constructors be final?
+
+No.
+
+---
+
+## Q6. Can constructors be private?
+
+Yes.
+
+Used for Singleton pattern.
+
+---
+
+## Q7. Can constructor throw exceptions?
+
+Yes.
+
+Example:
+
+```java
+Student() throws Exception{
+
+}
+```
+
+---
+
+## Q8. What happens if a constructor is not defined?
+
+Java creates a default constructor automatically.
+
+---
+
+## Q9. Why use this()?
+
+To call another constructor in the same class.
+
+---
+
+## Q10. Why use super()?
+
+To call the parent class constructor.
+
+---
+
+# 24. Final Summary
+
+| Concept | Description |
+|-|-|
+| Constructor | Initializes objects |
+| Same name as class | Required |
+| Return type | Not allowed |
+| Called automatically | Yes |
+| Default constructor | Compiler generated |
+| Parameterized constructor | Initializes with values |
+| Overloading | Multiple constructors |
+| `this()` | Calls another constructor |
+| `super()` | Calls parent constructor |
+| Inherited | No |
+| Overridden | No |
+| Private constructors | Used for Singleton and utility classes |
+| Best practice | Keep constructors simple |
+
+---
+
+# Final Takeaways
+
+- Constructors are responsible for creating valid objects.
+- Every Java object creation involves constructor execution.
+- Use parameterized constructors to initialize required values.
+- Use `this()` for constructor reuse inside a class.
+- Use `super()` when working with inheritance.
+- Constructors are not methods and follow different rules.
+- Good constructor design improves code readability, safety, and maintainability.
