@@ -3,26 +3,24 @@
 Java attributes and methods are essential parts of HMIS development.
 
 Attributes store information such as:
-
-Patient name
-Patient code
-Bill total
-Created date
-Department
-Investigation
-Report status
-Retired status
+* Patient name
+* Patient code
+* Bill total
+* Created date
+* Department
+* Investigation
+* Report status
+* Retired status
 
 Methods are used to:
-
-Read attribute values
-Change attribute values
-Validate data
-Calculate totals
-Process reports
-Search database records
-Clear filters
-Format information for display
+* Read attribute values
+* Change attribute values
+* Validate data
+* Calculate totals
+* Process reports
+* Search database records
+* Clear filters
+* Format information for display
 
 A simple HMIS-style example is:
 
