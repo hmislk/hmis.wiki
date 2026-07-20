@@ -86,4 +86,6 @@ A collection should often be initialized immediately.
 
 This is safer than:
 > private List<PatientInvestigation> results;
-because using an uninitialized list may cause a NullPointerException.
+
+because using an uninitialized list may cause a NullPointerException. For example : results.clear(); will fail when results is null.
+
