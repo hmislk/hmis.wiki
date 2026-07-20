@@ -9,4 +9,5 @@
 * [Road-map](https://github.com/hmislk/hmis/wiki/Road-map)
 * [License](https://github.com/hmislk/hmis/blob/master/LICENSE.md)
 * [Health Domain Knowledgebase](https://github.com/hmislk/hmis/wiki/Clinical-Knowledge)
+* [Theories for Developers](https://github.com/hmislk/hmis/wiki/Theories-for-developers)
 * [Getting Commercial Support](https://github.com/hmislk/hmis/wiki/Getting-Commercial-Support)
