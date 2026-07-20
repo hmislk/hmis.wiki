@@ -36,5 +36,9 @@ These two pages look similar but charge differently:
 
 Both draw stock from your logged-in pharmacy and both appear in the inward/pharmacy reports and the interim bill. See [Issue Discharge Medicines](Inpatient-Issue-Discharge-Medicines) for the discharge workflow.
 
+## Related Features
+
+- [Direct Issue Return to Pharmacy](Direct-Issue-Return-to-Pharmacy) — returning unused items from a direct issue bill back to the pharmacy
+- [Search Inpatient Direct Issue Returns](Search-Inpatient-Direct-Issue-Returns) — search/audit direct issue return bills
 
 [Back ](https://github.com/hmislk/hmis/wiki/Pharmacy-Inward-Issue)

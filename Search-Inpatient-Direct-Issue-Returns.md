@@ -69,7 +69,8 @@ Cancelled return bills are displayed in **red** to distinguish them from valid r
 
 ## Related Features
 
-- [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow) — the full return workflow
+- [Direct Issue Return to Pharmacy](Direct-Issue-Return-to-Pharmacy) — how to create a direct issue return (the workflow behind the bills found here)
+- [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow) — the separate, pharmacy-accepted return flow for request-based issues
 - [Search Inpatient Direct Issue By Bill](Search-Inpatient-Direct-Issue-By-Bill) — searching for issue bills (the counterpart to this page)
 - [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy) — issuing medicines directly to BHTs
 - [Inward](Inward)
