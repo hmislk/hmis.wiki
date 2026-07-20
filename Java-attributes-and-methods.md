@@ -24,7 +24,7 @@ Methods are used to:
 
 A simple HMIS-style example is:
 
-private String patientCode;
+> private String patientCode;
 private double total;
 private boolean retired;
 
