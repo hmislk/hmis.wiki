@@ -212,6 +212,6 @@ Java classes have several important characteristics:
 
 A deep understanding of Java classes is essential because they form the basis of nearly every feature in the Java language. Concepts such as object creation, inheritance, interfaces, reflection, annotations, serialization, collections, dependency injection, and framework development all depend on a solid understanding of how classes are defined, compiled, loaded, and managed by the JVM.
 
-[← Back to Home](Home)
+[Go Back](../wiki/java-for-developers)
 
 
