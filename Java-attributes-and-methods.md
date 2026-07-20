@@ -1,643 +1,1974 @@
 # Java Attributes and Methods in the HMIS System
 
-Java attributes and methods are essential parts of HMIS development.
+> This GitHub Wiki page covers only Java attributes and methods, including naming conventions, access modifiers, getters, setters, validation, null safety, DTO and JPQL usage, and HMIS-style examples. It intentionally excludes detailed lessons on classes and objects, constructors, and CDI bean scopes.
 
-Attributes store information such as:
-* Patient name
-* Patient code
-* Bill total
-* Created date
-* Department
-* Investigation
-* Report status
-* Retired status
+---
+# 4. Attributes or Fields
 
-Methods are used to:
-* Read attribute values
-* Change attribute values
-* Validate data
-* Calculate totals
-* Process reports
-* Search database records
-* Clear filters
-* Format information for display
+An attribute is declared inside a class but outside a method.
 
-A simple HMIS-style example is:
+```java
+private String name;
+private Date dob;
+private boolean retired;
+```
 
-> private String patientCode;
+General syntax:
 
-> private double total;
-
-> private boolean retired;
-
-> public String getPatientCode() {
->     return patientCode;
-> }
-
-
-> public void setPatientCode(String patientCode) {
->     this.patientCode = patientCode;
-> }
-
-
-> public double calculateNetTotal(double discount) {
->     return total - discount;
-> }
-
-
-In this example:
-
-* patientCode, total, and retired are attributes.
-* getPatientCode(), setPatientCode(), and calculateNetTotal() are methods.
-
-## 1. Java Attributes
-
-An attribute stores data inside a Java component. Attributes are also called:
-* Fields
-* Member variables
-* Instance variables
-* Properties, especially when accessed through getters and setters
-
-General syntax  : accessModifier dataType attributeName;
-
-private String patientName;
-* private is the access modifier.
-* String is the data type.
-* patientName is the attribute name.
-
-Exmples
-* private Long id;
-* private String patientCode;
-* private Date createdAt;
-* private Department department;
-* private Investigation investigation;
-* private boolean retired;
-* private List<PatientInvestigation> results;
-
-### Attribute Declaration
-An attribute can be declared without an initial value.
-> private String patientName;
-
-It can also be declared with an initial value.
-> private boolean retired = false;
-
-A collection should often be initialized immediately.
-> private List<PatientInvestigation> results = new ArrayList<>();
-
-This is safer than:
-> private List<PatientInvestigation> results;
-
-because using an uninitialized list may cause a NullPointerException. 
-
-For example : 
-
-results.clear(); 
-
-will fail when results is null.
-
-### Attribute Data Types
-Attributes may use primitive types or reference types.
-
-Primitive attributes
-> private int patientCount; 
-
-> private long recordCount; 
-
-> private double total; 
-
-> private boolean retired; 
-
-> private char categoryCode;
-
-* Primitive types cannot contain null.
-
-Reference attributes
-> private String patientName; 
-
-> private Date createdAt; 
-
-> private Department department;
- 
-> private Investigation investigation; 
-
-> private List<Bill> bills;
-
-* Reference attributes can contain null.
-
-### Primitive and Wrapper Attributes
-Primitive
-* int
-* long
-* double
-* boolean
-* char
-* float
-* short
-* byte
-
-Wrapper
-* Integer
-* Long
-* Double
-* Boolean
-* Character
-* Float
-* Short
-* Byte
+```java
+accessModifier dataType attributeName;
+```
 
 Example:
 
-> private boolean retired;
+```java
+private Department department;
+```
 
-> private Boolean approved;
+- `private` = access modifier.
+- `Department` = type.
+- `department` = attribute name.
 
-retired can contain:
-* true
-* false
+## Attribute declaration and initialization
 
-approved can contain:
-* true
-* false
-* null
+Declaration only:
 
-Use primitive types when a value must always exist. And use wrapper types when the value may be unknown or nullable. For database query projections and DTO attributes, wrapper types are often safer.
+```java
+private List<Patient> patients;
+```
 
-### Default Attribute Values
-Java automatically gives default values to attributes.
-* int - 0
-* long - 0L
-* double - 0.0
-* boolean - false
-* char - Unicode zero
-* Object reference - null
+Declaration with initialization:
 
-### Instance Attributes
-An instance attribute stores information specific to one Java component instance.
-> private String patientName; 
+```java
+private List<Patient> patients = new ArrayList<>();
+```
 
-> private Department department; 
+Initializing collections immediately is often safer because it reduces `NullPointerException`.
 
-> private Date fromDate;
+## Default values
 
-Each instance has its own values. For example, different report controllers may contain different selected dates and departments for different users. User-specific values should normally be instance attributes.
+Instance fields receive default values automatically.
 
-A static attribute may be shared across users and can create privacy, concurrency, and data-leak problems.
+| Type | Default |
+|---|---|
+| `int`, `long`, `double` | `0` or `0.0` |
+| `boolean` | `false` |
+| Object references | `null` |
+| `char` | Unicode zero value |
 
-Correct:
-> private Patient selectedPatient;
+Local variables do not receive automatic usable values. They must be assigned before reading.
 
-Dangerous:
-> private static Patient selectedPatient;
+```java
+int count;
+System.out.println(count); // Compilation error
+```
 
-### Static Attributes
-A static attribute belongs to the Java type itself and is shared.
+---
 
-> private static int reportCount;
+# 5. Types of Variables
 
-A common valid static attribute is a constant.
+## Instance variable
 
-> private static final int DEFAULT_PAGE_SIZE = 50;
+Each object has its own value.
 
-Another common attribute is:
+```java
+private String name;
+```
 
-> private static final long serialVersionUID = 1L;
+Two patients may have different names.
 
-Avoid using static mutable attributes for:
-* Selected patients
-* Logged-in users
-* Report results
-* Date filters
-* Department selections
-* Patient medical data
-* Bill details
+## Static or class variable
 
-Incorrect:
+One value belongs to the class and is shared.
 
-> private static List<Patient> selectedPatients;
+```java
+private static int objectCount;
+```
 
-Safer:
+## Local variable
 
-> private List<Patient> selectedPatients = new ArrayList<>();
+Declared inside a method and exists only during that method call.
 
-### Final Attributes
-A final attribute can be assigned only once.
+```java
+public double calculateNetTotal() {
+    double finalAmount = total - discount;
+    return finalAmount;
+}
+```
 
-> private final int maximumResults = 100;
+`finalAmount` is local.
 
-Constants usually use static final.
+## Parameter variable
 
-> private static final int MAXIMUM_RESULTS = 100;
+Receives a value when a method is called.
 
-Naming convention for constants:
+```java
+public void setName(String name) {
+    this.name = name;
+}
+```
 
-* UPPER_SNAKE_CASE
+The second `name` is a parameter.
 
-Examples:
+---
 
-> private static final int DEFAULT_PAGE_SIZE = 50;
+# 6. Java Data Types
 
-> private static final String REPORT_TITLE = "Investigation Report";
+Java data types are divided into primitive types and reference types.
 
-> private static final double TAX_RATE = 0.15;
+## Primitive types
 
-A final reference cannot be assigned to a different object.
+| Type | Example | Common use |
+|---|---:|---|
+| `byte` | `10` | Very small integer |
+| `short` | `1000` | Small integer |
+| `int` | `25` | Counts and indexes |
+| `long` | `100000L` | IDs and large integers |
+| `float` | `10.5f` | Decimal with lower precision |
+| `double` | `2500.75` | Financial or measured values in legacy code |
+| `char` | `'A'` | Single character |
+| `boolean` | `true` | Status flag |
 
-> private final List<String> codes = new ArrayList<>();
+## Reference types
 
-This is allowed:
+Reference variables point to objects.
 
-> codes.add("FBC");
+```java
+String name;
+Date createdAt;
+Patient patient;
+List<Bill> bills;
+```
 
-This is not allowed:
+## Primitive versus wrapper
 
-> codes = new ArrayList<>();
+| Primitive | Wrapper |
+|---|---|
+| `int` | `Integer` |
+| `long` | `Long` |
+| `double` | `Double` |
+| `boolean` | `Boolean` |
+| `char` | `Character` |
 
-### Private Attributes
+Wrapper types can be `null`; primitives cannot.
 
-Attributes should normally be declared private.
-* private String patientCode;
-* private Date createdAt;
-* private Department department;
+```java
+private boolean cancelled;   // Always true or false
+private Boolean approved;    // Can be true, false, or null
+```
 
-Benefits:
-* Protects internal data
-* Prevents uncontrolled changes
-* Supports validation through setters
-* Reduces coupling
-* Supports encapsulation
-* Makes maintenance safer
+HMIS DTO constructor queries should normally use matching wrapper types such as `Long`, `Double`, `Integer`, and `Boolean` when null safety is required.
 
-Avoid:
-`public String patientCode;`
+---
 
-Prefer:
+# 7. Access Modifiers
 
-`private String patientCode; `
+Access modifiers decide where a class, method, constructor, or field can be used.
 
-`public String getPatientCode() { return patientCode; } `
+## `public`
 
-`public void setPatientCode(String patientCode) { this.patientCode = patientCode; }`
+Accessible from any package.
 
-### Protected Attributes
-A protected attribute can be accessed:
-* Inside the same Java type
-* Inside the same package
-* Inside child types
+```java
+public String getName() {
+    return name;
+}
+```
 
-protected Long id;
+Use `public` for methods that must be called by XHTML, controllers, services, or other packages.
 
-Protected attributes should be used carefully.
+## `private`
 
-Prefer:
+Accessible only inside the same class.
 
-`private EntityManager entityManager; `
+```java
+private String name;
+```
 
-`protected EntityManager getEntityManager() { `
+Fields are normally private to protect object state.
 
-`return entityManager; `
+## `protected`
 
-`}`
+Accessible:
 
-rather than directly exposing the attribute.
+- Inside the same class.
+- Inside the same package.
+- Inside subclasses in other packages.
 
-### Public Attributes
-A public attribute can be accessed from anywhere.
+```java
+protected double total;
+```
 
-> public String name;
+It is mainly useful in inheritance.
 
-Public mutable attributes are generally not recommended.
+## Default or package-private
 
-Problems include:
-* No validation
-* No control over changes
-* Difficult debugging
-* Strong coupling
-* Inconsistent values
+When no access modifier is written, access is limited to the same package.
 
-Prefer private attributes with getters and setters.
-
-### Default-Access Attributes
-When no access modifier is written, Java uses package-private access.
-
+```java
 String internalCode;
+```
 
-This attribute can be accessed only from the same package.
+This is called **default access**, **package-private access**, or **no modifier**.
 
-Package-private access may be useful for internal helper components, but attributes should still normally be private unless package access is intentionally required.
+## Access table
 
-### Attribute Naming Conventions
-Java attributes use camelCase.
+| Modifier | Same class | Same package | Subclass elsewhere | Any class |
+|---|---:|---:|---:|---:|
+| `private` | Yes | No | No | No |
+| default | Yes | Yes | No | No |
+| `protected` | Yes | Yes | Yes | No |
+| `public` | Yes | Yes | Yes | Yes |
 
-Correct:
+## Recommended HMIS rule
 
-> private String patientName;
+Use:
 
-> private Date createdAt;
+- `private` for entity, controller, service, and DTO fields.
+- `public` for required getters, setters, actions, and service methods.
+- `protected` only when inheritance genuinely requires it.
+- Package-private for internal package helpers when appropriate.
 
-> private double netTotal;
+---
 
-> private Department collectingCentre;
+# 8. Non-access Modifiers
 
-> private List<BillItem> billItems;
+## `static`
 
-Incorrect:
+Belongs to the class rather than one object.
 
-> private String PatientName;
+```java
+public static boolean isValidAmount(double amount) {
+    return amount > 0;
+}
+```
 
-> private Date created_at;
+## `final`
 
-> private double Net_Total;
+Prevents reassignment, overriding, or inheritance depending on where it is used.
 
-> private Department collectingcentre;
+```java
+private static final long serialVersionUID = 1L;
+```
 
-**Rules for attribute names**
+## `abstract`
 
-Attribute names should:
-* Begin with a lowercase letter
-* Use camelCase
-* Clearly describe the stored value
-* Avoid unexplained abbreviations
-* Avoid meaningless names
-* Use nouns or noun phrases
-* Use plural names for collections
-* Use positive and clear names for Boolean values
+Declares incomplete behaviour that subclasses must implement.
 
-Good:
+```java
+public abstract class AbstractReport {
+    public abstract void generate();
+}
+```
 
-`private Date fromDate;`
+## `synchronized`
 
-`private Date toDate;`
+Allows controlled access by multiple threads. It should be used only when required and understood.
 
-`private Department laboratory;`
+## `transient`
 
-`private Investigation investigation;`
+The Java keyword `transient` excludes a field from standard Java serialization.
 
-`private List<PatientInvestigation> results;`
+```java
+private transient String temporaryToken;
+```
 
-`private boolean retired;`
+Do not confuse Java's `transient` keyword with JPA's `@Transient` annotation.
 
-Weak:
+## `volatile`
 
-`private Date d1;`
+Tells the JVM that a field may be changed by different threads. It is uncommon in normal HMIS entity/controller code.
 
-`private Date d2;`
+---
 
-`private Department dep;`
+# 9. Methods
 
-`private Investigation inv;`
+A method is a named block of code that performs an operation.
 
-`private List data;`
+General form:
 
-`private boolean flag;`
+```java
+accessModifier returnType methodName(parameters) {
+    // body
+}
+```
 
-### Collection Attribute Naming
-Collections should normally use plural names.
+Example:
 
-Correct:
+```java
+public double calculateNetTotal(double total, double discount) {
+    return total - discount;
+}
+```
 
-`private List<Bill> bills;`
+## Method components
 
-`private List<Patient> patients;`
+| Component | Example |
+|---|---|
+| Access modifier | `public` |
+| Return type | `double` |
+| Method name | `calculateNetTotal` |
+| Parameters | `double total, double discount` |
+| Method body | `{ return total - discount; }` |
 
-`private List<Investigation> investigations;`
+## Method categories
 
-`private Set<String> codes;`
+### Getter method
 
-`private Map<String, Object> parameters;`
+```java
+public String getName() {
+    return name;
+}
+```
 
-Incorrect:
+### Setter method
 
-`private List<Bill> bill;`
+```java
+public void setName(String name) {
+    this.name = name;
+}
+```
 
-`private List<Patient> patient;`
+### Calculation method
 
-The name should communicate that multiple values are stored.
+```java
+public double calculateBalance() {
+    return netTotal - paidAmount;
+}
+```
 
-### Boolean Attribute Naming
-Boolean attribute names should clearly describe a true or false state.
+### Validation method
 
-Good:
+```java
+public boolean isDateRangeValid() {
+    return fromDate != null
+            && toDate != null
+            && !fromDate.after(toDate);
+}
+```
 
-`private boolean retired;`
+### Action/navigation method
 
-`private boolean cancelled;`
+```java
+public String navigateToReport() {
+    return "/reports/lab/investigation_report?faces-redirect=true";
+}
+```
 
-`private boolean active;`
+### Factory method
 
-`private boolean approved;`
+A factory method creates and returns an object.
 
-`private boolean printed;`
+```java
+public static InvestigationSummary createEmpty() {
+    return new InvestigationSummary("", 0);
+}
+```
 
-`private boolean editable;`
+---
 
-Avoid unclear names:
+# 10. Method Parameters and Arguments
 
-`private boolean flag;`
+A **parameter** is declared in the method definition.
 
-`private boolean status;`
+```java
+public void setDepartment(Department department)
+```
 
-`private boolean value;`
+`department` is a parameter.
 
-`private boolean check;`
+An **argument** is the actual value passed to the method.
 
-Boolean names should allow readable conditions.
+```java
+report.setDepartment(laboratoryDepartment);
+```
 
-`if (bill.isCancelled()) {`
+`laboratoryDepartment` is the argument.
 
-`}`
+## Multiple parameters
 
-`if (report.isEditable()) {`
+```java
+public List<Bill> findBills(Date fromDate,
+                            Date toDate,
+                            Department department) {
+    // query
+}
+```
 
-`}`
+## Pass-by-value
 
-Avoid double-negative names.
+Java is always pass-by-value.
 
-Confusing:
+For an object, Java passes a copy of the reference value. The method can modify the referenced object's internal state, but replacing the local reference does not replace the caller's reference.
 
-> private boolean notInactive;
+```java
+public void updatePatientName(Patient patient) {
+    patient.getPerson().setName("Updated Name");
+}
+```
+
+This can modify the same object.
+
+---
+
+# 11. Return Types
+
+## Returning a value
+
+```java
+public int getCount() {
+    return count;
+}
+```
+
+## Returning an object
+
+```java
+public Department getDepartment() {
+    return department;
+}
+```
+
+## Returning a collection
+
+```java
+public List<PatientInvestigation> getResults() {
+    return results;
+}
+```
+
+## `void`
+
+`void` means the method does not return a value.
+
+```java
+public void clearFilters() {
+    department = null;
+    investigation = null;
+    results = new ArrayList<>();
+}
+```
+
+A `void` method can still use `return;` to exit early.
+
+```java
+public void process() {
+    if (fromDate == null || toDate == null) {
+        return;
+    }
+}
+```
+
+---
+
+# 12. Getters and Setters
+
+Getters and setters provide controlled access to private fields.
+
+```java
+private String name;
+
+public String getName() {
+    return name;
+}
+
+public void setName(String name) {
+    this.name = name;
+}
+```
+
+## Boolean naming
+
+Primitive boolean getter:
+
+```java
+public boolean isRetired() {
+    return retired;
+}
+```
+
+Wrapper Boolean getter may use:
+
+```java
+public Boolean getApproved() {
+    return approved;
+}
+```
+
+## Why JSF needs getters and setters
+
+An XHTML expression such as:
+
+```xhtml
+#{investigationWiseReport.department}
+```
+
+normally maps to:
+
+```java
+getDepartment()
+```
+
+When a user selects a department, JSF calls:
+
+```java
+setDepartment(...)
+```
+
+## Avoid unnecessary logic in getters
+
+JSF may call getters many times during one request. Heavy database queries should not normally be executed directly in simple getters.
+
+Bad:
+
+```java
+public List<Bill> getBills() {
+    return billFacade.findAll();
+}
+```
 
 Better:
 
-> private boolean active;
+```java
+public void process() {
+    bills = billFacade.findByJpql(...);
+}
 
-### Date Attribute Naming
+public List<Bill> getBills() {
+    return bills;
+}
+```
 
-Date attributes should clearly describe what the date represents.
+---
+
+# 15. `static`
+
+A static member belongs to the class.
+
+## Static field
+
+```java
+private static final long serialVersionUID = 1L;
+```
+
+## Static method
+
+```java
+public static boolean isPositive(double value) {
+    return value > 0;
+}
+```
+
+Call it with the class name:
+
+```java
+AmountValidator.isPositive(100.0);
+```
+
+## Instance versus static
+
+Instance:
+
+```java
+patient.getName();
+```
+
+Static:
+
+```java
+Person.checkAgeSex(dob, sex, title);
+```
+
+A static method cannot directly access a non-static field because no particular object is selected.
+
+---
+
+# 16. `final`
+
+## Final variable
+
+Can be assigned only once.
+
+```java
+final int maximumRows = 100;
+```
+
+## Constant
+
+```java
+private static final int DEFAULT_MAX_RESULTS = 100;
+```
+
+Constants normally use uppercase snake case.
+
+## Final method
+
+Cannot be overridden.
+
+```java
+public final void audit() {
+}
+```
+
+## Final class
+
+Cannot be extended.
+
+```java
+public final class ReportConstants {
+}
+```
+
+A final object reference cannot point to a different object, but the object's contents may still be mutable.
+
+```java
+final List<String> names = new ArrayList<>();
+names.add("A");              // Allowed
+// names = new ArrayList<>(); // Not allowed
+```
+
+---
+
+# 22. Method Overloading
+
+Overloading means methods have the same name but different parameter lists.
+
+```java
+public void search() {
+}
+
+public void search(String text) {
+}
+
+public void search(Date fromDate, Date toDate) {
+}
+```
+
+The compiler selects the correct method using parameter number and types.
+
+Changing only the return type is not enough:
+
+```java
+// Not allowed:
+public int find();
+public String find();
+```
+
+---
+
+# 23. Method Overriding
+
+Overriding means a child class replaces a parent method implementation.
+
+```java
+@Override
+protected EntityManager getEntityManager() {
+    return entityManager;
+}
+```
+
+Rules:
+
+- Same method name.
+- Same parameter list.
+- Compatible return type.
+- Access cannot be made more restrictive.
+- Use `@Override` to let the compiler verify it.
+
+Common overridden methods:
+
+```java
+@Override
+public String toString() {
+    return name;
+}
+
+@Override
+public boolean equals(Object object) {
+    // equality logic
+}
+
+@Override
+public int hashCode() {
+    // hash logic
+}
+```
+
+---
+
+# 25. Arrays, Collections, and Generics
+
+## Array
+
+Fixed size:
+
+```java
+String[] names = new String[3];
+```
+
+## List
+
+Ordered collection that can grow.
+
+```java
+private List<PatientInvestigation> results = new ArrayList<>();
+```
+
+## Set
+
+Stores unique elements.
+
+```java
+Set<String> codes = new HashSet<>();
+```
+
+## Map
+
+Stores key-value pairs.
+
+```java
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("fromDate", fromDate);
+```
+
+JPQL commonly uses a parameter map in HMIS.
+
+## Generics
+
+Generics define the contained type.
+
+```java
+List<Bill> bills;
+```
+
+This is safer than a raw list:
+
+```java
+List bills;
+```
+
+With generics, the compiler knows list elements are `Bill` objects.
+
+## Common operations
+
+```java
+results.add(result);
+results.remove(result);
+results.clear();
+int size = results.size();
+boolean empty = results.isEmpty();
+```
+
+---
+
+# 26. Null Handling
+
+`null` means an object reference does not point to an object.
+
+Unsafe:
+
+```java
+String departmentName = bill.getDepartment().getName();
+```
+
+If `department` is null, this throws `NullPointerException`.
+
+Safe:
+
+```java
+String departmentName = "";
+
+if (bill != null
+        && bill.getDepartment() != null
+        && bill.getDepartment().getName() != null) {
+    departmentName = bill.getDepartment().getName();
+}
+```
+
+## Early return
+
+```java
+public void process() {
+    if (fromDate == null || toDate == null) {
+        return;
+    }
+
+    // continue safely
+}
+```
+
+## `Objects.equals`
+
+```java
+if (Objects.equals(firstId, secondId)) {
+    // safe when either value is null
+}
+```
+
+## Optional
+
+`Optional` may be useful in service APIs, but it is not normally used as a JPA entity field.
+
+## HMIS relationship chains
+
+Guard every nullable relationship level.
+
+```java
+if (record.getAdministeredBy() != null
+        && record.getAdministeredBy().getPerson() != null) {
+    name = record.getAdministeredBy().getPerson().getName();
+}
+```
+
+---
+
+# 27. Exceptions
+
+An exception represents an error or unusual condition.
+
+## Checked exception
+
+Must be handled or declared.
+
+```java
+public void export() throws IOException {
+}
+```
+
+## Unchecked exception
+
+Extends `RuntimeException`.
+
+Examples:
+
+- `NullPointerException`
+- `IllegalArgumentException`
+- `IllegalStateException`
+
+## `try-catch`
+
+```java
+try {
+    workbook.write(outputStream);
+} catch (IOException e) {
+    logger.log(Level.SEVERE, "Excel export failed", e);
+}
+```
+
+## `finally`
+
+Runs whether an exception occurs or not.
+
+```java
+try {
+    // work
+} finally {
+    // cleanup
+}
+```
+
+## Try-with-resources
+
+Automatically closes resources.
+
+```java
+try (Workbook workbook = new XSSFWorkbook()) {
+    // create workbook
+}
+```
+
+## Do not silently hide exceptions
+
+Bad:
+
+```java
+try {
+    process();
+} catch (Exception e) {
+}
+```
+
+Better:
+
+```java
+try {
+    process();
+} catch (PersistenceException e) {
+    logger.log(Level.SEVERE, "Report query failed", e);
+    JsfUtil.addErrorMessage("Unable to generate the report.");
+}
+```
+
+Do not expose private patient data or database details in user-facing error messages.
+
+---
+
+# 28. Annotations
+
+Annotations add metadata for Java frameworks and tools.
+
+## `@Entity`
+
+Marks a persistent JPA entity.
+
+```java
+@Entity
+public class Person {
+}
+```
+
+## `@Id`
+
+Marks the primary key.
+
+```java
+@Id
+private Long id;
+```
+
+## `@GeneratedValue`
+
+Lets the database generate the ID.
+
+```java
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+```
+
+## `@Named`
+
+Registers a CDI bean name for JSF.
+
+```java
+@Named
+public class InvestigationWiseReport {
+}
+```
+
+XHTML:
+
+```xhtml
+#{investigationWiseReport.results}
+```
+
+## `@SessionScoped`
+
+Keeps a controller across requests in one user session.
+
+```java
+@SessionScoped
+```
+
+A session-scoped bean should implement `Serializable`.
+
+## `@EJB`
+
+Injects an Enterprise JavaBean.
+
+```java
+@EJB
+private PatientInvestigationFacade patientInvestigationFacade;
+```
+
+## `@Inject`
+
+Injects a CDI-managed dependency.
+
+```java
+@Inject
+private SessionController sessionController;
+```
+
+## `@PersistenceContext`
+
+Injects an `EntityManager`.
+
+```java
+@PersistenceContext(unitName = "hmisPU")
+private EntityManager entityManager;
+```
+
+## `@Override`
+
+Confirms that a parent method is being overridden.
+
+## `@Deprecated`
+
+Warns developers that an API should no longer be used for new code.
+
+## `@Transient`
+
+Tells JPA not to store the field in the database.
+
+```java
+@Transient
+private String displayName;
+```
+
+## `@Temporal`
+
+Defines how legacy `java.util.Date` is stored.
+
+```java
+@Temporal(TemporalType.TIMESTAMP)
+private Date createdAt;
+```
+
+---
+
+# 29. JPA Entity Attributes in HMIS
+
+A JPA entity represents persistent database data.
+
+Simplified HMIS-style entity:
+
+```java
+@Entity
+public class PatientNote implements Serializable {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    private Patient patient;
+
+    @Lob
+    private String note;
+
+    @ManyToOne
+    private WebUser creater;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date createdAt;
+
+    private boolean retired;
+
+    @Transient
+    private String patientDisplayName;
+
+    public PatientNote() {
+    }
+
+    // getters and setters
+}
+```
+
+## Persisted attribute
+
+Usually stored in the database.
+
+```java
+private String note;
+```
+
+## Relationship attribute
+
+Stores a link to another entity.
+
+```java
+@ManyToOne
+private Patient patient;
+```
+
+## Calculated/non-persisted attribute
+
+Not stored.
+
+```java
+@Transient
+private String patientDisplayName;
+```
+
+## Field access
+
+When JPA annotations are placed on fields, JPA uses field access and can read/write fields directly.
+
+## Entity caution
+
+Entity fields may be used by:
+
+- Existing database columns.
+- JPQL.
+- XHTML expressions.
+- Reports.
+- Serialization.
+- External integrations.
+- Old production data.
+
+Do not casually rename or remove existing entity attributes.
+
+---
+
+# 31. Transient and Calculated Attributes
+
+CareCode HMIS entities contain both persisted data and calculated display data.
+
+Example concept:
+
+```java
+@Temporal(TemporalType.TIMESTAMP)
+private Date dob;
+
+@Transient
+private String ageAsString;
+
+public String getAgeAsString() {
+    calculateAge();
+    return ageAsString;
+}
+```
+
+`dob` is stored, while the age string is calculated.
+
+## Important JPQL rule
+
+JPQL queries can use mapped persistent attributes, not arbitrary calculated getter-only properties.
+
+Wrong concept:
+
+```java
+SELECT p.nameWithTitle FROM Person p
+```
+
+when `nameWithTitle` is calculated and not persisted.
+
+Better:
+
+```java
+SELECT p.title, p.name FROM Person p
+```
+
+Then combine them in Java or the DTO.
+
+## Java `transient` versus JPA `@Transient`
+
+```java
+private transient String token;
+```
+
+- Java serialization rule.
+
+```java
+@Transient
+private String displayText;
+```
+
+- JPA persistence rule.
+
+A field may use either or both depending on the requirement.
+
+---
+
+# 34. DTO Attributes and Methods
+
+DTO means **Data Transfer Object**.
+
+It carries only the data required for a use case.
+
+```java
+public class InvestigationCountDTO {
+
+    private Long investigationId;
+    private String investigationName;
+    private Long patientCount;
+
+    public InvestigationCountDTO(Long investigationId,
+                                 String investigationName,
+                                 Long patientCount) {
+        this.investigationId = investigationId;
+        this.investigationName = investigationName;
+        this.patientCount = patientCount;
+    }
+
+    public boolean hasResults() {
+        return patientCount != null && patientCount > 0;
+    }
+
+    // getters
+}
+```
+
+## Entity versus DTO
+
+Entity:
+
+```java
+private Investigation investigation;
+```
+
+DTO navigation pattern:
+
+```java
+private Long investigationId;
+private String investigationName;
+```
+
+The DTO is lighter and avoids loading an entire entity graph.
+
+## Direct DTO query
+
+```java
+String jpql =
+        "SELECT new com.divudi.core.data.dto.InvestigationCountDTO("
+        + "i.id, i.name, COUNT(pi.id)) "
+        + "FROM PatientInvestigation pi "
+        + "JOIN pi.investigation i "
+        + "WHERE pi.createdAt BETWEEN :fromDate AND :toDate "
+        + "GROUP BY i.id, i.name";
+```
+
+The HMIS developer guidelines recommend direct DTO queries instead of loading full entities and converting each entity in a loop.
+
+## Constructor safety
+
+For existing DTOs:
+
+- Keep current attributes.
+- Keep current constructors.
+- Add new attributes when required.
+- Add overloaded constructors rather than breaking existing queries.
+
+---
+
+# 35. JPQL and Attribute Names
+
+JPQL works with Java entity names and mapped attributes, not table-column syntax in the same way as SQL.
+
+```java
+SELECT pi
+FROM PatientInvestigation pi
+WHERE pi.createdAt BETWEEN :fromDate AND :toDate
+```
+
+## Parameter map
+
+```java
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("fromDate", fromDate);
+parameters.put("toDate", toDate);
+```
+
+## Exact constructor matching
+
+```java
+SELECT new SomeDTO(
+    entity.id,
+    entity.name,
+    entity.total
+)
+```
+
+must match:
+
+```java
+public SomeDTO(Long id, String name, Double total)
+```
+
+## Type mismatch
+
+If an entity field is `double` or `Double`, use `Double` in the DTO constructor rather than an unrelated numeric type.
+
+## Nullable relationships
+
+Unsafe JPQL relationship traversal can remove rows or cause failures.
+
+Use explicit joins where appropriate:
+
+```java
+LEFT JOIN b.patient patient
+LEFT JOIN patient.person person
+```
+
+For nullable string values in DTO projections, use a safe default when supported:
+
+```java
+COALESCE(person.name, '')
+```
+
+## Persisted fields only
+
+Do not use calculated getter properties in JPQL unless they are actually mapped persistent attributes.
+
+---
+
+# 36. `equals`, `hashCode`, and `toString`
+
+These methods come from `java.lang.Object`.
+
+## `toString`
+
+Returns a readable representation.
+
+```java
+@Override
+public String toString() {
+    return name;
+}
+```
+
+It may be used by logs, dropdowns, converters, and debugging.
+
+Do not include sensitive patient information unnecessarily.
+
+## `equals`
+
+Checks logical equality.
+
+```java
+@Override
+public boolean equals(Object object) {
+    if (this == object) {
+        return true;
+    }
+
+    if (!(object instanceof Investigation)) {
+        return false;
+    }
+
+    Investigation other = (Investigation) object;
+    return Objects.equals(id, other.id);
+}
+```
+
+## `hashCode`
+
+Objects that are equal must return the same hash code.
+
+```java
+@Override
+public int hashCode() {
+    return Objects.hashCode(id);
+}
+```
+
+## JPA entity caution
+
+New unsaved entities may have `null` IDs. Equality based only on IDs needs careful handling.
+
+---
+
+# 39. Dates and Times
+
+Legacy HMIS code commonly uses `java.util.Date`.
+
+```java
+@Temporal(TemporalType.TIMESTAMP)
+private Date createdAt;
+```
+
+## `TemporalType.DATE`
+
+Date only.
+
+```java
+@Temporal(TemporalType.DATE)
+private Date billDate;
+```
+
+## `TemporalType.TIME`
+
+Time only.
+
+## `TemporalType.TIMESTAMP`
+
+Date and time.
+
+## Date validation
+
+```java
+public boolean isValidDateRange() {
+    if (fromDate == null || toDate == null) {
+        return false;
+    }
+    return !fromDate.after(toDate);
+}
+```
+
+## Avoid mutable date exposure where important
+
+`Date` is mutable. Defensive copying may be used in isolated domain models, though existing project conventions must be respected.
+
+Modern Java offers:
+
+- `LocalDate`
+- `LocalTime`
+- `LocalDateTime`
+- `Instant`
+
+Do not replace legacy entity date types without checking JPA mappings, existing queries, converters, and production compatibility.
+
+---
+
+# 40. Naming Conventions
+
+## Classes
+
+PascalCase:
+
+```java
+InvestigationWiseReport
+PatientInvestigationFacade
+StockDTO
+```
+
+## Methods and fields
+
+camelCase:
+
+```java
+fromDate
+patientCount
+calculateAge()
+findInvestigations()
+```
+
+## Constants
+
+UPPER_SNAKE_CASE:
+
+```java
+DEFAULT_MAX_RESULTS
+```
+
+## Boolean names
+
+```java
+retired
+cancelled
+approved
+```
+
+Getters:
+
+```java
+isRetired()
+isCancelled()
+getApproved()
+```
+
+## Collection names
+
+Use plural names:
+
+```java
+results
+bills
+investigations
+```
+
+## Method names should describe actions
 
 Good:
 
-`private Date createdAt;`
+```java
+generateReport()
+clearFilters()
+calculateNetTotal()
+findActiveInvestigations()
+```
 
-`private Date lastEditedAt;`
+Weak:
 
-`private Date retiredAt;`
+```java
+doIt()
+processData2()
+abc()
+```
 
-`private Date fromDate;`
+## Existing spelling mistakes
 
-`private Date toDate;`
+Large legacy systems may contain old misspelled attributes or methods kept for backward compatibility. Do not rename them casually. First search:
 
-`private Date dateOfBirth;`
+- Java references.
+- JPQL.
+- XHTML.
+- database schema.
+- reports.
+- integrations.
+- migration scripts.
 
-`private Date appointmentDate;`
+---
 
-Avoid:
+# 41. Common HMIS Mistakes
 
-`private Date date1;`
+## 1. Making entity fields public
 
-`private Date date2;`
+Bad:
 
-`private Date time;`
+```java
+public String name;
+```
 
-Use At for timestamps:
-* createdAt
-* updatedAt
-* retiredAt
+Better:
 
-Use Date when only a date concept is represented:
-* billDate
-* appointmentDate
-* dateOfBirth
+```java
+private String name;
+```
 
-### Entity Relationship Attributes
+with getters and setters.
 
-`@ManyToOne `
+## 2. Calling an instance method as if it were static
 
-`private Department department; `
+Wrong:
 
-`@ManyToOne `
-
-`private Institution institution; `
-
-`@ManyToOne `
-
-`private Investigation investigation; `
-
-`@ManyToOne `
-
-`private Patient patient;`
-
-Relationship attribute names should represent the related object.
+```java
+Patient.getName();
+```
 
 Correct:
 
-> private Department department;
+```java
+patient.getName();
+```
 
-Avoid:
+## 3. Creating EJBs with `new`
 
-> private Long departmentId;
+Wrong:
 
-inside a normal JPA relationship when an entity relationship is required.
+```java
+new PatientInvestigationFacade();
+```
 
-A DTO may use an ID:
+Correct:
 
-> private Long departmentId;
+```java
+@EJB
+private PatientInvestigationFacade facade;
+```
 
-> private String departmentName;
+## 4. Missing `Serializable` on a session bean
 
-because DTOs are lightweight data carriers.
+```java
+@Named
+@SessionScoped
+public class ReportController implements Serializable {
+}
+```
 
-### Persisted Attributes
-A persisted attribute is stored in the database.
+## 5. Heavy queries inside getters
 
-`private String comments;`
+Load data in an action method or initialization step instead.
 
-`@Temporal(TemporalType.TIMESTAMP)`
+## 6. Uninitialized collections
 
-`private Date createdAt;`
+Risky:
 
-`@ManyToOne`
+```java
+private List<Bill> bills;
+```
 
-`private Department department;`
+Safer:
 
-Persisted attributes may be used by:
-* JPA
-* Database columns
-* JPQL queries
-* Reports
-* Services
-* XHTML pages
-* Existing integrations
+```java
+private List<Bill> bills = new ArrayList<>();
+```
 
-Do not rename or remove existing persisted attributes without checking all usages.
+## 7. Using a calculated property in JPQL
 
-Search for:
-* Java getter and setter calls
-* JPQL attribute references
-* XHTML expressions
-* Database migration scripts
-* DTO projections
-* Reports
-* API integrations
+Select persisted fields and calculate display text in Java.
 
-### Transient Attributes
-A transient JPA attribute is not stored in the database.
+## 8. DTO constructor mismatch
 
-`@Transient`
+Query parameter count, order, and types must match the constructor.
 
-`private String displayName;`
+## 9. Wrong wrapper type
 
-It can be used for:
-* Calculated values
-* Temporary display values
-* UI-only data
-* Export-only data
+A projected `Double` should not be sent to a `BigDecimal` constructor parameter without explicit conversion.
 
-Example:
+## 10. Null relationship chain
 
-`@Transient`
+Guard each relationship or use correct joins.
 
-`private String ageAsString;`
+## 11. Removing an existing DTO constructor
 
-Getter:
+Add an overloaded constructor instead.
 
-`public String getAgeAsString() {`
+## 12. Returning `null` collections
 
-    `return ageAsString;`
+Prefer an empty collection when it accurately represents “no results.”
 
-`}`
+## 13. Storing user-specific data in static fields
 
-A calculated attribute may also be returned directly by a method without storing it.
+Static mutable data is shared across users and can cause privacy and concurrency problems.
 
-`public String getDisplayName() {`
+## 14. Logging sensitive medical information
 
-    `return title + " " + name;`
+Logs should not unnecessarily include patient names, identifiers, diagnoses, or report values.
 
-`}`
+## 15. Confusing `void main` components
 
-JPQL generally cannot query calculated getter-only properties unless they are mapped persistent attributes.
+```java
+public static void main(String[] args)
+```
 
-### Sensitive Attributes
-Application contains sensitive healthcare and personal information.
+- `public`: JVM can access the method.
+- `static`: JVM calls it without creating an object.
+- `void`: it returns no value.
+- `main`: standard starting method name.
+- `String[] args`: command-line arguments.
 
-Examples include:
+A Java EE web application is normally started by the application server, not by a business class's `main` method.
 
-> private String patientName;
+---
 
-> private String nationalIdentityCardNumber;
+# 42. Complete HMIS-style Example
 
-> private String mobileNumber;
+The following example combines attributes, methods, access modifiers, annotations, DTOs, facades, controllers, and XHTML binding. It is a simplified learning example and not a direct replacement for an existing HMIS file.
 
-> private String address;
+## 42.1 Entity
 
-> private String diagnosis;
+```java
+package com.divudi.core.entity.lab;
 
-> private String investigationResult;
+import java.io.Serializable;
+import java.util.Date;
+import javax.persistence.*;
 
-> private String prescriptionDetails;
+@Entity
+public class LabResultAudit implements Serializable {
 
-Sensitive attributes require careful handling.
+    private static final long serialVersionUID = 1L;
 
-Important rules
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-Do not:
-* Declare them as public
-* Store them in static fields
-* Print them unnecessarily
-* Add them to error messages
-* Include them in toString() without a clear need
-* Log full patient details
-* Expose them through unrelated getters
-* Return them in DTOs that do not require them
-* Store passwords as plain text
-* Include secrets in source code
+    @ManyToOne(fetch = FetchType.LAZY)
+    private PatientInvestigation patientInvestigation;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    private WebUser creater;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date createdAt;
+
+    @Lob
+    private String comments;
+
+    private boolean retired;
+
+    @Transient
+    private String investigationName;
+
+    public LabResultAudit() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public PatientInvestigation getPatientInvestigation() {
+        return patientInvestigation;
+    }
+
+    public void setPatientInvestigation(
+            PatientInvestigation patientInvestigation) {
+        this.patientInvestigation = patientInvestigation;
+    }
+
+    public WebUser getCreater() {
+        return creater;
+    }
+
+    public void setCreater(WebUser creater) {
+        this.creater = creater;
+    }
+
+    public Date getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public String getComments() {
+        return comments;
+    }
+
+    public void setComments(String comments) {
+        this.comments = comments == null
+                ? null
+                : comments.trim();
+    }
+
+    public boolean isRetired() {
+        return retired;
+    }
+
+    public void setRetired(boolean retired) {
+        this.retired = retired;
+    }
+
+    public String getInvestigationName() {
+        if (patientInvestigation == null
+                || patientInvestigation.getInvestigation() == null) {
+            return "";
+        }
+        return patientInvestigation.getInvestigation().getName();
+    }
+}
+```
+
+### Theory shown
+
+- Private attributes.
+- Primitive `boolean`.
+- Object references.
+- JPA annotations.
+- No-argument constructor.
+- Getter and setter methods.
+- Validation/normalization in a setter.
+- Calculated transient getter.
+- Null safety.
+- Serializable entity.
+
+## 42.2 DTO
+
+```java
+package com.divudi.core.data.dto;
+
+import java.util.Date;
+
+public class LabResultAuditDTO {
+
+    private Long auditId;
+    private String investigationName;
+    private Date createdAt;
+    private String creatorName;
+    private String comments;
+
+    public LabResultAuditDTO(Long auditId,
+                             String investigationName,
+                             Date createdAt,
+                             String creatorName,
+                             String comments) {
+        this.auditId = auditId;
+        this.investigationName = investigationName;
+        this.createdAt = createdAt;
+        this.creatorName = creatorName;
+        this.comments = comments;
+    }
+
+    public Long getAuditId() {
+        return auditId;
+    }
+
+    public String getInvestigationName() {
+        return investigationName;
+    }
+
+    public Date getCreatedAt() {
+        return createdAt;
+    }
+
+    public String getCreatorName() {
+        return creatorName;
+    }
+
+    public String getComments() {
+        return comments;
+    }
+}
+```
+
+### Theory shown
+
+- Lightweight attributes.
+- Parameterized constructor.
+- Read-only style through getters.
+- No full entity graph in the DTO.
+
+## 42.3 Facade
+
+```java
+package com.divudi.core.facade;
+
+import com.divudi.core.entity.lab.LabResultAudit;
+import javax.ejb.Stateless;
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+
+@Stateless
+public class LabResultAuditFacade
+        extends AbstractFacade<LabResultAudit> {
+
+    @PersistenceContext(unitName = "hmisPU")
+    private EntityManager entityManager;
+
+    public LabResultAuditFacade() {
+        super(LabResultAudit.class);
+    }
+
+    @Override
+    protected EntityManager getEntityManager() {
+        return entityManager;
+    }
+}
+```
+
+### Theory shown
+
+- Inheritance.
+- Generic type.
+- Constructor calling `super`.
+- Method overriding.
+- Dependency injection.
+- Stateless EJB.
+
+## 42.4 Controller
+
+```java
+package com.divudi.bean.lab;
+
+import com.divudi.core.data.dto.LabResultAuditDTO;
+import com.divudi.core.facade.LabResultAuditFacade;
+import java.io.Serializable;
+import java.util.*;
+import javax.ejb.EJB;
+import javax.enterprise.context.SessionScoped;
+import javax.inject.Named;
+import javax.persistence.TemporalType;
+
+@Named
+@SessionScoped
+public class LabResultAuditController
+        implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    @EJB
+    private LabResultAuditFacade facade;
+
+    private Date fromDate;
+    private Date toDate;
+    private List<LabResultAuditDTO> results =
+            new ArrayList<>();
+
+    public void process() {
+        results.clear();
+
+        if (!isDateRangeValid()) {
+            return;
+        }
+
+        String jpql =
+                "SELECT new com.divudi.core.data.dto."
+                + "LabResultAuditDTO("
+                + "a.id, "
+                + "a.patientInvestigation.investigation.name, "
+                + "a.createdAt, "
+                + "COALESCE(person.name, ''), "
+                + "a.comments) "
+                + "FROM LabResultAudit a "
+                + "LEFT JOIN a.creater creator "
+                + "LEFT JOIN creator.webUserPerson person "
+                + "WHERE a.retired = false "
+                + "AND a.createdAt BETWEEN :fromDate AND :toDate "
+                + "ORDER BY a.createdAt DESC";
+
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("fromDate", fromDate);
+        parameters.put("toDate", toDate);
+
+        results = (List<LabResultAuditDTO>)
+                facade.findLightsByJpql(
+                        jpql,
+                        parameters,
+                        TemporalType.TIMESTAMP);
+    }
+
+    private boolean isDateRangeValid() {
+        return fromDate != null
+                && toDate != null
+                && !fromDate.after(toDate);
+    }
+
+    public void clear() {
+        fromDate = null;
+        toDate = null;
+        results.clear();
+    }
+
+    public Date getFromDate() {
+        return fromDate;
+    }
+
+    public void setFromDate(Date fromDate) {
+        this.fromDate = fromDate;
+    }
+
+    public Date getToDate() {
+        return toDate;
+    }
+
+    public void setToDate(Date toDate) {
+        this.toDate = toDate;
+    }
+
+    public List<LabResultAuditDTO> getResults() {
+        return results;
+    }
+}
+```
+
+### Theory shown
+
+- CDI bean annotations.
+- Session scope and serialization.
+- EJB injection.
+- Collection initialization.
+- Public action methods.
+- Private validation method.
+- Direct DTO query.
+- Parameter map.
+- Getter/setter binding.
+- Null and date validation.
+
+## 42.5 XHTML
+
+```xhtml
+<h:form id="auditForm">
+
+    <p:datePicker value="#{labResultAuditController.fromDate}" />
+
+    <p:datePicker value="#{labResultAuditController.toDate}" />
+
+    <p:commandButton value="Process"
+                     action="#{labResultAuditController.process}"
+                     update="resultPanel" />
+
+    <p:commandButton value="Clear"
+                     action="#{labResultAuditController.clear}"
+                     update="@form" />
+
+    <p:outputPanel id="resultPanel">
+
+        <p:dataTable value="#{labResultAuditController.results}"
+                     var="row"
+                     emptyMessage="No records found">
+
+            <p:column headerText="Investigation">
+                <h:outputText value="#{row.investigationName}" />
+            </p:column>
+
+            <p:column headerText="Created At">
+                <h:outputText value="#{row.createdAt}" />
+            </p:column>
+
+            <p:column headerText="Created By">
+                <h:outputText value="#{row.creatorName}" />
+            </p:column>
+
+            <p:column headerText="Comments">
+                <h:outputText value="#{row.comments}" />
+            </p:column>
+
+        </p:dataTable>
+
+    </p:outputPanel>
+
+</h:form>
+```
+
+---
