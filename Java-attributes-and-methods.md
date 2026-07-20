@@ -31,23 +31,17 @@ A simple HMIS-style example is:
 > private boolean retired;
 
 > public String getPatientCode() {
-
 >     return patientCode;
-
 > }
 
 
 > public void setPatientCode(String patientCode) {
-
 >     this.patientCode = patientCode;
-
 > }
 
 
 > public double calculateNetTotal(double discount) {
-
 >     return total - discount;
-
 > }
 
 
