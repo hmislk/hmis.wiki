@@ -87,5 +87,31 @@ A collection should often be initialized immediately.
 This is safer than:
 > private List<PatientInvestigation> results;
 
-because using an uninitialized list may cause a NullPointerException. For example : results.clear(); will fail when results is null.
+because using an uninitialized list may cause a NullPointerException. 
+
+For example : 
+
+results.clear(); 
+
+will fail when results is null.
+
+### Attribute Data Types
+Attributes may use primitive types or reference types.
+
+Primitive attributes
+> private int patientCount; 
+> private long recordCount; 
+> private double total; 
+> private boolean retired; 
+> private char categoryCode;
+* Primitive types cannot contain null.
+
+Reference attributes
+> private String patientName; 
+> private Date createdAt; 
+> private Department department; 
+> private Investigation investigation; 
+> private List<Bill> bills;
+* Reference attributes can contain null.
+
 
