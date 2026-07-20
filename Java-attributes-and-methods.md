@@ -1,7 +1,5 @@
 # Java Attributes and Methods in the HMIS System
 
-## 1. Introduction
-
 Java attributes and methods are essential parts of HMIS development.
 
 Attributes store information such as:
@@ -53,7 +51,7 @@ In this example:
 
 ---
 
-# 2. Java Attributes
+# 1. Java Attributes
 
 An attribute stores data inside a Java component.
 
@@ -96,7 +94,7 @@ private List<PatientInvestigation> results;
 
 ---
 
-# 3. Attribute Declaration
+## Attribute Declaration
 
 An attribute can be declared without an initial value.
 
@@ -134,11 +132,11 @@ will fail when `results` is `null`.
 
 ---
 
-# 4. Attribute Data Types
+## Attribute Data Types
 
 Attributes may use primitive types or reference types.
 
-## Primitive attributes
+### Primitive attributes
 
 ```java
 private int patientCount;
@@ -150,7 +148,7 @@ private char categoryCode;
 
 Primitive types cannot contain `null`.
 
-## Reference attributes
+### Reference attributes
 
 ```java
 private String patientName;
@@ -164,7 +162,7 @@ Reference attributes can contain `null`.
 
 ---
 
-# 5. Primitive and Wrapper Attributes
+## Primitive and Wrapper Attributes
 
 Java provides wrapper classes for primitive types.
 
@@ -215,7 +213,7 @@ private Boolean approved;
 
 ---
 
-# 6. Default Attribute Values
+## Default Attribute Values
 
 Java automatically gives default values to attributes.
 
@@ -253,7 +251,7 @@ private boolean retired = false;
 
 ---
 
-# 7. Instance Attributes
+## Instance Attributes
 
 An instance attribute stores information specific to one Java component instance.
 
@@ -285,7 +283,7 @@ A static attribute may be shared across users and can create privacy, concurrenc
 
 ---
 
-# 8. Static Attributes
+## Static Attributes
 
 A static attribute belongs to the Java type itself and is shared.
 
@@ -329,7 +327,7 @@ private List<Patient> selectedPatients = new ArrayList<>();
 
 ---
 
-# 9. Final Attributes
+## Final Attributes
 
 A final attribute can be assigned only once.
 
@@ -377,7 +375,7 @@ codes = new ArrayList<>();
 
 ---
 
-# 10. Private Attributes
+## Private Attributes
 
 Attributes should normally be declared `private`.
 
@@ -418,7 +416,7 @@ public void setPatientCode(String patientCode) {
 
 ---
 
-# 11. Protected Attributes
+## Protected Attributes
 
 A protected attribute can be accessed:
 
@@ -448,7 +446,7 @@ rather than directly exposing the attribute.
 
 ---
 
-# 12. Public Attributes
+## Public Attributes
 
 A public attribute can be accessed from anywhere.
 
@@ -470,7 +468,7 @@ Prefer private attributes with getters and setters.
 
 ---
 
-# 13. Default-Access Attributes
+## Default-Access Attributes
 
 When no access modifier is written, Java uses package-private access.
 
@@ -484,7 +482,7 @@ Package-private access may be useful for internal helper components, but attribu
 
 ---
 
-# 14. Attribute Naming Conventions
+## Attribute Naming Conventions
 
 Java attributes use camelCase.
 
@@ -507,7 +505,7 @@ private double Net_Total;
 private Department collectingcentre;
 ```
 
-## Rules for attribute names
+### Rules for attribute names
 
 Attribute names should:
 
@@ -544,7 +542,7 @@ private boolean flag;
 
 ---
 
-# 15. Collection Attribute Naming
+## Collection Attribute Naming
 
 Collections should normally use plural names.
 
@@ -569,7 +567,7 @@ The name should communicate that multiple values are stored.
 
 ---
 
-# 16. Boolean Attribute Naming
+## Boolean Attribute Naming
 
 Boolean attribute names should clearly describe a true or false state.
 
@@ -621,7 +619,7 @@ private boolean active;
 
 ---
 
-# 17. Date Attribute Naming
+## Date Attribute Naming
 
 Date attributes should clearly describe what the date represents.
 
@@ -663,7 +661,7 @@ dateOfBirth
 
 ---
 
-# 18. Entity Relationship Attributes
+## Entity Relationship Attributes
 
 HMIS attributes often refer to other entities.
 
@@ -708,7 +706,7 @@ because DTOs are lightweight data carriers.
 
 ---
 
-# 19. Persisted Attributes
+## Persisted Attributes
 
 A persisted attribute is stored in the database.
 
@@ -750,7 +748,7 @@ Search for:
 
 ---
 
-# 20. Transient Attributes
+## Transient Attributes
 
 A transient JPA attribute is not stored in the database.
 
@@ -793,7 +791,7 @@ JPQL generally cannot query calculated getter-only properties unless they are ma
 
 ---
 
-# 21. Sensitive Attributes
+## Sensitive Attributes
 
 HMIS contains sensitive healthcare and personal information.
 
@@ -811,7 +809,7 @@ private String prescriptionDetails;
 
 Sensitive attributes require careful handling.
 
-## Important rules
+### Important rules
 
 Do not:
 
@@ -872,7 +870,7 @@ Even IDs should only be logged when operationally necessary.
 
 ---
 
-# 22. Methods
+## Methods
 
 A method is a named block of Java code that performs an operation.
 
@@ -908,7 +906,7 @@ Method components:
 
 ---
 
-# 23. Method Naming Conventions
+## Method Naming Conventions
 
 Java methods use camelCase.
 
@@ -960,7 +958,7 @@ testMethod()
 
 ---
 
-# 24. Getter Methods
+## Getter Methods
 
 A getter returns an attribute value.
 
@@ -1011,7 +1009,7 @@ getResults()
 
 ---
 
-# 25. Boolean Getter Methods
+## Boolean Getter Methods
 
 For a primitive Boolean attribute, the getter usually begins with `is`.
 
@@ -1047,7 +1045,7 @@ Follow the existing HMIS naming convention when editing established code.
 
 ---
 
-# 26. Setter Methods
+## Setter Methods
 
 A setter changes an attribute value.
 
@@ -1079,7 +1077,7 @@ Setters normally return `void`.
 
 ---
 
-# 27. The `this` Keyword in Setters
+## The `this` Keyword in Setters
 
 The `this` keyword refers to the current instance attribute.
 
@@ -1118,7 +1116,7 @@ public void setName(String name) {
 
 ---
 
-# 28. Validation in Setter Methods
+## Validation in Setter Methods
 
 A setter may validate or normalize input.
 
@@ -1151,7 +1149,7 @@ Existing HMIS workflows may expect raw values or framework behaviour. Major busi
 
 ---
 
-# 29. Read-Only Attributes
+## Read-Only Attributes
 
 An attribute can be exposed through a getter without a public setter.
 
@@ -1180,7 +1178,7 @@ This approach protects calculated information.
 
 ---
 
-# 30. Calculated Getter Methods
+## Calculated Getter Methods
 
 A calculated getter returns a value based on other attributes.
 
@@ -1210,7 +1208,7 @@ Avoid database queries inside simple getters because UI frameworks may call gett
 
 ---
 
-# 31. Heavy Logic in Getters
+## Heavy Logic in Getters
 
 Avoid:
 
@@ -1244,7 +1242,7 @@ Getters should usually:
 
 ---
 
-# 32. Methods with Parameters
+## Methods with Parameters
 
 Methods can accept one or more parameters.
 
@@ -1299,7 +1297,7 @@ Investigation inv
 
 ---
 
-# 33. Parameters and Arguments
+## Parameters and Arguments
 
 A parameter is declared in the method.
 
@@ -1319,11 +1317,11 @@ setDepartment(selectedLaboratory);
 
 ---
 
-# 34. Return Types
+## Return Types
 
 A method return type defines what value is sent back.
 
-## String
+### String
 
 ```java
 public String getPatientCode() {
@@ -1331,7 +1329,7 @@ public String getPatientCode() {
 }
 ```
 
-## Integer
+### Integer
 
 ```java
 public int getResultCount() {
@@ -1339,7 +1337,7 @@ public int getResultCount() {
 }
 ```
 
-## Long
+### Long
 
 ```java
 public Long getPatientId() {
@@ -1347,7 +1345,7 @@ public Long getPatientId() {
 }
 ```
 
-## Double
+### Double
 
 ```java
 public double calculateTotal() {
@@ -1355,7 +1353,7 @@ public double calculateTotal() {
 }
 ```
 
-## Boolean
+### Boolean
 
 ```java
 public boolean isDateRangeValid() {
@@ -1363,7 +1361,7 @@ public boolean isDateRangeValid() {
 }
 ```
 
-## Object
+### Object
 
 ```java
 public Department getDepartment() {
@@ -1371,7 +1369,7 @@ public Department getDepartment() {
 }
 ```
 
-## Collection
+### Collection
 
 ```java
 public List<Bill> getBills() {
@@ -1381,7 +1379,7 @@ public List<Bill> getBills() {
 
 ---
 
-# 35. Void Methods
+## Void Methods
 
 `void` means that a method does not return a value.
 
@@ -1417,7 +1415,7 @@ public void process() {
 
 ---
 
-# 36. Public Methods
+## Public Methods
 
 Public methods can be called from other Java components.
 
@@ -1445,7 +1443,7 @@ Internal helper methods should normally be private.
 
 ---
 
-# 37. Private Methods
+## Private Methods
 
 Private methods can only be called from within the same Java component.
 
@@ -1481,7 +1479,7 @@ Benefits of private helper methods:
 
 ---
 
-# 38. Protected Methods
+## Protected Methods
 
 Protected methods are commonly used with inheritance.
 
@@ -1500,7 +1498,7 @@ The method is available to:
 
 ---
 
-# 39. Static Methods
+## Static Methods
 
 A static method belongs to the type rather than an instance.
 
@@ -1534,7 +1532,7 @@ Avoid static methods that depend on:
 
 ---
 
-# 40. Final Methods
+## Final Methods
 
 A final method cannot be overridden.
 
@@ -1549,7 +1547,7 @@ Too many final methods may reduce extensibility and testability.
 
 ---
 
-# 41. Method Overloading
+## Method Overloading
 
 Method overloading means using the same method name with different parameter lists.
 
@@ -1583,7 +1581,7 @@ public String find();
 
 ---
 
-# 42. Method Overriding
+## Method Overriding
 
 Method overriding occurs when inherited behaviour is replaced.
 
@@ -1613,7 +1611,7 @@ public String toString() {
 
 ---
 
-# 43. Validation Methods
+## Validation Methods
 
 Validation methods check whether data is acceptable.
 
@@ -1656,7 +1654,7 @@ areRequiredFieldsAvailable()
 
 ---
 
-# 44. Processing Methods
+## Processing Methods
 
 A processing method performs an application action.
 
@@ -1687,7 +1685,7 @@ Processing methods should normally:
 
 ---
 
-# 45. Clear Methods
+## Clear Methods
 
 A clear method resets attributes.
 
@@ -1714,7 +1712,7 @@ Be careful not to remove data that should remain in the current workflow.
 
 ---
 
-# 46. Find Methods
+## Find Methods
 
 Methods that retrieve records should use meaningful names.
 
@@ -1748,7 +1746,7 @@ The method name should communicate:
 
 ---
 
-# 47. Calculate Methods
+## Calculate Methods
 
 Calculation methods should begin with a clear verb.
 
@@ -1776,7 +1774,7 @@ Calculations should be predictable and ideally avoid changing unrelated attribut
 
 ---
 
-# 48. Format Methods
+## Format Methods
 
 Format methods prepare values for display.
 
@@ -1807,7 +1805,7 @@ Formatting methods must not expose sensitive values unnecessarily.
 
 ---
 
-# 49. Null-Safe Methods
+## Null-Safe Methods
 
 HMIS entity relationships may contain null values.
 
@@ -1858,7 +1856,7 @@ public String getPatientName() {
 
 ---
 
-# 50. Returning Collections Safely
+## Returning Collections Safely
 
 Avoid returning `null` when an empty collection correctly represents no results.
 
@@ -1894,7 +1892,7 @@ public List<Bill> getBills() {
 
 ---
 
-# 51. Method Exception Handling
+## Method Exception Handling
 
 Methods that may fail should handle exceptions responsibly.
 
@@ -1943,7 +1941,7 @@ User-facing messages should not include:
 
 ---
 
-# 52. Getter and Setter Usage in XHTML
+## Getter and Setter Usage in XHTML
 
 An XHTML value expression may use a Java attribute through its getter and setter.
 
@@ -1995,7 +1993,7 @@ public void process() {
 
 ---
 
-# 53. DTO Attributes
+## DTO Attributes
 
 DTO attributes should contain only the information needed by a report or page.
 
@@ -2030,7 +2028,7 @@ Only include sensitive patient attributes when the use case requires them and th
 
 ---
 
-# 54. DTO Getter Methods
+## DTO Getter Methods
 
 DTOs normally provide getters.
 
@@ -2061,7 +2059,7 @@ Avoid placing complex database operations inside DTO methods.
 
 ---
 
-# 55. Attributes Used in JPQL
+## Attributes Used in JPQL
 
 JPQL uses mapped entity attribute names.
 
@@ -2089,7 +2087,7 @@ Do not rename an attribute before checking all JPQL queries.
 
 ---
 
-# 56. Query Parameter Attributes
+## Query Parameter Attributes
 
 A query parameter map stores parameter names and values.
 
@@ -2130,7 +2128,7 @@ This will not match `:fromDate`.
 
 ---
 
-# 57. Method and Attribute Consistency
+## Method and Attribute Consistency
 
 Attribute names, getter names, and setter names should match.
 
@@ -2170,7 +2168,7 @@ This may be intentional, but it creates inconsistency and can confuse XHTML bind
 
 ---
 
-# 58. Avoiding Side Effects in Getters
+## Avoiding Side Effects in Getters
 
 A getter should not unexpectedly change data.
 
@@ -2200,7 +2198,7 @@ A caller expects a getter to return a value, not to reset or reload unrelated st
 
 ---
 
-# 59. Sensitive Data in Getter Methods
+## Sensitive Data in Getter Methods
 
 A getter makes an attribute available to callers and potentially to UI pages.
 
@@ -2235,7 +2233,7 @@ Do not use masking as a replacement for access control. It is only an additional
 
 ---
 
-# 60. Sensitive Data in Setter Methods
+## Sensitive Data in Setter Methods
 
 Setters for sensitive values should validate and normalize input carefully.
 
@@ -2267,7 +2265,7 @@ Password handling should use the project's approved secure hashing and authentic
 
 ---
 
-# 61. Method Length
+## Method Length
 
 Methods should focus on one clear responsibility.
 
@@ -2326,7 +2324,7 @@ private Map<String, Object>
 
 ---
 
-# 62. Method Comments
+## Method Comments
 
 Method names should make the purpose understandable.
 
@@ -2364,7 +2362,7 @@ Useful:
 
 ---
 
-# 63. Method Documentation
+## Method Documentation
 
 Public methods with important behaviour may use Javadoc.
 
@@ -2394,7 +2392,7 @@ Do not place sensitive operational information in public documentation.
 
 ---
 
-# 64. Deprecated Methods
+## Deprecated Methods
 
 An old method may be marked as deprecated.
 
@@ -2420,7 +2418,7 @@ Do not delete deprecated methods immediately if existing code still uses them.
 
 ---
 
-# 65. Common Attribute Mistakes
+## Common Attribute Mistakes
 
 ## Public mutable attributes
 
@@ -2430,7 +2428,7 @@ Avoid:
 public String patientName;
 ```
 
-## Static user-specific attributes
+### Static user-specific attributes
 
 Avoid:
 
@@ -2438,7 +2436,7 @@ Avoid:
 private static Patient selectedPatient;
 ```
 
-## Unclear names
+### Unclear names
 
 Avoid:
 
@@ -2448,7 +2446,7 @@ private Date d;
 private boolean flag;
 ```
 
-## Singular collection names
+### Singular collection names
 
 Avoid:
 
@@ -2456,7 +2454,7 @@ Avoid:
 private List<Bill> bill;
 ```
 
-## Uninitialized collections
+### Uninitialized collections
 
 Avoid:
 
@@ -2466,7 +2464,7 @@ private List<Bill> bills;
 
 when the code immediately calls `clear()` or `add()`.
 
-## Storing derived data unnecessarily
+### Storing derived data unnecessarily
 
 Avoid storing values that can be safely calculated.
 
@@ -2488,9 +2486,9 @@ unless persistence or audit requirements require storing it.
 
 ---
 
-# 66. Common Method Mistakes
+## Common Method Mistakes
 
-## Database query inside a getter
+### Database query inside a getter
 
 ```java
 public List<Bill> getBills() {
@@ -2498,7 +2496,7 @@ public List<Bill> getBills() {
 }
 ```
 
-## Empty exception catch
+### Empty exception catch
 
 ```java
 try {
@@ -2507,7 +2505,7 @@ try {
 }
 ```
 
-## Misleading method name
+### Misleading method name
 
 ```java
 public void getReport() {
@@ -2518,7 +2516,7 @@ public void getReport() {
 
 A method beginning with `get` should normally return data rather than delete or modify unrelated records.
 
-## Too many responsibilities
+### Too many responsibilities
 
 ```java
 public void processAndSaveAndExportAndEmail() {
@@ -2527,7 +2525,7 @@ public void processAndSaveAndExportAndEmail() {
 
 Separate the operations.
 
-## Returning null collections
+### Returning null collections
 
 ```java
 public List<Bill> getBills() {
@@ -2535,7 +2533,7 @@ public List<Bill> getBills() {
 }
 ```
 
-## Exposing sensitive information
+### Exposing sensitive information
 
 ```java
 public String getFullPatientDetailsForLog() {
@@ -2545,7 +2543,7 @@ public String getFullPatientDetailsForLog() {
 
 ---
 
-# 67. Recommended Attribute Example
+## Recommended Attribute Example
 
 ```java
 private Date fromDate;
@@ -2572,7 +2570,7 @@ Why these names are good:
 
 ---
 
-# 68. Recommended Method Example
+## Recommended Method Example
 
 ```java
 public void process() {
@@ -2665,7 +2663,7 @@ This example demonstrates:
 
 ---
 
-# 69. Complete Attributes and Methods Example
+## Complete Attributes and Methods Example
 
 ```java
 public class InvestigationReportData {
@@ -2774,7 +2772,7 @@ public class InvestigationReportData {
 
 ---
 
-# 70. Summary
+## Summary
 
 Java attributes store state.
 
