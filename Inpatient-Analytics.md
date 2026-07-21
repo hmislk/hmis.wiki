@@ -53,6 +53,15 @@ The reports are organised into tabbed accordion panels:
 | **Pharmacy Income** | Income from pharmacy issues |
 | **Outside Charge Income** | Income from outside/external charges |
 
+### Service Reports
+
+| Report | Purpose |
+|---|---|
+| **Itemized Service Summary - OPD and Inward (Fast - DTO-Based)** | One row per billing instance (not aggregated) for OPD + Inward services in a date range, with Billed Date, BHT, Patient, Category, Item, Doctor/Technician, Count, Hospital Fee, Professional Fee, Gross/Service Charge/Discount/Net Amount columns. Cancelled and refunded service bills appear as their own negative rows (rather than being merged into the original), so cancellations net to zero in the Grand Total instead of inflating it. See [Itemized Service Summary Report](Itemized-Service-Summary-Report) for full navigation and usage. |
+
+**Path:** Inpatient Analytics → **Service Reports** tab → **Itemized Service Summary - OPD and Inward (Fast - DTO-Based)**
+**XHTML:** `/inward/inward_itemized_service_summary_dto.xhtml`
+
 ### Pharmacy Reports
 
 | Report | Purpose |
@@ -101,6 +110,7 @@ Access to the Inpatient Analytics page requires the **InwardPharmacyMenu** privi
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — the central dashboard with Reports panel
 - [Admissions Search](Admissions-Search) — searching for admissions
 - [Inward Report — Timed Service](Inward-Report-Timed-Service) — timed service specific report
+- [Itemized Service Summary Report](Itemized-Service-Summary-Report) — per-billing-instance OPD + Inward service report
 - [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment) — bill payment workflow
 - [Inward](Inward)
 
