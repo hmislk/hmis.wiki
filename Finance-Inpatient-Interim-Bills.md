@@ -6,17 +6,28 @@ An **interim bill** is a mid-stay summary of charges generated while the patient
 
 ## Navigation
 
-Main Menu → Inward → **Billing** → Interim Bill
-OR
-BHT Search → select admission → **Generate Interim Bill**
+There are three ways to reach the Interim Bill, and which one you use matters —
+only the last two show up-to-date payment totals immediately:
+
+- **Main Menu → Inward (bed icon) → Billing → Interim Bill** — lands on a blank
+  "Find Inpatient" search box. Search the BHT and click **Continue** to
+  (re)generate the bill; this always recalculates fresh, including any
+  payments made since the bill was last opened.
+- **Inpatient Dashboard → Interim Bill** button — opens the bill directly for
+  the currently selected admission, freshly recalculated.
+- **Inward Payment page → Interim Bill** button (top-right, after making a
+  payment) — returns straight to the same admission's interim bill with
+  totals, including the payment just made, already recalculated. This is the
+  fastest way to confirm a payment was applied correctly.
 
 ## Generating an Interim Bill
 
-1. Locate the patient's BHT (Bed Head Ticket) via BHT search or ward census.
+1. Locate the patient's BHT (Bed Head Ticket) via the Interim Bill search box
+   or ward census.
 2. Navigate to `inward/inward_bill_intrim.xhtml`.
 3. The system loads all unbilled charges for the admission.
 4. Review the charge breakdown by category (Room, Nursing, Investigation, Pharmacy, Surgery, etc.).
-5. Verify the total and click **Generate Bill**.
+5. Verify the total and click **Continue**.
 6. Print from `inward/inward_bill_intrim_print.xhtml`.
 
 ## What Is Included
@@ -56,10 +67,25 @@ Users without the Show Service Charges privilege see only the Charge Type / Tota
 
 ## Partial Payment Against Interim Bill
 
-1. After generating the interim bill, click **Collect Payment**.
-2. The system opens the payment screen (same as `inward/inward_bill_payment.xhtml`).
-3. Select payment method and enter the amount.
-4. Save. The payment is recorded against the BHT balance.
+The Interim Bill page itself has no payment form — deposits are collected on
+a separate page, reached from a different top-level menu:
+
+1. **Main Menu → Payments (money-check icon) → Inward Deposit → Payment**.
+2. Search and select the patient's BHT.
+3. Select a **Payment Mode** (Cash, Credit Card, Cheque, Slip Payment,
+   e-Wallet, Patient Deposit, or Online Settlement — note "Credit" as an
+   overall billing method is not a selectable mode here; that is collected
+   separately once the final bill is settled, see
+   [Inpatient Final Bill Payment](Inpatient-Final-Bill-Payment)).
+4. Enter the amount (and card/cheque/slip details if applicable) and click
+   **Pay**. A deposit receipt is printed.
+5. To record a second payment in the same visit, click **+ New Payment** —
+   this returns to the BHT search box; search and select the same BHT again.
+6. Click the **Interim Bill** button (top-right) to jump straight back to the
+   Interim Bill with **Paid By Patient** and **Due** already reflecting every
+   payment just made — no manual refresh needed:
+
+![Paid By Patient updates immediately after payment](images/interim-bill-paid-by-patient-immediate-update.png)
 
 The patient remains admitted; the admission is not closed by interim billing.
 
