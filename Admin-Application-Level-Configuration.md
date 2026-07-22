@@ -76,3 +76,4 @@ Application options are stored as `ConfigOption` entities with `optionScope = Op
 - [Institution-Level Configuration](Admin-Institution-Level-Configuration)
 - [Department-Level Configuration](Admin-Department-Level-Configuration)
 - [Password and Login Security Configuration](Admin-Password-and-Login-Security-Configuration) — all keys controlling password strength, expiration, reuse, forced reset, and session timeout
+- [Mark Foreigner / Mark Local Buttons Configuration](Admin-Mark-Foreigner-Local-Buttons-Configuration) — controls visibility of the Mark Foreigner / Mark Local buttons across OPD, Channel Booking, Clinic Sessions, and Inward Service Bill screens
