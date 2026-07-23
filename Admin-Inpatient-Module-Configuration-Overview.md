@@ -45,3 +45,4 @@ The administration page uses a two-column layout: the left column (25%) shows th
 | EHR Discharge Conditions | [Admin — Inpatient EHR Discharge Conditions](Admin-Inpatient-EHR-Discharge-Conditions) |
 | Privileges and Access | [Admin — Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access) |
 | Module Behaviour Config Keys | [Admin — Inpatient Module Behaviour Config Keys](Admin-Inpatient-Module-Behaviour-Config-Keys) |
+| Add Services Fee Configuration | [Admin — Add Services Fee Configuration](Admin-Inward-Add-Services-Fee-Configuration) |

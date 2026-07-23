@@ -60,26 +60,9 @@ If no other fee is found, Base Fees Are taken
 
 # Pricing in Inward Service Billing (Add Services page)
 
-Same idea as OPD Option 1/2 above, but with only two states (no separate department-fee option yet):
+Same idea as OPD Option 1/2 above, but with only two states (no separate department-fee option yet): Base Fees by default, or site-specific fees (falling back to Base Fee when missing) when turned on per department.
 
-### Default (site-based fees OFF)
-
-From Configuration Options - Inward Bill Fees are based on the site for `<department name>` >> FALSE (default)
-
-Base Fees are used for every ward/department — same as OPD Option 1.
-
-### Site-based fees ON
-
-From Configuration Options - Inward Bill Fees are based on the site for `<department name>` >> TRUE
-
-Fees are taken from the Site of the logged-in department, same as OPD Option 2. If the item has no fee configured for that site, it falls back to the Base Fee automatically.
-
-How do we change those site-specific fee sets?
-Administration > Manage Prices > Fees for Sites (same screen used for OPD)
-
-### Where to turn this on
-
-Unlike OPD, this option is scoped per inward department/ward (its key ends with the department name) so each ward can be turned on independently. Open the **Inward Add Services** page (`inward/inward_bill_service`) and click the **Config** button next to the page title (visible to users with the Admin privilege) to see and change it, instead of going through the general Configuration Options search.
+Full details, including where to turn it on: [Admin — Add Services Fee Configuration](Admin-Inward-Add-Services-Fee-Configuration).
 
 
 

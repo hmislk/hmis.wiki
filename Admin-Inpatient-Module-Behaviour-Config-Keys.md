@@ -102,9 +102,18 @@ The Inpatient module behaviour is controlled by Application Option (config key) 
 
 ---
 
+---
+
+## Add Services Fee and Print Options
+
+These are managed via the **Add Services and Investigations** page's own **Config** button rather than the general Application Options search. See [Admin — Add Services Fee Configuration](Admin-Inward-Add-Services-Fee-Configuration) for the full list, including the per-department site-based fee option (`Inward Bill Fees are based on the site for <department name>`).
+
+---
+
 ## Related Articles
 
 - [Application Options](Application-Options) — how to set config keys
 - [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) — all admin sub-pages
+- [Admin — Add Services Fee Configuration](Admin-Inward-Add-Services-Fee-Configuration) — fee scoping and print options for the Add Services page
 - [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) — admission form affected by most of these keys
 - [Inpatient — Room Assignment Modes and Billing](Inpatient-Room-Assignment-Modes-and-Billing) — full explanation of simultaneous vs deferred room acceptance and billing start time
