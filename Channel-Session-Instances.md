@@ -43,6 +43,46 @@ Select the instance and modify any of the following fields:
 
 Click **Save** to apply changes. Only this instance is affected — the master session template and other instances are unchanged.
 
+## Editing Time or Online Booking from the Channel Booking View
+
+The **Channel Session Management** screen above does not expose an online-booking toggle. To change a dated instance's **Accept Online Bookings** setting — or to edit its time from the same screen where you can see existing bookings — use the Channel Booking View instead.
+
+> Requires the **ChannellingChannelBooking** privilege to reach the Booking View.
+
+### Navigation
+
+**Menu → Channelling → Channel Booking View**
+
+1. Select the doctor's speciality, then the doctor.
+2. In the Sessions column, click the row for the specific date you want to change.
+3. Click **View Session** in the header bar.
+
+### Editable Fields
+
+On the **Session Details** panel (Details tab), the following fields apply to this dated instance only:
+
+| Field | Effect |
+|---|---|
+| Start Time / End Time | Overrides the recurring template's time for this date only |
+| Max Number | Overrides the patient cap for this date only |
+| Room Number | Overrides the room for this date only |
+| Refundable | Per-instance refund eligibility |
+| **Accept Online Bookings** | Unchecked = this date is hidden from the online booking API / patient portal (shown as "Hold"); in-person and counter bookings are unaffected. Checked = normal online availability. |
+| Doctor on Holiday | Marks this date as a holiday without cancelling the instance outright |
+| Special Notice For Session | One-time red notice on the booking screen |
+
+Click **Save**. Only this instance is affected.
+
+### Applying the Change to the Recurring Template
+
+The Session Details panel also has a **To Edit Originating Session** button, which opens **Channel Schedule Management** (requires the separate **ChannelSheduleManagement** privilege) for the recurring template behind this instance.
+
+Saving a change on the template automatically pushes the new Start Time, End Time, Max Number, and Room Number to every already-generated future instance of that session. **Accept Online Bookings is the exception** — a template-level change only applies to instances generated *after* the change; it is not pushed to instances that already exist. To disable online booking on dates that were already generated, edit each of those instances individually as described above.
+
+### Patient Notification on Time Changes
+
+If the changed instance already has bookings, saving triggers an automatic SMS to notify those patients of the new time. Confirm affected patients were actually notified — some booking records (for example, agent-paid bookings without a linked patient mobile number) can fail to send the SMS. If in doubt, notify the patient by phone.
+
 ## Cancelling a Session Instance
 
 To cancel a single occurrence (e.g., the doctor is unavailable on one specific date):

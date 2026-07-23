@@ -75,7 +75,7 @@ When a session instance is selected, an accordion panel above the bookings list 
 | Button | Function |
 |---|---|
 | To Add Booking | Navigate to the Add Booking screen for the selected session |
-| View Session Data | Open session data / consultant room view |
+| View Session Data | Open session data / consultant room view. Also where a single dated instance's Start/End Time and **Accept Online Bookings** toggle are edited — see [Channel Session Instances](Channel-Session-Instances) |
 | Manage Booking | Open booking management for the selected booking |
 | Mark Arrival / Mark Not Arrival | Toggle whether the doctor has arrived for the selected session |
 | Doctor Holiday | Mark or unmark multiple sessions as a holiday (requires privilege) |
@@ -119,5 +119,6 @@ Provides a month-at-a-glance view of session instances. Useful for checking avai
 - [Creating a New Channel Booking](Creating-a-New-Channel-Booking)
 - [Rescheduling a Channel Booking](Rescheduling-a-Channel-Booking)
 - [Cancelling and Refunding a Channel Booking](Cancelling-and-Refunding-a-Channel-Booking)
+- [Channel Session Instances](Channel-Session-Instances)
 - [Channel Queue](Channel-Queue)
 - [Channelling Overview](Channelling-Overview)
