@@ -36,6 +36,7 @@ The administration page uses a two-column layout: the left column (25%) shows th
 |---|---|
 | Admission Types | [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types) |
 | Admission Items and Fees | [Admin — Inpatient Admission Items and Fees](Admin-Inpatient-Admission-Items-and-Fees) |
+| BHT Number Management | [Admin — Inpatient BHT Number Management](Admin-Inpatient-BHT-Number-Management) |
 | Room Categories, Rooms, Room Fees | [Admin — Room Categories, Rooms, and Room Fees](Admin-Inpatient-Room-Categories-Rooms-Fees) |
 | Timed Services | [Admin — Inpatient Timed Services](Admin-Inpatient-Timed-Services) |
 | Surgery Types & Clinical Procedures | [Admin — Surgery Types and Clinical Procedures](Admin-Inpatient-Surgery-Types-and-Clinical-Procedures) |

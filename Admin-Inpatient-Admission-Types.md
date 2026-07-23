@@ -41,4 +41,5 @@ Each admission type can have a list of items (services, charges) that are automa
 
 - [Admin — Inpatient Admission Items and Fees](Admin-Inpatient-Admission-Items-and-Fees) — auto-charged items per admission type
 - [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) — admission type selected on the admission form
+- [Admin — Inpatient BHT Number Management](Admin-Inpatient-BHT-Number-Management) — viewing or resetting a BHT/OPD-card counter
 - [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) — navigation overview

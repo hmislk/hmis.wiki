@@ -96,3 +96,4 @@ Administrators can reach the Inpatient Admission configuration screen directly f
 - [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details) — correcting admission fields after the fact
 - [Inpatient — Cancel Admission](Inpatient-Cancel-Admission) — voiding an admission created in error
 - [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types) — configuring admission types and BHT sequences
+- [Admin — Inpatient BHT Number Management](Admin-Inpatient-BHT-Number-Management) — resetting a BHT/OPD-card counter via the UI, AI Assistant, or API
