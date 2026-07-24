@@ -123,11 +123,39 @@ On the **Inpatient Forms** page:
 The top of the page lists every form already filled for this admission, showing the
 **Form** name, **Filled At** date/time, **Filled By** staff member, and **Comments**.
 
-- **Edit** — reopens the form with the saved answers so you can change them, then
-  **Save**.
+- **Edit** — reopens the form with the saved answers shown as **read-only** (a
+  plain label/value display, not input boxes). This lets you review what was
+  recorded without risking an accidental change.
+- **Switch to Edit Mode** — appears once a form is loaded; click it to turn the
+  read-only view back into editable input boxes so you can change values, then
+  **Save**. **Switch to View Mode** takes you back to read-only at any time.
 - **Delete** — removes the form from the list (you are asked to confirm first). It is
   soft-deleted, so the record is retained internally for audit but no longer shown.
 - **Back to Dashboard** — returns to the inpatient admission profile.
+
+> A form you are **filling for the first time** (via **Select Form** → **Load Form**)
+> always opens directly in editable mode — the read-only default only applies when
+> reopening an **already-filled** form from the list above.
+
+---
+
+---
+
+## Example — a Yes / No / N/A checklist form
+
+Some forms are best laid out as a single-column checklist, where every row asks the
+same short question with the same three answer choices — for example, a
+**discharge checklist** confirming which documents and items were handed over to
+the patient before leaving (bill settled, diagnosis card, lab reports, X-rays, and
+so on).
+
+A form template can support this using a **choice field** on each row, with three
+options: **Yes**, **No**, and **N/A**. When staff fill the form, each row shows all
+three options side by side so an answer can be picked with a single click, and the
+whole checklist reads top to bottom like the paper version it replaces. A sample
+form built this way — **"[Sample] Patient Discharge Checklist"** — is available for
+staff and administrators to try out and use as a reference when designing similar
+checklist-style forms.
 
 ---
 
