@@ -18,6 +18,8 @@
 
 * [System Administration Functions](https://github.com/hmislk/hmis/wiki/System-Administration-Functions)
 
+* [Client Portal Registration](https://github.com/hmislk/hmis/wiki/Client-Portal-Registration) (planned)
+
 
 [Back](https://github.com/hmislk/hmis/wiki)
 
