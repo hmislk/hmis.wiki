@@ -1,22 +1,24 @@
 # Client Portal Registration
 
 > **Status:** Partially available. Phone-number self-registration (option 2
-> below) is merged into `development` — see GitHub issue
-> [#22367](https://github.com/hmislk/hmis/issues/22367) and pull request
-> [#22372](https://github.com/hmislk/hmis/pull/22372) — and will appear
-> once your deployment picks up that branch. Staff-assisted registration
-> (option 1 below) is built and verified, with pull request
-> [#22392](https://github.com/hmislk/hmis/pull/22392) open against
-> `development` — it will appear once that PR is reviewed and merged.
-> **Login is not built yet** (tracked in
-> [#22370](https://github.com/hmislk/hmis/issues/22370)), so a
-> self-registered patient can create an account today but cannot sign into
-> it until that ships — the staff-assisted path is unaffected by this gap
-> since staff create the account on the patient's behalf either way. The
-> other two registration paths (email-OTP, kiosk) are still planned.
-> Tracked under master issue
-> [#22359](https://github.com/hmislk/hmis/issues/22359), original ask
-> [#398](https://github.com/hmislk/hmis/issues/398).
+> below) and staff-assisted registration (option 1 below) are both merged
+> into `development` — see GitHub issues
+> [#22367](https://github.com/hmislk/hmis/issues/22367) /
+> [#22363](https://github.com/hmislk/hmis/issues/22363) and pull requests
+> [#22372](https://github.com/hmislk/hmis/pull/22372) /
+> [#22392](https://github.com/hmislk/hmis/pull/22392) — and will appear
+> once your deployment picks up that branch. **Login and password reset are
+> now built and verified**, with pull request
+> [22400](https://github.com/hmislk/hmis/pull/22400)
+> open against `development` (tracked in
+> [#22370](https://github.com/hmislk/hmis/issues/22370)) — until that PR
+> merges, a self-registered or staff-assisted patient can create an account
+> but cannot yet sign into it on this deployment. Password reset by email is
+> intentionally **not** included yet — see
+> [Login and Password Reset](#login-and-password-reset) below. The other two
+> registration paths (email-OTP, kiosk) are still planned. Tracked under
+> master issue [#22359](https://github.com/hmislk/hmis/issues/22359),
+> original ask [#398](https://github.com/hmislk/hmis/issues/398).
 
 ## Overview
 
@@ -35,7 +37,7 @@ back to a specific patient record.
 
 ## The Four Ways to Register
 
-### 1. Ask hospital staff to set it up for you — **built, pending merge**
+### 1. Ask hospital staff to set it up for you — **available now**
 
 If you're at the hospital or on the phone with a staff member, they can
 create your portal account for you directly from their own staff login —
@@ -132,18 +134,53 @@ person* — picking yourself from the list is a separate step afterward.
 
 ## After You Register
 
-You set a password during registration. Once login ships
-([#22370](https://github.com/hmislk/hmis/issues/22370)), future sign-ins
-will use your phone or email plus that password — the one-time code will
-only be needed at registration, and again later if you ever need to reset
-a forgotten password. **Until login ships, a newly registered account has
-no way to sign in yet** — this is a known, temporary gap, not a bug.
+You set a password during registration. Future sign-ins use your phone or
+email plus that password — the one-time code is only needed at
+registration, and again if you ever need to reset a forgotten password.
 
-Once login and the landing page exist, the first version of the portal
-will show your hospital's name, address, and contact details, along with a
-welcome message. Features like viewing your bills, appointments, or lab
-reports are **not** part of this first version — those will be added in
-later updates.
+Once the landing page exists ([#22371](https://github.com/hmislk/hmis/issues/22371)),
+signing in will show your hospital's name, address, and contact details,
+along with a welcome message. Features like viewing your bills,
+appointments, or lab reports are **not** part of this first version —
+those will be added in later updates. Until then, logging in shows a
+simple "you're logged in" confirmation (see below).
+
+## Login and Password Reset
+
+Once you have a Client Portal account (via any registration channel above),
+sign in at **`/client_portal/login.xhtml`** with your phone number or email
+plus the password you set at registration:
+
+| Login form | After logging in |
+|---|---|
+| ![Login form](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22370_login_form.png) | ![Logged in](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22370_login_success.png) |
+
+There's no landing page yet ([#22371](https://github.com/hmislk/hmis/issues/22371)
+is still planned) — logging in shows a simple confirmation card with your
+name and a note that bills, appointments, and reports are coming soon,
+plus a **Log Out** button.
+
+If your phone number is shared with other family members who also have
+accounts, or you simply forget your password, use **Forgot your
+password?** on the login page (or go directly to
+**`/client_portal/reset_password.xhtml`**):
+
+1. Enter the phone number or email on your account.
+2. If more than one account matches (shared household phone), pick which
+   one is yours — same picker pattern as the registration flow.
+3. The hospital sends a one-time code (OTP) to that phone number.
+4. Enter the code, then set a new password.
+
+| Enter phone/email | Verify OTP | Reset complete |
+|---|---|---|
+| ![Reset form](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22370_reset_form.png) | ![Reset OTP step](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22370_reset_otp.png) | ![Reset complete](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22370_reset_complete.png) |
+
+> **Password reset by email is not available yet.** If your account's
+> contact on file is a phone number, reset works as described above. If it
+> matches only by email (not currently possible until the email-OTP
+> registration channel, [#22368](https://github.com/hmislk/hmis/issues/22368),
+> ships), you'll see a message explaining email reset isn't available yet
+> and to try your phone number, or contact support.
 
 ## For Administrators
 
@@ -168,7 +205,8 @@ defaults:
 |---|---|---|
 | `Client Portal - OTP Length` | 6 | Digits in the generated OTP. Values below 4 or above 12 fall back to the default. |
 | `Client Portal - OTP Timeout Minutes` | 2 | How long an OTP stays valid after it's sent. |
-| `Client Portal - Custom SMS Body Message for Send OTP` | *(built-in message)* | Optional custom SMS template. Use `{otp}` as a placeholder for the code. |
+| `Client Portal - Custom SMS Body Message for Send OTP` | *(built-in message)* | Optional custom SMS template for registration OTPs. Use `{otp}` as a placeholder for the code. |
+| `Client Portal - Custom SMS Body Message for Password Reset OTP` | *(built-in message)* | Same idea, for password-reset OTPs — kept as a separate key so the two messages can be worded differently (e.g. "registration code" vs "password reset code"). |
 | `Client Portal - Theme Color` | `#1b4332` (forest green) | Accent color for the registration page. |
 | `Client Portal - Logo URL` | *(none — shows a generic icon)* | Optional hospital logo shown on the registration page. |
 
@@ -192,14 +230,25 @@ phone-registration-specific to configure for the gateway itself.
   deliberately does not create new patient records — only the (future)
   kiosk channel will.
 - **"Account Already Exists"** — the selected person already has an active
-  portal account. Until login/password-reset ships
-  ([#22370](https://github.com/hmislk/hmis/issues/22370)), there's no
-  self-service recovery path yet — this is a known temporary gap.
+  portal account. Direct them to log in, or use **Forgot your password?**
+  if they don't remember their password.
 - **A shared household phone number shows the wrong person, or too many
   people** — this reflects whichever `Patient` records in the system have
   that phone number on file; it's not a bug in the picker itself. Data
   cleanup (correcting phone numbers on stale/duplicate patient records) is
   the usual fix.
+- **"Incorrect phone/email or password"** at login — deliberately generic
+  (doesn't reveal whether the phone/email matched an account at all, to
+  avoid account enumeration). If the patient is sure of their phone/email,
+  direct them to password reset.
+- **"Email Reset Not Yet Available"** at password reset — expected until
+  the email-OTP registration channel (#22368) ships and accounts can have a
+  verified email on file. Direct the patient to reset via phone number
+  instead, or contact support if they only have an email on file.
+- **"No Matching Account"** at password reset — no active `ClientAccount`
+  matches that phone/email at all (different from "Account Already Exists"
+  during registration, which means an account *does* exist). Direct them to
+  register instead.
 
 ## For Developers
 
@@ -212,9 +261,9 @@ pull request under master issue
 | Foundation (entity, facade, enums, pure utilities) | [#398](https://github.com/hmislk/hmis/issues/398) | Merged — PR [#22358](https://github.com/hmislk/hmis/pull/22358) |
 | Self-service phone-OTP registration | [#22367](https://github.com/hmislk/hmis/issues/22367) | Merged — PR [#22372](https://github.com/hmislk/hmis/pull/22372) |
 | Staff-assisted registration | [#22363](https://github.com/hmislk/hmis/issues/22363) | Built, verified — PR [#22392](https://github.com/hmislk/hmis/pull/22392) open |
+| Login and password reset | [#22370](https://github.com/hmislk/hmis/issues/22370) | Built, verified — PR [22400](https://github.com/hmislk/hmis/pull/22400) open |
 | Self-service email-OTP registration | [#22368](https://github.com/hmislk/hmis/issues/22368) | Not started |
 | Kiosk registration | [#22369](https://github.com/hmislk/hmis/issues/22369) | Not started |
-| Login and password reset | [#22370](https://github.com/hmislk/hmis/issues/22370) | Not started |
 | Landing page, default institution, deferred DDL regen | [#22371](https://github.com/hmislk/hmis/issues/22371) | Not started |
 
 Key implementation pieces from the phone-OTP channel, reusable by the
@@ -233,6 +282,15 @@ Staff-assisted channel (#22363) additions, reusable by remaining channels:
 - `ClientPortalStaffRegistrationController` (`com.divudi.bean.clientportal`, `@ViewScoped`) — no OTP step; multi-criteria `Patient` search (phone/PHN/name) built as a small dedicated JPQL query rather than reusing the large pre-existing `PatientController` (OPD-billing-flow-specific, not a good fit here).
 - `admin/client_portal/staff_assisted_registration.xhtml` — template for any *internal, staff-facing* Client Portal admin screen: uses the normal app template (`ui:composition template="/resources/template/template.xhtml"`), unlike the standalone public pages (`client_portal/register_phone.xhtml`, `patient_portal/portal_login.xhtml`).
 - New privilege `Privileges.ClientPortalCreateAccount`, registered as a sibling under the existing `adminNode` in `UserPrivilageController.createPrivilegeHolderTreeNodes()` — the pattern to follow for any further admin-only Client Portal screens.
+
+Login and password reset (#22370) additions, reusable by remaining channels:
+
+- `ClientPortalSessionController` (`com.divudi.bean.clientportal`, `@SessionScoped`) — holds the logged-in `ClientAccount`, entirely separate from the staff `SessionController`. First session-scoped bean in this package; any future client-facing page that needs to know "who's logged in" should inject this rather than creating a parallel mechanism.
+- `ClientAccountFacade.findByVerifiedPhoneOrEmail(String)` — returns all active accounts matching a phone or email exactly (can be more than one for a shared household phone). Login disambiguates by checking `SecurityController.matchPassword(...)` against each candidate rather than showing a picker, since only the real account holder knows their own password; password reset shows a picker (same pattern as registration) since there's no password yet to disambiguate by at that point.
+- `MessageType.ClientPortalPasswordResetOTP` — distinct from `ClientPortalRegistrationOTP` so a phone's registration-OTP and password-reset-OTP `Sms` rows never cross-match.
+- `ClientPortalLoginController` / `ClientPortalPasswordResetController` (`com.divudi.bean.clientportal`, `@ViewScoped`) — templates for any future auth-adjacent Client Portal controller.
+- `client_portal/login.xhtml` / `client_portal/reset_password.xhtml` — standalone public pages, same pattern as `register_phone.xhtml`.
+- **Known gap, by design, not a bug:** password reset only supports phone/SMS OTP for now. No `ClientAccount` can have a verified email yet (the email-OTP registration channel, #22368, hasn't shipped), so email-based reset would be unreachable/untestable code — building it now would encroach on #22368's scope. If a future account is matched only by email, the reset flow shows an explicit "not available yet" message rather than silently failing.
 
 Design spec and plans:
 
