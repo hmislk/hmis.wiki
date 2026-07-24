@@ -13,7 +13,7 @@ database structure.
 6. In the application where you want to update the database, go to **Menu > Administration > Manage Metadata > Add Missing Fields**, paste the copied DDL content into the provided text area, and click the **Update Database** button.
 7. The latest version of the DDL file is available for download below so that you need not generate it yourself.
 
-## Last Update - 2026.07.21 12.08 - (Ariyaratne)
+## Last Update - 2026.07.24 07.54 - (Ariyaratne)
 
 ## Download the Full DDL File
 
