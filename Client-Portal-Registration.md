@@ -4,11 +4,17 @@
 > below) is merged into `development` — see GitHub issue
 > [#22367](https://github.com/hmislk/hmis/issues/22367) and pull request
 > [#22372](https://github.com/hmislk/hmis/pull/22372) — and will appear
-> once your deployment picks up that branch. **Login is not built yet**
-> (tracked in [#22370](https://github.com/hmislk/hmis/issues/22370)), so a
-> patient can create an account today but cannot sign into it until that
-> ships. The other three registration paths (staff-assisted, email-OTP,
-> kiosk) are still planned. Tracked under master issue
+> once your deployment picks up that branch. Staff-assisted registration
+> (option 1 below) is built and verified, with pull request
+> [#22392](https://github.com/hmislk/hmis/pull/22392) open against
+> `development` — it will appear once that PR is reviewed and merged.
+> **Login is not built yet** (tracked in
+> [#22370](https://github.com/hmislk/hmis/issues/22370)), so a
+> self-registered patient can create an account today but cannot sign into
+> it until that ships — the staff-assisted path is unaffected by this gap
+> since staff create the account on the patient's behalf either way. The
+> other two registration paths (email-OTP, kiosk) are still planned.
+> Tracked under master issue
 > [#22359](https://github.com/hmislk/hmis/issues/22359), original ask
 > [#398](https://github.com/hmislk/hmis/issues/398).
 
@@ -29,13 +35,38 @@ back to a specific patient record.
 
 ## The Four Ways to Register
 
-### 1. Ask hospital staff to set it up for you — *planned*
+### 1. Ask hospital staff to set it up for you — **built, pending merge**
 
-If you're at the hospital or on the phone with a staff member, they will be
-able to create your portal account for you directly from their own staff
-login — no OTP needed, because the staff member verifies who you are in
-person or by phone. Not built yet — tracked in
-[#22363](https://github.com/hmislk/hmis/issues/22363).
+If you're at the hospital or on the phone with a staff member, they can
+create your portal account for you directly from their own staff login —
+no OTP needed, because the staff member verifies who you are in person or
+by phone. Tracked in
+[#22363](https://github.com/hmislk/hmis/issues/22363), pull request
+[#22392](https://github.com/hmislk/hmis/pull/22392).
+
+**For staff:** this is an internal admin screen, reached via
+**Administration → Create Client Portal Account** (requires the
+`ClientPortalCreateAccount` privilege — see
+[For Administrators](#for-administrators) below). Search for the patient by
+phone number, PHN, or name, select them from the results, then set a
+password on their behalf:
+
+| Step 1 — search and select | Step 2 — set password |
+|---|---|
+| ![Search results](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22363_search_results.png) | ![Password form](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22363_password_form.png) |
+
+| Step 3 — confirmation |
+|---|
+| ![Success](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22363_success.png) |
+
+Unlike the phone-OTP path, there's no multi-match picker here — searching
+directly and picking a row from the results **is** the disambiguation
+step, so a shared household phone number isn't a special case for this
+channel. If the selected person already has an active portal account, the
+screen blocks creating a second one and points staff to login/password
+reset instead:
+
+![Account already exists](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22363_duplicate_blocked.png)
 
 ### 2. Register yourself using your phone number — **available now**
 
@@ -116,6 +147,19 @@ later updates.
 
 ## For Administrators
 
+### Granting staff access to the staff-assisted channel
+
+Staff who should be able to create Client Portal accounts on a patient's
+behalf need the **`ClientPortalCreateAccount`** ("Create Client Portal
+Account") privilege, assigned the normal way: **Administration → Manage
+Users → (select the user) → Manage Privileges → List Privileges**, check it
+under the **Administration** section of the privilege tree, then **Update
+User Privileges**. As with any privilege change, the affected staff member
+needs to log out and back in for it to take effect (privileges are cached
+per session at login).
+
+### Configuration keys
+
 The phone-registration channel reads these configuration keys (via the
 usual application configuration screen), all optional with sensible
 defaults:
@@ -167,7 +211,7 @@ pull request under master issue
 |---|---|---|
 | Foundation (entity, facade, enums, pure utilities) | [#398](https://github.com/hmislk/hmis/issues/398) | Merged — PR [#22358](https://github.com/hmislk/hmis/pull/22358) |
 | Self-service phone-OTP registration | [#22367](https://github.com/hmislk/hmis/issues/22367) | Merged — PR [#22372](https://github.com/hmislk/hmis/pull/22372) |
-| Staff-assisted registration | [#22363](https://github.com/hmislk/hmis/issues/22363) | Not started |
+| Staff-assisted registration | [#22363](https://github.com/hmislk/hmis/issues/22363) | Built, verified — PR [#22392](https://github.com/hmislk/hmis/pull/22392) open |
 | Self-service email-OTP registration | [#22368](https://github.com/hmislk/hmis/issues/22368) | Not started |
 | Kiosk registration | [#22369](https://github.com/hmislk/hmis/issues/22369) | Not started |
 | Login and password reset | [#22370](https://github.com/hmislk/hmis/issues/22370) | Not started |
@@ -183,6 +227,12 @@ remaining channels:
 - `ClientPortalPhoneRegistrationController` (`com.divudi.bean.clientportal`, `@ViewScoped`) — the OTP send/verify/match/register controller for this channel; a template for the email-OTP and kiosk controllers.
 - `client_portal/register_phone.xhtml` — standalone public page (no internal template), matching the pre-existing `patient_portal/portal_login.xhtml` structural/CSS pattern.
 - `MessageType.ClientPortalRegistrationOTP` — distinct from the pre-existing `MessageType.PatientPortalOTP` used by channel-booking payments.
+
+Staff-assisted channel (#22363) additions, reusable by remaining channels:
+
+- `ClientPortalStaffRegistrationController` (`com.divudi.bean.clientportal`, `@ViewScoped`) — no OTP step; multi-criteria `Patient` search (phone/PHN/name) built as a small dedicated JPQL query rather than reusing the large pre-existing `PatientController` (OPD-billing-flow-specific, not a good fit here).
+- `admin/client_portal/staff_assisted_registration.xhtml` — template for any *internal, staff-facing* Client Portal admin screen: uses the normal app template (`ui:composition template="/resources/template/template.xhtml"`), unlike the standalone public pages (`client_portal/register_phone.xhtml`, `patient_portal/portal_login.xhtml`).
+- New privilege `Privileges.ClientPortalCreateAccount`, registered as a sibling under the existing `adminNode` in `UserPrivilageController.createPrivilegeHolderTreeNodes()` — the pattern to follow for any further admin-only Client Portal screens.
 
 Design spec and plans:
 
