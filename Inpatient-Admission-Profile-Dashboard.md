@@ -55,6 +55,8 @@ The dashboard is organised into four columns. Within each column, panels that mi
 - **Final Bill** — shown after discharge and payment finalisation
 - **Payments** — view payment history
 - **Estimated Bill** — view an estimate including professional fees
+- **Hold Professional Payments** — blocks payout of professional/surgery fees for the whole BHT without affecting charge entry; requires `InwardHoldProfessionalPayments` privilege ([Inpatient — Hold Professional Payments](Inpatient-Hold-Professional-Payments))
+- **Professional Payments Report** — lists each professional fee for this admission with individual Hold/Release controls, instead of holding the whole BHT; requires `InwardHoldProfessionalPayments` privilege ([Inpatient — Professional Payments Report](Inpatient-Professional-Payments-Report))
 
 ### Services Panel
 - **Add Services & Investigations** — order procedures and diagnostics
@@ -88,7 +90,6 @@ Stateful workflow transitions — each button is colour-coded (amber = pending, 
 - **Clinical Discharge** — record the doctor's clinical discharge decision; requires `InpatientClinicalDischarge` privilege ([Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge))
 - **Nursing Discharge** — requires `InwardNursingDischarge` privilege ([Inpatient — Nursing Discharge](Inpatient-Nursing-Discharge))
 - **Physical Discharge** — requires `InwardPhysicalDischarge` privilege
-- **Hold Professional Payments** — blocks payout of professional/surgery fees for this BHT without affecting charge entry; requires `InwardHoldProfessionalPayments` privilege ([Inpatient — Hold Professional Payments](Inpatient-Hold-Professional-Payments))
 
 ### Clinical Reports & Records Panel (grey)
 - **Patient History** — open the patient's OPD history profile
@@ -182,4 +183,5 @@ The banner is hidden automatically once **Mark as Verified** is clicked. See [Pr
 - [Inpatient Dynamic Forms](Inpatient-Dynamic-Forms) — creating and filling custom forms
 - [Inpatient — Nursing Workbench](Inpatient-Nursing-Workbench) — the equivalent all-patient view for nurses/pharmacists working across many BHTs at once
 - [Inpatient — Hold Professional Payments](Inpatient-Hold-Professional-Payments) — block professional/surgery fee payout for this BHT without affecting charge entry
+- [Inpatient — Professional Payments Report](Inpatient-Professional-Payments-Report) — hold/release individual professional fees for this admission instead of the whole BHT
 - [Search Inpatient Direct Issue By Bill](Search-Inpatient-Direct-Issue-By-Bill) / [Search Inpatient Direct Issue Returns](Search-Inpatient-Direct-Issue-Returns) — the general, date-filtered, all-patient pharmacy search pages

@@ -76,6 +76,7 @@ On release, `professionalPaymentsOnHold`, `professionalPaymentsHoldDateTime`, `p
 
 ## Related Articles
 
+- [Inpatient — Professional Payments Report](Inpatient-Professional-Payments-Report) — hold or release one specific professional fee instead of the whole BHT
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — where the Hold Professional Payments button lives
 - [Inward Professional and Surgery Payments](Inward-Professional-and-Surgery-Payments) — the two settlement screens this hold affects
 - [Inpatient — Nursing Discharge](Inpatient-Nursing-Discharge) — a similar BHT-level flag/audit-trail pattern, for a different purpose (blocks billing entirely rather than just professional-fee payout)

@@ -59,6 +59,8 @@ The right-hand totals show Total Due, Paying This Time, Withholding Tax, and Pay
 Click **Settle Professional Payment** in the panel header. Confirm the dialog. The system creates a payment bill (type Professional Payment for Staff) tagged for inward, links the selected bill fees to it, and switches to print-preview.
 
 > **BHT on hold?** If any selected fee belongs to an admission with an active [Hold Professional Payments](Inpatient-Hold-Professional-Payments) flag, its row carries an **"On Hold"** tag next to the BHT number, and clicking Settle rejects the whole submission with *"Cannot pay: professional payments are on hold for BHT `<BHT No>`."* — unless you hold the `InwardPayProfessionalFeesWhileOnHold` override privilege. Release the hold on the Admission Profile first, or ask someone with the override privilege to settle it.
+>
+> **One fee individually on hold?** A fee held via the [Professional Payments Report](Inpatient-Professional-Payments-Report) (rather than the whole-BHT hold above) behaves differently here: it does not appear in the due-fees search at all — no tag, the row is simply absent — so a professional's total may look lower than expected. Check the Professional Payments Report for the admission if a fee you expect to see is missing.
 
 ### Step 5 — Print
 
@@ -101,6 +103,7 @@ The workflow is the same four-step pattern: date range and professional → grid
 ## Related articles
 
 - [Inpatient — Hold Professional Payments](Inpatient-Hold-Professional-Payments) — how to block payout for a specific admission and what the "On Hold" tag means here
+- [Inpatient — Professional Payments Report](Inpatient-Professional-Payments-Report) — hold or release one specific professional fee instead of the whole BHT
 - [OPD Doctor Payments — All Due](OPD-Doctor-Payments-All-Due)
 - [OPD Doctor Payments — Per Shift](OPD-Doctor-Payments-Per-Shift)
 - [Withholding Tax on Professional Payments](Withholding-Tax-on-Professional-Payments)
