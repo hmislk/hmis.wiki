@@ -1,9 +1,9 @@
 # Client Portal Registration
 
-> **Status:** Feature-complete. All four registration channels
+> **Status:** Feature-complete and merged. All four registration channels
 > (self-service phone-number, self-service email, staff-assisted, and
 > kiosk — options 1–4 below), **login, password reset, and the post-login
-> landing page are all built and verified** — see GitHub issues
+> landing page are all merged into `development`** — see GitHub issues
 > [#22367](https://github.com/hmislk/hmis/issues/22367) /
 > [#22363](https://github.com/hmislk/hmis/issues/22363) /
 > [#22370](https://github.com/hmislk/hmis/issues/22370) /
@@ -15,14 +15,13 @@
 > [#22400](https://github.com/hmislk/hmis/pull/22400) /
 > [#22406](https://github.com/hmislk/hmis/pull/22406) /
 > [#22413](https://github.com/hmislk/hmis/pull/22413) /
-> [#22424](https://github.com/hmislk/hmis/pull/22424) — the last of these,
-> PR #22424, is open and pending merge as of this update; the rest will
+> [#22424](https://github.com/hmislk/hmis/pull/22424) — all merged; will
 > appear once your deployment picks up `development`. Password reset by
 > email is intentionally **not** included yet, even though accounts can
 > now have a verified email — see
 > [Login and Password Reset](#login-and-password-reset) below. Tracked
 > under master issue [#22359](https://github.com/hmislk/hmis/issues/22359),
-> original ask [#398](https://github.com/hmislk/hmis/issues/398).
+> original ask [#398](https://github.com/hmislk/hmis/issues/398) (both closed).
 
 ## Overview
 
@@ -363,7 +362,7 @@ pull request under master issue
 | Login and password reset | [#22370](https://github.com/hmislk/hmis/issues/22370) | Merged — PR [#22400](https://github.com/hmislk/hmis/pull/22400) |
 | Self-service email-OTP registration | [#22368](https://github.com/hmislk/hmis/issues/22368) | Merged — PR [#22406](https://github.com/hmislk/hmis/pull/22406) |
 | Kiosk registration | [#22369](https://github.com/hmislk/hmis/issues/22369) | Merged — PR [#22413](https://github.com/hmislk/hmis/pull/22413) |
-| Landing page, default institution, deferred DDL regen | [#22371](https://github.com/hmislk/hmis/issues/22371) | Built, verified — PR [#22424](https://github.com/hmislk/hmis/pull/22424) open |
+| Landing page, default institution, deferred DDL regen | [#22371](https://github.com/hmislk/hmis/issues/22371) | Merged — PR [#22424](https://github.com/hmislk/hmis/pull/22424) |
 
 Key implementation pieces from the phone-OTP channel, reusable by the
 remaining channels:
