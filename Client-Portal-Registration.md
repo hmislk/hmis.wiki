@@ -1,20 +1,21 @@
 # Client Portal Registration
 
-> **Status:** Partially available. Registration (both self-service
-> phone-number and staff-assisted, options 1 and 2 below), **login, and
-> password reset are all merged** into `development` — see GitHub issues
-> [#22367](https://github.com/hmislk/hmis/issues/22367) /
+> **Status:** Partially available. Registration (self-service phone-number,
+> self-service email, and staff-assisted — options 1, 2, and 3 below),
+> **login, and password reset are all merged or verified** — see GitHub
+> issues [#22367](https://github.com/hmislk/hmis/issues/22367) /
 > [#22363](https://github.com/hmislk/hmis/issues/22363) /
-> [#22370](https://github.com/hmislk/hmis/issues/22370) and pull requests
+> [#22370](https://github.com/hmislk/hmis/issues/22370) /
+> [#22368](https://github.com/hmislk/hmis/issues/22368) and pull requests
 > [#22372](https://github.com/hmislk/hmis/pull/22372) /
 > [#22392](https://github.com/hmislk/hmis/pull/22392) /
 > [#22400](https://github.com/hmislk/hmis/pull/22400) — and will appear
 > once your deployment picks up that branch. Password reset by email is
-> intentionally **not** included yet — see
-> [Login and Password Reset](#login-and-password-reset) below. The other two
-> registration paths (email-OTP, kiosk) are still planned. Tracked under
-> master issue [#22359](https://github.com/hmislk/hmis/issues/22359),
-> original ask [#398](https://github.com/hmislk/hmis/issues/398).
+> intentionally **not** included yet, even though accounts can now have a
+> verified email — see [Login and Password Reset](#login-and-password-reset)
+> below. Kiosk registration is still planned. Tracked under master issue
+> [#22359](https://github.com/hmislk/hmis/issues/22359), original ask
+> [#398](https://github.com/hmislk/hmis/issues/398).
 
 ## Overview
 
@@ -99,12 +100,46 @@ creating a duplicate:
 
 ![Account already exists](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22367_duplicate_blocked.png)
 
-### 3. Register yourself using your email address — *planned*
+### 3. Register yourself using your email address — **available now**
 
-Same idea as the phone method, but with an email instead: your email must
-already be on file, you'll receive a one-time code by email instead of
-SMS, and you verify it the same way before setting a password. Not built
-yet — tracked in [#22368](https://github.com/hmislk/hmis/issues/22368).
+Same idea as the phone method (option 2), but with an email instead: your
+email must already be on file, you'll receive a one-time code by email
+instead of SMS, and you verify it the same way before setting a password.
+Register from home at **`/client_portal/register_email.xhtml`**:
+
+1. Enter your email address.
+2. The hospital sends you a one-time code (OTP) by email.
+3. Enter the code to verify it's really your email.
+4. Set a password for your new account.
+
+| Step 1 — enter email address | Step 2 — enter OTP |
+|---|---|
+| ![Email entry step](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client-portal-email-registration-step1-email.png) | ![OTP entry step](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client-portal-email-registration-step2-verify.png) |
+
+> The "OTP email failed to send" banner in the screenshot above is a
+> **local/dev-only artifact** — it appears when no email gateway is
+> configured for the environment. On a properly configured deployment the
+> OTP is delivered by email and this message doesn't appear. See
+> [Troubleshooting](#troubleshooting-for-support-staff) below.
+
+If your email address isn't on file yet, this path won't find you — same
+"No Matching Patient Record" message as the phone channel:
+
+![No matching patient record](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client-portal-email-registration-no-match.png)
+
+If you already have a portal account for that person (registered via any
+channel — phone, staff-assisted, or a previous email registration), trying
+to register again by email shows the same "account already exists" message
+rather than creating a duplicate, and — importantly — never discloses the
+account holder's name before this point:
+
+![Account already exists](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client-portal-email-registration-duplicate-blocked.png)
+
+Once complete:
+
+![Registration complete](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client-portal-email-registration-step3-complete.png)
+
+Built and verified in [#22368](https://github.com/hmislk/hmis/issues/22368).
 
 ### 4. Register at a hospital kiosk — *planned*
 
@@ -203,28 +238,31 @@ defaults:
 | `Client Portal - OTP Timeout Minutes` | 2 | How long an OTP stays valid after it's sent. |
 | `Client Portal - Custom SMS Body Message for Send OTP` | *(built-in message)* | Optional custom SMS template for registration OTPs. Use `{otp}` as a placeholder for the code. |
 | `Client Portal - Custom SMS Body Message for Password Reset OTP` | *(built-in message)* | Same idea, for password-reset OTPs — kept as a separate key so the two messages can be worded differently (e.g. "registration code" vs "password reset code"). |
+| `Client Portal - Custom Email Subject for Send OTP` | `Your Client Portal Registration Code` | Subject line for registration OTP emails. |
+| `Client Portal - Custom Email Body Message for Send OTP` | *(built-in message)* | Optional custom email body template for registration OTPs. Use `{otp}` as a placeholder for the code, same convention as the SMS template key. |
 | `Client Portal - Theme Color` | `#1b4332` (forest green) | Accent color for the registration page. |
 | `Client Portal - Logo URL` | *(none — shows a generic icon)* | Optional hospital logo shown on the registration page. |
 
-OTP delivery uses the same SMS gateway configuration as the rest of the
-system (channel-booking OTPs, reminders, etc.) — there's nothing
-phone-registration-specific to configure for the gateway itself.
+OTP delivery uses the same SMS/email gateway configuration as the rest of
+the system (channel-booking OTPs, reminders, etc.) — there's nothing
+registration-specific to configure for the gateways themselves.
 
 ## Troubleshooting (for support staff)
 
-- **"OTP SMS failed to send" appears for every registration attempt** —
-  the environment's SMS gateway isn't configured or is failing. Check the
-  usual SMS gateway configuration keys. The registration flow still lets
-  the patient proceed to the OTP-entry screen even when delivery fails (so
-  the flow is testable without a gateway), so this message alone doesn't
-  block testing — but it does mean **no real patient can complete
-  registration** until the gateway is fixed.
-- **"No Matching Patient Record"** — the phone number the patient entered
-  doesn't match any active `Patient` record's phone number on file. Ask
-  the patient to confirm the exact number registered with the hospital, or
-  direct them to update their contact details in person. This channel
-  deliberately does not create new patient records — only the (future)
-  kiosk channel will.
+- **"OTP SMS failed to send" / "OTP email failed to send" appears for
+  every registration attempt** — the environment's SMS or email gateway
+  isn't configured or is failing. Check the usual gateway configuration
+  keys. The registration flow still lets the patient proceed to the
+  OTP-entry screen even when delivery fails (so the flow is testable
+  without a gateway), so this message alone doesn't block testing — but it
+  does mean **no real patient can complete registration** until the
+  gateway is fixed.
+- **"No Matching Patient Record"** — the phone number or email address the
+  patient entered doesn't match any active `Patient` record's contact
+  details on file. Ask the patient to confirm the exact number/address
+  registered with the hospital, or direct them to update their contact
+  details in person. These channels deliberately do not create new patient
+  records — only the (future) kiosk channel will.
 - **"Account Already Exists"** — the selected person already has an active
   portal account. Direct them to log in, or use **Forgot your password?**
   if they don't remember their password.
@@ -258,7 +296,7 @@ pull request under master issue
 | Self-service phone-OTP registration | [#22367](https://github.com/hmislk/hmis/issues/22367) | Merged — PR [#22372](https://github.com/hmislk/hmis/pull/22372) |
 | Staff-assisted registration | [#22363](https://github.com/hmislk/hmis/issues/22363) | Built, verified — PR [#22392](https://github.com/hmislk/hmis/pull/22392) open |
 | Login and password reset | [#22370](https://github.com/hmislk/hmis/issues/22370) | Merged — PR [#22400](https://github.com/hmislk/hmis/pull/22400) |
-| Self-service email-OTP registration | [#22368](https://github.com/hmislk/hmis/issues/22368) | Not started |
+| Self-service email-OTP registration | [#22368](https://github.com/hmislk/hmis/issues/22368) | Built, verified — PR pending |
 | Kiosk registration | [#22369](https://github.com/hmislk/hmis/issues/22369) | Not started |
 | Landing page, default institution, deferred DDL regen | [#22371](https://github.com/hmislk/hmis/issues/22371) | Not started |
 
@@ -286,7 +324,15 @@ Login and password reset (#22370) additions, reusable by remaining channels:
 - `MessageType.ClientPortalPasswordResetOTP` — distinct from `ClientPortalRegistrationOTP` so a phone's registration-OTP and password-reset-OTP `Sms` rows never cross-match.
 - `ClientPortalLoginController` / `ClientPortalPasswordResetController` (`com.divudi.bean.clientportal`, `@ViewScoped`) — templates for any future auth-adjacent Client Portal controller.
 - `client_portal/login.xhtml` / `client_portal/reset_password.xhtml` — standalone public pages, same pattern as `register_phone.xhtml`.
-- **Known gap, by design, not a bug:** password reset only supports phone/SMS OTP for now. No `ClientAccount` can have a verified email yet (the email-OTP registration channel, #22368, hasn't shipped), so email-based reset would be unreachable/untestable code — building it now would encroach on #22368's scope. If a future account is matched only by email, the reset flow shows an explicit "not available yet" message rather than silently failing.
+- **Known gap, by design, not a bug:** password reset only supports phone/SMS OTP for now. Accounts can now have a verified email (email-OTP registration, #22368, has shipped), but wiring that into the reset flow itself is a separate follow-up, not built as part of #22368 — building it would have expanded that issue's scope beyond "add the email registration channel." If an account is matched only by email, the reset flow shows an explicit "not available yet" message rather than silently failing.
+
+Self-service email-OTP registration (#22368) additions, reusable by the remaining (kiosk) channel:
+
+- `AppEmail.otp` (`com.divudi.core.entity.AppEmail`) — new nullable `String` field, added to mirror `Sms.otp`. `AppEmail` already existed for general email logging (see `EmailController`, `InwardDocumentUploadController`) but had no field for storing a one-time code before this.
+- `MessageType.ClientPortalEmailRegistrationOTP` — distinct from `ClientPortalRegistrationOTP` (phone) so a person's phone-OTP and email-OTP traffic never cross-match, same reasoning as why registration and password-reset already have separate values.
+- `ClientPortalEmailRegistrationController` (`com.divudi.bean.clientportal`, `@ViewScoped`) — a structural mirror of `ClientPortalPhoneRegistrationController`, injecting `EmailFacade` (pre-existing, previously used only via ad hoc inline JPQL from other controllers — no custom finder methods added, following the same "thin facade, JPQL in the controller" pattern as `SmsFacade`) and `EmailManagerEjb.sendEmail(List<String>, String, String, boolean)` (the non-deprecated overload) instead of `SmsFacade`/`SmsManagerEjb`. Matches by `Person.email` instead of `Patient.patientPhoneNumber`.
+- `client_portal/register_email.xhtml` — structural/CSS copy of `register_phone.xhtml`, same standalone-page pattern, same OTP-digit-box JS widget reused unmodified.
+- **Known, deliberate gap:** the `AppEmail.otp` column follows the same deferred-DDL convention as the `CLIENTACCOUNT` table (see below) — not yet in a formal migration, folded into #22371's eventual one-time regen.
 
 Design spec and plans:
 
@@ -294,9 +340,10 @@ Design spec and plans:
 - Foundation implementation plan: [`docs/superpowers/plans/2026-07-23-client-portal-registration-foundation.md`](https://github.com/hmislk/hmis/blob/development/docs/superpowers/plans/2026-07-23-client-portal-registration-foundation.md)
 - Handover notes for the next phase: [`docs/superpowers/handover/2026-07-24-client-portal-registration-handover.md`](https://github.com/hmislk/hmis/blob/development/docs/superpowers/handover/2026-07-24-client-portal-registration-handover.md)
 
-**Known, deliberate gaps** (not bugs): the `CLIENTACCOUNT` table's DDL
-regeneration is deferred until all six child issues land (owned by
-#22371, so the full schema diff is captured in one pass); OTP
+**Known, deliberate gaps** (not bugs): the `CLIENTACCOUNT` table and the
+`APPEMAIL.OTP` column's DDL regeneration are deferred until all six child
+issues land (owned by #22371, so the full schema diff is captured in one
+pass); OTP
 attempt-limiting/cooldown/atomic-consumption hardening was flagged in
 code review and deliberately deferred rather than scope-creeping the
 phone-OTP PR — see the discussion on PR #22372 for the reasoning.
