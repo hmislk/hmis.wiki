@@ -2,15 +2,16 @@
 
 > **Status:** Partially available. Registration (self-service phone-number,
 > self-service email, and staff-assisted — options 1, 2, and 3 below),
-> **login, and password reset are all merged or verified** — see GitHub
+> **login, and password reset are all merged** — see GitHub
 > issues [#22367](https://github.com/hmislk/hmis/issues/22367) /
 > [#22363](https://github.com/hmislk/hmis/issues/22363) /
 > [#22370](https://github.com/hmislk/hmis/issues/22370) /
 > [#22368](https://github.com/hmislk/hmis/issues/22368) and pull requests
 > [#22372](https://github.com/hmislk/hmis/pull/22372) /
 > [#22392](https://github.com/hmislk/hmis/pull/22392) /
-> [#22400](https://github.com/hmislk/hmis/pull/22400) — and will appear
-> once your deployment picks up that branch. Password reset by email is
+> [#22400](https://github.com/hmislk/hmis/pull/22400) /
+> [#22406](https://github.com/hmislk/hmis/pull/22406) — and will appear
+> once your deployment picks up `development`. Password reset by email is
 > intentionally **not** included yet, even though accounts can now have a
 > verified email — see [Login and Password Reset](#login-and-password-reset)
 > below. Kiosk registration is still planned. Tracked under master issue
@@ -139,7 +140,7 @@ Once complete:
 
 ![Registration complete](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client-portal-email-registration-step3-complete.png)
 
-Built and verified in [#22368](https://github.com/hmislk/hmis/issues/22368).
+Built, verified, and merged — [#22368](https://github.com/hmislk/hmis/issues/22368), PR [#22406](https://github.com/hmislk/hmis/pull/22406).
 
 ### 4. Register at a hospital kiosk — *planned*
 
@@ -296,7 +297,7 @@ pull request under master issue
 | Self-service phone-OTP registration | [#22367](https://github.com/hmislk/hmis/issues/22367) | Merged — PR [#22372](https://github.com/hmislk/hmis/pull/22372) |
 | Staff-assisted registration | [#22363](https://github.com/hmislk/hmis/issues/22363) | Built, verified — PR [#22392](https://github.com/hmislk/hmis/pull/22392) open |
 | Login and password reset | [#22370](https://github.com/hmislk/hmis/issues/22370) | Merged — PR [#22400](https://github.com/hmislk/hmis/pull/22400) |
-| Self-service email-OTP registration | [#22368](https://github.com/hmislk/hmis/issues/22368) | Built, verified — PR pending |
+| Self-service email-OTP registration | [#22368](https://github.com/hmislk/hmis/issues/22368) | Merged — PR [#22406](https://github.com/hmislk/hmis/pull/22406) |
 | Kiosk registration | [#22369](https://github.com/hmislk/hmis/issues/22369) | Not started |
 | Landing page, default institution, deferred DDL regen | [#22371](https://github.com/hmislk/hmis/issues/22371) | Not started |
 
