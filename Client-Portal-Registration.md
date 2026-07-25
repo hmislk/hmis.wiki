@@ -1,22 +1,27 @@
 # Client Portal Registration
 
-> **Status:** Partially available. Registration (self-service phone-number,
-> self-service email, and staff-assisted — options 1, 2, and 3 below),
-> **login, and password reset are all merged** — see GitHub
-> issues [#22367](https://github.com/hmislk/hmis/issues/22367) /
+> **Status:** Nearly complete. All four registration channels
+> (self-service phone-number, self-service email, staff-assisted, and
+> kiosk — options 1–4 below), **login, and password reset are all
+> merged** — see GitHub issues
+> [#22367](https://github.com/hmislk/hmis/issues/22367) /
 > [#22363](https://github.com/hmislk/hmis/issues/22363) /
 > [#22370](https://github.com/hmislk/hmis/issues/22370) /
-> [#22368](https://github.com/hmislk/hmis/issues/22368) and pull requests
+> [#22368](https://github.com/hmislk/hmis/issues/22368) /
+> [#22369](https://github.com/hmislk/hmis/issues/22369) and pull requests
 > [#22372](https://github.com/hmislk/hmis/pull/22372) /
 > [#22392](https://github.com/hmislk/hmis/pull/22392) /
 > [#22400](https://github.com/hmislk/hmis/pull/22400) /
-> [#22406](https://github.com/hmislk/hmis/pull/22406) — and will appear
+> [#22406](https://github.com/hmislk/hmis/pull/22406) /
+> [#22413](https://github.com/hmislk/hmis/pull/22413) — and will appear
 > once your deployment picks up `development`. Password reset by email is
 > intentionally **not** included yet, even though accounts can now have a
 > verified email — see [Login and Password Reset](#login-and-password-reset)
-> below. Kiosk registration is still planned. Tracked under master issue
-> [#22359](https://github.com/hmislk/hmis/issues/22359), original ask
-> [#398](https://github.com/hmislk/hmis/issues/398).
+> below. The only remaining piece is the landing page, default
+> institution, and deferred DDL regeneration
+> ([#22371](https://github.com/hmislk/hmis/issues/22371)). Tracked under
+> master issue [#22359](https://github.com/hmislk/hmis/issues/22359),
+> original ask [#398](https://github.com/hmislk/hmis/issues/398).
 
 ## Overview
 
@@ -142,17 +147,46 @@ Once complete:
 
 Built, verified, and merged — [#22368](https://github.com/hmislk/hmis/issues/22368), PR [#22406](https://github.com/hmislk/hmis/pull/22406).
 
-### 4. Register at a hospital kiosk — *planned*
+### 4. Register at a hospital kiosk — **available now**
 
-Hospitals will be able to set up a self-service registration terminal in
-the lobby or reception area (restricted to that terminal's network so it
-can't be used remotely). The kiosk will still verify you by OTP, but —
-unlike registering from home — the phone or email you enter won't have to
-already be on file. If it isn't, the kiosk will be able to create your
-patient record on the spot as part of registering your account. This will
-be the only registration path that can sign up someone with no prior
-hospital visit at all. Not built yet — tracked in
-[#22369](https://github.com/hmislk/hmis/issues/22369).
+Hospitals can set up a self-service registration terminal in the lobby or
+reception area, restricted to that terminal's network so it can't be used
+remotely, at **`/client_portal/register_kiosk.xhtml`**. The kiosk still
+verifies you by OTP, but — unlike registering from home (options 2 and
+3) — the phone or email you enter doesn't have to already be on file. If
+it isn't, the kiosk creates your patient record on the spot as part of
+registering your account. This is the only registration path that can
+sign up someone with no prior hospital visit at all.
+
+1. Choose phone or email as your verification method.
+2. Enter your phone number or email address.
+3. The hospital sends you a one-time code (OTP) by SMS or email.
+4. Enter the code to verify it.
+5. If it matches an existing patient record, you're taken straight to the
+   password step (or a picker, if more than one record matches — see
+   [What If My Family Shares One Phone Number?](#what-if-my-family-shares-one-phone-number)
+   below). If it matches **no** existing record, fill in your name,
+   title, gender, and date of birth to create your patient record on the
+   spot.
+6. Set a password for your new account.
+
+| Existing patient — registration complete | New patient — falls through to password step |
+|---|---|
+| ![Phone registration complete](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22369_kiosk_phone_success.png) | ![New patient falls through to password step](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22369_kiosk_new_patient_password_step.png) |
+
+Like the phone/email self-service channels, if the matched person already
+has an active portal account, the kiosk blocks creating a duplicate:
+
+![Account already exists](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22369_kiosk_duplicate_blocked.png)
+
+The kiosk terminal itself needs to be authorized via the
+`Client Portal - Kiosk Allowed IPs` configuration key — see
+[For Administrators](#for-administrators) below. An unauthorized terminal
+(wrong IP, or the key left unconfigured) sees a "Terminal Not Authorized"
+message and none of the registration flow — same fail-closed behavior as
+an empty allowlist.
+
+Built, verified, and merged — [#22369](https://github.com/hmislk/hmis/issues/22369), PR [#22413](https://github.com/hmislk/hmis/pull/22413).
 
 ## What If My Family Shares One Phone Number?
 
@@ -243,6 +277,7 @@ defaults:
 | `Client Portal - Custom Email Body Message for Send OTP` | *(built-in message)* | Optional custom email body template for registration OTPs. Use `{otp}` as a placeholder for the code, same convention as the SMS template key. |
 | `Client Portal - Theme Color` | `#1b4332` (forest green) | Accent color for the registration page. |
 | `Client Portal - Logo URL` | *(none — shows a generic icon)* | Optional hospital logo shown on the registration page. |
+| `Client Portal - Kiosk Allowed IPs` | *(empty — fails closed)* | Comma-separated list of IP addresses allowed to use the kiosk registration terminal (`/client_portal/register_kiosk.xhtml`). Checked the same way `WebUser.isIpAllowed()` checks its per-staff-user allowlist. **Must be set** for any kiosk terminal to work — an empty value blocks all access, matching, unauthorized-terminal behavior rather than accidentally allowing all IPs. |
 
 OTP delivery uses the same SMS/email gateway configuration as the rest of
 the system (channel-booking OTPs, reminders, etc.) — there's nothing
@@ -262,8 +297,15 @@ registration-specific to configure for the gateways themselves.
   patient entered doesn't match any active `Patient` record's contact
   details on file. Ask the patient to confirm the exact number/address
   registered with the hospital, or direct them to update their contact
-  details in person. These channels deliberately do not create new patient
-  records — only the (future) kiosk channel will.
+  details in person. The phone/email self-service channels deliberately do
+  not create new patient records — direct the patient to a kiosk terminal
+  instead, which can create one on the spot.
+- **"Terminal Not Authorized" at the kiosk** — the terminal's IP address
+  isn't in the `Client Portal - Kiosk Allowed IPs` configuration key (or
+  the key is empty/unconfigured, which fails closed by design). Confirm
+  the terminal's actual outbound IP (check for NAT/proxying between the
+  terminal and the app server — the app checks `X-Forwarded-For` first,
+  falling back to the raw connection address) and add it to the allowlist.
 - **"Account Already Exists"** — the selected person already has an active
   portal account. Direct them to log in, or use **Forgot your password?**
   if they don't remember their password.
@@ -298,8 +340,8 @@ pull request under master issue
 | Staff-assisted registration | [#22363](https://github.com/hmislk/hmis/issues/22363) | Built, verified — PR [#22392](https://github.com/hmislk/hmis/pull/22392) open |
 | Login and password reset | [#22370](https://github.com/hmislk/hmis/issues/22370) | Merged — PR [#22400](https://github.com/hmislk/hmis/pull/22400) |
 | Self-service email-OTP registration | [#22368](https://github.com/hmislk/hmis/issues/22368) | Merged — PR [#22406](https://github.com/hmislk/hmis/pull/22406) |
-| Kiosk registration | [#22369](https://github.com/hmislk/hmis/issues/22369) | Not started |
-| Landing page, default institution, deferred DDL regen | [#22371](https://github.com/hmislk/hmis/issues/22371) | Not started |
+| Kiosk registration | [#22369](https://github.com/hmislk/hmis/issues/22369) | Merged — PR [#22413](https://github.com/hmislk/hmis/pull/22413) |
+| Landing page, default institution, deferred DDL regen | [#22371](https://github.com/hmislk/hmis/issues/22371) | Not started — last remaining piece |
 
 Key implementation pieces from the phone-OTP channel, reusable by the
 remaining channels:
@@ -335,6 +377,15 @@ Self-service email-OTP registration (#22368) additions, reusable by the remainin
 - `client_portal/register_email.xhtml` — structural/CSS copy of `register_phone.xhtml`, same standalone-page pattern, same OTP-digit-box JS widget reused unmodified.
 - **Known, deliberate gap:** the `AppEmail.otp` column follows the same deferred-DDL convention as the `CLIENTACCOUNT` table (see below) — not yet in a formal migration, folded into #22371's eventual one-time regen.
 
+Kiosk registration (#22369) additions:
+
+- `ClientPortalKioskRegistrationController` (`com.divudi.bean.clientportal`, `@ViewScoped`) — merges the phone/email OTP template pattern with a `ContactType` (`PHONE`/`EMAIL`) toggle and a new-patient-creation branch. Reuses `ClientPortalIpAllowlist`, `ClientAccountCreationChannel.KIOSK`, `ClientPortalMatcher`, `ClientPortalOtpGenerator`, and `ClientAccountFacade.createIfNoActiveAccount` from the foundation PR — no new foundation pieces needed, everything the design spec called for (`ClientPortalIpAllowlist`, `ClientAccountCreationChannel.KIOSK`) was already added ahead of time in #22358.
+- **New-patient creation is the one genuinely new code path** in this channel: mirrors `PatientController.saveSelected()`'s save sequence (Person `create` → Patient `createAndFlush` → PHN generation via `applicationController.createNewPersonalHealthNumber(...)`) but skips the staff-oriented mandatory-field checks (title/gender/dob/area gates behind `configOptionApplicationController`) since the kiosk is a public, unauthenticated terminal — not a staff data-entry screen. Sets `PatientRegistrationSource.KIOSK` explicitly (a field that already existed for this exact purpose, from issue #21181, otherwise defaults to `WALK_IN` on persist). No `creater`/`createdInstitution` set, matching the phone/email self-service channels' anonymity.
+- `ClientPortalIpAllowlist.isAllowed(requestIp, allowedIpsCsv)` (from #22358) is called with the request IP resolved the same way `SessionController.populateRequestInfo()` resolves it for audit logging (`X-Forwarded-For` header, falling back to `HttpServletRequest.getRemoteAddr()`) — there was no existing shared public helper for this outside `SessionController`, so the kiosk controller resolves it independently rather than depending on a session-scoped bean's private method.
+- Single-use OTP consumption (`sms.setOtp(null)` / `email.setOtp(null)` after successful verify) applied to **both** phone and email from the start in this controller — the email self-service channel (#22406) got this via a CodeRabbit review finding after the fact, but phone self-service (#22367) and password reset (#22370) still don't have it (tracked in the still-open follow-up #22403). Doing it here from the start avoids repeating that same review cycle for a third controller.
+- `client_portal/register_kiosk.xhtml` — structural/CSS copy of `register_email.xhtml` (same OTP digit-box JS widget, countdown timer, step indicators, forest-green theme), plus: a hard IP-gate panel that renders before anything else and blocks the entire rest of the flow when `ipAllowed` is false; a phone/email contact-type toggle (two `p:commandButton`s with `actionListener="#{...switchContactType('PHONE'/'EMAIL')}"` — no existing `p:selectOneButton`-bound-to-enum precedent was found elsewhere in the codebase, so this simpler pattern was used instead); and a new-patient form (title/name/gender/dob) whose title→sex auto-derivation AJAX wiring (`p:ajax event="change" listener="#{...updateSexByTitle}"`) was copied from the pre-existing, unrelated `kiosk/kiosk_registration.xhtml` (issue #21198 — a different front-desk self-registration feature with no OTP/IP-restriction/`ClientAccount` involvement; do not confuse the two "kiosk" features).
+- **Important distinction from a pre-existing, unrelated feature:** `com.divudi.bean.kiosk.KioskController` / `kiosk/kiosk_registration.xhtml` (issue #21198) is a **different** front-desk patient self-registration kiosk with no OTP, no IP restriction, and no `ClientAccount` involvement — it only creates `Patient`/`Person` records tagged with `PatientRegistrationSource.KIOSK` (a *different* enum from `ClientAccountCreationChannel.KIOSK` used here). The two features share the word "kiosk" and the `PatientRegistrationSource.KIOSK` enum value, but are otherwise unrelated; #22369's kiosk lives entirely under `client_portal/` and `com.divudi.bean.clientportal`.
+
 Design spec and plans:
 
 - Design spec: [`docs/superpowers/specs/2026-07-23-client-portal-registration-design.md`](https://github.com/hmislk/hmis/blob/development/docs/superpowers/specs/2026-07-23-client-portal-registration-design.md)
@@ -344,10 +395,19 @@ Design spec and plans:
 **Known, deliberate gaps** (not bugs): the `CLIENTACCOUNT` table and the
 `APPEMAIL.OTP` column's DDL regeneration are deferred until all six child
 issues land (owned by #22371, so the full schema diff is captured in one
-pass); OTP
+pass — #22369 didn't add any new columns/tables, so it doesn't change
+this); OTP
 attempt-limiting/cooldown/atomic-consumption hardening was flagged in
 code review and deliberately deferred rather than scope-creeping the
-phone-OTP PR — see the discussion on PR #22372 for the reasoning.
+phone-OTP PR — see the discussion on PR #22372 for the reasoning, and
+#22403 for the tracking issue (kiosk got single-use OTP consumption from
+the start, but not the throttling/session-fixation pieces #22403 covers).
+A new patient created via the kiosk gets a `NULL` PHN (personal health
+number) if the deployment has no institution resolvable at the point of
+registration (`createNewPersonalHealthNumber` returns `null` for a `null`
+institution) — this is expected to be resolved once #22371 adds
+`Institution.defaultInstitution`, giving the client-portal beans an
+institution to generate a PHN against.
 
 ## Related Articles
 
