@@ -1,26 +1,27 @@
 # Client Portal Registration
 
-> **Status:** Nearly complete. All four registration channels
+> **Status:** Feature-complete. All four registration channels
 > (self-service phone-number, self-service email, staff-assisted, and
-> kiosk — options 1–4 below), **login, and password reset are all
-> merged** — see GitHub issues
+> kiosk — options 1–4 below), **login, password reset, and the post-login
+> landing page are all built and verified** — see GitHub issues
 > [#22367](https://github.com/hmislk/hmis/issues/22367) /
 > [#22363](https://github.com/hmislk/hmis/issues/22363) /
 > [#22370](https://github.com/hmislk/hmis/issues/22370) /
 > [#22368](https://github.com/hmislk/hmis/issues/22368) /
-> [#22369](https://github.com/hmislk/hmis/issues/22369) and pull requests
+> [#22369](https://github.com/hmislk/hmis/issues/22369) /
+> [#22371](https://github.com/hmislk/hmis/issues/22371) and pull requests
 > [#22372](https://github.com/hmislk/hmis/pull/22372) /
 > [#22392](https://github.com/hmislk/hmis/pull/22392) /
 > [#22400](https://github.com/hmislk/hmis/pull/22400) /
 > [#22406](https://github.com/hmislk/hmis/pull/22406) /
-> [#22413](https://github.com/hmislk/hmis/pull/22413) — and will appear
-> once your deployment picks up `development`. Password reset by email is
-> intentionally **not** included yet, even though accounts can now have a
-> verified email — see [Login and Password Reset](#login-and-password-reset)
-> below. The only remaining piece is the landing page, default
-> institution, and deferred DDL regeneration
-> ([#22371](https://github.com/hmislk/hmis/issues/22371)). Tracked under
-> master issue [#22359](https://github.com/hmislk/hmis/issues/22359),
+> [#22413](https://github.com/hmislk/hmis/pull/22413) /
+> [#22424](https://github.com/hmislk/hmis/pull/22424) — the last of these,
+> PR #22424, is open and pending merge as of this update; the rest will
+> appear once your deployment picks up `development`. Password reset by
+> email is intentionally **not** included yet, even though accounts can
+> now have a verified email — see
+> [Login and Password Reset](#login-and-password-reset) below. Tracked
+> under master issue [#22359](https://github.com/hmislk/hmis/issues/22359),
 > original ask [#398](https://github.com/hmislk/hmis/issues/398).
 
 ## Overview
@@ -204,12 +205,18 @@ You set a password during registration. Future sign-ins use your phone or
 email plus that password — the one-time code is only needed at
 registration, and again if you ever need to reset a forgotten password.
 
-Once the landing page exists ([#22371](https://github.com/hmislk/hmis/issues/22371)),
-signing in will show your hospital's name, address, and contact details,
-along with a welcome message. Features like viewing your bills,
-appointments, or lab reports are **not** part of this first version —
-those will be added in later updates. Until then, logging in shows a
-simple "you're logged in" confirmation (see below).
+Signing in takes you to a landing page showing your hospital's name,
+address, and contact details, along with a personalized welcome message:
+
+![Client Portal landing page](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/22371-landing-page-logged-in.png)
+
+Features like viewing your bills, appointments, or lab reports are **not**
+part of this first version — the landing page clearly labels these as
+"coming soon" placeholders; they'll be added in later updates. If you
+navigate to the landing page without being logged in, you'll see a short
+message directing you back to the login page instead:
+
+![Not logged in](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/22371-landing-page-logged-out.png)
 
 ## Login and Password Reset
 
@@ -219,12 +226,10 @@ plus the password you set at registration:
 
 | Login form | After logging in |
 |---|---|
-| ![Login form](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22370_login_form.png) | ![Logged in](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22370_login_success.png) |
+| ![Login form](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/client_portal_22370_login_form.png) | ![Logged in](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/22371-landing-page-logged-in.png) |
 
-There's no landing page yet ([#22371](https://github.com/hmislk/hmis/issues/22371)
-is still planned) — logging in shows a simple confirmation card with your
-name and a note that bills, appointments, and reports are coming soon,
-plus a **Log Out** button.
+Logging in takes you to the [landing page](#after-you-register) — your
+institution's details, a personalized welcome, and a **Log Out** button.
 
 If your phone number is shared with other family members who also have
 accounts, or you simply forget your password, use **Forgot your
@@ -249,6 +254,23 @@ password?** on the login page (or go directly to
 > and to try your phone number, or contact support.
 
 ## For Administrators
+
+### Setting the default institution (for the landing page and kiosk PHN generation)
+
+The Client Portal landing page and the kiosk's new-patient PHN generation
+both need a way to resolve "which institution is this deployment for"
+without a logged-in staff session. Flag the institution to use via
+**Administration → Manage → Institutions → (Edit an institution) →
+Default Institution** checkbox:
+
+![Default Institution checkbox](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/22371-admin-default-institution-checkbox.png)
+
+Only one institution can be flagged at a time — checking the box on one
+institution automatically un-checks it on any other institution that was
+previously flagged. If no institution is ever flagged (the common case for
+a single-institution deployment), the system falls back to the
+lowest-ID institution automatically, so most deployments don't need to
+touch this setting at all.
 
 ### Granting staff access to the staff-assisted channel
 
@@ -341,7 +363,7 @@ pull request under master issue
 | Login and password reset | [#22370](https://github.com/hmislk/hmis/issues/22370) | Merged — PR [#22400](https://github.com/hmislk/hmis/pull/22400) |
 | Self-service email-OTP registration | [#22368](https://github.com/hmislk/hmis/issues/22368) | Merged — PR [#22406](https://github.com/hmislk/hmis/pull/22406) |
 | Kiosk registration | [#22369](https://github.com/hmislk/hmis/issues/22369) | Merged — PR [#22413](https://github.com/hmislk/hmis/pull/22413) |
-| Landing page, default institution, deferred DDL regen | [#22371](https://github.com/hmislk/hmis/issues/22371) | Not started — last remaining piece |
+| Landing page, default institution, deferred DDL regen | [#22371](https://github.com/hmislk/hmis/issues/22371) | Built, verified — PR [#22424](https://github.com/hmislk/hmis/pull/22424) open |
 
 Key implementation pieces from the phone-OTP channel, reusable by the
 remaining channels:
@@ -375,7 +397,7 @@ Self-service email-OTP registration (#22368) additions, reusable by the remainin
 - `MessageType.ClientPortalEmailRegistrationOTP` — distinct from `ClientPortalRegistrationOTP` (phone) so a person's phone-OTP and email-OTP traffic never cross-match, same reasoning as why registration and password-reset already have separate values.
 - `ClientPortalEmailRegistrationController` (`com.divudi.bean.clientportal`, `@ViewScoped`) — a structural mirror of `ClientPortalPhoneRegistrationController`, injecting `EmailFacade` (pre-existing, previously used only via ad hoc inline JPQL from other controllers — no custom finder methods added, following the same "thin facade, JPQL in the controller" pattern as `SmsFacade`) and `EmailManagerEjb.sendEmail(List<String>, String, String, boolean)` (the non-deprecated overload) instead of `SmsFacade`/`SmsManagerEjb`. Matches by `Person.email` instead of `Patient.patientPhoneNumber`.
 - `client_portal/register_email.xhtml` — structural/CSS copy of `register_phone.xhtml`, same standalone-page pattern, same OTP-digit-box JS widget reused unmodified.
-- **Known, deliberate gap:** the `AppEmail.otp` column follows the same deferred-DDL convention as the `CLIENTACCOUNT` table (see below) — not yet in a formal migration, folded into #22371's eventual one-time regen.
+- The `AppEmail.otp` column followed the same deferred-DDL convention as the `CLIENTACCOUNT` table (see below) — folded into #22371's one-time regen, now done.
 
 Kiosk registration (#22369) additions:
 
@@ -386,28 +408,33 @@ Kiosk registration (#22369) additions:
 - `client_portal/register_kiosk.xhtml` — structural/CSS copy of `register_email.xhtml` (same OTP digit-box JS widget, countdown timer, step indicators, forest-green theme), plus: a hard IP-gate panel that renders before anything else and blocks the entire rest of the flow when `ipAllowed` is false; a phone/email contact-type toggle (two `p:commandButton`s with `actionListener="#{...switchContactType('PHONE'/'EMAIL')}"` — no existing `p:selectOneButton`-bound-to-enum precedent was found elsewhere in the codebase, so this simpler pattern was used instead); and a new-patient form (title/name/gender/dob) whose title→sex auto-derivation AJAX wiring (`p:ajax event="change" listener="#{...updateSexByTitle}"`) was copied from the pre-existing, unrelated `kiosk/kiosk_registration.xhtml` (issue #21198 — a different front-desk self-registration feature with no OTP/IP-restriction/`ClientAccount` involvement; do not confuse the two "kiosk" features).
 - **Important distinction from a pre-existing, unrelated feature:** `com.divudi.bean.kiosk.KioskController` / `kiosk/kiosk_registration.xhtml` (issue #21198) is a **different** front-desk patient self-registration kiosk with no OTP, no IP restriction, and no `ClientAccount` involvement — it only creates `Patient`/`Person` records tagged with `PatientRegistrationSource.KIOSK` (a *different* enum from `ClientAccountCreationChannel.KIOSK` used here). The two features share the word "kiosk" and the `PatientRegistrationSource.KIOSK` enum value, but are otherwise unrelated; #22369's kiosk lives entirely under `client_portal/` and `com.divudi.bean.clientportal`.
 
+Landing page, default institution, DDL regen (#22371) additions:
+
+- `Institution.defaultInstitution` (`com.divudi.core.entity.Institution`) — new `boolean` field, same `default<Noun>` naming idiom as the pre-existing (otherwise-unused) `WebLanguage.defaultLanguage`. `InstitutionFacade.findDefaultInstitution()` returns the flagged institution if one exists (`retired=false`), else falls back to the lowest-ID active institution — pure JPQL, no native SQL. `InstitutionFacade.clearDefaultInstitutionExceptFor(id)` enforces single-flag exclusivity, called from `InstitutionController.saveSelectedInstitution()` whenever the saved institution is flagged as default.
+- `ClientPortalHomeController` (`com.divudi.bean.clientportal`, `@ViewScoped`) — new controller backing `client_portal/home.xhtml`. Lazily resolves and caches `institutionFacade.findDefaultInstitution()` per view, and exposes `logout()` (delegates to `ClientPortalSessionController.logout()`, then navigates back to login via `faces-redirect`).
+- `client_portal/home.xhtml` — new standalone page, same "Forest Health Aesthetic" structural/CSS pattern as `login.xhtml` (own `<style>`, no shared template), simplified to a single centered column. Guards logged-in vs. logged-out content with `h:panelGroup rendered="#{clientPortalSessionController.isLoggedIn()}"` (and its negation) rather than any `f:viewAction`-based redirect-on-load, avoiding the "never use `f:viewAction` on a session-scoped bean" pitfall entirely (this controller doesn't need `f:viewAction` at all).
+- `ClientPortalLoginController.login()` changed from a `void` method to a `String`-returning navigation method — returns `null` on validation failure (stays on the login page, same as before) or `"/client_portal/home?faces-redirect=true"` on success. The `login.xhtml` button changed from `update="globalMessages portalContentPanel"` (ajax-only) to `ajax="false"` to let the navigation actually redirect, matching the `ajax="false"` convention already used for every other real-navigation button in this codebase (e.g. `institutions.xhtml`, `resources/ezcomp/menu.xhtml`'s `p:menuitem`s).
+- **Kiosk NULL-PHN fix**: `ClientPortalKioskRegistrationController.saveNewPatient()` previously called `applicationController.createNewPersonalHealthNumber(sessionController.getInstitution())` — `sessionController.getInstitution()` (the staff-oriented `SessionController`) always returns `null` for the kiosk's anonymous, unauthenticated sessions, and `createNewPersonalHealthNumber` returns `null` immediately on a `null` institution before even checking the configured PHN strategy. Now calls `institutionFacade.findDefaultInstitution()` directly instead (the kiosk never has a staff session to fall back to, so this isn't a fallback chain — it's a direct fix). Verified: a kiosk-created patient's `PHN` is non-null when a Point-of-Issue number is configured (globally or on the resolved institution) — same PHN-generation prerequisites as every other registration path in the system, not something new introduced by this fix.
+- Deferred DDL regeneration run via the `generate-ddl` skill, capturing `Institution.DEFAULTINSTITUTION`, `CLIENTACCOUNT` (from #22358), and `AppEmail.OTP` (from #22368) in one pass — see the [Database Schema DDL Generation Guide](https://github.com/hmislk/hmis/wiki/Database-Schema-DDL-Generation-Guide) for the latest `createDDL.sql`.
+
 Design spec and plans:
 
 - Design spec: [`docs/superpowers/specs/2026-07-23-client-portal-registration-design.md`](https://github.com/hmislk/hmis/blob/development/docs/superpowers/specs/2026-07-23-client-portal-registration-design.md)
 - Foundation implementation plan: [`docs/superpowers/plans/2026-07-23-client-portal-registration-foundation.md`](https://github.com/hmislk/hmis/blob/development/docs/superpowers/plans/2026-07-23-client-portal-registration-foundation.md)
 - Handover notes for the next phase: [`docs/superpowers/handover/2026-07-24-client-portal-registration-handover.md`](https://github.com/hmislk/hmis/blob/development/docs/superpowers/handover/2026-07-24-client-portal-registration-handover.md)
 
-**Known, deliberate gaps** (not bugs): the `CLIENTACCOUNT` table and the
-`APPEMAIL.OTP` column's DDL regeneration are deferred until all six child
-issues land (owned by #22371, so the full schema diff is captured in one
-pass — #22369 didn't add any new columns/tables, so it doesn't change
-this); OTP
-attempt-limiting/cooldown/atomic-consumption hardening was flagged in
-code review and deliberately deferred rather than scope-creeping the
-phone-OTP PR — see the discussion on PR #22372 for the reasoning, and
-#22403 for the tracking issue (kiosk got single-use OTP consumption from
-the start, but not the throttling/session-fixation pieces #22403 covers).
-A new patient created via the kiosk gets a `NULL` PHN (personal health
-number) if the deployment has no institution resolvable at the point of
-registration (`createNewPersonalHealthNumber` returns `null` for a `null`
-institution) — this is expected to be resolved once #22371 adds
-`Institution.defaultInstitution`, giving the client-portal beans an
-institution to generate a PHN against.
+**Resolved by #22371** (previously tracked here as known gaps): the
+`CLIENTACCOUNT` table and `APPEMAIL.OTP` column DDL regeneration has now
+run (see above); the kiosk's `NULL` PHN bug is fixed — new patients now
+get a real PHN whenever a Point-of-Issue number is configured, the same
+prerequisite every other registration path already had.
+
+**Still-open, deliberate gap** (not a bug): OTP attempt-limiting/cooldown/
+atomic-consumption hardening was flagged in code review and deliberately
+deferred rather than scope-creeping the phone-OTP PR — see the discussion
+on PR #22372 for the reasoning, and #22403 for the tracking issue (kiosk
+got single-use OTP consumption from the start, but not the throttling/
+session-fixation pieces #22403 covers).
 
 ## Related Articles
 
