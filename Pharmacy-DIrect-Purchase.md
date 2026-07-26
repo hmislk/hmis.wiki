@@ -26,6 +26,8 @@ After adding an item enter the following details about the item added to the bil
 
 Then profit percentage will be calculated automatically. 
 
+> **Fully-free items:** By default, Qty must be greater than 0 for every line. If a supplier sends an item with no chargeable quantity — only a Free quantity — see [Adding Fully-Free Items in Direct Purchase](Direct-Purchase-Free-Items-Without-Quantity) for the admin option that allows Qty = 0 with Free > 0.
+
 **4. Enter bill details**
 
 Here the gross total will be displayed. You can enter the Tax, Discount then the Net Total and the sale value will be calculated automatically.
