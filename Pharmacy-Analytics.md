@@ -53,6 +53,9 @@
 > * Movement Report Stock By Date - By Batch
 > * Pharmacy All Report
 
+* Ordering
+> * [Ordering Requirement Report](https://github.com/hmislk/hmis/wiki/Ordering-Requirement-Report)
+
 * Retail Sale Reports 
 > * Sale Report
 > * Prescription Report

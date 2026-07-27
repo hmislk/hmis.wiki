@@ -1,4 +1,5 @@
 * [Introduction](https://github.com/hmislk/hmis/wiki/Pharmacy-Ordering-Introduction)
+* [Ordering Requirement Report](https://github.com/hmislk/hmis/wiki/Ordering-Requirement-Report) — what to order and how much
 * [Create Purchase Orders](https://github.com/hmislk/hmis/wiki/Create-Purchase-Orders)
 * Auto Order (P Model)
 * Auto Order (Q Model)
