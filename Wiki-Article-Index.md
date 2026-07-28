@@ -26,6 +26,7 @@ Complete list of all wiki articles grouped by module. Links use the GitHub Wiki 
 - [Day-End Report](Finance-Day-End-Report)
 - [Shift End Summary Report](Finance-Shift-End-Summary-Report)
 - [Cashier Summary Reports](Finance-Cashier-Summary-Reports)
+- [Report Immutability and Cancellations/Returns](Report-Immutability-and-Cancellations-Returns)
 
 ### OPD Billing
 - [OPD Billing Overview](Finance-OPD-Billing-Overview)
