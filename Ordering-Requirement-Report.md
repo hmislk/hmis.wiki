@@ -18,19 +18,22 @@ The report does not create purchase orders. Raise the order through the normal [
 |---|---|
 | **Drug Name** | The item |
 | **Current Balance** | Stock on hand right now, in the selected scope |
-| **Avg Monthly Consumption** | How much of the item leaves stock in an average month, measured over the window you selected |
+| **Consumption (Period)** | How much actually left stock over the window you selected — the raw quantity, not a rate |
+| **Avg Monthly Consumption** | The same consumption expressed as a monthly rate, so windows of different lengths can be compared |
 | **Stock Cover (Months)** | How many months the current balance will last at that rate. Shows `-` when there was no consumption in the window, because the figure is undefined rather than infinite |
 | **Target Stock** | How much you should be holding — average monthly consumption × target cover |
 | **Qty to Order** | Target Stock − Current Balance, never below zero |
 | **Est. Cost (Rs.)** | Qty to Order × the most recent purchase rate for that item in the selected scope |
 | **Decision** | Urgent Order / Order / No Order |
+| **Last Supplier** | Who the item was most recently purchased from |
 
 Three tiles above the table summarise the run: how many items are **Urgent Order**, how many are **Order**, and the **total estimated cost** of everything the report says to buy.
 
 ## How the figures are worked out
 
 ```
-Avg Monthly Consumption = consumption in the window ÷ days in the window × 30.4375
+Consumption (Period)    = everything that left stock in the window, net of returns
+Avg Monthly Consumption = Consumption (Period) ÷ days in the window × 30.4375
 Stock Cover             = Current Balance ÷ Avg Monthly Consumption
 Target Stock            = Avg Monthly Consumption × Target Stock Cover
 Qty to Order            = Target Stock − Current Balance   (never below zero)
@@ -97,6 +100,8 @@ Sort by any column, filter by Drug Name or Decision, and export the whole result
 **Estimated Cost of zero on an item you do need to order** means no purchase of that item was recorded in the selected scope during the window, so no rate is available to price it. A small marker appears next to the cell. Widen the window or check the item's purchase history.
 
 **A very high Stock Cover** points at overstock or a lapsed item — worth reviewing even though the report says No Order.
+
+**A blank Last Supplier** means no purchase of that item has ever been recorded, so there is no supplier to name. It is not restricted to your selected window: the column shows who you last bought from even if that purchase was long before the period you are looking at, because that is who you would most likely order from again.
 
 **If a warning appears** saying some stock movements could not be classified, the figures may understate movement. Report it rather than working around it.
 
