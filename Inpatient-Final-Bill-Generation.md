@@ -11,7 +11,7 @@ The final bill consolidates all charges accumulated during the admission into a 
 
 ## What the Final Bill Includes
 
-The final bill aggregates every charge posted to the BHT:
+Some final bill aggregates samples are given below:
 
 | Charge Category | Examples |
 |---|---|
@@ -80,7 +80,7 @@ Before discharge, an **Interim Bill** (running total) is available from the Admi
 
 ## Related Articles
 
-- [Inpatient — Nursing Discharge](Inpatient-Nursing-Discharge) — must be confirmed before settling the bill (replaces the old room-discharge gate as of PR #21553)
+- [Inpatient — Nursing Discharge](Inpatient-Nursing-Discharge) — must be confirmed before settling the bill
 - [Inpatient — Room Discharge](Inpatient-Room-Discharge) — must be done before nursing discharge
 - [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment) — collecting payment after settling
 - [Inpatient — Final Bill Versions](Inpatient-Final-Bill-Versions) — creating corrected versions, retiring, and emailing a final bill after the first version is settled
