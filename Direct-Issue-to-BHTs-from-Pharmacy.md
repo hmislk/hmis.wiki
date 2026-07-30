@@ -14,6 +14,22 @@ Pharmacy > Inpatient Medication Management > Direct Issue to BHTs
 
 If an item needs to be removed use the "Remove" button. If you want to change the quantity of each item press the "Edit" button.
 
+**If the requested item is out of stock, select a substitute**
+
+Each bill line has a "Select a Substitute" button (🔄 icon) next to the item name.
+
+![Substitute button on a bill line](images/22482-01-substitute-button-visible.png)
+
+Pressing it opens an **Alternatives** dialog listing every in-stock, non-expired sibling brand of the same medicine (same generic/VMP), ordered by earliest expiry first, with rate, stock, and expiry shown for each. Press "Replace" on the alternative you want to issue instead.
+
+![Alternatives dialog with FEFO-ordered sibling brands](images/22482-02-alternatives-dialog.png)
+
+The bill line updates immediately — item name, rate, service charge, and net value are all recalculated for the new item.
+
+![Bill line and totals after the substitute swap](images/22482-03-after-swap.png)
+
+A line priced from an inpatient package shows a lock icon instead of the substitute button — package-priced items can't be substituted, since the package quota was reserved for that specific item.
+
 **5. Select "Settle" to finalize the bill**
 
 If you want to start over press "New Bill"
