@@ -58,6 +58,10 @@ Approved discounts can be applied before generating the final bill:
 
 Navigate to the BHT bill search, locate the final bill entry, and click **Reprint**.
 
+## Correcting, Retiring, or Emailing a Final Bill
+
+If a final bill needs correction after it was settled, a new **version** is created rather than editing the settled bill in place — see [Inpatient — Final Bill Versions](Inpatient-Final-Bill-Versions) for creating a corrected version, retiring a bad one, and emailing a version to the patient.
+
 ## Technical Reference
 
 | Item | Detail |
