@@ -1,5 +1,6 @@
 ## Summaries & Reports
 
+* [Pharmacy Income Report - How Refunds Are Shown](https://github.com/hmislk/hmis/wiki/Pharmacy-Income-Report-Refunds)
 * Shift End Summary
 * Day End Summary
 * Period Summary
