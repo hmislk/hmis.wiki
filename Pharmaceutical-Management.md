@@ -21,7 +21,7 @@ Foundation data used across all item types:
 - **Dosage Forms** - manage dosage forms (e.g. Tablet, Capsule, Syrup)
 - **ATC Classification** - manage Anatomical Therapeutic Chemical codes
 - **Add Unit / List Units / Manage Units** - manage measurement units
-- **Discard Categories** - manage categories for discarded items
+- **Issue Categories** - manage categories for issued/discarded items (see [Managing Issue Categories](Manage-Discard-Category))
 - **Adjustment Categories** - manage categories for stock adjustments
 
 ### Pharmaceutical Component Management

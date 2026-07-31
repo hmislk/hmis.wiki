@@ -70,15 +70,15 @@ Available at:
 
 When stock must be discarded (expired, damaged, contaminated):
 
-1. Navigate to **Disposal** under Stock Management.
+1. Navigate to **Consumption > Issue** under Pharmacy (see [Pharmacy Issue](Pharmacy-Issue)).
 2. Select the item and batch to discard.
 3. Enter the quantity to discard.
-4. Select a **Discard Category** from the configured list (e.g., Expired, Damaged, Quality Rejection).
+4. Select an **Issue Category** from the configured list (e.g., Expired, Damaged, Quality Rejection) — labeled "Discard Category" prior to July 2026.
 5. Enter a reason / authoriser reference.
 6. Submit for approval.
 7. On approval, stock is decremented and a disposal record is created in the stock history.
 
-`DiscardCategory` is configurable by the pharmacy administrator.
+Issue Categories are configurable by the pharmacy administrator — see [Managing Issue Categories](Manage-Discard-Category). The underlying entity is still named `DiscardCategory`.
 
 ## Stock Adjustment for Batch Corrections
 
@@ -120,7 +120,7 @@ Before and after stock take reports (`pharmacy_report_before_stock_taking.xhtml`
 | Stock entity | `com.divudi.core.entity.pharmacy.Stock` |
 | Stock history | `StockHistory`, `StockHistoryArchive` |
 | Adjustment entity | `AdjustmentBillItem` |
-| Discard category | `DiscardCategory` |
+| Issue category (UI label; entity/table name unchanged) | `DiscardCategory` |
 | FEFO query | Batch ordered by DOE ascending in dispense queries |
 | Bin card pages | `bin_card.xhtml`, `bin_card_batch.xhtml`, `bin_card_dto.xhtml` |
 | Stock take services | `StockTakeApprovalService`, `StockTakePersistService`, `StockCountGenerationService` |

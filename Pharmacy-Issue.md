@@ -45,9 +45,9 @@ All financial values automatically update when:
 
 ### How to Navigate to Pharmacy Issue
 
-**Path:** Pharmacy → Consumption → Issue
+**Full click path:** Log in → select your department → **Pharmacy** icon/menu (top navigation bar) → **Consumption** → **Issue** (or click the **Pharmacy Issue** / **Pharmacy Consumption - Direct Issue** icon on the Pharmacy home screen). Page URL: `/pharmacy/pharmacy_issue.xhtml`.
 
-> **Note:** As of July 2026, the main menu item and page labels for this feature show "Consumption" instead of "Disposal", though the underlying feature/URL are unchanged.
+> **Note:** As of July 2026, the main menu item and page labels for this feature show "Consumption" instead of "Disposal", though the underlying feature/URL are unchanged. The bill's **Discard Category** field is likewise now labeled **Issue Category** — see [Managing Issue Categories](Manage-Discard-Category).
 
 ### Basic Disposal Process
 
@@ -67,8 +67,11 @@ All financial values automatically update when:
 
 4. **Complete Disposal**
    - Enter request number and comments
+   - Optionally select an **Issue Category** to record the reason for the issue (e.g. Expired, Damaged) — see [Managing Issue Categories](Manage-Discard-Category)
    - Print disposal documents
    - Click "Issue" to complete the disposal
+
+![Issue Details panel showing the Issue Category field](images/pharmacy_issue_category_field.png)
 
 ### Item Selection Features
 
@@ -122,6 +125,6 @@ All financial values automatically update when:
 **Related Topics:**
 - [Pharmacy Administration](https://github.com/hmislk/hmis/wiki/Pharmacy-Administration)
 - [Managing Expiring Items](https://github.com/hmislk/hmis/wiki/Managing-Expiring-Items-in-Pharmacy-Inventory)
-- [Discard Categories](https://github.com/hmislk/hmis/wiki/Discard-Categories)
+- [Managing Issue Categories](https://github.com/hmislk/hmis/wiki/Manage-Discard-Category)
 
 [Back to Pharmacy](https://github.com/hmislk/hmis/wiki/Pharmacy)

@@ -1,4 +1,6 @@
-Discard categories refer to classifications used to categorize pharmaceutical products or materials that are deemed unusable or no longer suitable for their intended purpose.
+> **Note:** As of July 2026, these are labeled **"Issue Categories"** in the UI (see [Managing Issue Categories](Manage-Discard-Category)). The concept and underlying data are unchanged.
+
+Discard/Issue categories refer to classifications used to categorize pharmaceutical products or materials that are deemed unusable or no longer suitable for their intended purpose.
 
 e.g. 
 

@@ -9,7 +9,7 @@
 
 ### [Unit](https://github.com/hmislk/hmis/wiki/Units)
 
-### [Discard Categories](https://github.com/hmislk/hmis/wiki/Discard-Categories)
+### [Issue Categories](https://github.com/hmislk/hmis/wiki/Discard-Categories)
 
 ### [Adjustment Categories](https://github.com/hmislk/hmis/wiki/Adjustment-Category)
 
