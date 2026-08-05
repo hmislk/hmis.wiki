@@ -77,3 +77,4 @@ Application options are stored as `ConfigOption` entities with `optionScope = Op
 - [Department-Level Configuration](Admin-Department-Level-Configuration)
 - [Password and Login Security Configuration](Admin-Password-and-Login-Security-Configuration) — all keys controlling password strength, expiration, reuse, forced reset, and session timeout
 - [Mark Foreigner / Mark Local Buttons Configuration](Admin-Mark-Foreigner-Local-Buttons-Configuration) — controls visibility of the Mark Foreigner / Mark Local buttons across OPD, Channel Booking, Clinic Sessions, and Inward Service Bill screens
+- [Admin — Separate Bill Number Serial Per Admission Type](Admin-Bill-Number-Serial-Per-Admission-Type) — splits Inward Deposit and Post Final Payment bill numbers into a separate serial per Admission Type (e.g. BHT vs OPD Card)
