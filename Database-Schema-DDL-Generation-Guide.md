@@ -13,33 +13,7 @@ database structure.
 6. In the application where you want to update the database, go to **Menu > Administration > Manage Metadata > Add Missing Fields**, paste the copied DDL content into the provided text area, and click the **Update Database** button.
 7. The latest version of the DDL file is available for download below so that you need not generate it yourself.
 
-## Last Update - 2026.07.29 17.10 - (Ariyaratne)
-
-> ### ⚠️ Apply this before deploying a build that contains PR #22499
->
-> This update adds a single column: **`BILL.PAYMENTBREAKDOWN`** (`LONGTEXT`), introduced by
-> #22487 / PR #22499. It is the only schema change since the 2026.07.26 23.09 script.
->
-> It is mapped as an eager `@Lob` field, so it appears in **every** `SELECT` and `INSERT`
-> EclipseLink generates for `BILL`. On a database that does not have it, the result is not a
-> degraded payment-breakdown feature — **all billing fails** with
-> `Unknown column 'PAYMENTBREAKDOWN' in 'field list'`.
->
-> The application has no `eclipselink.ddl-generation` setting in either persistence unit, so
-> the column is **never created automatically on any environment**. It must be applied by this
-> script (or by hand) on each database **before** the new WAR is deployed there. A deploy that
-> lands ahead of the column is an outage.
->
-> Quick check per database:
-> ```sql
-> SELECT TABLE_SCHEMA, COLUMN_NAME, DATA_TYPE
-> FROM INFORMATION_SCHEMA.COLUMNS
-> WHERE TABLE_NAME IN ('BILL','bill')
->   AND COLUMN_NAME IN ('PAYMENTBREAKDOWN','paymentBreakdown');
-> -- no row = billing will break on deploy
-> ```
-> If you only need this one column and not the full script:
-> `ALTER TABLE BILL ADD COLUMN PAYMENTBREAKDOWN LONGTEXT;`
+## Last Update - 2026.08.07 04.00 - (Ariyaratne)
 
 ## Download the Full DDL File
 
