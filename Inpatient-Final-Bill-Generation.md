@@ -49,6 +49,10 @@ The breakdown view (`inward_bill_final_break_down.xhtml`) shows charges grouped 
 
 ---
 
+## Credit Company Allocation (Credit Admissions)
+
+For an admission with **Payment Method = Credit**, clicking **Process** also splits the net due between the credit company(ies) recorded on the admission and the patient's own co-payment. See [Insurance Allocation on the Final Bill](Inward-Admission-Insurance-and-Credit-Company-Details#insurance-allocation-on-the-final-bill) for how the split is calculated and how to override it before settling.
+
 ## Discounts
 
 Discounts can be applied to the final bill through the Discount Matrix configuration. See [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix).
@@ -84,6 +88,7 @@ Before discharge, an **Interim Bill** (running total) is available from the Admi
 - [Inpatient — Room Discharge](Inpatient-Room-Discharge) — must be done before nursing discharge
 - [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment) — collecting payment after settling
 - [Inpatient — Final Bill Versions](Inpatient-Final-Bill-Versions) — creating corrected versions, retiring, and emailing a final bill after the first version is settled
+- [Inward Admission — Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details) — recording credit companies and how the final bill splits charges between them and the patient
 - [Inpatient — Patient Deposits](Inpatient-Patient-Deposits) — deposits collected earlier are applied here
 - [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix) — configuring discounts
 - [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments) — per-BHT price overrides

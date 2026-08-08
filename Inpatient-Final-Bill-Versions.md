@@ -1,8 +1,8 @@
 # Inpatient — Final Bill Versions (Numbering, Retire, Email)
 
 **Page:** Admission Profile → Billing panel → **Manage Final Bills**
-**XHTML:** `/inward/inward_final_bill_list.xhtml` (versions list), `/inward/inward_reprint_bill_final.xhtml` (view/print + Sent Emails history)
-**Controller:** `InwardSearch` (retire, email), `BhtSummeryController` (create new version, numbering)
+**XHTML:** `/inward/inward_final_bill_list.xhtml` (versions list), `/inward/inward_reprint_bill_final.xhtml` (view/print + Sent Emails history), `/inward/inward_final_bill_email.xhtml` (email review page)
+**Controller:** `InwardSearch` (retire, email), `BhtSummeryController` (create new version, numbering, credit company allocation)
 **Privileges:** `InwardSettleFinalBill` (view page), `InwardFinalBillCreateVersion`, `InwardFinalBillSetConfirmed`, `InwardFinalBillRetire`, `InwardFinalBillEmail`
 
 ---
@@ -23,7 +23,7 @@ Open **Manage Final Bills** from the Admission Profile to see every version crea
 | Status | `Available`, `Confirmed`, or `Cancelled` |
 | Actions | View / Print, Set as Confirmed, Create New Version, Retire, Email |
 
-![Final Bill Versions list with all actions](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/22541-06-final-buttons-all.png)
+![Final Bill Versions list with all actions](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/22787-01-final-bill-versions-actions.png)
 
 ## Numbering
 
@@ -40,6 +40,14 @@ This holds regardless of which department the user creating a later version is c
 ## Creating a New Version
 
 Click **Create New Version** on any non-cancelled row. This opens the final bill editing screen pre-populated from the source version, where charges can be corrected before saving. Saving creates a new version and — if it's the first save — sets it as Confirmed.
+
+### Credit Company Allocation Carries Forward
+
+For a Credit admission, the new version's **Credit Company Allocation** panel is seeded from the source version's split — including every credit company still on the admission, even one that was allocated **0.00** last time. This matters when, for example, the first insurer only agrees to pay part of the bill: the second (or third) credit company on file is still there as an editable row ready to take the rest, instead of having to be re-added by hand.
+
+![Credit Company Allocation with a zero-allocated company still editable](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/22786-01-credit-allocation-zero-preserved.png)
+
+See [Insurance Allocation on the Final Bill](Inward-Admission-Insurance-and-Credit-Company-Details#insurance-allocation-on-the-final-bill) for how the allocation itself is calculated and overridden.
 
 ## Setting a Version as Confirmed
 
@@ -60,13 +68,20 @@ Click **Retire** on any non-Confirmed, non-retired version to soft-delete it fro
 
 ## Emailing a Version
 
-Click **Email** on any version to send a one-page PDF summary (bill number, patient, admission, and totals — not a full itemized reprint) to an email address. The dialog defaults the recipient to the patient's own email if one is on file.
+Click **Email** on any version to open a dedicated **Email Final Bill** review page — the send is no longer immediate. The recipient defaults to the patient's own email if one is on file; the subject and message body are pre-filled but fully editable before sending.
 
-![Email dialog with pre-filled recipient](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/22541-04-email-dialog.png)
+**Page:** `/inward/inward_final_bill_email.xhtml` **Controller:** `InwardSearch`
 
-Every attempt — successful or not — is logged. Open **View / Print** on the version to see its send history under **Sent Emails**, with status `Sent`, `Pending`, or `Failed`:
+![Email Final Bill review page with editable subject/body and attachments](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/22787-02-email-review-page.png)
 
-![Sent Emails history panel](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/22541-05-sent-emails-panel.png)
+A one-page PDF summary of the bill (bill number, patient, admission, and totals — not a full itemized reprint) is always attached automatically. Additional supporting documents (e.g. a pre-authorization letter requested by the credit company) can be attached from the same page before sending:
+
+- Up to **5 attachments**, each up to **10 MB**, **20 MB** combined.
+- Click the trash icon on any row to remove it before sending.
+
+Only once **Send Email** is clicked does the message actually go out. Every attempt — successful or not — is logged. Open **View / Print** on the version to see its send history under **Sent Emails**, with status `Sent`, `Pending`, or `Failed`.
+
+Only a genuine, non-cancelled Final Bill can be emailed this way — the page checks both the bill type and the underlying atomic bill type before allowing a send, so a cancellation record can't be sent out mislabeled as a final bill.
 
 ---
 
