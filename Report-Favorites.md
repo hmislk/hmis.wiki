@@ -4,12 +4,20 @@ The **Reports** page lists every report in the system, grouped into categories (
 
 **Report Favorites** lets you star any report so it also appears on a dedicated **⭐ Favorites** tab — pinned as the very first tab on the page, ahead of every category. It is entirely self-service: no administrator setup is needed, and each user's favorites are private to that user.
 
+This feature is being rolled out one report/analytics page at a time. **Each page has its own, independent Favorites tab** — starring a report on one page never shows it on another page's Favorites tab.
+
+| Page | Navigation | Page path |
+|---|---|---|
+| Reports | Top menu bar → 📊 **Reports** (chart-bar icon) → **Reports** | `/reports/index.xhtml` |
+| Analytics (Reports section) | Top menu bar → 📊 **Reports** (chart-bar icon) → **Analytics** | `/analytics/index.xhtml` |
+
+More pages (Pharmacy Analytics, OPD Analytics, and others) are being added under the same rollout — this table will grow as each ships.
+
 ---
 
 ## Where to find it
 
-**Navigation:** Top menu bar → 📊 **Reports** (chart-bar icon) → **Reports**
-**Page path:** `/reports/index.xhtml`
+The screenshots below are from the main **Reports** page (`/reports/index.xhtml`, via Top menu bar → 📊 **Reports** → **Reports**) — the behavior is identical on every other page listed above, just with that page's own set of report categories.
 
 This is the same Reports page that has always existed — favorites are added directly on top of it, so no new menu entry was introduced.
 
