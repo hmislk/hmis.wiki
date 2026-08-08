@@ -249,6 +249,7 @@ Complete list of all wiki articles grouped by module. Links use the GitHub Wiki 
 - [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details)
 - [Inward Appointments](Inward-Appointments)
 - [Inward Online Payment API](Inward-Online-Payment-API)
+- [Inward Admission Search API](Inward-Admission-Search-API)
 
 ---
 

@@ -11,6 +11,8 @@ The Inward Online Payment API (`/api/apiInward`) enables external patient-facing
 
 The website is responsible for OTP verification externally. Once a phone number is verified, it can be passed to this API to retrieve matching admissions.
 
+> **Looking for a general admission search instead?** This API's `/admissions` endpoints only return admissions with outstanding balances (a payment-collection worklist). For general search — currently admitted patients, or a patient's full admission history by phone/MRN/BHT/name/NIC — see the [Inward Admission Search API](Inward-Admission-Search-API).
+
 ---
 
 ## Authentication

@@ -42,6 +42,8 @@ Inpatient Module
 
 * [Admissions Search](https://github.com/hmislk/hmis/wiki/Admissions-Search)
 
+* [Admission Search API (for external systems)](https://github.com/hmislk/hmis/wiki/Inward-Admission-Search-API)
+
 * [Service Bill Search](https://github.com/hmislk/hmis/wiki/Service-Bill-Search)
 
 * [Professional Bill Search](https://github.com/hmislk/hmis/wiki/Professional-Bill-Search)

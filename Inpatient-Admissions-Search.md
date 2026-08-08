@@ -62,4 +62,5 @@ Click any row to navigate to the **Admission Profile Dashboard** for that BHT. A
 ## Related Articles
 
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — the page opened after selecting a patient
+- [Inward Admission Search API](Inward-Admission-Search-API) — programmatic equivalent of this page's search, for external systems and the AI Chat assistant
 - [Inpatient Module — Overview](Inpatient-Module-Overview) — module navigation overview
