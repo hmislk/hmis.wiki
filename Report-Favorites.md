@@ -42,7 +42,7 @@ Open the **⭐ Favorites** tab (first tab on the page) at any time to see everyt
 
 | | |
 |---|---|
-| The Favorites tab showing two starred reports from two different categories. | ![Favorites tab listing starred reports from multiple categories](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/report-favorites-05-favorites-tab.png) |
+| The Favorites tab showing several starred reports from different categories, stacked closely together regardless of how many reports exist across the rest of the page. | ![Favorites tab listing starred reports from multiple categories](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/report-favorites-05-favorites-tab.png) |
 
 Clicking a report button inside the Favorites tab opens that report exactly as if you had clicked it from its original category — it is a real, working shortcut, not just a bookmark list.
 
