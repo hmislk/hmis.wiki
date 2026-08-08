@@ -34,7 +34,11 @@ Once a conversion has happened, the original appointment bill, its cancellation,
 
 ### Per-Admission: Payments & Cancellations
 
-From the **Inpatient Dashboard → Reports** panel, click **Payments & Cancellations**. This lists every deposit and appointment-bill payment (and its cancellation, if any) tied to that specific admission, with the running net total in the footer.
+On the **Inpatient Dashboard**, scroll to the **Reports** panel — it's the last column, below **Pharmaceuticals & Consumables** — and click **Payments & Cancellations** (second row, next to **All Inward Service Bills**). This lists every deposit and appointment-bill payment (and its cancellation, if any) tied to that specific admission, with the running net total in the footer.
+
+> **Don't confuse it with the Billing panel's "Payments" button.** The Billing panel (left column, under Admission) has its own pre-existing **Payments** button — that's a different, older page. The report described here is specifically **Payments & Cancellations** in the **Reports** panel on the right.
+
+![Where to find Payments & Cancellations on the Inpatient Dashboard](images/22783-05-inpatient-dashboard-reports-location.png)
 
 ![Per-admission Payments & Cancellations report](images/22783-03-inpatient-payments-report.png)
 
