@@ -101,6 +101,7 @@ This page lists all privileges that control access to inpatient module features.
 | `InpatientClinicalDischarge` | Inpatient Clinical Discharge | Record clinical discharge — see [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge) |
 | `InwardDocumentUpload` | Inward Document Upload | Upload, view, download, and remove documents attached to an admission — see [Inpatient — Document Upload](Inpatient-Document-Upload) |
 | `InwardEventHistoryView` | Inward Event History View | View the full chronological Event History (Patient Story) of an admission from the Inpatient Dashboard — see [Inpatient Event History](Inpatient-Event-History) |
+| `InwardSendEmail` | Inward Send Email | Compose/send emails for an admission and view its Sent Emails list — see [Inpatient — Send Email](Inpatient-Send-Email) |
 
 ---
 
