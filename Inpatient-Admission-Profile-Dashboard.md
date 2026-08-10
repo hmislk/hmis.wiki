@@ -106,6 +106,8 @@ Stateful workflow transitions — each button is colour-coded (amber = pending, 
 - **Uploads** — upload, view, download, and remove documents (consent forms, insurance letters, referral letters) attached to this admission ([Inpatient — Document Upload](Inpatient-Document-Upload)); requires `InwardDocumentUpload` privilege
 - **Letters** — generate, edit, save, print, and download covering letters using templates or AI ([Inpatient Covering Letters](Inpatient-Covering-Letters)); requires `InpatientLetter` privilege
 - **Fill Forms** — fill, edit and delete the hospital's custom dynamic forms for this admission ([Inpatient Dynamic Forms](Inpatient-Dynamic-Forms)); requires `InwardFormFill` privilege
+- **Send Email** — compose and send an email (to the credit company, a referring institution, or anyone else) with optional attachments and templates ([Inpatient — Send Email](Inpatient-Send-Email)); requires `InwardSendEmail` privilege
+- **Sent Emails** — view every email sent for this admission ([Inpatient — Send Email](Inpatient-Send-Email)); requires `InwardSendEmail` privilege
 
 ---
 

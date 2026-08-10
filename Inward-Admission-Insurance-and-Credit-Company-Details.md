@@ -103,6 +103,10 @@ Once the amounts are correct, click **Settle** to finalise the bill and record t
 
 > **Tip:** If the amounts need reviewing before settlement, use **Save Provisional Bill** (if enabled) to save the current state and return to it later without losing the entered figures.
 
+### Re-Allocating on a New Final Bill Version
+
+If a final bill needs correcting after settlement — for example, a credit company only agrees to pay part of what it was allocated — a new [final bill version](Inpatient-Final-Bill-Versions) is created rather than editing the settled bill. The new version's allocation starts from the previous split, and **every credit company still on the admission stays available to re-allocate to, even one that was allocated 0.00 last time** — so the balance can be moved to a second insurer without re-adding it by hand.
+
 ---
 
 ## Related Pages
@@ -112,3 +116,5 @@ Once the amounts are correct, click **Settle** to finalise the bill and record t
 - [Inward Admission – Claimable Field Configuration](Inward-Admission-Claimable-Configuration)
 - [Inpatient Management](Inpatient-Management)
 - [Edit Admission Details](Edit-Admission-Details)
+- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation)
+- [Inpatient — Final Bill Versions](Inpatient-Final-Bill-Versions)
