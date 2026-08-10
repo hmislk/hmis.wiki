@@ -53,7 +53,7 @@ The dashboard is organised into four columns. Within each column, panels that mi
 - **Interim Bill** — view the running total of all charges ([Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation))
 - **Provisional Bill** — shown instead of Interim Bill when a provisional bill exists
 - **Final Bill** — shown after discharge and payment finalisation
-- **Payments** — view payment history
+- **Make a Payment** / **Make a Deposit** — two side-by-side buttons for collecting money from the patient during the admission; identical form and payment methods, but tagged and numbered separately ([Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit)). **Make a Deposit** only appears for roles granted the `InwardMakeDepositAccess` privilege.
 - **Estimated Bill** — view an estimate including professional fees
 - **Hold Professional Payments** — blocks payout of professional/surgery fees for the whole BHT without affecting charge entry; requires `InwardHoldProfessionalPayments` privilege ([Inpatient — Hold Professional Payments](Inpatient-Hold-Professional-Payments))
 - **Professional Payments Report** — lists each professional fee for this admission with individual Hold/Release controls, instead of holding the whole BHT; requires `InwardHoldProfessionalPayments` privilege ([Inpatient — Professional Payments Report](Inpatient-Professional-Payments-Report))
@@ -184,4 +184,5 @@ The banner is hidden automatically once **Mark as Verified** is clicked. See [Pr
 - [Inpatient — Nursing Workbench](Inpatient-Nursing-Workbench) — the equivalent all-patient view for nurses/pharmacists working across many BHTs at once
 - [Inpatient — Hold Professional Payments](Inpatient-Hold-Professional-Payments) — block professional/surgery fee payout for this BHT without affecting charge entry
 - [Inpatient — Professional Payments Report](Inpatient-Professional-Payments-Report) — hold/release individual professional fees for this admission instead of the whole BHT
+- [Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit) — collecting money from the patient during the admission
 - [Search Inpatient Direct Issue By Bill](Search-Inpatient-Direct-Issue-By-Bill) / [Search Inpatient Direct Issue Returns](Search-Inpatient-Direct-Issue-Returns) — the general, date-filtered, all-patient pharmacy search pages

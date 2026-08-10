@@ -67,10 +67,13 @@ Users without the Show Service Charges privilege see only the Charge Type / Tota
 
 ## Partial Payment Against Interim Bill
 
-The Interim Bill page itself has no payment form — deposits are collected on
-a separate page, reached from a different top-level menu:
+The Interim Bill page itself has no payment form — payments and deposits are
+collected from the Inpatient Dashboard's Billing panel instead. See
+[Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit)
+for the current entry point; the steps below describe the payment form itself,
+which is the same form reached either way.
 
-1. **Main Menu → Payments (money-check icon) → Inward Deposit → Payment**.
+1. From the [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard)'s Billing panel, click **Make a Payment** (or **Make a Deposit**).
 2. Search and select the patient's BHT.
 3. Select a **Payment Mode** (Cash, Credit Card, Cheque, Slip Payment,
    e-Wallet, Patient Deposit, or Online Settlement — note "Credit" as an

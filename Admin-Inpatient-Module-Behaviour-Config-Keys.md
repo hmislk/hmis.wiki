@@ -17,7 +17,7 @@ The Inpatient module behaviour is controlled by Application Option (config key) 
 
 | Config Key | Default | Effect |
 |---|---|---|
-| `Bill Number Generation Strategy - Unique Serial Per Admission Type for Inward Payments` | `false` | When enabled, Inward Deposit and Post Final Bill Payment bill numbers get a separate serial counter per Admission Type (e.g. BHT vs OPD Card) instead of one shared sequence. See [Admin — Separate Bill Number Serial Per Admission Type](Admin-Bill-Number-Serial-Per-Admission-Type) for full details. |
+| `Bill Number Generation Strategy - Unique Serial Per Admission Type for Inward Payments` | `false` | When enabled, Make a Payment, Make a Deposit, and Post Final Bill Payment bill numbers each get a separate serial counter per Admission Type (e.g. BHT vs OPD Card) instead of one shared sequence. See [Admin — Separate Bill Number Serial Per Admission Type](Admin-Bill-Number-Serial-Per-Admission-Type) for full details. |
 
 ---
 
@@ -121,7 +121,7 @@ These are managed via the **Add Services and Investigations** page's own **Confi
 ## Related Articles
 
 - [Application Options](Application-Options) — how to set config keys
-- [Admin — Separate Bill Number Serial Per Admission Type](Admin-Bill-Number-Serial-Per-Admission-Type) — per-admission-type serial for Inward Deposit and Post Final Payment bills
+- [Admin — Separate Bill Number Serial Per Admission Type](Admin-Bill-Number-Serial-Per-Admission-Type) — per-admission-type serial for Make a Payment, Make a Deposit, and Post Final Payment bills
 - [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) — all admin sub-pages
 - [Admin — Add Services Fee Configuration](Admin-Inward-Add-Services-Fee-Configuration) — fee scoping and print options for the Add Services page
 - [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) — admission form affected by most of these keys

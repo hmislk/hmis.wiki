@@ -1,5 +1,7 @@
 # Inpatient — Patient Deposits
 
+> **Not the same as "Make a Deposit".** This article covers an older, separate BHT-deposit feature reached from the dashboard's Deposits panel (Column 4). For the newer **Make a Payment** / **Make a Deposit** buttons in the Billing panel, see [Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit).
+
 Deposits are advance payments collected from the patient or their guarantor during the admission. They are held against the BHT and automatically applied when the final bill is settled. If the deposit exceeds the final bill, the balance is refunded.
 
 **Pages:**  
@@ -8,7 +10,8 @@ Deposits are advance payments collected from the patient or their guarantor duri
 - `/inward/bht_deposit_of_not_discharged_patient_by_bht.xhtml` — search by BHT number  
 - `/inward/bht_deposit_by_created_date_all.xhtml` — all deposits by collection date  
 - `/inward/bht_deposit_by_discharge_date.xhtml` — deposits by discharge date  
-**Controller:** `InwardPaymentController`
+
+*(Controller reference removed pending verification — the previous "InwardPaymentController" attribution here was outdated: that controller now backs the separate [Make a Payment](Inpatient-Make-a-Payment-and-Make-a-Deposit) feature, not this one.)*
 
 ---
 
@@ -58,10 +61,7 @@ Multiple search pages allow finance staff to review deposit collections:
 
 ## Cancelling a Deposit
 
-To reverse a deposit, use the deposit cancellation page:  
-`/inward/inward_deposit_cancel_bill_payment.xhtml`
-
-Deposit cancellations require appropriate privilege and record a reason.
+*(This section is unverified — pending confirmation of the actual cancellation page for this BHT-deposit feature. The page previously listed here, `/inward/inward_deposit_cancel_bill_payment.xhtml`, does not exist in the codebase and should not be relied on.)*
 
 ---
 
