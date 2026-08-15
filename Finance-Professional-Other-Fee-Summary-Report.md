@@ -44,6 +44,19 @@ The table can be wider than your screen — scroll horizontally within the resul
 
 A footer row totals every column, and a summary line below the table repeats the three grand totals.
 
+## Sample Output
+
+Illustrative example — actual figures will reflect your own admissions:
+
+| BHT No | Patient Name | Admitted | Discharged | Final Bill No | Admission Type | Professional Fee Total | Other Fee Total | Net Total |
+|---|---|---|---|---|---|---:|---:|---:|
+| BHT/10234 | J. Perera | 02 Aug 26 | 04 Aug 26 | 1002345 | BHT | 8,000.00 | 22,500.00 | 30,500.00 |
+| BHT/10241 | S. Fernando | 05 Aug 26 | 06 Aug 26 | 1002378 | BHT | 0.00 | 6,250.00 | 6,250.00 |
+| OPDCARD/512 | N. Silva | 07 Aug 26 | 07 Aug 26 | 1002401 | OPD Card | 3,500.00 | 4,100.00 | 7,600.00 |
+| **Grand Total** | | | | | | **11,500.00** | **32,850.00** | **44,350.00** |
+
+The second row (S. Fernando) shows an admission with no consultant fee at all — Professional Fee Total is 0.00 and the whole bill falls under Other Fee Total, which is expected for admission types that don't carry a separate consultant charge.
+
 ## What Counts as "Professional Fee"?
 
 This is the one thing worth understanding before relying on the report: **Professional Fee Total is Consultant fees only.** Assisting staff (nurses, junior doctors, etc.) fees are *not* counted as professional fees here — they fall under Other Fee Total instead, alongside room charges, medicine, lab, and everything else.
