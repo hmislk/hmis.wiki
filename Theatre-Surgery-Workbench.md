@@ -52,6 +52,7 @@ When a surgery is selected, the action buttons appear:
 | **View Professional Fees List** | See all professional fee bills for this surgery |
 | **Clinical Details** | Record operative notes and surgical team |
 | **Edit Surgery** | Change the surgery procedure name |
+| **Surgery Bill Summary / Validate** | Review/check every bill under this surgery and lock it once billing is confirmed |
 
 ### Right Panel — Surgery Summary Tabs
 Shows all charges already recorded, organised by type:
@@ -85,6 +86,12 @@ Click **Clinical Details** → the clinical details page opens where you can rec
 ### To Edit the Surgery Name
 Click **Edit Surgery** → you can change the procedure. This is disabled once the admission is finalised.
 
+### To Review, Check, and Validate Billing
+Click **Surgery Bill Summary / Validate** → every bill under the surgery is
+listed for review. Once all bills are checked, the surgery can be validated,
+locking out further additions until an authorised user reverts it. See
+[Surgery Bill Summary / Validate](Theatre-Surgery-Bill-Validation).
+
 ## Navigation Links
 
 From the Workbench, you can also navigate to:
@@ -106,6 +113,7 @@ From the Workbench, you can also navigate to:
 ## Related Features
 
 - [Theatre — Adding a Surgery](Theatre-Adding-a-Surgery) — How to create the surgery first
+- [Surgery Bill Summary / Validate](Theatre-Surgery-Bill-Validation) — Reviewing, checking, and locking a surgery's billing
 - [Recording Clinical Details](Theatre-Clinical-Details)
 - [Adding Theatre Services to a Surgery](Theatre-Adding-Services-to-Surgery)
 - [Timed Services in Theatre](Theatre-Timed-Services)
