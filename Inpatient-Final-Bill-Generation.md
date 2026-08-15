@@ -62,6 +62,19 @@ See [Application-Level Configuration](Admin-Application-Level-Configuration) for
 
 ---
 
+## Price Matrix Value (Service Charge Margin)
+
+If any of the admission's charge categories are covered by a configured [Price Matrix](Inward-Price-Adjustment-Matrix), the markup the matrix applied is already folded into that category's **Total** — it isn't billed separately. To let billing staff see how a category's Total was arrived at, the **Charges Overview** panel and the **Charge Types** grid both show a **Service Charge (Margin)** figure alongside Total:
+
+- **Charges Overview** (top-right panel): **Gross Total** (before any matrix markup) and **Service Charge (Margin)** (the matrix markup), which together add up to **Total Charges**.
+- **Charge Types** grid: a **Service Charge (Margin)** column next to **Total**, per charge category — covers Room Charges, Maintain Charges, MO Charges, Nursing Charges, Linen Charges, Medical Care (ICU), Administration Charge, Professional Charge, and matrix-priced services/investigations.
+
+![Charges Overview and Charge Types showing Service Charge (Margin)](images/22975-01-charges-overview-and-charge-types-matrix-value.png)
+
+Both figures are informational only — editing Adjusted Total still works the same way described above.
+
+---
+
 ## Credit Company Allocation (Credit Admissions)
 
 For an admission with **Payment Method = Credit**, clicking **Process** also splits the net due between the credit company(ies) recorded on the admission and the patient's own co-payment. See [Insurance Allocation on the Final Bill](Inward-Admission-Insurance-and-Credit-Company-Details#insurance-allocation-on-the-final-bill) for how the split is calculated and how to override it before settling.
