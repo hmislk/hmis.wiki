@@ -57,6 +57,11 @@ Filter by payment method = Credit to view all insurance-billed charges for a per
 - Use a narrow date range (single day) for daily journal posting.
 - Filter by ward to produce department-level revenue summaries.
 - Export to Excel before importing to QuickBooks or other accounting tools.
+- The results table can be wider than your screen — scroll horizontally within the table to reach every column instead of relying on the browser to shrink them; BHT No, Patient Name, and Credit Company stay on one line so they're always readable.
+
+## Related Report
+
+Need just the Professional Fee vs. Other Fee split for each admission, without the full charge-type breakdown? See the [Professional & Other Fee Summary Report](Finance-Professional-Other-Fee-Summary-Report), a focused three-column view built from the same underlying data.
 
 ## Technical Reference
 

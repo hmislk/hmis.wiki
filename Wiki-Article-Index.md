@@ -49,6 +49,7 @@ Complete list of all wiki articles grouped by module. Links use the GitHub Wiki 
 - [Inpatient Price Adjustments](Finance-Inpatient-Price-Adjustments)
 - [Inpatient Bill Search and Reprint](Finance-Inpatient-Bill-Search-and-Reprint)
 - [Inpatient Invoice Journal](Finance-Inpatient-Invoice-Journal)
+- [Professional & Other Fee Summary Report](Finance-Professional-Other-Fee-Summary-Report)
 
 ### Doctor Payments and WHT
 - [Doctor Payment Overview](Finance-Doctor-Payment-Overview)

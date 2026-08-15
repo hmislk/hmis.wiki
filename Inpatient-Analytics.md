@@ -39,6 +39,7 @@ The reports are organised into tabbed accordion panels:
 | **BHT VAT Report** | VAT breakdown for inpatient bills |
 | **BHT Break Down (TAB/Table Format)** | Full BHT bill breakdown in tabular format |
 | **Inpatient Invoice Journal** | Invoice journal for inpatient bills |
+| **Professional & Other Fee Summary** | Per-admission breakdown of Professional Fee Total (Consultant only), Other Fee Total, and Net Total. See [Professional & Other Fee Summary Report](Finance-Professional-Other-Fee-Summary-Report) |
 
 ### Income Reports
 
