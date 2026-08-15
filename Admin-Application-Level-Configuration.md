@@ -61,6 +61,9 @@ The screen shows all application-level ConfigOption records in a searchable, fil
 | `Inward Admission - Mandatory Fields Enabled` | Boolean | Requires completion of mandatory fields during inpatient admission |
 | `Inward Admission - Show Claimable Field` | Boolean | Shows/hides the Claimable field on admission forms |
 | `DATABASE_DDL_VERSION` | Short Text | Tracks the applied database schema version |
+| `Block Inward Final Bill When Category Adjusted Total Differs From Actual Total` | Boolean | Default `true`. When `true`, Settle on the Final Bill is blocked if the sum of category totals doesn't match the sum of adjusted totals |
+| `Block Inward Final Bill When Credit Allocation Total Differs From Net Due Amount` | Boolean | Default `true`. When `true`, Settle on the Final Bill is blocked if the credit company + patient allocation rows don't sum to the net due amount |
+| `Inward Final Bill - Allow Editing Adjusted Total For All Charge Types` | Boolean | Default `false`. When `true`, the Adjusted Total field is editable for every charge category, including the ones normally locked (Room, MO, Maintain, Nursing, Linen, Medical Care ICU, Administration, and Professional Charges) |
 
 ## After Making Changes
 

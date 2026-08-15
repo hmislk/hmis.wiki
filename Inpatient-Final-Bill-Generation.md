@@ -24,6 +24,8 @@ Some final bill aggregates samples are given below:
 | Surgery fees | Theatre and surgery charges |
 | Admission items | Auto-charged items configured on the admission type |
 
+Medicine that was cancelled or returned during the stay is **not** shown as a separate line — its value is already netted into the Medicine total, so the Medicine line reflects what was actually charged after cancellations/returns.
+
 ---
 
 ## Bill Generation Steps
@@ -36,7 +38,8 @@ Some final bill aggregates samples are given below:
 
 Depending on configuration, additional options appear:
 - **Show an Intermediate Bill on Final Bill Edit** — if enabled, Process shows a preliminary printable bill before Settle
-- **Save Provisional Bill** — saves a draft without settling (if config key enabled)
+
+Provisional bills are no longer saved from this page; see [Provisional Bill Search](Provisional-Bill-Search) to find and work with them.
 
 ---
 
@@ -49,9 +52,21 @@ The breakdown view (`inward_bill_final_break_down.xhtml`) shows charges grouped 
 
 ---
 
+## Adjusting Category Totals
+
+Each charge category row has an **Adjusted Total** field. By default it is editable for most categories, but locked for Room Charges, MO Charges, Maintain Charges, Nursing Charges, Linen Charges, Medical Care (ICU), Administration Charge, and Professional Charge — these are driven by other configured rules and are not meant to be hand-edited. Whether this lock applies is a per-institution setting; some institutions allow every category's Adjusted Total to be edited freely.
+
+If the sum of the category totals doesn't match the sum of the adjusted totals, Settle can be blocked with "There is a difference between actual and adjusted values. Please Adjust category amount correctly." — also a per-institution setting; some institutions don't enforce this check.
+
+See [Application-Level Configuration](Admin-Application-Level-Configuration) for the keys that control both.
+
+---
+
 ## Credit Company Allocation (Credit Admissions)
 
 For an admission with **Payment Method = Credit**, clicking **Process** also splits the net due between the credit company(ies) recorded on the admission and the patient's own co-payment. See [Insurance Allocation on the Final Bill](Inward-Admission-Insurance-and-Credit-Company-Details#insurance-allocation-on-the-final-bill) for how the split is calculated and how to override it before settling.
+
+If the credit company + patient allocation rows don't add up to the net due amount, Settle can be blocked with "Total allocation (...) must equal the net due amount (...)." — this is also a per-institution setting; see [Application-Level Configuration](Admin-Application-Level-Configuration).
 
 ## Discounts
 
