@@ -1,9 +1,9 @@
 # Inpatient — Final Bill Versions (Numbering, Retire, Email)
 
 **Page:** Admission Profile → Billing panel → **Manage Final Bills**
-**XHTML:** `/inward/inward_final_bill_list.xhtml` (versions list), `/inward/inward_reprint_bill_final.xhtml` (view/print + Sent Emails history), `/inward/inward_final_bill_email.xhtml` (email review page)
-**Controller:** `InwardSearch` (retire, email), `BhtSummeryController` (create new version, numbering, credit company allocation)
-**Privileges:** `InwardSettleFinalBill` (view page), `InwardFinalBillCreateVersion`, `InwardFinalBillSetConfirmed`, `InwardFinalBillRetire`, `InwardFinalBillEmail`
+**XHTML:** `/inward/inward_final_bill_list.xhtml` (versions list), `/inward/inward_final_bill_approve.xhtml` (read-only approval review), `/inward/inward_reprint_bill_final.xhtml` (view/print + Sent Emails history), `/inward/inward_final_bill_email.xhtml` (email review page)
+**Controller:** `InwardSearch` (approve, retire, email), `BhtSummeryController` (create new version, numbering, credit company allocation)
+**Privileges:** `InwardSettleFinalBill` (view page), `InwardFinalBillApprove`, `InwardFinalBillCreateVersion`, `InwardFinalBillSetConfirmed`, `InwardFinalBillRetire`, `InwardFinalBillEmail`
 
 ---
 
@@ -20,10 +20,32 @@ Open **Manage Final Bills** from the Admission Profile to see every version crea
 | Bill Number | The version's bill number — see [Numbering](#numbering) below |
 | Created | When the version was created, and by whom |
 | Net Total / Claimable Total | The version's totals |
-| Status | `Available`, `Confirmed`, or `Cancelled` |
-| Actions | View / Print, Set as Confirmed, Create New Version, Retire, Email |
+| Status | `Pending Approval`, `Available`, `Confirmed`, or `Cancelled` |
+| Actions | Approve (unapproved only), View / Print, Set as Confirmed, Create New Version, Retire, Email |
 
 ![Final Bill Versions list with all actions](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/22787-01-final-bill-versions-actions.png)
+
+## Approving a Version
+
+Every new final bill version — whether it's the first one created for the admission or a later correction — starts out **Pending Approval** and locked down: it cannot be viewed, printed, emailed, or set as Confirmed until a privileged user approves it. This stops an in-progress or not-yet-reviewed bill from being handed to a patient or a credit company by mistake.
+
+![Manage Final Bills list showing a Pending Approval row with only Approve available](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/23173-01-pending-approval-list.png)
+
+While a version is unapproved, its row shows only **Approve** (if the logged-in user holds the `InwardFinalBillApprove` privilege) and **Create New Version** — View / Print, Set as Confirmed, and Email are hidden until approval, and a user without the privilege sees no way to unlock the bill from this page.
+
+Click **Approve** to open a read-only review of the full bill — the same content that will later print, but with no print/email/edit controls:
+
+![Approve Final Bill read-only review page](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/23173-02-approve-page.png)
+
+Click **Approve** on that page and confirm:
+
+![Approve confirmation dialog](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/23173-03-approve-confirm-dialog.png)
+
+Once approved, the version's status updates (`Available` or `Confirmed`, per the usual rules below) and View / Print, Set as Confirmed, and Email all become available:
+
+![Final Bill Versions list after approval, with View/Print/Email restored](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/23173-04-approved-list.png)
+
+**Approval is permanent and per-version** — once approved, a version stays approved even if it's later cancelled or retired. It never carries over: creating a new version (via **Create New Version**) always produces a fresh version that starts Pending Approval again, exactly like the first one did.
 
 ## Numbering
 
@@ -51,7 +73,7 @@ See [Insurance Allocation on the Final Bill](Inward-Admission-Insurance-and-Cred
 
 ## Setting a Version as Confirmed
 
-Click **Set as Confirmed** on any `Available`, non-cancelled version to make it the one used for reporting and collections. The previously Confirmed version (if any) is demoted to `Available`. A cancelled bill cannot be confirmed.
+Click **Set as Confirmed** on any [approved](#approving-a-version), `Available`, non-cancelled version to make it the one used for reporting and collections. The previously Confirmed version (if any) is demoted to `Available`. A cancelled bill cannot be confirmed, and neither can an unapproved one.
 
 ## Retiring a Version
 
@@ -68,7 +90,7 @@ Click **Retire** on any non-Confirmed, non-retired version to soft-delete it fro
 
 ## Emailing a Version
 
-Click **Email** on any version to open a dedicated **Email Final Bill** review page — the send is no longer immediate. The recipient defaults to the patient's own email if one is on file; the subject and message body are pre-filled but fully editable before sending.
+Click **Email** on any [approved](#approving-a-version) version to open a dedicated **Email Final Bill** review page — the send is no longer immediate. The recipient defaults to the patient's own email if one is on file; the subject and message body are pre-filled but fully editable before sending.
 
 **Page:** `/inward/inward_final_bill_email.xhtml` **Controller:** `InwardSearch`
 
@@ -81,7 +103,7 @@ A one-page PDF summary of the bill (bill number, patient, admission, and totals 
 
 Only once **Send Email** is clicked does the message actually go out. Every attempt — successful or not — is logged. Open **View / Print** on the version to see its send history under **Sent Emails**, with status `Sent`, `Pending`, or `Failed`.
 
-Only a genuine, non-cancelled Final Bill can be emailed this way — the page checks both the bill type and the underlying atomic bill type before allowing a send, so a cancellation record can't be sent out mislabeled as a final bill.
+Only a genuine, non-cancelled, approved Final Bill can be emailed this way — the page checks the bill type, the underlying atomic bill type, and approval status before allowing a send, so a cancellation record or an unapproved draft can't be sent out mislabeled as a reviewed final bill.
 
 ---
 
