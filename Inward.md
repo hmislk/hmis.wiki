@@ -22,6 +22,8 @@ Inpatient Module
 
 * [Guardian Room Change](https://github.com/hmislk/hmis/wiki/Guardian-Room-Change)
 
+* [Sending a Patient to Theatre](https://github.com/hmislk/hmis/wiki/Inpatient-Sending-a-Patient-to-Theatre)
+
 * [Add Services and Investigations](https://github.com/hmislk/hmis/wiki/Add-services-and-Investigations)
 
 * [Add Outside Charges](https://github.com/hmislk/hmis/wiki/Add-Outside-Charges)
