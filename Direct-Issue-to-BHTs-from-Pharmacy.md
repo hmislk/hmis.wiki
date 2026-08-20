@@ -4,7 +4,17 @@ Pharmacy > Inpatient Medication Management > Direct Issue to BHTs
 
 ![screencapture-qa-carecode-org-coop-test-faces-inward-pharmacy-bill-issue-bht-xhtml-2025-01-31-08_11_43](https://github.com/user-attachments/assets/34aa02a5-78fb-48fc-b355-704e9838bd85)
 
-**1. Enter Patient Name or BHT**
+**1. Enter Patient Name, BHT, PHN, or MRN**
+
+![Empty patient search panel](images/23165-01-pharmacy-search-empty.png)
+
+**Scanning a barcode:** PHN and MRN are printed as barcodes on patient wristbands and other documents. Scan the barcode straight into the search box — if it matches exactly one admission, the bill screen opens automatically, no click needed.
+
+![Auto-selected after scanning an exact PHN/BHT/MRN match](images/23165-03-pharmacy-autoselected.png)
+
+If the same patient has more than one matching admission (or you search by partial name), all matches are listed for you to pick manually.
+
+![Multiple matches listed for manual selection](images/23165-02-pharmacy-multiple-matches.png)
 
 **2. Search and select items needed to be issued**
 

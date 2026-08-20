@@ -16,8 +16,17 @@ The page opens with a patient search panel. Search by:
 - Patient name (minimum 2 characters)
 - BHT number
 - PHN (Patient Health Number)
+- MRN (Medical Record Number)
 
-Filter by institution using the Institution dropdown to narrow results when managing a multi-site deployment. Once a match is selected, the patient preview panel shows the name, BHT, room, and admission details before you proceed.
+![Empty patient search panel](images/23165-04-editbht-search-empty.png)
+
+Filter by institution using the Institution dropdown to narrow results when managing a multi-site deployment.
+
+**Scanning a barcode:** PHN and MRN are printed as barcodes on patient wristbands and other documents. Scan the barcode straight into the search box — if it matches exactly one admission, the page selects it automatically and jumps straight to the admission details, no click needed.
+
+![Auto-selected after scanning an exact PHN/BHT/MRN match](images/23165-05-editbht-autoselected.png)
+
+If a search (by name, or in the rare case of a patient with more than one matching admission) returns multiple results, the matches are listed for you to pick manually — the patient preview panel then shows the name, BHT, room, and admission details before you proceed.
 
 ---
 
