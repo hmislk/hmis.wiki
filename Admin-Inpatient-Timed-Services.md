@@ -38,8 +38,15 @@ The charge associated with a timed item. Multiple fees can be configured per ite
 | Field | Notes |
 |---|---|
 | Timed Item | The service this fee applies to |
-| Fee | Charge per unit of time |
+| Fee | Charge for one block of time |
+| Foreigner Fee | Charge for one block, for foreign patients |
+| Charged By | How elapsed time becomes money — One Time Fee, Per Minute, Per Hour or Per Day. Defaults to Per Hour |
+| Duration | Length of one charged block, counted in the Charged By unit |
+| Over Shoot | Grace period, in the same unit, before a part-used block is charged as a whole block |
 | Fee Type | Patient category (Cash, Credit, etc.) |
+
+See [Admin — Timed Service Charging Units](Admin-Timed-Service-Charging-Units) for how
+the four units behave, worked examples, and how they apply to room charges.
 
 ---
 
@@ -51,7 +58,9 @@ Each timed service entry records:
 - Start time (when the service began)
 - End time (when it stopped, or current time if still running)
 - Duration auto-calculated
-- Charge = duration × fee per unit
+- Charge = number of blocks × fee per block, where a block's length comes from the
+  service fee's **Charged By** unit and **Duration** (a One Time Fee is charged once,
+  regardless of duration)
 
 ---
 
@@ -69,6 +78,7 @@ The timed service report (`/inward/inward_report_timed_service.xhtml`) shows tim
 
 ## Related Articles
 
+- [Admin — Timed Service Charging Units](Admin-Timed-Service-Charging-Units) — One Time, Per Minute, Per Hour and Per Day charging
 - [Admin — Room Categories, Rooms, and Room Fees](Admin-Inpatient-Room-Categories-Rooms-Fees) — room fees use timed services
 - [Inpatient — Room Change and Guardian Room Change](Inpatient-Room-Change-and-Guardian-Room-Change) — fee split on room change
 - [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) — navigation overview
