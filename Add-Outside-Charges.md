@@ -1,6 +1,8 @@
 **Path:**
 
-Inward > Services and Items > Add Outside Charges 
+Inward > Services and Items > Add Outside Charges
+
+It's also reachable directly from an admission's [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) via the **Add Outside Charges** button, and from the [Surgery Workbench](Theatre-Surgery-Workbench#to-add-outside-charges) for a surgery's admission — both pre-load the correct patient/admission so you can skip the search step below.
 
 **1. Search and Select BHT**
 

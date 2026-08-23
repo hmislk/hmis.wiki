@@ -49,6 +49,7 @@ When a surgery is selected, the action buttons appear:
 | **Direct Issue Medicines** | Issue pharmacy items to this surgery |
 | **Add Timed Services** | Record duration-based charges (OT time, etc.) |
 | **Add Professional Fees** | Add surgeon, assistant, or anaesthetist fees |
+| **Add Outside Charges** | Add an ad-hoc charge for an item sourced from outside the hospital (e.g. an instrument or consumable not in the regular catalog) against this surgery's admission |
 | **View Professional Fees List** | See all professional fee bills for this surgery |
 | **Clinical Details** | Record operative notes and surgical team |
 | **Edit Surgery** | Change the surgery procedure name |
@@ -79,6 +80,18 @@ Click **Add Timed Services** → the timed service entry page opens. See [Timed 
 
 ### To Add Professional Fees
 Click **Add Professional Fees** → the professional fee entry page opens. See [Managing Professional Fees](Theatre-Professional-Fees).
+
+### To Add Outside Charges
+Click **Add Outside Charges** → the Add Outside Charges page opens with this
+surgery's admission pre-loaded, so an ad-hoc charge for an outside item
+(instruments, consumables not in the regular catalog) can be added without
+leaving the theatre workflow to find the admission from the general Inpatient
+Dashboard. Requires the **Inward Add Outside Charges** privilege. The button
+is disabled once the surgery is marked completed. See
+[Add Outside Charges](Add-Outside-Charges).
+
+![Add Outside Charges button in the Surgery Billing panel](images/23249-surgery-billing-panel-with-button.png)
+*The Surgery Billing panel with the new Add Outside Charges button, alongside the other billing actions for the surgery.*
 
 ### To Record Clinical Information
 Click **Clinical Details** → the clinical details page opens where you can record operative notes, surgery timing, and the surgical team. See [Recording Clinical Details](Theatre-Clinical-Details).
