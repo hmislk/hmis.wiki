@@ -19,5 +19,16 @@ In the section "Discharge" you can discharge a patient or cancel the discharge. 
 
 You can select "Recalculate" to calculate the charges that will be displayed under the section "Charges"
 
+## Outside Charges on the Printed Interim Bill
+
+When an [Outside Charge](https://github.com/hmislk/hmis/wiki/Add-Outside-Charges) has been added to the admission, the printed/reprinted Interim Bill now lists it **by its own item name**, instead of only showing the shared charge category it belongs to (e.g. "Instrument Charges").
+
+For example, if an Outside Charge for a "Harmonic Machine" was added under the Instrument Charges category, the Interim Bill print now shows a line reading **"Harmonic Machine"** with its amount, rather than a generic "Instrument Charges" line that gave no indication of what was actually charged:
+
+![Interim Bill print showing the Outside Charge item name as its own line](https://github.com/hmislk/hmis.wiki/raw/master/images/issue_22989_interim_bill_item_listed.png)
+
+If a charge category has both regular service charges **and** an Outside Charge in it, the category line shows only its regular service total, and the Outside Charge item appears as its own separate line below — so nothing is counted twice, and every amount on the bill is traceable to what it's actually for.
+
+This applies to both the Interim Bill print (from the [Interim Bill](https://github.com/hmislk/hmis/wiki/Intrim-Bill) page) and the Interim Bill reprint (from [Interim Bill Search](https://github.com/hmislk/hmis/wiki/Intrim-Bill-Search)).
 
 [Back](https://github.com/hmislk/hmis/wiki/Inward)
