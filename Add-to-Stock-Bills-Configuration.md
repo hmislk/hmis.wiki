@@ -19,6 +19,15 @@ The Add to Stock Bills Report provides a comprehensive view of pharmacy bills th
 - **Financial Summary**: Net Total, Payment Methods, Discounts
 - **Footer Totals**: Automatic calculation of cost values and net totals
 
+![Add to Stock Bills report showing Cost Rate, Cost Value and the footer totals](images/23224-add-to-stock-bills-report.png)
+
+*The report on screen: Cost Rate and Cost Value sit beside Purchase and MRP for each item, and the footer totals every value column across all bills in the period — not just the current page.*
+
+The table is wider than most screens, so it scrolls sideways. The cost columns
+sit in the middle of the row, between the item's Batch No and its MRP — scroll
+right from the item name to reach them, or use one of the exports below, which
+carry the same columns without the scrolling.
+
 ### Filtering Options
 - **Date Range**: From Date and To Date filters
 - **Institution Filter**: Filter by specific institutions
@@ -56,9 +65,13 @@ The Add to Stock Bills Report provides a comprehensive view of pharmacy bills th
 
 ### Cost Rate Information
 The report displays cost rate data from the following sources:
-- **Primary Source**: ItemBatch.costRate field
-- **Fallback Logic**: If costRate is null, falls back to ItemBatch.purchaseRate
+- **Source**: the Cost Rate of the item batch the bill item was issued from
 - **Calculation**: Cost Value = Quantity × Cost Rate
+- **Missing cost rates**: there is no fallback to Purchase Rate. A bill item
+  whose batch has no cost rate contributes 0.00 to Cost Value and to the Total
+  Cost Value, while its Purchase Value is still counted — so a report where the
+  two totals diverge sharply usually points at batches with an unset cost rate
+  rather than at a genuine margin.
 
 ### Bill Data
 - **Bill Type**: `PHARMACY_RETAIL_SALE_PRE_TO_SETTLE_AT_CASHIER`
@@ -72,10 +85,37 @@ The report displays cost rate data from the following sources:
 2. **Download (Excel)**: Export to Excel format with all data and calculations
 3. **PDF Export**: Generate PDF version with formatted layout
 
+### Export Columns
+Both the Excel and the PDF export carry the same 15 columns, one row per bill
+item, with the bill-level values (Net Total, Payment Mode, Discount) shown
+against the first item of each bill:
+
+`Date` · `Doc. No` · `NAME` · `CODE` · `BATCH NO` · `QTY` · `COST RATE` ·
+`COST VALUE` · `PURCHASE RATE` · `PURCHASE VALUE` · `Net Total` ·
+`Payment Mode/Modes` · `MRP` · `MRP Value` · `Discount`
+
+### Export Totals
+A **Total** row closes both exports, carrying the same figures as the on-screen
+footer — Total Cost Value, Total Purchase Value, Total Net Total and Total MRP
+Value, each under the column it totals. The PDF repeats them in a **Summary**
+block beneath the table, together with the bill count.
+
+The totals are the ones accumulated while the report was processed, not a
+re-sum of the exported rows. This matters because two groups of bills are
+netted at total level only: reference bills settled outside the selected period
+are subtracted, and pre-add-to-stock bills are added. A spreadsheet formula
+summing the Cost Value column will therefore not always match the Total row —
+the Total row is the correct figure, and it is the one that agrees with the
+report screen.
+
+![Add to Stock Bills PDF export showing the Total row and Summary block](images/23224-add-to-stock-bills-pdf-totals.png)
+
+*PDF export: the Total row carries Total Cost Value, Total Purchase Value, Net Total and Total MRP Value, repeated in the Summary block below.*
+
 ### Export Configuration
 - Date formatting in exports is controlled by the "Short Date Format" configuration
-- All financial totals are included in exported versions
-- Pagination settings are preserved in exports
+- Pagination settings do not limit exports — every bill in the processed result
+  is exported, not just the current page
 
 ## Troubleshooting
 
