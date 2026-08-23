@@ -41,6 +41,8 @@ When anything is pending, the page lists the blocking items and the **Confirm Nu
 
 ![Nursing discharge blocked, listing the pharmacy items still pending](images/23222-fixed-discharge-blocked.png)
 
+*Nursing discharge blocked: each pending pharmacy item is listed with its reason, and **Confirm Nursing Discharge** stays disabled until they are resolved.*
+
 ---
 
 ## Confirming Nursing Discharge
