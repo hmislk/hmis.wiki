@@ -54,17 +54,43 @@ This section describes the configuration options and privileges required for man
 **Configuration Options:**
 
 * Manage Costing
+* Nursing IP Billing – Show Rate and Value
 
 **Privileges Required:**
 
 * PharmacyBhtIssueRequest
 * PharmacyBhtRequestForceComplete (optional — see below)
+* NursingIPBillingViewRates — required (together with the *Nursing IP Billing – Show Rate and Value* config option) to see net rate/net value: the item table's Net Total column, the Sale Rate/Cost Rate row-expansion fields, and the header summary's Net Total field. Item name and quantity are always visible regardless of privilege.
+* IPBillingViewDiscount — required to see the header summary's Discount field and the row-expansion's Matrix Value (margin/service-charge-equivalent) field. Independent of NursingIPBillingViewRates — a user can hold either, both, or neither.
+* Admin — shows the **Config** button in the page header, linking to this page's configuration in the admin interface.
 
 **Behavior:**
 
 * Each request line shows how much remains to be issued (requested quantity minus quantities already issued, net of any cancellations/returns of earlier issues against the same request). Entering a quantity greater than what remains is automatically capped to the remaining amount, with a warning message.
 * When every line on a request has been fully issued, the request is automatically marked both **fully issued** and **completed** (with a timestamp and the issuing user recorded), and it no longer appears in the list of requests awaiting issue. There is no manual checkbox for this — it happens automatically as soon as the last item is issued.
 * A pharmacist holding the **PharmacyBhtRequestForceComplete** privilege can force a request straight to **Completed** status even when it has only been partially issued. This is done from the request's **View Request** page (`/ward/ward_pharmacy_reprint_bht_issue_request.xhtml`, reached via **View Pharmacy Requests** or **BHT Issue Request List**) using the **"Mark as Complete"** button — typically used to let a patient's discharge proceed when the remaining requested items are no longer needed. Users without the privilege see the button disabled (greyed out). Once a request is completed — whether automatically or by force-complete — the button stays disabled and a **"Completed"** tag appears next to the page title, and no further issuing is allowed against the request.
+
+---
+
+### Reprint BHT Issue Bill
+
+**Page:** `/ward/ward_pharmacy_reprint_bht_issue_bill_reprint.xhtml`
+**Navigation:** Reached via **View Bill** from the BHT Issue Requests list, or from an inpatient pharmacy request report, against an already-issued bill.
+
+**Configuration Options:**
+
+* (none directly — the print-format choice comes from the department's paper-type preference and the on-page Rate radio, not a config key)
+
+**Privileges Required:**
+
+* NursingIPBillingViewRates — required to see the item table's Gross Value/Net Value columns and Total/Net Total footer, the **Rate** radio selector (Without Rate / With Rate), and — when "With Rate" is selected — the rate/value lines on every print format (POS, Prabodha, Five-Five, A4, POS-Header). Item name and quantity always print with no privilege check.
+* IPBillingViewDiscount — required to see the item table's Matrix Value column and — when "With Rate" is also selected — the Discount/Discount Percent lines on every print format. Independent of NursingIPBillingViewRates.
+* Admin — shows the **Config** button in the page header.
+
+**Behavior:**
+
+* Both privileges above are checked together with the on-page **Rate** radio: a user must hold the relevant privilege *and* have "With Rate" selected to see that privilege's fields on the printed preview. The on-screen item/total table (left panel) is gated by privilege alone, independent of the radio.
+* The two privileges are independent — a user can be granted rate/value visibility without discount visibility, or vice versa, matching the split enforced on the BHT Issue page above.
 
 ---
 
