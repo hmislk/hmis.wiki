@@ -30,15 +30,23 @@ Nursing discharge sits between room clearance and billing. It acts as the author
 
 Before nursing discharge can be confirmed, the system enforces:
 
-1. **Room discharge completed** — `patientEncounter.roomDischargeDateTime` must not be null. If the patient still has an active room, nursing discharge is blocked.
-2. **No pending pharmacy items** — any outstanding BHT pharmacy requests must be dispensed, returned, or cancelled. The page shows a list of blocking items if any exist.
+1. **Room discharge completed** — the patient must have no active room stay. If any room is still open, nursing discharge is blocked.
+2. **No pending pharmacy items** — any outstanding BHT pharmacy transaction must be resolved first. Four kinds block discharge:
+   - a pharmacy request that has not been fully issued
+   - **medicines issued by Pharmacy but not yet received by the Ward**
+   - a ward return not yet accepted by Pharmacy
+   - a direct-issue return not yet processed
+
+When anything is pending, the page lists the blocking items and the **Confirm Nursing Discharge** button stays disabled until they are resolved:
+
+![Nursing discharge blocked, listing the pharmacy items still pending](images/23222-fixed-discharge-blocked.png)
 
 ---
 
 ## Confirming Nursing Discharge
 
 1. Navigate to the **Nursing Discharge** page from the Admission Profile or Nursing Workbench.
-2. If prerequisites are not met, the page shows the blocking reason (active room or pending pharmacy items).
+2. If prerequisites are not met, the page shows the blocking reason (active room or pending pharmacy items) and the Confirm button is disabled. Use **Refresh Pending Items** after resolving them to re-check without leaving the page.
 3. If all checks pass, click **Confirm Nursing Discharge**.
 
 On success:
