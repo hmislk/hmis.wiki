@@ -92,6 +92,24 @@ This section describes the configuration options and privileges required for man
 * Both privileges above are checked together with the on-page **Rate** radio: a user must hold the relevant privilege *and* have "With Rate" selected to see that privilege's fields on the printed preview. The on-screen item/total table (left panel) is gated by privilege alone, independent of the radio.
 * The two privileges are independent — a user can be granted rate/value visibility without discount visibility, or vice versa, matching the split enforced on the BHT Issue page above.
 
+**Example — item table without IPBillingViewDiscount** (Gross Value/Net Value visible via NursingIPBillingViewRates, no Matrix Value column):
+
+![Reprint item table with rate/value visible but Matrix Value column absent](images/21104-reprint-rates-only-no-discount.png)
+
+**Example — item table with IPBillingViewDiscount granted** (Matrix Value column now appears):
+
+![Reprint item table with Matrix Value column visible after granting IPBillingViewDiscount](images/21104-reprint-with-discount-privilege.png)
+
+The same split applies to the printed preview itself (patient details redacted below; "With Rate" selected in both):
+
+**Without IPBillingViewDiscount** — no Discount line printed:
+
+![Five-Five print preview with rate visible but no Discount line](images/21104-reprint-fivefive-rate-no-discount.png)
+
+**With IPBillingViewDiscount granted** — Discount line now prints:
+
+![Five-Five print preview with Discount line visible after granting IPBillingViewDiscount](images/21104-reprint-fivefive-with-discount.png)
+
 ---
 
 ## Disposal
