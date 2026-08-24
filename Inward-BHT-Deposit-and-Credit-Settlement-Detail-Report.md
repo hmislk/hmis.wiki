@@ -5,6 +5,8 @@ The **BHT Deposit and Credit Settlement Detail** report gives billing and financ
 It replaces the need to check deposits, post-final payments, and credit settlements separately for a single BHT.
 
 > **Note (issue [#23258](https://github.com/hmislk/hmis/issues/23258)):** this is the per-BHT financial breakdown formerly documented under the "Summary" report title. The report content did not change — only which page title it's shown under, to match what users expect from a "Detail" report versus the plain payment log now shown on the [Summary report](Inward-BHT-Deposit-and-Credit-Settlement-Summary-Report).
+>
+> **Note (issue [#23262](https://github.com/hmislk/hmis/issues/23262)):** the payment breakdown columns were renamed from "Post-Final Cash/Card/Other" to "Final Cash/Card/Credit/Other", with a new **Final Credit** column separating credit-settled final payments out of what used to be lumped into "Other".
 
 ## Where to Find It
 
@@ -35,11 +37,12 @@ The report shows one row per BHT (admission).
 - Deposit Other
 - **Total Deposits**
 
-**Post-Final Payments** — money the patient paid after the final bill was raised (e.g. settling a due balance):
-- Post-Final Cash
-- Post-Final Card
-- Post-Final Other
-- **Total Post-Final Payments**
+**Final Payments** — money the patient paid after the final bill was raised (e.g. settling a due balance via **Make Payment**), broken down by how it was paid:
+- Final Cash
+- Final Card
+- Final Credit
+- Final Other
+- **Total Final**
 
 **Credit (Insurance)** — amounts billed to and settled by a credit company:
 - Total Credit Billed — the amount invoiced to the credit company
@@ -52,7 +55,7 @@ The report shows one row per BHT (admission).
 - Total Bill Value — the final bill amount for the admission
 - **Total Balance** — what the *patient* still owes:
 
-  `Total Balance = Final Bill Value − (Total Deposits + Total Post-Final Payments + Total Credit Billed)`
+  `Total Balance = Final Bill Value − (Total Deposits + Total Final + Total Credit Billed)`
 
   Once an amount is billed to a credit company it is treated as no longer the patient's responsibility, even if the insurer hasn't paid it yet — that outstanding amount shows up in **Credit Balance**, not in **Total Balance**.
 
