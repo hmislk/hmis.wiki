@@ -23,6 +23,18 @@ The hub page (`/channel/channel_scheduling/index`) shows a left panel with six a
 
 The right side of the hub page loads the selected tool's content without leaving the page.
 
+## Who Can Be Scheduled
+
+A channel schedule can only be created for a staff member recorded as a **Consultant**. If you select a doctor who is recorded under any other staff type, saving is refused with:
+
+> Channel sessions can be created only for Consultants. Please correct the staff record to a Consultant before adding a schedule.
+
+This keeps the schedule in step with online booking. Booking agents receive their doctor list from the consultant records only, so a schedule created for a non-consultant would publish sessions that agents cannot match to any doctor, and the doctor would not appear for booking.
+
+To resolve it, have the staff record corrected to a Consultant first, then create the schedule.
+
+Schedules that already exist for other staff types stay editable, so they can still be corrected or retired.
+
 ## Workflow: From Schedule to Booking
 
 Understanding the two-level structure is key:
