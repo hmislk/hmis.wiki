@@ -31,4 +31,12 @@ If a charge category has both regular service charges **and** an Outside Charge 
 
 This applies to both the Interim Bill print (from the [Interim Bill](https://github.com/hmislk/hmis/wiki/Intrim-Bill) page) and the Interim Bill reprint (from [Interim Bill Search](https://github.com/hmislk/hmis/wiki/Intrim-Bill-Search)).
 
+## Returned Medicines Are Deducted From the Medicine Total
+
+When medicines that were issued to an inpatient are returned (from the Medicine Issue return workflow), the returned value is now correctly subtracted from the relevant Medicine charge line under "Charges" — e.g. "Theatre Medicine", "Inward Medicine", or the plain "Medicine" line, depending on which department issued it.
+
+![Charges panel showing a Medicine total already net of a returned item](https://github.com/hmislk/hmis.wiki/raw/master/images/22990-medicine-return-deducted.png)
+
+The return itself is still recorded and printable as its own "Return Bill" from the Medicine Issue tab, so the individual returned item and its value remain fully traceable — only the Medicine category *total* shown here is the net (issued minus returned) figure.
+
 [Back](https://github.com/hmislk/hmis/wiki/Inward)
