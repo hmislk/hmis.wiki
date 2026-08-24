@@ -66,7 +66,8 @@ The Nursing Dashboard's **Payments** panel is gated by the **Nursing Workbench -
 ## Related Features
 
 - [Inward Appointments](Inward-Appointments)
-- [Inward BHT Deposit and Credit Settlement Summary Report](Inward-BHT-Deposit-and-Credit-Settlement-Summary-Report)
+- [Inward BHT Deposit and Credit Settlement Detail Report](Inward-BHT-Deposit-and-Credit-Settlement-Detail-Report) — per-BHT deposit/credit breakdown (issue [#23258](https://github.com/hmislk/hmis/issues/23258) moved this content from "Summary" to "Detail")
+- [Inward BHT Deposit and Credit Settlement Summary Report](Inward-BHT-Deposit-and-Credit-Settlement-Summary-Report) — line-level transaction log
 
 ## Related Pull Request
 

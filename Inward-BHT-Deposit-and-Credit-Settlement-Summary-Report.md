@@ -1,8 +1,10 @@
 # BHT Deposit and Credit Settlement Summary Report
 
-The **BHT Deposit and Credit Settlement Summary** report gives billing and finance staff a single-row view, per admission (BHT), of the complete money picture for an inpatient stay: deposits paid in, payments made after the final bill, amounts billed and settled to credit companies (insurers), and the patient's remaining outstanding balance.
+The **BHT Deposit and Credit Settlement Summary** report is a line-level payment log: one row per individual deposit payment, post-final payment, or credit-company settlement transaction recorded against an inpatient admission (BHT), within the selected filters.
 
-It replaces the need to check deposits, post-final payments, and credit settlements separately for a single BHT.
+Use this report to see exactly which transactions make up the totals shown on the [BHT Deposit and Credit Settlement Detail report](Inward-BHT-Deposit-and-Credit-Settlement-Detail-Report) — e.g. to find the individual bill, date/time, and reference number behind a particular deposit or settlement amount.
+
+> **Note (issue [#23258](https://github.com/hmislk/hmis/issues/23258)):** the report content shown under the "Summary" and "Detail" titles was previously swapped relative to what users expect — this page now documents the actual (corrected) content of the Summary report, a plain transaction-by-transaction log. The full per-BHT financial breakdown (deposits/post-final/credit totals, final bill, balance) lives on the [Detail report](Inward-BHT-Deposit-and-Credit-Settlement-Detail-Report).
 
 ## Where to Find It
 
@@ -25,48 +27,20 @@ Click **Generate** to run the report.
 
 ## Report Columns
 
-The report shows one row per BHT (admission).
+The report shows one row per **individual payment transaction** — a single deposit payment, a single post-final payment, or a single credit-company settlement item — not one row per BHT. A BHT with several payments over its stay appears as several rows.
 
-**Deposits** — money the patient paid in during the admission, before the final bill:
-- Deposit Cash
-- Deposit Card
-- Deposit Other
-- **Total Deposits**
+- BHT No
+- Patient Name
+- Admission Type
+- Admitted / Discharged — the admission's dates, repeated on every row for that BHT
+- Bill No — the specific bill this payment/settlement belongs to
+- Date / Time — when the transaction was recorded
+- Payment Method — Cash, Card, etc., or **CC Settlement** for a credit-company settlement row
+- Amount
+- Reference No — e.g. a card/cheque reference, where applicable
+- Credit Company — populated only on CC Settlement rows
 
-**Post-Final Payments** — money the patient paid after the final bill was raised (e.g. settling a due balance):
-- Post-Final Cash
-- Post-Final Card
-- Post-Final Other
-- **Total Post-Final Payments**
-
-**Credit (Insurance)** — amounts billed to and settled by a credit company:
-- Total Credit Billed — the amount invoiced to the credit company
-- Credit Settled — the amount the credit company has actually paid so far
-- Credit Balance — Total Credit Billed minus Credit Settled (what the insurer still owes)
-- Credit Company — name(s) of the credit company/companies billed for this admission
-
-**Bill and Balance**:
-- Final Bill No
-- Total Bill Value — the final bill amount for the admission
-- **Total Balance** — what the *patient* still owes:
-
-  `Total Balance = Final Bill Value − (Total Deposits + Total Post-Final Payments + Total Credit Billed)`
-
-  Once an amount is billed to a credit company it is treated as no longer the patient's responsibility, even if the insurer hasn't paid it yet — that outstanding amount shows up in **Credit Balance**, not in **Total Balance**.
-
-Column totals are shown in the table footer, and grand totals for deposits and credit settlements are shown below the table.
-
-## Example
-
-![Report results](images/22656-02-report-results.png)
-
-In the example above:
-- **BHT/55349** has no deposits or post-final payments, but Rs 12,000 was billed to credit companies (AIA Insurance Lanka PLC / Aitken Spence) and not yet settled. Total Balance is Rs 13,317.85 — the portion of the Rs 25,317.85 final bill not covered by deposits or credit billing.
-- **BHT/55351** has Rs 5,000 in post-final payments and Rs 25,100 billed to AIA Insurance Lanka PLC. Since deposits + post-final payments + credit billed (Rs 30,100) exceeds the Rs 25,100 final bill, Total Balance shows as **-5,000.00** — an overpayment/credit in the patient's favor.
-
-The Rs 5,000 post-final payment for BHT/55351 above was recorded via a **Post Final Bill Payment**, which prints a receipt showing the final bill total, amount paid previously, amount paid this time, and remaining balance:
-
-![Post Final Bill Payment Receipt](images/22656-01-post-final-payment-receipt.png)
+The table footer totals the Amount column per payment method, plus a separate **CC Settlement** total and a **Grand Total** across all rows.
 
 ## Exporting
 
@@ -77,6 +51,4 @@ Results can be exported using the buttons above the results table:
 
 ## Related Reports
 
-- **BHT Deposit and Credit Settlement Detail** — the line-level detail behind this summary (individual deposit, payment, and settlement transactions).
-
-> **Note:** The older **BHT Deposit Summary** report has been retired, as this report now covers its use case along with post-final payments and credit billing/settlement.
+- **[BHT Deposit and Credit Settlement Detail](Inward-BHT-Deposit-and-Credit-Settlement-Detail-Report)** — one row per BHT, with the full deposit/post-final/credit breakdown and outstanding balance that these individual transactions roll up into.
