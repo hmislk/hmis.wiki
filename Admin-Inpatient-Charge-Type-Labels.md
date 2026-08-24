@@ -32,6 +32,16 @@ Each label record maps:
 
 ---
 
+## Editing is only possible from this page
+
+These labels are stored as `ConfigOption` entries (key prefix `Inward Charge Type Label - `), which used to also be reachable and editable from the generic **Admin → Application Options** screen. Editing from there created two out-of-sync places to change the same value, so that screen now locks these keys — the Edit/Delete buttons are replaced with a "Managed on Inward Charge Type Labels page" note and any attempt to edit, delete, or CSV-import over one of these keys from Application Options is rejected server-side too:
+
+![Application Options screen showing an Inward Charge Type Label key locked with an "Edit this label from Inward > Inward Charge Type Labels instead" note, in place of the usual Edit/Delete buttons](images/23257-application-options-locked.png)
+
+To change a label, always use this page (`inward/inward_charge_type_labels.xhtml`) — never Application Options. (Issue [#23257](https://github.com/hmislk/hmis/issues/23257).)
+
+---
+
 ## Context
 
 Issues [#19928](https://github.com/hmislk/hmis/issues/19928) and [#19930](https://github.com/hmislk/hmis/issues/19930) introduced the charge type label system to support customised bill layouts across multiple deployment sites.
