@@ -43,6 +43,22 @@ Service/Investigation in the system.
 ![Item field showing only the outside-fee-eligible match out of three same-named items](images/issue-23250-charge-added.png)
 *Typing "VACCINATION" matches one eligible item out of three same-named items in the system — the other two have no Outside Fee configured at this site.*
 
+## Fee Breakdown resolves to the logged site's fee only
+
+Expanding an added charge row shows its **Fee Breakdown** — the individual
+fee component(s) that make up the billed amount. This resolves to the
+**Outside Fee configured for the logged department's site** only (the same
+[Item Fees for Sites](https://github.com/hmislk/hmis/wiki/Item-Fees-for-Sites)
+configuration the eligibility check above uses). If the same item also has
+an Outside Fee configured at the **department** level (the "Departments
+Fees" tab on the same admin page), that department-level fee does **not**
+also apply here — only the site-level fee is used, so the two are never
+summed together.
+
+![Fee Breakdown showing a single site-scoped fee row](images/issue-23311-fee-breakdown-site-scoped.png)
+*A single "Ambulance Company Charge" row for the site's Outside Fee — a
+Department Fee configured for the same item does not additionally apply.*
+
 [Back](https://github.com/hmislk/hmis/wiki/Inward)
 
 
