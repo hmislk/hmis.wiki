@@ -48,6 +48,15 @@ If you want to start over press "New Bill"
 
 ![screencapture-qa-carecode-org-coop-test-faces-inward-pharmacy-bill-issue-bht-xhtml-2025-01-31-08_19_00](https://github.com/user-attachments/assets/3be913cf-f463-4b64-84fd-85473f5b8534)
 
+**Rate, Service Charge, and Discount visibility on the printed bill:** these figures are gated by two separate privileges, so a user can be allowed to see one without the other.
+
+- **Rate / Gross / Net** — require the `Nursing IP Billing View Rates` privilege (plus the `Nursing IP Billing - Show Rate and Value` setting being enabled).
+- **Service Charge / Discount** — additionally require the `IP Billing View Discount` privilege. Without it, the Rate/Gross/Net columns and totals still print, but the Service Charge and Discount columns/rows are hidden rather than shown as zero.
+
+With both privileges granted, every column and total prints correctly, matching what was actually charged:
+
+![Printed bill with Gross, Service Charge, Discount, and Net Total all shown correctly](images/23317-fix-confirmed-with-privilege.png)
+
 ---
 
 ## Direct Issue vs Issue Discharge Medicines
