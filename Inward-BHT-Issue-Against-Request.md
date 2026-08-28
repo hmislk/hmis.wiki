@@ -1,0 +1,126 @@
+# Inward BHT Issue Against Request
+
+## Overview
+
+This is the pharmacy-side screen used to issue medicines against a BHT
+Medicine Request already submitted by ward staff (see
+[Inward BHT Medicine Request](Inward-BHT-Medicine-Request)). Pharmacy staff
+open a request, pick the actual stock batch to issue for each requested
+item, adjust quantity if needed, and settle the bill.
+
+## When to Use
+
+Use this screen when:
+- A ward has submitted a BHT Medicine Request and pharmacy needs to issue
+  the medicines against it
+- The exact stock batch to issue differs from what was originally requested
+  (different strength, different batch) and needs to be picked at issue time
+- A requested item is out of stock in the batch the system suggested and a
+  substitute batch/item needs to be selected instead
+- The requested quantity needs adjusting at the point of issue (e.g. partial
+  stock availability)
+
+## How to Use
+
+### Opening a Request for Issue
+
+1. Navigate to **Inward** → **Pharmacy** → **BHT Issue Request List**
+   (`ward_pharmacy_bht_issue_request_list_for_issue.xhtml`)
+2. Search by date range, **Request No**, or **BHT No**, using **Search
+   All** / **Search Not Issued** / **Search Issued Only** as needed
+3. Click **Issue Medicines** on the request's row — this opens the BHT
+   Issue screen for that request
+
+### Reviewing and Adjusting the Issuing Items Grid
+
+The **Issuing Items** grid lists one row per requested item, pre-filled
+with the batch the system selected automatically (FEFO-ordered — earliest
+expiry first).
+
+*Gross Value, Margin, Net Total (and Discount, where the
+`IPBillingViewDiscount` privilege is granted) are shown per line when the
+`Nursing IP Billing - Show Rate and Value` configuration option is enabled
+and the viewing user holds the `NursingIPBillingViewRates` privilege — the
+same breakdown also totals up in the **Bill Details** panel on the right.*
+
+![Issuing Items grid with the Gross Value / Margin / Net Total columns](images/23328-crop-1-grid-default.png)
+
+*Default view: Requested Item, the auto-selected Issuing Bill Item, Qty, and
+the Gross/Margin/Net breakdown.*
+
+**To change the issuing batch/item or the quantity for a row:**
+
+1. Click the pencil (row-edit) icon on the right of the row
+2. Both the **Issuing Bill Item** field and the **Qty** field become
+   editable together
+3. To change the batch/item: type into the Issuing Bill Item box and pick a
+   different stock/batch from the suggestions — the row's Gross/Margin/Net
+   recalculate immediately against the new item's rate
+4. To change the quantity: edit the Qty box directly — enter the plain
+   number of units to issue (a positive number; the system handles the
+   internal stock-out accounting on its own)
+5. Click the checkmark to save the row, or the X to cancel
+
+![Issuing Items grid in row-edit mode, both fields open together](images/23328-crop-2-row-edit-mode.png)
+
+*Row-edit mode: clicking the pencil opens the Issuing Bill Item and Qty
+fields together, not just one or the other.*
+
+**If a requested item is out of stock** in the auto-selected batch, use
+**Select a Substitute** next to the requested item name instead — it opens
+a dialog listing other available batches/items to replace it with.
+
+Both paths — the inline Issuing Bill Item field and the Select a Substitute
+dialog — keep the row's Gross Value, Margin, and Net Total, and the Bill
+Details totals on the right, in sync with whichever item/batch is
+currently selected:
+
+![Grid and Bill Details totals matching after swapping the issuing item](images/23328-evidence-item-swap-sync.png)
+
+![Grid and Bill Details totals matching after editing the quantity](images/23328-evidence-qty-edit-sync.png)
+
+### Settling the Bill
+
+1. Select the **Porter / Staff Carrying Medicines to Ward** — required
+   before settling
+2. Review the **Stock Availability Report** panel if it's showing a
+   "Review — insufficient stock" warning; settling is blocked until every
+   flagged row is resolved (issue in full, or via Select a Substitute)
+3. Click **Issue to BHT**
+4. Confirm **"Are you sure you want to Settle This Bill?"**
+5. The bill preview opens, confirming the item(s), quantity, and totals
+   that were actually issued
+
+## Understanding Messages
+
+- **"Please select the staff member (porter) who will carry the medicines
+  to the ward."** — a porter must be picked before the bill can be settled
+- **"Can not enter a minus value"** — appears if a Qty edit resolves to
+  zero or less; the row is reset and needs a valid positive quantity
+- **"No Sufficient Stocks?"** — the edited quantity (or the originally
+  selected batch) doesn't have enough stock; pick a different batch or
+  reduce the quantity
+- **"Cannot issue `<n>` units of `<item>`. Only `<remaining>` units
+  remaining to be issued."** — the edited quantity exceeds what's left
+  unissued on the original request for that item
+
+## Permissions
+
+- `NursingIPBillingViewRates` (combined with the `Nursing IP Billing -
+  Show Rate and Value` configuration option) — required to see the
+  Gross/Margin/Net columns and the Bill Details financial breakdown
+- `IPBillingViewDiscount` — required to see the Discount column/total
+
+## Related Features
+
+- [Inward BHT Medicine Request](Inward-BHT-Medicine-Request) — the
+  ward-side request this screen issues against
+- [Inward Issue print](Inward-Issue-print) — printing the settled issue
+- [Inward Issue Reprint](Inward-Issue-Reprint) — reprinting a previously
+  issued bill
+- [Inward Issue Cancellation](Inward-Issue-Cancellation) — cancelling an
+  issue after settlement
+- [Pharmacy Inward Issue](Pharmacy-Inward-Issue) — index of pharmacy-side
+  BHT issue features
+
+[Back to Pharmacy](Pharmacy)
