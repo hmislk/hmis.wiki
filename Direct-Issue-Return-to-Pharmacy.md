@@ -49,6 +49,15 @@ The system creates a return bill linked to the original issue, reduces what was 
 
 After confirming, a print preview appears showing the original **Sale Bill** and the new **Return Bill** side by side, each printable independently from this screen. From here you can also navigate to **Interim Bill**, **Inpatient Dashboard**, or search for another pharmacy sale bill.
 
+**Gross, Service Charge, Discount, and Net visibility on both previews:** these figures are gated by two separate privileges, consistently across every paper format (A4, 5x5, POS, and the compact receipt format):
+
+- **Rate / Gross / Net** — require the `Nursing IP Billing View Rates` privilege (plus the `Nursing IP Billing - Show Rate and Value` setting being enabled).
+- **Service Charge / Discount** — additionally require the `IP Billing View Discount` privilege. Without it, Rate/Gross/Net still print, but Service Charge and Discount are hidden rather than shown as zero.
+
+With both privileges granted, every paper format shows the same correct figures on both the original bill and the return bill:
+
+![Original bill and return bill print previews showing matching Gross/Service Charge/Discount/Net figures](images/23329-return-preview-fix-confirmed.png)
+
 ## Direct Issue vs Discharge Medicine Returns
 
 Returning items from a **Direct Issue to BHTs** bill and from an **Issue Discharge Medicines** bill both use this same "To Return Item" flow and screens. Internally the system records the return under a different bill type depending on which kind of bill it started from, but the steps are identical either way.
@@ -69,6 +78,7 @@ Returning items from a **Direct Issue to BHTs** bill and from an **Issue Dischar
 
 - Viewing the **Direct Issues** history and reaching **Manage Bill** requires the **Pharmacy Sale** privilege.
 - Cancelling the original bill (the separate **To Cancel** action) requires the **Pharmacy Sale Cancel** privilege.
+- Seeing Rate/Gross/Net on the print previews requires **Nursing IP Billing View Rates**; seeing Service Charge/Discount additionally requires **IP Billing View Discount** — see [Print Preview](#step-5--print-preview) above.
 
 Contact your system administrator if you need access.
 
