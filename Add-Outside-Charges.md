@@ -59,6 +59,39 @@ summed together.
 *A single "Ambulance Company Charge" row for the site's Outside Fee — a
 Department Fee configured for the same item does not additionally apply.*
 
+## Follow-up fixes: Amount field, Outside Institution locking, and new columns
+
+A second pass on issue #23311 fixed a related gap the fee-scoping fix above
+didn't cover, plus a few small usability issues on the same page:
+
+- **Amount field now matches the Fee Breakdown total.** The Amount field
+  used to pre-fill from the item's legacy, unscoped total (which could
+  include both a Site Fee and a Department Fee added together), so it could
+  disagree with the site-scoped Fee Breakdown total described above. It now
+  pre-fills from the same site-scoped fee resolution, so the two numbers
+  can no longer disagree.
+- **Outside Institution is now required, and clearly highlighted.**
+  Clicking "Add" without selecting an Outside Institution used to only show
+  a toast message. The field itself is now outlined in red with an inline
+  message until an institution is selected.
+- **Outside Institution is locked once a charge has been added.** All
+  charges on one Outside Charges bill must come from the same institution,
+  since each fee line now separately records the institution it was billed
+  under. The "Change" button next to the institution name disappears after
+  the first charge is added; start a **New Bill** to bill a different
+  institution.
+- **New "Inward Charge Type" column** in the Outside Charges table, showing
+  the item's configured charge type label (e.g. "Ambulance Charges") next
+  to the item name.
+- **"No" column** in the Outside Charges table no longer takes up
+  disproportionate width for a 1–2 digit row number.
+
+![Outside Institution required-field highlight, and the Amount field pre-filled with the corrected site-scoped total](images/issue-23311-followup-institution-required-and-amount-fix.png)
+*Clicking Add without an Outside Institution selected highlights the field
+in red with an inline message. The Amount field is pre-filled at 1000 (the
+site-scoped fee), and the new "Inward Charge Type" column appears in the
+Outside Charges table header.*
+
 [Back](https://github.com/hmislk/hmis/wiki/Inward)
 
 
