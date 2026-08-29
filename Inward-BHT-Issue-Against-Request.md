@@ -84,6 +84,19 @@ batch currently assigned to each row, so a pharmacist can scan for
 near-expiry stock across the whole bill without expanding every row
 individually.
 
+If a request has two lines for the same medicine (e.g. the ward submitted
+it twice) and stock is limited, the first line to be processed claims what
+stock is available and the second line correctly shows no batch assigned
+instead of being double-booked against the same limited stock the first
+line already took:
+
+![Two requested lines for the same low-stock medicine; only the first line gets a batch, the second correctly shows no stock](images/23336-fix-reservation-low-stock.png)
+
+*15 units of "Panadol 500mg tab" requested on one line, 6 more on another,
+against only 3 units of actual stock — the first line gets the 3 units,
+the second correctly shows "Not available" rather than being assigned the
+same already-claimed batch.*
+
 ### Adding Extra Items Manually
 
 Besides issuing against the requested items, the **Add Items** panel (top
