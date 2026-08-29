@@ -45,7 +45,7 @@ All charges already included on a previously printed interim bill may appear aga
 
 ## Charge Breakdown (Gross, Discount, Service Charge, VAT)
 
-For users with the **Show Service Charges** privilege, each Charges tab (Service Details, Professional Fees, Assisting Fees) and the "Charges" summary table show the full monetary breakdown per line, not just the net value:
+For users with the **Show Service Charges** privilege, each Charges tab (Service and Investigation Charges, Professional Fees, Assistant Charges) and the "Charges" summary table show the full monetary breakdown per line, not just the net value:
 
 | Column | Meaning |
 |---|---|

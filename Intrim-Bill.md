@@ -2,16 +2,26 @@ An interim hospital bill is a partial or preliminary bill given during a patient
 
 Under the section "Patient Details" all the information about the selected BHT will be displayed. 
 
-Under the section "Fees and Details" the different types of fees accumulated by the patient during their stay will be displayed. These different types of details and fees include,
-> *  Room details
-> * Timed service details 
-> * Service Details 
-> * Medicine Issued
-> * Store Issue
-> * Outside Charge Details
+Under the section "Fees and Details" the different types of fees accumulated by the patient during their stay will be displayed, as a set of tabs:
+> * Room Charges
+> * Timed Service Charges
+> * Service and Investigation Charges
+> * Medicine and Consumable Charges
+> * Outside Charges
 > * Professional Fees
-> * Assisting Fees 
-> * Payments
+> * Assistant Charges
+> * Deposits & Payments
+> * Post Final Payment
+
+Each tab has its own **Excel** and **PDF** export button, so any tab's figures can be downloaded independently for record-keeping or sharing outside the system.
+
+The old standalone "Store Issue" tab has been removed — stores are no longer a separate issuing pathway from Pharmacy, so store-issued medicine now shows up under the **Store** sub-tab inside Medicine and Consumable Charges (see below), not as its own top-level tab.
+
+### Medicine and Consumable Charges — per-department totals
+
+When the config `'Medicine, Sort by the type of department that issued it.'` is enabled, this tab splits medicine issues into department sub-tabs (ETU, Pharmacy, Inward, Theatre, Store, Inventory). Each sub-tab now shows a **Total** footer row summing its own bills, and the tab as a whole shows an overall **Total Medicine Issue** figure summing across every department:
+
+![Fees and Details panel with renamed tabs and Excel/PDF export buttons on each tab](images/23339-fees-details-tabs-renamed-export.png)
 
 In the section under "Summary" Total Charges, Amount Paid By Patient an the Due amount will be displayed.
 
