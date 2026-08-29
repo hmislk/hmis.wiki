@@ -79,6 +79,59 @@ currently selected:
 
 ![Grid and Bill Details totals matching after editing the quantity](images/23328-evidence-qty-edit-sync.png)
 
+The grid also has an **Expiry** column, showing the expiry date of the
+batch currently assigned to each row, so a pharmacist can scan for
+near-expiry stock across the whole bill without expanding every row
+individually.
+
+If a request has two lines for the same medicine (e.g. the ward submitted
+it twice) and stock is limited, the first line to be processed claims what
+stock is available and the second line correctly shows no batch assigned
+instead of being double-booked against the same limited stock the first
+line already took:
+
+![Two requested lines for the same low-stock medicine; only the first line gets a batch, the second correctly shows no stock](images/23336-fix-reservation-low-stock.png)
+
+*15 units of "Panadol 500mg tab" requested on one line, 6 more on another,
+against only 3 units of actual stock — the first line gets the 3 units,
+the second correctly shows "Not available" rather than being assigned the
+same already-claimed batch.*
+
+### Adding Extra Items Manually
+
+Besides issuing against the requested items, the **Add Items** panel (top
+left of the screen) lets pharmacy staff add an item/batch to the bill that
+wasn't part of the original request — e.g. issuing something the ward
+needs but didn't explicitly request.
+
+1. Search for the item in **Medicines/Devices** and pick a batch from the
+   suggestions (Item, Code, Generic, Rate, Stocks, Expiry are shown per
+   option)
+2. Enter **Quantity**
+3. Click **+ Add**
+
+A manually added row has no **Requested Item** text and, unlike a
+requested row, does **not** show the **Select a Substitute** icon — there's
+nothing requested to substitute against.
+
+**The same batch cannot be added to the bill twice.** If the picked batch
+is already on the bill — whether as the auto-selected batch for a
+requested item, or from an earlier manual add — **+ Add** is blocked with
+*"This batch is already in the bill. Edit the existing row's quantity
+instead."* Edit the existing row's Qty (via the pencil icon) rather than
+adding a second line for the same batch.
+
+![+ Add blocked for a batch already on the bill; the grid still shows only the one existing row](images/23336-fix-duplicate-blocked.png)
+
+*Attempting to add "Zaart 50mg Tab" (batch expiring 31 Dec 27) a second
+time is blocked — the grid still shows only the original row.*
+
+![Issuing Items grid after a different batch was added manually — Expiry column on both rows, no substitute icon on the manually-added row](images/23336-fix-expiry-column-and-icon-gating.png)
+
+*A different batch/item adds normally as its own row (bottom); the
+requested row (top) keeps its Select a Substitute icon, the manually
+added row doesn't.*
+
 ### Settling the Bill
 
 1. Select the **Porter / Staff Carrying Medicines to Ward** — required
@@ -103,6 +156,10 @@ currently selected:
 - **"Cannot issue `<n>` units of `<item>`. Only `<remaining>` units
   remaining to be issued."** — the edited quantity exceeds what's left
   unissued on the original request for that item
+- **"This batch is already in the bill. Edit the existing row's quantity
+  instead."** — appears when **+ Add** is used to pick a batch that's
+  already on the bill (auto-assigned or previously added manually); edit
+  the existing row's Qty instead of adding a duplicate line
 
 ## Permissions
 
