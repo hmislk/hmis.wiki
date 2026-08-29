@@ -50,9 +50,42 @@ A full return of a discounted item now shows the same Gross/Service Charge/Disco
 
 ![Sale bill and return bill previews for a discounted item, showing identical Gross, Service Charge, Discount and Net figures](images/23334-return-margin-fix-confirmed.png)
 
-### Step 5 — Print Preview
+### Step 5 — Bill Preview
 
-After confirming, a print preview appears showing the original **Sale Bill** and the new **Return Bill** side by side, each printable independently from this screen. From here you can also navigate to **Interim Bill**, **Inpatient Dashboard**, or search for another pharmacy sale bill.
+After confirming, the **Bill Preview** screen appears. Its header carries the navigation you are most likely to want next: **Inpatient Dashboard** (returns to this patient's admission profile) and **Pharmacy Sale Search** (start on another bill). The cog button beside the title opens the print-format settings for this bill.
+
+The preview itself is split across three tabs.
+
+#### Reprint Bill
+
+The original **Sale Bill** and the new **Return Bill** side by side, each printable independently. The Return Bill — the one you just created, and the one you most likely need to hand over or file — is outlined and tinted so it is not mistaken for the sale bill beside it. The highlight is on screen only; printed receipts are unchanged.
+
+![Reprint Bill tab with the Sale Bill and the highlighted Return Bill side by side](images/23338-return-preview-reprint-bill.png)
+*Reprint Bill tab — the Return Bill Preview is highlighted; both bills print independently.*
+
+#### Running Update Status
+
+A per-item reconciliation for this issue bill, so you can confirm the return landed as intended without going back through the bill history:
+
+| Column | Meaning |
+|---|---|
+| **Sale Qty** | Quantity originally issued on this bill |
+| **Previously Returned Qty** | Quantity returned on earlier returns against this bill |
+| **This-Time Returning Qty** | Quantity returned by the return you just confirmed |
+| **Total Returned Qty** | Previously Returned + This-Time Returning |
+| **Balance Qty** | Sale Qty − Total Returned Qty — what is still returnable |
+
+Every line of the original bill is listed, including lines that are now fully returned (Balance 0) and lines you did not return this time. This is deliberate: the entry screen in Step 4 only lists lines that still have a returnable balance, so a fully-returned item disappears from there — but it still appears here, which is what lets you confirm the full picture for the bill.
+
+![Running Update Status tab showing per-item sale, returned and balance quantities](images/23338-return-preview-running-status.png)
+*Running Update Status — the reconciliation covers this issue bill only, not the patient's whole admission.*
+
+#### Original Bill
+
+A full-width copy of the original issue bill, with its own **Print Original Bill** button — useful when you need a clean reprint of what was issued, separate from the return.
+
+![Original Bill tab showing the original issue bill full width](images/23338-return-preview-original-bill.png)
+*Original Bill tab — the same sale bill print format, full width, with its own print button.*
 
 **Gross, Service Charge, Discount, and Net visibility on both previews:** these figures are gated by two separate privileges, consistently across every paper format (A4, 5x5, POS, and the compact receipt format):
 
