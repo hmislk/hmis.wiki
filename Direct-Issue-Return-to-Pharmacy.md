@@ -40,10 +40,15 @@ There are several equivalent starting points — use whichever is closest to whe
 1. Select a **Reason for Return** from the dropdown, or type your own — this is mandatory
 2. For each item you are returning, enter the **Returning Qty in Unit**. Leave items you are not returning at 0
    - The "Recievable" gross/margin/discount/net totals at the top update as you edit quantities
+   - The item grid's **Margin Rate** column, and the "Recievable Margin Amount" total, correctly reflect the item's full original service charge even when the item was also sold at a discount — a full return always recovers exactly the same Gross/Margin/Discount/Net as the original sale
 3. Click **Return**
 4. Confirm the **"Are you sure you want to return this items ?"** prompt
 
 The system creates a return bill linked to the original issue, reduces what was charged to the patient, and immediately adds the returned quantity back into the issuing department's stock. No pharmacy acceptance step is involved — the return is complete as soon as it is confirmed.
+
+A full return of a discounted item now shows the same Gross/Service Charge/Discount/Net on both the original Sale Bill and the new Return Bill preview:
+
+![Sale bill and return bill previews for a discounted item, showing identical Gross, Service Charge, Discount and Net figures](images/23334-return-margin-fix-confirmed.png)
 
 ### Step 5 — Print Preview
 
