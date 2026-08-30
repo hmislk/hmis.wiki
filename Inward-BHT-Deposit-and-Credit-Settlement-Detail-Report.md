@@ -1,12 +1,12 @@
 # BHT Deposit and Credit Settlement Detail Report
 
-The **BHT Deposit and Credit Settlement Detail** report gives billing and finance staff a single-row view, per admission (BHT), of the complete money picture for an inpatient stay: deposits paid in, payments made after the final bill, amounts billed and settled to credit companies (insurers), and the patient's remaining outstanding balance.
+The **BHT Deposit and Credit Settlement Detail** report gives billing and finance staff a single-row view, per admission (BHT), of the complete money picture for an inpatient stay: money the patient paid in — split into deposits, payments, and post-final-bill payments — amounts billed and settled to credit companies (insurers), and the patient's remaining outstanding balance.
 
-It replaces the need to check deposits, post-final payments, and credit settlements separately for a single BHT.
+It replaces the need to check deposits, payments, post-final payments, and credit settlements separately for a single BHT.
 
 > **Note (issue [#23258](https://github.com/hmislk/hmis/issues/23258)):** this is the per-BHT financial breakdown formerly documented under the "Summary" report title. The report content did not change — only which page title it's shown under, to match what users expect from a "Detail" report versus the plain payment log now shown on the [Summary report](Inward-BHT-Deposit-and-Credit-Settlement-Summary-Report).
 >
-> **Note (issue [#23262](https://github.com/hmislk/hmis/issues/23262)):** the payment breakdown columns were renamed from "Post-Final Cash/Card/Other" to "Final Cash/Card/Credit/Other", with a new **Final Credit** column separating credit-settled final payments out of what used to be lumped into "Other".
+> **Note (issue [#23262](https://github.com/hmislk/hmis/issues/23262)):** the inpatient Billing panel has three separate money-in buttons — **Make a Deposit**, **Make a Payment**, and **Post Final Payment** — and this report previously did not keep them apart: **Make a Payment** amounts were shown under the **Deposit** columns, and genuine **Make a Deposit** amounts were not shown at all. The report now has three distinct column groups — **Deposit**, **Payment**, and **Post Payment** — each broken down Cash / Card / Credit / Other, followed by a **Grand Total** column summing all three.
 
 ## Where to Find It
 
@@ -29,20 +29,29 @@ Click **Generate** to run the report.
 
 ## Report Columns
 
-The report shows one row per BHT (admission).
+The report shows one row per BHT (admission). Money the patient paid in is split into three column groups by which Billing-panel button recorded it:
 
-**Deposits** — money the patient paid in during the admission, before the final bill:
+**Deposits** — recorded via the **Make a Deposit** button (advance money held against the stay):
 - Deposit Cash
 - Deposit Card
 - Deposit Other
 - **Total Deposits**
 
-**Final Payments** — money the patient paid after the final bill was raised (e.g. settling a due balance via **Make Payment**), broken down by how it was paid:
-- Final Cash
-- Final Card
-- Final Credit
-- Final Other
-- **Total Final**
+**Payments** — recorded via the **Make a Payment** button (payment toward the bill, taken any time during the stay):
+- Payment Cash
+- Payment Card
+- Payment Credit
+- Payment Other
+- **Total Payments**
+
+**Post Payments** — recorded via the **Post Final Payment** button (settling a due balance after the final bill is confirmed):
+- Post Payment Cash
+- Post Payment Card
+- Post Payment Credit
+- Post Payment Other
+- **Total Post Payments**
+
+**Grand Total** — Total Deposits + Total Payments + Total Post Payments (every money-in stream for the BHT).
 
 **Credit (Insurance)** — amounts billed to and settled by a credit company:
 - Total Credit Billed — the amount invoiced to the credit company
@@ -55,23 +64,17 @@ The report shows one row per BHT (admission).
 - Total Bill Value — the final bill amount for the admission
 - **Total Balance** — what the *patient* still owes:
 
-  `Total Balance = Final Bill Value − (Total Deposits + Total Final + Total Credit Billed)`
+  `Total Balance = Final Bill Value − (Total Deposits + Total Payments + Total Post Payments + Total Credit Billed)`
 
   Once an amount is billed to a credit company it is treated as no longer the patient's responsibility, even if the insurer hasn't paid it yet — that outstanding amount shows up in **Credit Balance**, not in **Total Balance**.
 
-Column totals are shown in the table footer, and grand totals for deposits and credit settlements are shown below the table.
+Column totals are shown in the table footer, and grand totals for deposits, payments, post payments, and credit settlements are shown below the table.
 
 ## Example
 
-![Report results](images/22656-02-report-results.png)
+![BHT Deposit and Credit Settlement Detail report showing separate Deposit, Payment and Post Payment column groups](images/23262-detail-three-payment-groups.png)
 
-In the example above:
-- **BHT/55349** has no deposits or post-final payments, but Rs 12,000 was billed to credit companies (AIA Insurance Lanka PLC / Aitken Spence) and not yet settled. Total Balance is Rs 13,317.85 — the portion of the Rs 25,317.85 final bill not covered by deposits or credit billing.
-- **BHT/55351** has Rs 5,000 in post-final payments and Rs 25,100 billed to AIA Insurance Lanka PLC. Since deposits + post-final payments + credit billed (Rs 30,100) exceeds the Rs 25,100 final bill, Total Balance shows as **-5,000.00** — an overpayment/credit in the patient's favor.
-
-The Rs 5,000 post-final payment for BHT/55351 above was recorded via a **Post Final Bill Payment**, which prints a receipt showing the final bill total, amount paid previously, amount paid this time, and remaining balance:
-
-![Post Final Bill Payment Receipt](images/22656-01-post-final-payment-receipt.png)
+*One BHT with Rs 5,000 recorded via Make a Deposit (Deposit Cash) and Rs 5,000 via Make a Payment (Payment Cash 3,000 + Payment Card 2,000). The two are shown in separate column groups; Grand Total is Rs 10,000. Below the table: "Grand Total Deposits: 5,000.00 | Grand Total Payments: 5,000.00 | Grand Total Post Payments: 0.00".*
 
 ## Exporting
 
@@ -82,6 +85,6 @@ Results can be exported using the buttons above the results table:
 
 ## Related Reports
 
-- **[BHT Deposit and Credit Settlement Summary](Inward-BHT-Deposit-and-Credit-Settlement-Summary-Report)** — the line-level payment log behind this report (one row per individual deposit, post-final payment, or credit settlement transaction).
+- **[BHT Deposit and Credit Settlement Summary](Inward-BHT-Deposit-and-Credit-Settlement-Summary-Report)** — the line-level payment log behind this report (one row per individual deposit, payment, post payment, or credit settlement transaction).
 
 > **Note:** The older **BHT Deposit Summary** report has been retired, as this report now covers its use case along with post-final payments and credit billing/settlement.
