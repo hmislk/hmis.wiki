@@ -42,7 +42,11 @@ The **Added Items** panel has three tabs:
 
 - **Bill Items** — one row per item added: department, category, priority, rate, quantity, gross/net value, discount, service charge, VAT
 - **Tests** — investigations that will also route to the lab/sample workflow
-- **Fees** — the individual fee components behind each bill item (unit rate, quantity, discount, service charge/margin, VAT, and the staff/speciality the fee is payable to, if any). If you have the right privilege, the **Total Gross** value here can be edited directly to override a fee for this bill.
+- **Fees** — the individual fee components behind each bill item (item name, unit rate, quantity, discount, service charge/margin, VAT, and the staff/speciality the fee is payable to, if any). If you have the right privilege, the **Total Gross** value here can be edited directly to override a fee for this bill.
+
+![Fees tab showing the Item Name column](images/23346-fees-tab-item-name.png)
+
+*Each fee row shows the service/item name next to its serial number, so billing staff can tell which service a fee row belongs to before editing rates.*
 
 **Bill Details** on the right shows running totals: Gross Total, Discount, Service Charge, Net Total, VAT, and Net Total + VAT.
 
