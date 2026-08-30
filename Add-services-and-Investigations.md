@@ -34,6 +34,12 @@ If you were already working on a patient earlier in your session and just want t
 - Add any free-text **Details/Comment** and adjust the **Date** if needed
 - Click **Add** — the item moves into the **Bill Items** list below, and its computed fee(s) appear under the **Fees** tab
 
+Pressing **Enter** anywhere on this screen does the same thing as clicking **Add**, so you can select an item, type the quantity, and press Enter without reaching for the mouse. (The one exception is the **Details/Comment** box, where Enter starts a new line as usual.)
+
+![Service added to the bill by pressing Enter](images/23342-enter-key-adds-service.png)
+
+*Pressing Enter after selecting a service adds it straight to Added Items — the page stays where it is. (Patient and referring-doctor panels hidden in this screenshot.)*
+
 You can add several items before settling; each appears as its own row. Adding the exact same item twice is blocked — remove and re-add it (adjusting quantity) instead.
 
 ### 3. Review Bill Items and Fees
