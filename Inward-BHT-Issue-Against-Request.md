@@ -160,6 +160,18 @@ added row doesn't.*
   instead."** — appears when **+ Add** is used to pick a batch that's
   already on the bill (auto-assigned or previously added manually); edit
   the existing row's Qty instead of adding a duplicate line
+- **"Failed to settle bill. Please try again. Error: One or more items
+  have insufficient stock. Please refresh and try again."** — appears at
+  the final **Issue to BHT** step if a batch's real stock dropped below
+  what this bill needs since the page was loaded (e.g. another pharmacist
+  settled a different bill against the same batch in the meantime). The
+  bill's items stay visible — refresh, adjust quantities or pick a
+  different batch/substitute, then try again.
+
+![Bill items still intact after a stock-shortage settlement error](images/23352-fix-graceful-error-items-intact.png)
+
+*The row survives the error unchanged — no need to re-enter anything,
+just resolve the stock shortage and retry.*
 
 ## Permissions
 
