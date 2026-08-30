@@ -10,7 +10,7 @@
 |---|---|
 | Start Shift (Opening Float) | Record denomination breakdown of opening cash |
 | End Shift (Shift End Summary) | Record physical cash in drawer at shift end |
-| Record Shift End Cash in Hand | Explicit cash count for handover |
+| Record Shift End Cash in Hand | Explicit cash count for handover — only when **"Shift End Cash Handover - Require Denomination Breakdown"** is enabled; a single cash total is entered by default (see [Starting and Ending a Shift](Finance-Starting-and-Ending-a-Shift)) |
 | Handover Creation | Break down cash bundle being handed over |
 | Float Transfer | Specify denominations in float transfer |
 | Float Transfer Request | Request specific denominations |

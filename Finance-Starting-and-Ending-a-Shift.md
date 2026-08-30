@@ -52,12 +52,27 @@ If you try to process a payment before starting a shift, the system displays a v
 
 ## Recording Cash in Hand at Shift End
 
-If configured, a **Record Shift End Cash in Hand** button appears in the Shift tab:
+If configured, a **Record Shift End Cash in Hand** button appears in the Shift tab. This screen
+lets the cashier declare what they are actually handing over for **every payment method used
+during the shift**, not only cash — each row shows the system-expected value next to an editable
+**Actual Handover** field the cashier fills in:
 
 1. Click **Record Shift End Cash in Hand**.
-2. Enter the physical cash counted in the drawer by denomination.
-3. The system compares against expected cash and flags any difference.
-4. This creates a record used during handover verification.
+2. Enter the actual **Cash** you counted. By default this is a single total amount; if the
+   config key **"Shift End Cash Handover - Require Denomination Breakdown"** is turned on, a
+   per-denomination note/coin table is shown instead (see
+   [Denomination Management](Finance-Denomination-Management)).
+3. Under **Other Payment Methods**, enter the actual amount handed over for each non-cash method
+   that had activity during the shift (Card, Cheque, Slip, e-Wallet, Voucher, Credit, Staff, IOU,
+   Agent, Online Settlement, Patient Deposit, etc.) — the **Expected** column shows the
+   system-computed figure for reference.
+4. **Total Collected Value** updates live as you enter each amount.
+5. Click **Record Shift End Cash in Hand** to save. This creates a record used during handover
+   verification and prints a receipt breaking the total down by payment method.
+
+![Shift End Cash in Hand entry screen showing the cash total and a non-cash payment method row with expected vs. actual values](images/23359-shift-end-cash-entry.png)
+
+![Shift End Cash receipt printed after recording, showing the breakdown by payment method](images/23359-shift-end-cash-print.png)
 
 ## Viewing My Shifts
 
@@ -78,3 +93,4 @@ A legacy **End Shift (OLD)** button appears when the configuration key **"Legacy
 | My shifts method | `navigateToMyShifts()` |
 | Page: initial fund list | `cashier/initial_fund_bill_list.xhtml` |
 | Config key | `"Legacy Handover is enabled"` (boolean) |
+| Config key | `"Shift End Cash Handover - Require Denomination Breakdown"` (boolean, default `false`) — when off, cash is entered as a single total instead of per-denomination |
