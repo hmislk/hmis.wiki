@@ -95,3 +95,4 @@ If a fee is somehow selected and paid anyway (for example, via the `InwardPayPro
 - [Inpatient — Hold Professional Payments](Inpatient-Hold-Professional-Payments) — the whole-BHT equivalent of this flag
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — where the Professional Payments Report button lives
 - [Inward Professional and Surgery Payments](Inward-Professional-and-Surgery-Payments) — the two settlement screens this hold affects
+- [Inpatient Professional Payment Report](Inpatient-Professional-Payment-Report) — a different, multi-admission analytics report for reviewing added/paid fee totals, not to be confused with this per-admission hold/release page despite the similar name
