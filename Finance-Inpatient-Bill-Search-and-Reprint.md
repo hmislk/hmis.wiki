@@ -2,71 +2,99 @@
 
 ## Introduction
 
-The **inpatient bill search** lets billing staff locate any inward bill by BHT number, patient name, date range, or bill type. From the search results you can view bill details, reprint bills, and (where authorised) initiate cancellations or adjustments.
+Inpatient bills are found through **a search page per bill type**, not through one unified search. There is no single screen with a "bill type" dropdown that returns every kind of inward bill — so the first thing to decide is *which* bill you are looking for. This page maps each bill type to its search screen, and to the reprint screen it opens.
 
-## Navigation
+If you already know the admission, the quickest route is not a search at all: open the **Inpatient Dashboard** for the BHT, which lists that admission's bills directly.
 
-Main Menu → Inward → **Billing** → Bill Search
-OR
-Main Menu → Inward → **Reports** → BHT Bill List
+## By Admission — the Inpatient Dashboard
 
-## Searching for an Inpatient Bill
+From the [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) for an admission:
 
-1. Navigate to the inpatient bill search page.
-2. Enter one or more search criteria:
-   - **BHT Number** — most precise; retrieves all bills for that admission
-   - **Patient Name** — partial name search supported
-   - **Date Range** — filter by bill creation date
-   - **Bill Type** — filter by Interim, Final, Payment, Deposit, Professional, etc.
-   - **Ward / Department** — filter by ward
-3. Click **Search**.
-4. The results table shows: BHT, patient name, bill date, bill type, total, status.
-
-## Bill Search Fields
-
-| Field | Description |
+| Report | Shows |
 |---|---|
-| BHT Number | Unique admission identifier |
-| Patient Name | Full or partial name |
-| From Date / To Date | Bill creation date range |
-| Bill Type | InwardBill, InwardFinalBill, InwardPaymentBill, etc. |
-| Ward | Filter by ward/unit |
-| Status | Active, Cancelled |
+| **All Inward Service Bills** | Service bills and outside-charge bills, with their cancellations and returns; **View** opens each for reprint, cancellation or return |
+| **Service Summary** | The same charges item by item rather than bill by bill |
+| **Payments & Cancellations** | Payment bills for the admission together with their cancellations |
+| **Pharmacy Issue Summary** / **Pharmacy & Services Summary** | Pharmacy issues alone, or combined with services |
 
-## Actions from Search Results
+This is also the only place where one admission's bills are gathered in one view. There is no separate "BHT transaction history" screen; the [Event History](Inpatient-Event-History) covers the audited actions on an admission rather than its bills.
 
-| Action | Description |
+## By Bill Type — the Search Screens
+
+### Inward → Search
+
+Requires the `InwardSearch` privilege.
+
+| Menu item | Finds | Opens |
+|---|---|---|
+| **Admissions** | Admissions themselves, not bills | The admission |
+| **Service Bill** | Inward service bills (`InwardBill`) — **not** outside-charge bills | Service Reprint → reprint, **To Cancel**, **Return** |
+| **Professional Bill** / **Estimated Professional Bill** | Professional fee bills | Professional bill reprint |
+| **Provisional Bill Search** | Provisional bills | Provisional bill view |
+| **Final Bill Search** | Final bills by bill date | Final bill reprint |
+| **Final Bill Search by Discharge Date** | Final bills by discharge date instead | Final bill reprint |
+
+### Inward → Billing
+
+| Menu item | Finds |
 |---|---|
-| View | Open the bill detail page |
-| Reprint | Reprint the bill to the configured paper format |
-| Cancel | Cancel the bill (authorised users only) |
-| Adjustment | Apply a price adjustment (authorised users only) |
+| **Interim Bill Search** | Interim bills raised during the stay |
 
-## Reprinting an Inward Bill
+### Payments
 
-1. Locate the bill via search.
-2. Click **Reprint** next to the bill.
-3. The system opens the appropriate print page:
-   - Interim bill → `inward/inward_bill_intrim_print.xhtml`
-   - Final bill → final bill print page
-   - Deposit receipt → `inward/bht_deposit_reprint.xhtml`
-   - Service bill → service bill print page
-4. Print from the browser.
+**Payments → Cash → Cash For Receive** carries **Payment Search** and **Refund Search** alongside the Payment and Refund actions themselves. **Deposit Search** sits in the side panel shared by the payment screens. All three need the `InwardBillSearch` privilege.
 
-## BHT Full Transaction View
+| Screen | Finds | Opens |
+|---|---|---|
+| **Payment Search** | Inward payment bills | Payment reprint |
+| **Deposit Search** | Deposit bills (`INWARD_DEPOSIT`) | Deposit Reprint → **Print**, **To Cancel**, **Refund** |
+| **Refund Search** | Payment and deposit refunds | Refund reprint |
 
-To see every transaction (services, deposits, payments, adjustments, professional fees) for one admission:
+> Outside-charge bills have no search screen of their own and are **not** returned by Service Bill search — reach them from the Inpatient Dashboard. See [Inpatient Outside Charges](Finance-Inpatient-Outside-Charges).
 
-1. Search by BHT number.
-2. Click the BHT link to open the full transaction history.
-3. All bill types are grouped by category with running totals.
+## Search Criteria
+
+The criteria vary by screen, but the bill searches generally offer a **From Date / To Date** range plus **Bill No**, **BHT No**, **Patient Name**, **MRN / PHN No**, **Patient Phone**, and value fields (**Total**, **Net Total**); the service bill search adds **Item Name**. There is no ward or department filter on these screens.
+
+Cancelled and refunded rows are shown in the results and marked as such, rather than being hidden.
+
+## Reprinting
+
+Reprinting is done from the screen the search opens, not from the results list. Each bill type has its own reprint page:
+
+| Bill | Reprint page |
+|---|---|
+| Service bill / outside charge | `inward/inward_reprint_bill_service.xhtml` |
+| Final bill | `inward/inward_reprint_bill_final.xhtml` |
+| Interim bill | `inward/inward_bill_intrim_print.xhtml`, `inward/inward_reprint_bill_intrim.xhtml` |
+| Payment | `inward/inward_reprint_bill_payment.xhtml` |
+| Post-final payment | `inward/inward_reprint_bill_post_final_payment.xhtml` |
+| Deposit | `inward/inward_reprint_bill_deposit.xhtml` |
+| Refund | `inward/inward_reprint_bill_refund.xhtml` |
+| Professional fee | `inward/inward_reprint_bill_professional.xhtml` |
+
+Paper format is a per-department preference on several of these screens, so the same bill may print differently in two departments — see the paper-format options on [Inpatient Service Bills](Finance-Inpatient-Service-Bills) for an example.
+
+## Cancelling from a Search Result
+
+Cancellation is offered on the reprint screen the search opens — **To Cancel** on a service, deposit or final bill — not as an action in the results table. There is no "Adjustment" action anywhere in these results; price adjustments are configured centrally, not applied to an individual bill from a search screen ([Inpatient Price Adjustments](Finance-Inpatient-Price-Adjustments)).
+
+See [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview) for what each cancellation does, and the per-bill pages for the guards that can block one.
 
 ## Technical Reference
 
 | Item | Detail |
 |---|---|
-| Bill search page | Inward billing search section |
-| BHT deposit reprint | `inward/bht_deposit_reprint.xhtml` |
-| Interim bill print | `inward/inward_bill_intrim_print.xhtml` |
-| Controllers | `InwardPaymentController`, `BillBhtController` |
-| BillType values | `InwardBill`, `InwardFinalBill`, `InwardPaymentBill` |
+| Search pages | `inward/inward_search_service.xhtml`, `…_professional.xhtml`, `…_professional_estimate.xhtml`, `…_provisional.xhtml`, `…_final.xhtml`, `…_final_check.xhtml`, `…_intrim.xhtml`, `…_payment.xhtml`, `…_deposit.xhtml`, `…_refund.xhtml` |
+| Query layer | `SearchController` (per-type `createInward…Bills()` methods) |
+| Navigation / actions | `InwardSearch`, `BillSearch` |
+| Per-admission bill lists | `InwardReportControllerBht` |
+| Privileges | `InwardSearch`, `InwardSearchServiceBill`, `InwardSearchProfessionalBill`, `InwardSearchFinalBill`, `InwardBillingInterimBillSearch`, `InwardBillSearch` |
+
+## Related Pages
+
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — the per-admission view
+- [Inpatient Service Bills](Finance-Inpatient-Service-Bills) · [Inpatient Outside Charges](Finance-Inpatient-Outside-Charges)
+- [Inpatient Final Bill](Finance-Inpatient-Final-Bill) · [Inpatient Interim Bills](Finance-Inpatient-Interim-Bills)
+- [Inpatient Bill Refunds](Finance-Inpatient-Bill-Refunds) · [BHT Deposits](Finance-BHT-Deposits)
+- [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview)

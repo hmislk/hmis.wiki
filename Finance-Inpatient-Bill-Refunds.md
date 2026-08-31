@@ -2,62 +2,81 @@
 
 ## Introduction
 
-An **inpatient bill refund** returns money to a patient when a charge was collected in excess — for example, if a service was cancelled after payment, if a deposit exceeds the final bill, or if an incorrect amount was charged. Refunds are controlled transactions that require appropriate authorisation and produce an audit trail.
+An **inpatient refund** returns money already collected against a BHT — a deposit no longer needed, an overpayment, or a payment taken in error. A refund is always raised **against the original payment or deposit bill**; you cannot refund a free-standing amount.
 
-## Navigation
+Two different things are both called "refund" in the inpatient module, and they are handled on different screens:
 
-Main Menu → Inward → **Billing** → Bill Refund
-OR
-BHT Search → select admission → **Issue Refund**
+| | Refunding money collected | Returning a charge |
+|---|---|---|
+| What it reverses | An inward **payment** or **deposit** bill | Items on an inward **service** or **outside-charge** bill |
+| Screen | **Inward Refund Payment** (`inward/inward_bill_refund.xhtml`) | **Return** on the Service Reprint screen |
+| Documented at | This page | [Inpatient Service Bills](Finance-Inpatient-Service-Bills) |
 
-## Types of Inpatient Refunds
+## Where to Find It
 
-| Refund Type | When Used |
-|---|---|
-| Deposit Refund | Final bill is less than collected deposits |
-| Service Charge Refund | Service was cancelled after partial or full payment |
-| Overpayment Refund | Patient paid more than the final bill balance |
-| Cancellation Refund | Full or partial cancellation of an inward bill |
+**Main Menu → Payments → Cash → Cash For Receive**, then **Refund**. The same screen also hosts **Payment**, **Payment Search** and **Refund Search** for inpatients.
+
+The menu item needs the `Payment` privilege; the **Refund** button itself needs `InwardBilling`, and the search buttons need `InwardBillSearch`.
+
+A refund can also be started **from the bill being refunded**: open a deposit through **Deposit Search → Deposit Reprint** and click **Refund** there, which carries the original bill across for you.
+
+> There is no *Inward → Billing → Bill Refund* menu path, and no **Issue Refund** button on the admission screens. An older Inward Deposit submenu containing these items exists in the menu source but is permanently switched off.
 
 ## Issuing a Refund
 
-1. Navigate to `inward/inward_bill_refund.xhtml`.
-2. Search for the patient by BHT number or name.
-3. The system displays:
-   - Total charges
-   - Total payments collected
-   - Eligible refund amount
-4. Enter the **refund amount** (cannot exceed the eligible amount).
-5. Select the **payment method** for the refund (usually Cash or original payment method).
-6. Provide a **reason** for the refund.
-7. Click **Save**.
-8. Print the refund bill from `inward/inward_bill_refund_print.xhtml`.
+1. Open the **Inward Refund Payment** screen.
+2. Find the patient by name or BHT number and select the admission.
+3. Select the **original payment or deposit bill** to refund. **Change Bill** swaps to a different one.
+4. Enter the refund details — amount and payment method.
+5. Click **Refund** and confirm the *"Process this refund?"* prompt.
+6. The refund receipt is shown for printing.
 
-## Deposit Refund at Discharge
+**Clear** / **New Bill** abandons what is on screen and starts again.
 
-When the final bill is less than deposits collected, the system automatically calculates the refund on the final billing screen. The cashier then:
+Where the admission's payment has already been finalised, the screen applies additional checks before allowing the refund, and credit admissions are treated differently from cash ones.
 
-1. Confirms the refund amount shown.
-2. Processes the refund via `inward/bht_deposit_refund.xhtml`.
-3. Issues cash or arranges transfer.
-4. Prints the refund receipt.
+## What a Refund Creates
 
-See [BHT Deposits](Finance-BHT-Deposits.md) for full deposit lifecycle.
+| Attribute | Value |
+|---|---|
+| Bill type | `InwardPaymentBill` |
+| Atomic bill type | `INWARD_DEPOSIT_REFUND` when the original was a deposit, otherwise `INWARD_PAYMENT_REFUND` |
 
-## Refund Authorisation
+The refund is a bill in its own right, linked to the bill it reverses — the original is not edited or deleted.
 
-Depending on your hospital configuration, refunds above a certain threshold may require supervisor approval before processing. Contact your administrator if a refund is blocked.
+## Finding, Reprinting or Cancelling a Refund
 
-## Viewing Refunds
+- **Refund Search** (Payments → Cash → Cash For Receive → **Refund Search**) lists refunds by date, bill number, BHT, patient name, MRN/PHN or value; from a result, **Reprint** opens the refund receipt
+- A refund issued in error is itself cancelled on `inward/inward_cancel_bill_refund.xhtml`; see [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview)
 
-All refunds for a BHT are visible on the BHT transaction history. They appear as negative amounts in the cashier's shift summary and daily cash book.
+## Refunding a Deposit
+
+Deposits taken through **Make a Deposit** are refunded the same way, and the resulting bill is marked `INWARD_DEPOSIT_REFUND` so deposit refunds stay distinguishable from payment refunds in reports. The most direct route is **Deposit Search → Deposit Reprint → Refund**; the same screen's **To Cancel** cancels the deposit outright instead, which is the right action when the deposit should never have been taken at all.
+
+See [Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit) and [BHT Deposits](Finance-BHT-Deposits).
+
+## Where Refunds Show Up
+
+Refunds are cash-out transactions: they reduce the day's collected total in the cashier's shift summary and appear in the deposit and payment reports for the admission alongside the bills they reverse. On the Inpatient Dashboard, **Payments & Cancellations** lists an admission's payment bills together with their cancellations and refunds.
 
 ## Technical Reference
 
 | Item | Detail |
 |---|---|
 | Refund page | `inward/inward_bill_refund.xhtml` |
-| Print page | `inward/inward_bill_refund_print.xhtml` |
-| Deposit refund | `inward/bht_deposit_refund.xhtml` |
-| Controller | `InwardPaymentController` |
-| BillType | `InwardBill` (refund bills carry negative totals) |
+| Controller | `InwardRefundController` |
+| Refund search | `inward/inward_search_refund.xhtml` |
+| Refund reprint | `inward/inward_reprint_bill_refund.xhtml` |
+| Refund cancellation | `inward/inward_cancel_bill_refund.xhtml` |
+| Deposit search / reprint | `inward/inward_search_deposit.xhtml`, `inward/inward_reprint_bill_deposit.xhtml` |
+| Service-bill return (different flow) | `inward/inward_bill_service_refund.xhtml`, `InwardServiceRefundController` |
+| BillType | `InwardPaymentBill` |
+| BillTypeAtomic | `INWARD_PAYMENT_REFUND`, `INWARD_DEPOSIT_REFUND` |
+
+## Related Pages
+
+- [Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit) — collecting the money in the first place
+- [BHT Deposits](Finance-BHT-Deposits) · [Inpatient — Patient Deposits](Inpatient-Patient-Deposits)
+- [Inpatient Service Bills](Finance-Inpatient-Service-Bills) — returning charges rather than money
+- [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview)
+- [Inpatient Final Bill](Finance-Inpatient-Final-Bill) — where an over-collection usually becomes visible

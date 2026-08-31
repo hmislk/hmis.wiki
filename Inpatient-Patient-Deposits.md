@@ -1,72 +1,63 @@
-# Inpatient — Patient Deposits
+# Inpatient — Patient Deposits (Reports)
 
-> **Not the same as "Make a Deposit".** This article covers an older, separate BHT-deposit feature reached from the dashboard's Deposits panel (Column 4). For the newer **Make a Payment** / **Make a Deposit** buttons in the Billing panel, see [Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit).
+> **These pages do not collect deposits.** The `bht_deposit_*` screens are **reports** over deposits and payments already collected. To take money from a patient during an admission, use **Make a Deposit** or **Make a Payment** — see [Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit).
 
-Deposits are advance payments collected from the patient or their guarantor during the admission. They are held against the BHT and automatically applied when the final bill is settled. If the deposit exceeds the final bill, the balance is refunded.
+Deposits are advance payments collected from the patient or their guarantor during the admission. They are held against the BHT and set off against the final bill; if the deposit exceeds the bill, the balance is refunded. This article covers the **reporting** side — how finance staff review what has been collected across admissions.
 
-**Pages:**  
-- `/inward/bht_deposit_of_admitted_patient.xhtml` — collect deposit for a currently admitted patient  
-- `/inward/bht_deposit_of_not_discharged_patient.xhtml` — deposits for not-yet-discharged patients  
-- `/inward/bht_deposit_of_not_discharged_patient_by_bht.xhtml` — search by BHT number  
-- `/inward/bht_deposit_by_created_date_all.xhtml` — all deposits by collection date  
-- `/inward/bht_deposit_by_discharge_date.xhtml` — deposits by discharge date  
-
-*(Controller reference removed pending verification — the previous "InwardPaymentController" attribution here was outdated: that controller now backs the separate [Make a Payment](Inpatient-Make-a-Payment-and-Make-a-Deposit) feature, not this one.)*
+**Where:** Inward → Reports → **Payment Reports**
+**Controller:** `MdInwardReportController`
+**XHTML:** `/inward/bht_deposit_*.xhtml`
 
 ---
 
-## Collecting a Deposit
+## Collecting, Reprinting, Cancelling and Refunding
 
-1. Open the deposit page from the Admission Profile Dashboard (Deposits panel) or from the inpatient menu.
-2. Search for the patient by BHT or name.
-3. Enter the deposit amount.
-4. Select the payment method (cash, card, etc.).
-5. Click **Collect Deposit**.
+None of these happen on the report screens:
 
-A deposit receipt is printed. Multiple deposits can be collected across the admission — each creates a separate deposit record linked to the BHT.
+| Action | Where |
+|---|---|
+| Collect a deposit | Inpatient Dashboard → Billing panel → **Make a Deposit** (`InwardMakeDepositAccess` privilege) |
+| Collect a payment | Inpatient Dashboard → Billing panel → **Make a Payment**, or Payments → Cash → Cash For Receive → **Payment** |
+| Find and reprint a deposit | **Deposit Search** → **Deposit Reprint** → **Print** |
+| Cancel a deposit | **Deposit Reprint** → **To Cancel** — available for `INWARD_DEPOSIT` bills that are unchecked, not already refunded, and paid by cash |
+| Refund a deposit | **Deposit Reprint** → **Refund**, which creates an `INWARD_DEPOSIT_REFUND` bill |
+
+See [Inpatient Bill Refunds](Finance-Inpatient-Bill-Refunds) and [Inpatient Bill Search and Reprint](Finance-Inpatient-Bill-Search-and-Reprint).
 
 ---
 
-## Deposit Summary
+## The Reports
 
-The deposit summary view (accessible from the Admission Profile) shows all deposits collected for the BHT with date, amount, and payment method. The total is displayed for easy reference during billing.
+Each screen filters on a date range with a selectable **Date Basis**, and can be narrowed by **Site**, **Department** and **Admission Type**.
+
+| Report | Covers |
+|---|---|
+| **Deposit of Admitted Patient** | Deposits for patients currently admitted |
+| **Deposit of Undischarged Patient** | Deposits for admissions not yet discharged, by collection date |
+| **All Deposit of Not Discharged Patient** | The same population without the date-range narrowing |
+| **All Deposit of Not Discharged Patient by BHT** | The same, listed per BHT |
+| **Complete Payments of Discharged Patient** | Money collected on admissions discharged in the period |
+| **Deposits of Undischarged Patient and Complete Payments of Discharged Patients** | Both populations in one report |
+| **Payment By Created Date** / **… Discharge Only** / **… Not Discharged** | All payments by collection date, optionally split by discharge status |
+| **All Payment By Created Date** | Every payment in the period |
+
+Reports covering "payments" include deposits: both are collected against the BHT and both reduce what the patient still owes.
 
 ---
 
 ## Application at Final Billing
 
-When the final bill is processed:
+When the final bill is processed, everything collected against the BHT — deposits and payments alike — is set off against the total. The final bill's totals panel shows it as **Paid By Patient** and **Paid by Credit Company**, and the balance is what remains to collect. If more was collected than the bill comes to, the difference is refunded.
 
-- All deposit totals for the BHT are summed
-- Deposits are subtracted from the final bill amount
-- The payment screen shows the net payable after deposits
-- If deposits > final bill, the difference is shown as a refund amount
-
----
-
-## Deposit Search Pages
-
-Multiple search pages allow finance staff to review deposit collections:
-
-| Page | Filter |
-|---|---|
-| By admitted patient | Active admissions only |
-| By not-discharged | Not yet discharged |
-| By BHT number | Specific BHT lookup |
-| By creation date | All deposits in a date range |
-| By discharge date | Deposits on BHTs discharged in a period |
-| By both dates | Combined date filter |
-
----
-
-## Cancelling a Deposit
-
-*(This section is unverified — pending confirmation of the actual cancellation page for this BHT-deposit feature. The page previously listed here, `/inward/inward_deposit_cancel_bill_payment.xhtml`, does not exist in the codebase and should not be relied on.)*
+See [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) and [Inpatient Final Bill](Finance-Inpatient-Final-Bill).
 
 ---
 
 ## Related Articles
 
-- [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment) — deposits are applied here
-- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — deposit controls in Column 4
-- [Inpatient — Bill Cancellations and Refunds](Inpatient-Bill-Cancellations-and-Refunds-Overview) — reversal workflows
+- [Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit) — how the money is actually collected
+- [BHT Deposits](Finance-BHT-Deposits) — the finance view of the deposit lifecycle
+- [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment) — settling the balance at discharge
+- [Inpatient Bill Refunds](Finance-Inpatient-Bill-Refunds) — refunding a deposit
+- [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — per-admission deposit and payment views
+- [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview)

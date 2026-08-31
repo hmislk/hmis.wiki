@@ -1,79 +1,81 @@
 # Inpatient — Final Bill Payment
 
-Final bill payment collects the patient's outstanding balance after the final bill has been generated and settled. Deposits collected during the admission are automatically applied; the patient pays the remaining balance.
+Final bill payment collects the balance still owed once the final bill has been settled. Everything already collected during the admission — deposits and interim payments alike — has been set off by that point, so what remains is the difference.
 
-**Page:** `Inpatient → Billing → Final Bill Payment`, or Admission Profile → Billing → **Payments**  
-**XHTML:** `/inward/inward_bill_payment.xhtml`  
-**Controller:** `InwardPaymentController`  
+**Page:** `/inward/inward_bill_payment.xhtml` (credit admissions: `/credit/inward_patient_copay_payment.xhtml`)
+**Controller:** `InwardPaymentController`
 **Privilege:** `InwardBilling`
 
 ---
 
-## Finding the BHT
+## Getting There
 
-If not already navigated from the Admission Profile, search for the patient by typing their name or BHT number in the auto-complete field. The dropdown shows:
+There is no *Inpatient → Billing → Final Bill Payment* menu item. Two routes:
 
-- BHT number
-- Patient name
-- Current room (or blank if discharged)
-- Discharge status badge (red = Discharged, blue = Not Discharged)
-- Payment Finalized indicator
+- **From the settled final bill** — **Collect Patient Payment**, or **Collect Patient Co-payment** for a credit admission. This is the normal route, and it carries the admission across with it.
+- **Payments → Cash → Cash For Receive → Payment** — the same screen opened cold, for a cashier working from the payments desk rather than from the bill.
+
+If the screen opens without an admission, find the patient by typing a name or BHT number in the auto-complete. The dropdown shows the BHT number, patient name, current room (blank once discharged), a discharge-status badge, and whether payment has already been finalised.
 
 ---
 
-## Payment Screen
+## The Payment Screen
 
-The payment screen shows:
+This is the same screen as **Make a Payment**, opened at the end of the admission instead of during it. The form is short:
 
-| Section | Content |
+| Field | Notes |
 |---|---|
-| Patient summary | Name, BHT, room, admission date |
-| Bill total | Final bill amount |
-| Deposits applied | Total deposits collected during the stay |
-| Net payable | Bill total minus deposits |
-| Payment method | Cash, Card, Cheque, Credit Company, etc. |
-| Amount tendered | Amount entered by cashier |
-| Change | Auto-calculated |
+| **Payment Mode** | Cash, Credit Card, Cheque, Slip Payment, e-Wallet Payment, Patient Deposit, Online Settlement |
+| **Paying Amount** | The amount being collected now |
+| **Comments** | Optional note against the payment |
+| **Payment Type** | Classifies the payment |
+
+**Pay** saves it and shows the receipt for printing.
+
+For the full walk-through with screenshots, see [Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit) — the form is identical.
 
 ---
 
-## Payment Methods
+## What Has Already Been Set Off
 
-Inpatient payments support the full range of configured payment methods — cash, multiple card types, cheque, credit company, online payment, and others. Multiple payment methods can be used for a single bill (split payment).
+The balance to collect is worked out on the **final bill**, not here. Its totals panel shows **Paid By Patient** and **Paid by Credit Company** against the net total; whatever remains is what the cashier collects on this screen. Deposits taken during the stay are included in that figure — there is no separate deposit line to apply by hand.
 
-When the payment mode is **Credit** (insurance), the credit company settlement process is handled separately. See [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details).
-
----
-
-## Deposits
-
-Any deposits collected via [Inpatient — Patient Deposits](Inpatient-Patient-Deposits) are automatically deducted from the net payable amount. The payment screen shows the deposit total and the remaining balance clearly.
+If more was collected than the bill came to, the difference is returned through a refund rather than on this screen. See [Inpatient Bill Refunds](Finance-Inpatient-Bill-Refunds).
 
 ---
 
-## Professional and Surgery Payments
+## Credit Admissions
 
-Professional fee bills (consultant fees) and surgery payment bills are settled on separate pages:
+Where the admission's payment method is **Credit**, the bill is split between the credit company and the patient's own co-payment when the final bill is processed, and the payment button routes to the co-payment screen instead. The company's share is settled separately through the credit company workflow.
+
+See [Inward Admission — Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details) and [Finance — Credit Company Bill Settlement](Finance-Credit-Company-Bill-Settlement).
+
+---
+
+## Payments After the Final Bill
+
+A payment collected after the final bill has been closed off is handled as a **post-final payment** on its own screens (`inward/inward_bill_post_final_payment.xhtml`, with its own refund and reprint pages), so it stays distinguishable from money collected before settlement.
+
+---
+
+## Professional, Surgery and Staff Payments
+
+Fees paid **out** to consultants, surgeons and staff are separate from collecting the patient's balance and have their own screens:
 
 - `/inward/inward_bill_professional_payment.xhtml` — professional fee payment
 - `/inward/inward_bill_surgery_payment.xhtml` — surgery fee payment
 - `/inward/inward_bill_staff_payment.xhtml` — staff payment
 
-These are typically handled by finance staff after the main final bill is settled.
-
----
-
-## After Payment
-
-- `patientEncounter.paymentFinalized = true` (already set at Settle step)
-- A payment receipt is printed
-- The admission is fully closed
+These are normally handled by finance staff after the final bill is settled. See [Inpatient Professional Fees](Finance-Inpatient-Professional-Fees).
 
 ---
 
 ## Related Articles
 
 - [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) — the step before payment
-- [Inpatient — Patient Deposits](Inpatient-Patient-Deposits) — deposits collected during the stay
-- [Inpatient — Bill Cancellations and Refunds](Inpatient-Bill-Cancellations-and-Refunds-Overview) — reversing a payment
-- [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details) — insurance/credit settlement
+- [Inpatient Final Bill](Finance-Inpatient-Final-Bill) — the finance view of the bill being paid
+- [Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit) — the same form, used during the admission
+- [BHT Deposits](Finance-BHT-Deposits) — money collected earlier and set off here
+- [Inpatient Bill Refunds](Finance-Inpatient-Bill-Refunds) — returning an over-collection
+- [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview) — reversing a payment
+- [Inward Admission — Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details)

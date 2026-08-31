@@ -66,9 +66,12 @@ Bill numbers are formatted like `Inward//26/000123` — the `26` is the year, an
 
 ## Cancelling or Refunding
 
-**Make a Payment** cancellations and refunds work the same way they always have.
+Both are reversed from the bill itself, not from this screen.
 
-**Make a Deposit** cancellation and refund is **not yet available** as a dedicated workflow — this is planned for a future release. If a Deposit is entered in error today, contact an administrator.
+- **Make a Payment** — find the bill through **Payment Search** (Payments → Cash → Cash For Receive), then cancel or refund it from the bill.
+- **Make a Deposit** — find the bill through **Deposit Search**, open **Deposit Reprint**, and use **To Cancel** or **Refund** there. Cancellation is offered while the bill is unchecked, not already refunded, and paid by cash; a refund creates a separate refund bill linked to the deposit.
+
+Use **To Cancel** when the deposit should never have been recorded, and **Refund** when it was correct but the money is being returned. See [Inpatient Bill Refunds](Finance-Inpatient-Bill-Refunds) and [BHT Deposits](Finance-BHT-Deposits).
 
 ---
 
