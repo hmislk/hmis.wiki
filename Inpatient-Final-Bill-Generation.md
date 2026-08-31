@@ -5,7 +5,7 @@ The final bill consolidates all charges accumulated during the admission into a 
 **Page:** Admission Profile → Billing panel → **Final Bill** (shown after discharge), or via menu search  
 **XHTML:** `/inward/inward_bill_final.xhtml` (generation), `/inward/inward_bill_final_break_down.xhtml` (breakdown)  
 **Controller:** `BhtSummeryController` / `InwardBeanController`  
-**Privilege:** `InwardBilling`
+**Privilege:** `InwardBilling` to reach the billing screens; `InwardSettleFinalBill` to settle the bill
 
 ---
 
@@ -30,11 +30,11 @@ Medicine that was cancelled or returned during the stay is **not** shown as a se
 
 ## Bill Generation Steps
 
-1. Open the Final Bill page for the discharged BHT.
+1. Open the Final Bill page for the discharged BHT — from the admission's Interim Bill, click **Create Final Bill**.
 2. Click **Process** — the system calculates all charges and updates totals.
 3. Review the line items in the bill breakdown panel.
 4. Optionally adjust line items (if permitted).
-5. Click **Settle** — this locks the bill and redirects to payment.
+5. Click **Save Final Bill** — this settles the bill and moves on to payment collection. The button is disabled until the figures have been processed, and requires the `InwardSettleFinalBill` privilege.
 
 Depending on configuration, additional options appear:
 - **Show an Intermediate Bill on Final Bill Edit** — if enabled, Process shows a preliminary printable bill before Settle
@@ -89,13 +89,13 @@ Discounts can be applied to the final bill through the Discount Matrix configura
 
 ## Price Adjustments
 
-Per-BHT price adjustments (overrides to standard fees) can be applied for services, investigations, pharmacy, and store items. See [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments).
+Price adjustments are the hospital's **service-charge margin**, configured as a matrix for services, investigations, pharmacy, store items and room facility charges. The margin is resolved when each item is billed and is already inside the category totals shown here — it is not something applied on this screen, and it increases rather than reduces the bill. See [Inward Price Adjustment Matrix](Inward-Price-Adjustment-Matrix) and [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments).
 
 ---
 
 ## After Settlement
 
-Once **Settle** is clicked:
+Once **Save Final Bill** is clicked:
 
 - `patientEncounter.paymentFinalized = true`
 - The final bill is locked — no further charges can be added
@@ -119,4 +119,5 @@ Before discharge, an **Interim Bill** (running total) is available from the Admi
 - [Inward Admission — Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details) — recording credit companies and how the final bill splits charges between them and the patient
 - [Inpatient — Patient Deposits](Inpatient-Patient-Deposits) — deposits collected earlier are applied here
 - [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix) — configuring discounts
-- [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments) — per-BHT price overrides
+- [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments) — configuring the service-charge margin matrix
+- [Inpatient Final Bill](Finance-Inpatient-Final-Bill) — the finance view: what the bill is made of, and reprinting, correcting or cancelling it

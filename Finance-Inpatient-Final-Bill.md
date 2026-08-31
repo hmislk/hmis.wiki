@@ -2,72 +2,81 @@
 
 ## Introduction
 
-The **final bill** closes the patient's inpatient episode. It consolidates all outstanding charges since the last interim bill (or since admission if no interim bills were issued), applies any deposits already paid, and calculates the balance due. Generating the final bill is the trigger for discharge from a billing perspective.
+The **final bill** closes the patient's inpatient episode. It consolidates every charge accumulated during the stay, applies discounts, sets off what has already been paid (deposits and interim payments), and leaves the balance to be collected at discharge. Settling it is the point at which the admission is financially closed.
 
-## Navigation
+This page covers the **finance framing**: where the final bill sits in the inpatient billing chain, what it is made of, and what happens to it afterwards. For the screen itself — the Process/Save steps, the category totals, the configuration options that change its behaviour — see **[Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation)**, which is the single source of truth for that page.
 
-Main Menu → Inward → **Billing** → Final Bill
-OR
-BHT Search → select admission → **Generate Final Bill**
+## Where the Final Bill Fits
 
-## Generating the Final Bill
+| Stage | Document | Page |
+|---|---|---|
+| During the stay | [Interim bill](Finance-Inpatient-Interim-Bills) — a running summary, does not close anything | `inward/inward_bill_intrim.xhtml` |
+| At discharge | **Final bill** | `inward/inward_bill_final.xhtml` |
+| After settlement | [Payment collection](Inpatient-Final-Bill-Payment), then [final bill versions](Inpatient-Final-Bill-Versions) if a correction is needed | `inward/inward_bill_payment.xhtml` |
 
-1. Confirm all ward charges have been entered (nursing notes, final pharmacy issues, OT charges).
-2. Navigate to `inward/inward_bill_final.xhtml`.
-3. The system loads:
-   - All unbilled charges for the stay
-   - Previously collected deposits (shown as credit)
-   - Any interim payments already collected
-4. Review each charge category line.
-5. Apply any approved discounts or adjustments if authorised.
-6. Click **Generate Final Bill**.
-7. Collect the balance payment via the payment screen.
-8. Print the final bill.
+There is **no menu item that opens a blank final bill**. The final bill is reached from the interim bill: open the admission's Interim Bill and click **Create Final Bill**. Once it exists, it is reached from the Inpatient Dashboard for the admission — **Final Bill** to view or reprint it, **Manage Final Bills** where more than one version exists — or through **Inward → Search → Final Bill Search**.
 
-## Final Bill Components
+Settling requires the `InwardSettleFinalBill` privilege.
 
-| Section | Description |
+> On the final bill screen the sequence is **Process** (or **Process Bill**, depending on configuration) to calculate, then **Save Final Bill** to commit. There is no button called "Generate Final Bill". See [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation).
+
+## What the Final Bill Is Made Of
+
+Charges are gathered from every source that billed against the BHT during the admission — room and timed services, services and investigations, outside charges, pharmacy and store issues, professional and surgery fees, and any admission items configured on the admission type — and are grouped into `InwardChargeType` categories, one line per category.
+
+The totals panel shows:
+
+| Figure | Meaning |
 |---|---|
-| Charge Summary | Room, Nursing, Investigation, Pharmacy, Surgery totals |
-| Professional Fees | Consultant/surgeon fees (if settled before discharge) |
-| Deposits Applied | BHT deposits credited against the total |
-| Interim Payments | Payments already collected during admission |
-| Balance Due | Total charges − deposits − interim payments |
+| Total Charges | The sum of all charge categories, matrix markup included |
+| Gross Total and Service Charge (Margin) | The split of Total Charges into base value and the markup applied by the [price matrix](Inward-Price-Adjustment-Matrix); visible with the `ShowServiceCharges` privilege |
+| Item Discounts / Charge Type Discounts / Bill Level Discount | The three levels at which a discount can reach this bill; **Total Discount** is their sum |
+| Paid By Patient / Paid by Credit Company / Paid | What has already been collected — deposits and interim payments — split by payer |
 
-## Payment at Discharge
+For a credit patient, a **credit company allocation** panel splits the bill between the company and the patient's own co-payment.
 
-1. After reviewing the final bill, click **Collect Payment** or navigate to `inward/inward_bill_payment.xhtml`.
-2. Enter the balance payment.
-3. If the patient is paying more than the balance, a refund may be issued.
-4. Once payment is complete, the admission is flagged as financially discharged.
+Charge categories are documented on [Admin — Inpatient Charge Type Labels](Admin-Inpatient-Charge-Type-Labels); the sources that feed them have their own pages, for example [Inpatient Service Bills](Finance-Inpatient-Service-Bills) and [Inpatient Outside Charges](Finance-Inpatient-Outside-Charges).
 
-## Finalising Professional Fees
+## Discounts and Adjustments on the Final Bill
 
-Professional fees for consultants and surgeons may be settled as part of the final billing or separately. See [Inpatient Professional Fees](Finance-Inpatient-Professional-Fees.md) for details.
+There is **no "Price Adjustment" button** on the final bill. Three things can reduce the amount, and they are different mechanisms:
 
-## Discount and Price Adjustment at Final Bill
+- **Rule-based discounts** configured in advance on the [Discount Matrix](Admin-Inpatient-Discount-Matrix) — applied automatically as the bill is processed, and shown as Item Discounts and Charge Type Discounts
+- **Bill Level Discount** — a single figure typed on the final bill screen by an authorised user
+- **Adjusted Total** per charge category, and per-row discount fields on room and related charges — editable for most categories but locked for the ones driven by configured rules
 
-Approved discounts can be applied before generating the final bill:
+The [price matrix](Inward-Price-Adjustment-Matrix) is *not* a discount: it adds the hospital's service-charge margin, and its value is already inside Total Charges. See [Inpatient Price Adjustments](Finance-Inpatient-Price-Adjustments) for the distinction.
 
-1. Click **Price Adjustment** (if authorised).
-2. Enter the discount amount or percentage.
-3. Provide a reason.
-4. Save. The adjustment is reflected in the final bill total.
+## Collecting the Balance
 
-## Reprinting the Final Bill
+From the settled final bill, **Collect Patient Payment** (or **Collect Patient Co-payment** for a credit patient) opens the payment screen — `inward/inward_bill_payment.xhtml`, or the co-payment screen for credit admissions. If the patient has paid more than the balance, the excess is handled as a refund. See [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment) and [Inpatient Bill Refunds](Finance-Inpatient-Bill-Refunds).
 
-Navigate to the BHT bill search, locate the final bill entry, and click **Reprint**.
+Professional fees for consultants and surgeons may be settled with the final bill or separately — see [Inpatient Professional Fees](Finance-Inpatient-Professional-Fees).
 
-## Correcting, Retiring, or Emailing a Final Bill
+## Reprinting and Correcting
 
-If a final bill needs correction after it was settled, a new **version** is created rather than editing the settled bill in place — see [Inpatient — Final Bill Versions](Inpatient-Final-Bill-Versions) for creating a corrected version, retiring a bad one, and emailing a version to the patient.
+- **Reprint** — Inward → Search → **Final Bill Search**, or the Inpatient Dashboard's **Final Bill** button, which opens the bill for reprinting
+- **Correcting a settled bill** — a settled final bill is never edited in place. A new **version** is created instead; see [Inpatient — Final Bill Versions](Inpatient-Final-Bill-Versions) for creating a corrected version, retiring a bad one, and emailing a version to the patient
+- **Cancelling** — `inward/inward_cancel_bill_final.xhtml`; see [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview)
 
 ## Technical Reference
 
 | Item | Detail |
 |---|---|
-| Page | `inward/inward_bill_final.xhtml` |
-| Controller | `InwardPaymentController` |
+| Page | `inward/inward_bill_final.xhtml` (breakdown: `inward/inward_bill_final_break_down.xhtml`) |
+| Controller | `BhtSummeryController` |
 | BillType | `InwardFinalBill` |
-| Payment page | `inward/inward_bill_payment.xhtml` |
+| Reprint page | `inward/inward_reprint_bill_final.xhtml` |
+| Cancellation page | `inward/inward_cancel_bill_final.xhtml` |
+| Payment page | `inward/inward_bill_payment.xhtml` (credit co-payment: `credit/inward_patient_copay_payment.xhtml`) |
 | Professional fees | `InwardProfessionalBillController` |
+| Settle privilege | `InwardSettleFinalBill` |
+
+## Related Pages
+
+- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) — the end-user workflow for this screen
+- [Inpatient — Final Bill Versions](Inpatient-Final-Bill-Versions) · [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment)
+- [Inpatient Interim Bills](Finance-Inpatient-Interim-Bills) — the mid-stay equivalent
+- [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix) · [Inward Price Adjustment Matrix](Inward-Price-Adjustment-Matrix)
+- [Inpatient Professional Fees](Finance-Inpatient-Professional-Fees) · [Inpatient Bill Refunds](Finance-Inpatient-Bill-Refunds)
+- [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview)
