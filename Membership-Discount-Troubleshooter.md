@@ -37,6 +37,39 @@ PUT  /api/services/{itemId}/fees/{feeId}
 
 This is useful for a fast, auditable, scriptable fix on an individual item without navigating the admin UI, and has the same effect as toggling "Discount Allowed" on the Manage Item Fees page. An AI coding assistant with access to this API and to the local database can typically diagnose and correct this class of issue end-to-end: confirm the patient's scheme, check the discount matrix row, check item- and fee-level `discountAllowed`, apply the fix via the API, and verify the corrected discount on a re-added bill line.
 
+### Investigations: item-level `discountAllowed` via API (added for issue #23308)
+
+Until issue [#23308](https://github.com/hmislk/hmis/issues/23308), the **item-level** `Discount Allowed` flag (step 3 above) could only be read or set for Investigations one at a time through the Manage Investigation admin page — there was no API access to it at all, unlike Services. The investigation API now supports it directly:
+
+```
+GET  /api/investigations/search
+     Header: Finance: <api-key>
+     -> each result includes "discountAllowed": true|false
+
+PUT  /api/investigations/{id}
+     Header: Finance: <api-key>
+     Body:   {"discountAllowed": true}
+```
+
+### Bulk-enabling discount flags for a whole category or item type
+
+Fixing item- and fee-level `discountAllowed` one item at a time doesn't scale when hundreds of investigations need it turned on at once — and there is no API to list every Investigation Category to loop over. Two bulk endpoints cover this, both accepting `categoryId` and/or `itemType` (`Investigation` | `Service` | `InwardService` — at least one required):
+
+```
+POST /api/services/items/bulk-discount-allowed        (item-level Discount Allowed)
+POST /api/services/fees/bulk-margin                    (fee-level Discount Allowed / Service Charge Allowed)
+     Header: Finance: <api-key>
+     Body:   {"itemType": "Investigation", "discountAllowed": true}
+```
+
+`itemType` targets every item of that subtype directly (e.g. "every Investigation" in the whole system), regardless of category — use this instead of `categoryId` when the goal is "turn this on everywhere," not "turn this on for one category."
+
+### Inward Discount Matrix: department wildcard (fixed for issue #23237 / #23308)
+
+A discount-matrix row saved **without** a department — intended to mean "any department" — used to require an *exact* department match at the category and department resolution tiers, so it silently never matched a bill line whose item has its own processing department set (true for almost every Investigation, since each lab investigation carries its own lab department, unlike many Services which fall back to the ward department). This is now fixed: a department-less row correctly wildcard-matches any department, the same way a payment-method-less or admission-type-less row already did. A department-specific row still takes priority over the wildcard when both exist.
+
+Practical effect: a single discount-matrix row per payment scheme — no department, no category, no admission type — now reliably applies to **every investigation and service** under that scheme, instead of needing one row per department/category combination (which is easy to leave gaps in, as issue #23308 demonstrated).
+
 ## If everything above is configured and the discount still doesn't apply
 
 Rebuild and redeploy the application before troubleshooting further. On an environment where the discount-calculation code was changed but the running server was not redeployed, the server continues executing the previously deployed logic — no amount of configuration will surface a fix that only exists in code that hasn't been deployed yet.

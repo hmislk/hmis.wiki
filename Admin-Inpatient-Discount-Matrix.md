@@ -45,6 +45,8 @@ The system prevents duplicate discount rules for the same item/category + patien
 
 When the final bill is processed (`BhtSummeryController.updateTotal()`), the discount matrix is evaluated for each bill line item. Matching discount rules are applied, and the discounted amounts appear as separate line items in the bill breakdown.
 
+The lookup tries the most specific row first and falls back to broader rows: **Item → Category → Parent Category → Department → any department/category** (a fully blank row, matching every item under that payment scheme). Leaving **Department** and **Item or Category** blank on a row is a deliberate way to apply one discount percentage to everything under a payment scheme, instead of adding a row per department/category — useful for schemes (e.g. membership discounts) that should apply uniformly regardless of which lab or ward processes the item. See [[Membership-Discount-Troubleshooter]] if a configured discount isn't showing up.
+
 ---
 
 ## Related Articles
