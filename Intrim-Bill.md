@@ -41,6 +41,22 @@ If a charge category has both regular service charges **and** an Outside Charge 
 
 This applies to both the Interim Bill print (from the [Interim Bill](https://github.com/hmislk/hmis/wiki/Intrim-Bill) page) and the Interim Bill reprint (from [Interim Bill Search](https://github.com/hmislk/hmis/wiki/Intrim-Bill-Search)).
 
+## Returned / Cancelled Services and Investigations Stay Visible
+
+Previously, once a Service or Investigation bill was fully returned or cancelled, the item disappeared entirely from the **Service and Investigation Charges** tab, leaving no trace that it had ever been billed.
+
+It now stays on the list. Each row shows three separate counts — **Billed Count**, **Returned / Cancelled**, and **Net Count** — plus a **Status** badge:
+
+| Status | Meaning |
+| --- | --- |
+| **Active** (green) | Nothing returned or cancelled; the full billed quantity still stands |
+| **Partially Returned / Cancelled** (amber) | Part of the billed quantity was returned or cancelled; the rest is still billed |
+| **Fully Returned / Cancelled** (red) | The whole billed quantity has been returned or cancelled; Net Count is 0 |
+
+![Service and Investigation Charges tab keeping fully returned/cancelled rows visible with Billed / Returned / Net counts and a status badge](images/23321-service-detail-returned-cancelled-visible.png)
+
+The Gross / Discount / Service Charge / Net / VAT figures on the row are the **net** amounts (billed minus returned/cancelled), so a fully returned item reads as `0.00` across the money columns while still showing what was originally billed. The **View Bill Items** button remains available on these rows so the underlying bills and their returns can still be opened.
+
 ## Returned Medicines Are Deducted From the Medicine Total
 
 When medicines that were issued to an inpatient are returned (from the Medicine Issue return workflow), the returned value is now correctly subtracted from the relevant Medicine charge line under "Charges" — e.g. "Theatre Medicine", "Inward Medicine", or the plain "Medicine" line, depending on which department issued it.
