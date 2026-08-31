@@ -49,4 +49,10 @@ When medicines that were issued to an inpatient are returned (from the Medicine 
 
 The return itself is still recorded and printable as its own "Return Bill" from the Medicine Issue tab, so the individual returned item and its value remain fully traceable — only the Medicine category *total* shown here is the net (issued minus returned) figure.
 
+This now also covers the porter-mediated [Ward Return to Pharmacy](Inward-Ward-Return-to-Pharmacy) workflow (medicines received onto the ward via a pharmacy request, then sent back to the pharmacy by a porter) — previously this return's value was recorded but never subtracted anywhere, so it silently never reduced the Medicine total:
+
+![Medicine and Consumable Charges tab showing the department-wise Total Medicine Issue figure already net of a porter-flow ward return](https://github.com/hmislk/hmis.wiki/raw/master/images/22990-ward-return-porter-flow-deducted.png)
+
+> **Known limitation:** when `'Medicine, Sort by the type of department that issued it.'` is enabled, the department sub-tab totals (ETU/Pharmacy/Inward/Theatre/Store/Inventory) are correctly net overall, but a ward return is bucketed under the *returning* department (Inward) rather than the *issuing* department (Pharmacy) — so the Inward sub-tab's per-bill list can show a higher sum than its own net total line, with the difference sitting in the Pharmacy sub-tab instead. The **Total Medicine Issue** figure at the top of the tab, and the plain "Medicine"/department total lines in the Charges panel, are unaffected and always correctly net. Also, a porter-flow return bill does not yet appear as its own row in the per-bill Medicine Issue list (it's tracked differently from the older direct-issue/request return bills) — only the total reflects it.
+
 [Back](https://github.com/hmislk/hmis/wiki/Inward)
