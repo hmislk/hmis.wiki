@@ -38,6 +38,23 @@ Main Menu → Financial Reports → **Inward Invoice Journal**
 | Accounting Code | GL code for journal entry (if configured) |
 | Remarks | Notes or reference |
 
+### Charge-type column order is configurable
+
+One column renders per `InwardChargeType` that has at least one non-zero
+value in the current result set (an all-zero column is hidden). Their
+left-to-right order is controlled by the **Report Order** number set per
+charge type on the [Inpatient Charge Type Labels](Admin-Inpatient-Charge-Type-Labels)
+page — not by the enum's internal declaration order. This lets an admin
+group related charges (e.g. all room-related charges) next to each other
+without needing a code change:
+
+![Inpatient Invoice Journal report with Room Charges reordered to appear immediately after Admission Fee — ahead of Professional Charge, which sits later in the underlying enum but has a higher (later-sorting) Report Order value](images/23340-invoice-journal-reordered.png)
+
+*Room Charges (Report Order 139) now appears before Professional Charge (default Report Order 300), reversing their previous enum-declaration order — patient names redacted.*
+
+This ordering is independent of the Final Bill's own charge-type order,
+which is unaffected by this setting (issue [#23340](https://github.com/hmislk/hmis/issues/23340)).
+
 ## Use Cases
 
 ### Internal Accounting Reconciliation
