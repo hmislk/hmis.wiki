@@ -59,6 +59,25 @@ Professional fees for consultants and surgeons may be settled with the final bil
 - **Correcting a settled bill** — a settled final bill is never edited in place. A new **version** is created instead; see [Inpatient — Final Bill Versions](Inpatient-Final-Bill-Versions) for creating a corrected version, retiring a bad one, and emailing a version to the patient
 - **Cancelling** — `inward/inward_cancel_bill_final.xhtml`; see [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview)
 
+### Custom Bills — Bundled Charge Types
+
+The reprint screen's **Custom Bills** tab offers alternate print layouts
+alongside the standard Final Bill, each one an admin can turn on or off for
+their own hospital. One of these, **Bundled Custom 1**, prints the same
+charges but lets an admin combine several charge types into one summed
+line (for example, Room Charges + Meal Charges + Maintain Charges all
+under one "Room Charges" heading) instead of a line per charge type.
+
+- The format only appears in the Custom Bills tab once an admin enables
+  "Show 'Bundled Custom 1' format" from the tab's **Settings** dialog.
+- Which charge types get combined, and under what label, is configured
+  once for the whole hospital on the [Inpatient Charge Type Labels](Admin-Inpatient-Charge-Type-Labels#bundling-charge-types-on-the-final-bill)
+  admin page — nothing to choose at print time.
+- Every other print format (the standard Final Bill included) is completely
+  unaffected — this is purely an additional, opt-in layout.
+- Reports (Invoice Journal, Charge Type Breakdown) always keep showing
+  every charge type separately, regardless of this setting.
+
 ## Technical Reference
 
 | Item | Detail |

@@ -32,17 +32,18 @@ Each label record maps:
 
 ---
 
-## Ordering Reports and (Future) Final Bill Columns
+## Ordering Reports and Final Bill Columns
 
 Alongside the Custom Label, each charge type row also has two independent
-ordering numbers:
+ordering numbers, plus a Final Bill Group:
 
 | Column | Purpose |
 |---|---|
 | Report Order | Controls the left-to-right column order of charge types in the [Inpatient Invoice Journal](Finance-Inpatient-Invoice-Journal) report. |
-| Final Bill Order | Reserved for a future change to Final Bill column ordering — stored and editable here now, but not yet used by any print or report. |
+| Final Bill Order | Controls the print order of charge types (or charge-type groups — see below) on the **Bundled Custom 1** Final Bill format. Not used by the standard Final Bill print, which keeps its own fixed layout. |
+| Final Bill Group | Free text, blank by default. See [Bundling Charge Types on the Final Bill](#bundling-charge-types-on-the-final-bill) below. |
 
-Both default to a value derived from the charge type's position in the
+Both order numbers default to a value derived from the charge type's position in the
 `InwardChargeType` enum (`10, 20, 30, …`), so leaving them untouched preserves
 today's existing order exactly. To group related charges together (e.g. all
 room-related charges — Room Charges, Administration Fee, Linen Charges,
@@ -59,7 +60,39 @@ neighbour was customized.
 
 (Issue [#23340](https://github.com/hmislk/hmis/issues/23340).)
 
-### Changing labels and order via REST API or AI Chat
+### Bundling Charge Types on the Final Bill
+
+Some hospitals want their Final Bill *print* to show several charge types as
+one combined line — for example Room Charges, Meal Charges, and Maintain
+Charges added together under a single "Room Charges" heading — without
+changing how those same charge types appear anywhere else. **Reports and
+the standard Final Bill print are never affected by this setting** — the
+[Inpatient Invoice Journal](Finance-Inpatient-Invoice-Journal) and the
+Charge Type Breakdown report always keep the full, granular per-type
+figures, and the default Final Bill print is untouched.
+
+To bundle charge types together:
+
+1. Open this page and find the charge types you want combined.
+2. Type the **same** text into the **Final Bill Group** field for each of
+   them — e.g. type `Room Charges` into that field for Room Charges, Meal
+   Charges, and Maintain Charges.
+3. Save. Leaving the field blank (the default) means that charge type keeps
+   printing on its own line, exactly as before.
+4. The combined line's position among the other lines follows the
+   **Final Bill Order** of whichever member charge type has the lowest
+   number.
+
+This only takes effect on the **Bundled Custom 1** Final Bill format — an
+opt-in print layout a hospital enables from the Final Bill reprint screen's
+Custom Bills tab (see [Inpatient Final Bill](Finance-Inpatient-Final-Bill#custom-bills--bundled-charge-types)).
+Professional Charge and Assisting Charge (doctor/nurse fees) can never be
+folded into a bundle — they always print with their own per-staff amount
+breakdown, since that detail matters for claims and payouts.
+
+(Issue #23340 follow-up.)
+
+### Changing labels, order, and grouping via REST API or AI Chat
 
 These `ConfigOption` entries follow the same generic key-naming convention as
 every other application option, so once a type's rows have been created —
@@ -68,19 +101,21 @@ report loads, or via the discovery call below — they can be read or updated
 through the existing generic Config API (`/api/config`, `Config` header):
 
 - `GET /api/config/inward-charge-types` — lists every `InwardChargeType` with
-  its default/custom label, Report Order, and Final Bill Order in one call;
-  also seeds any missing rows so the endpoints below always succeed even for
-  a type nobody has opened on this page yet.
-- `PUT /api/config/{key}` or `POST /api/config/setInteger/{key}/{value}` —
-  update one value by its exact key, e.g.
-  `Inward Charge Type Report Order - RoomCharges`.
+  its default/custom label, Report Order, Final Bill Order, and Final Bill
+  Group in one call; also seeds any missing rows so the endpoints below
+  always succeed even for a type nobody has opened on this page yet.
+- `PUT /api/config/{key}` — update one value by its exact key, e.g.
+  `Inward Charge Type Final Bill Group - RoomCharges` with body
+  `{"value": "Room Charges"}`.
+- `POST /api/config/setInteger/{key}/{value}` — for the two numeric order
+  keys only, e.g. `Inward Charge Type Report Order - RoomCharges`.
 
 The AI Chat `search_config_options` / `manage_config_option` tools work the
 same way against these keys — no dedicated chat tool was needed.
 
 ## Editing is only possible from this page
 
-These labels are stored as `ConfigOption` entries (key prefix `Inward Charge Type Label - `), which used to also be reachable and editable from the generic **Admin → Application Options** screen. Editing from there created two out-of-sync places to change the same value, so that screen now locks these keys — the Edit/Delete buttons are replaced with a "Managed on Inward Charge Type Labels page" note and any attempt to edit, delete, or CSV-import over one of these keys from Application Options is rejected server-side too. The same lock covers the Report Order and Final Bill Order keys (prefixes `Inward Charge Type Report Order - ` and `Inward Charge Type Final Bill Order - `) added below, for the same reason:
+These labels are stored as `ConfigOption` entries (key prefix `Inward Charge Type Label - `), which used to also be reachable and editable from the generic **Admin → Application Options** screen. Editing from there created two out-of-sync places to change the same value, so that screen now locks these keys — the Edit/Delete buttons are replaced with a "Managed on Inward Charge Type Labels page" note and any attempt to edit, delete, or CSV-import over one of these keys from Application Options is rejected server-side too. The same lock covers the Report Order, Final Bill Order, and Final Bill Group keys (prefixes `Inward Charge Type Report Order - `, `Inward Charge Type Final Bill Order - `, and `Inward Charge Type Final Bill Group - `), for the same reason:
 
 ![Application Options screen showing an Inward Charge Type Label key locked with an "Edit this label from Inward > Inward Charge Type Labels instead" note, in place of the usual Edit/Delete buttons](images/23257-application-options-locked.png)
 
