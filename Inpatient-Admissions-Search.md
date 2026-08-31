@@ -24,6 +24,25 @@ Leave all filters blank and click **Search** to list all recent admissions.
 
 ---
 
+## Search By Admitted / Current Department (scope shortcut buttons)
+
+Below the date range, users with the relevant privilege see one or more shortcut buttons that apply
+an institution/department scope on top of the date range, instead of using the plain filters above:
+
+- **Search By Admitted Department** — scopes to the department the patient was originally admitted
+  under (`Any Institute` / `Logged Institute` / `Logged Department`).
+- **Search By Current Department** — scopes to the department of the patient's **current room**
+  instead, so a patient who has since been moved or handed over to a different ward shows up when
+  searched from that ward, not just from their original admitting department
+  (`Any Institute` / `Logged Institute` / `Logged Department`).
+
+Each button is gated by its own privilege (see [Inpatient — Privileges and
+Access](Admin-Inpatient-Privileges-and-Access)); a user only sees the buttons for scopes they hold.
+
+![Search By Admitted/Current Department buttons, with a patient correctly found via "Search By Current Department → Logged Department" after being handed over to a room in a different department](Inpatient-Admissions-Search-current-department-search.png)
+
+---
+
 ## Search Results
 
 Results are displayed in a data table with columns:
