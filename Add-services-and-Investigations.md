@@ -96,5 +96,6 @@ After settling, the page switches to print preview, showing the bill(s) created 
 ## Related Features
 
 - [Inward Service/Item Requests](Inward-Service-and-Item-Requests) — pre-loads this page when fulfilling an external request
+- [Inpatient Service Bills](Finance-Inpatient-Service-Bills) — the finance view of the bills created here: charge types, how they roll into the interim/final bill, and how to find, cancel or return a settled service bill
 - [Admin — Add Services Fee Configuration](Admin-Inward-Add-Services-Fee-Configuration) — how administrators configure fee scoping for this page
 - [Inpatient Module](Inward) — module index
