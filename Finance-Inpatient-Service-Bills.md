@@ -70,10 +70,15 @@ See [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashbo
 
 Open the bill and click **To Cancel**. This opens the **Service Cancellation** screen, where a **Reason for Cancellation** must be entered before **Cancel Service Bill**; a confirmation dialog follows.
 
-Two conditions to be aware of:
+A service bill will refuse to cancel if any of the following applies:
 
-- A bill that has already been **marked as checked** cannot be cancelled — the screen refuses with *"This bill is already checked. A checked bill cannot be cancelled."* Use **Mark As Uncheck** on the same screen first if the cancellation is legitimate.
-- Where the application option *Mandatory permission to cancel bills.* is enabled (optionally narrowed to particular department types), the cancellation must first be raised as a **request** and approved. Until it is approved, **To Cancel** takes you to the request screen rather than the cancellation screen. See [Request Manager](Request-Manager).
+- It has been **marked as checked** — *"This bill is already checked. A checked bill cannot be cancelled."* Use **Mark As Uncheck** on the same screen first if the cancellation is legitimate
+- It is **already cancelled**, or has already been **returned**
+- The admission's **final payment has been finalised**, or the **patient has been discharged**
+- A **professional/doctor payment** from the bill has already been paid out
+- The bill's investigations are **already in progress in the laboratory**, or a **lab report has been entered** — unless the application option *Enable the Special Privilege of Canceling Inward Service Bills* is on, in which case the `LabBillCancelSpecial` privilege is required instead
+
+Separately, where the application option *Mandatory permission to cancel bills.* is enabled (optionally narrowed to particular department types), the cancellation must first be raised as a **request** and approved. Until it is approved, **To Cancel** takes you to the request screen rather than the cancellation screen. See [Request Manager](Request-Manager).
 
 A cancelled bill is retained for audit — see [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview) for what cancellation does to the underlying records.
 

@@ -8,15 +8,19 @@ It's also reachable directly from an admission's [Inpatient Dashboard](Inpatient
 
 You can search using the patient's name or the BHT number.
 
-**2. Select Inward Charge Type**
+**2. Select the institution from which the charge is from**
 
-**3. Select the institution from which the charge is from**
+All charges on one bill must come from the same outside institution — see *Outside Institution is locked once a charge has been added* below.
 
-**4. Enter the amount and description**
+**3. Select the item, enter the amount, and add a note if needed**
+
+There is no Inward Charge Type field to fill in. The charge type is taken from the item's own **Inward Category** and shown back to you in the Inward Charge Type column once the charge is added. An item with no Inward Category configured cannot be billed here, and the screen will say so.
 
 **4. Select "Add"**
 
 Then the Charge will be added to the selected BHT.
+
+**5. Select "Settle"** once every charge for this institution has been added, and confirm the prompt. Only then is the bill created; charges sitting in the list are not yet billed.
 
 ![screencapture-qa-carecode-org-coop-test-faces-inward-inward-bill-outside-charge-xhtml-2025-03-19-22_15_11](https://github.com/user-attachments/assets/2e8abd27-b8be-4a83-9853-9ec69575f6e3)
 
@@ -91,6 +95,12 @@ didn't cover, plus a few small usability issues on the same page:
 in red with an inline message. The Amount field is pre-filled at 1000 (the
 site-scoped fee), and the new "Inward Charge Type" column appears in the
 Outside Charges table header.*
+
+## Related Pages
+
+- [Inpatient Outside Charges](Finance-Inpatient-Outside-Charges) — the finance view of the bills created here: bill types, how they roll into the interim/final bill, and how to find, cancel or return a settled outside charge
+- [Add Services and Investigations](Add-services-and-Investigations) — the equivalent screen for services the hospital performs itself
+- [Item Fees for Sites](Item-Fees-for-Sites) — where the Outside Fee used here is configured
 
 [Back](https://github.com/hmislk/hmis/wiki/Inward)
 
