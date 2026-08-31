@@ -48,7 +48,7 @@ Privilege: `InwardAppointmentMenu`
 
 - **Add Appointment** — pre-register an inpatient appointment before admission
 - **Appointment Admission** — convert an existing appointment into an active admission
-- **Manage Appointment** — edit pre-admission appointment details
+- **[Manage Appointment](https://github.com/hmislk/hmis/wiki/Inward-Manage-Appointments)** — search existing appointments, admit against one, or edit its details
 - **Room Reservations** — reserve a room in advance using the calendar view
 
 ### Room

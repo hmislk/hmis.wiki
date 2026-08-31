@@ -12,6 +12,8 @@ Inpatient Module
 
 * [Inward Appointments](https://github.com/hmislk/hmis/wiki/Inward-Appointments)
 
+* [Manage Appointments](https://github.com/hmislk/hmis/wiki/Inward-Manage-Appointments)
+
 * [Room Reservations](https://github.com/hmislk/hmis/wiki/Room-Reservations)
 
 * [Room Occupancy](https://github.com/hmislk/hmis/wiki/Room-Occupancy)
