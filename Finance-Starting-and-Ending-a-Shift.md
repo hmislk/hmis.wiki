@@ -45,7 +45,7 @@ If you try to process a payment before starting a shift, the system displays a v
 | Page | Purpose |
 |---|---|
 | `shift_end_summery_bill.xhtml` | Summary by payment method |
-| `shift_end_summery_bill_list.xhtml` | Bill-by-bill listing |
+| `cashier/shift_end_summary_bill_list.xhtml` | Bill-by-bill listing |
 | `shift_end_summery_bill_by_bills.xhtml` | Alternative bill grouping view |
 | `shift_end_print.xhtml` | Print the shift end summary |
 | `shift_end_cash_in_hand_print.xhtml` | Print physical cash breakdown for handover |

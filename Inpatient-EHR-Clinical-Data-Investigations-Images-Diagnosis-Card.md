@@ -6,7 +6,6 @@ The clinical data section of the inpatient EHR provides access to investigation 
 **XHTML:**  
 - `/inward/clinical_data_investigations.xhtml` — investigation results  
 - `/inward/clinical_data_images.xhtml` — clinical images  
-- `/inward/clinical_data_drug_chart.xhtml` — drug/medication chart  
 - `/inward/clinical_data_diagnosis_card.xhtml` — diagnosis card  
 **Controller:** `InpatientClinicalDataController`
 
@@ -37,14 +36,12 @@ Each image record can carry a description note.
 
 ---
 
-## Drug Chart
+## Medications
 
-The drug chart page (`clinical_data_drug_chart.xhtml`) shows all medications for the BHT in a consolidated chart view, including:
+There is no drug-chart page in this group. Medications for an admission are viewed through the ward medication screens instead:
 
-- Ward medications (inpatient prescriptions)
-- Pharmacy issues (dispensing records)
-
-This gives a complete picture of what was ordered versus what was actually dispensed.
+- **Ward medications** (what was prescribed) — see [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications)
+- **Pharmacy issues** (what was actually dispensed) — see [Inpatient Pharmaceutical Management](Inpatient-Pharmaceutical-Management), and the **Pharmacy Issue Summary** report on the [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard) for one admission's issues in one list
 
 ---
 

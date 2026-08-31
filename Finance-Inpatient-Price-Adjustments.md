@@ -52,7 +52,7 @@ A one-off concession for a particular patient is therefore made as a **discount 
 
 | Item | Detail |
 |---|---|
-| Pages | `inward/inward_price_adjustment_service.xhtml`, `…_investigation.xhtml`, `…_pharmacy.xhtml`, `…_store.xhtml`, `…_room_category.xhtml` |
+| Pages | `inward/inward_price_adjustment_service.xhtml`, `inward/inward_price_adjustment_investigation.xhtml`, `inward/inward_price_adjustment_pharmacy.xhtml`, `inward/inward_price_adjustment_store.xhtml`, `inward/inward_price_adjustment_room_category.xhtml` |
 | Reached from | `inward/inward_administration.xhtml` (Administration → Manage Inpatient Services) |
 | Controller | `InwardPriceAdjustmntController` (the missing "e" is an intentional legacy spelling — do not "correct" it) |
 | Entity | `InwardPriceAdjustment` (a `PriceMatrix` subtype) |

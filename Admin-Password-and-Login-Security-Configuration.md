@@ -18,7 +18,7 @@ The same configuration keys are read at three points in the application:
 | **Select Department page** (`ez:select_department`, shown after login when no department is yet selected) | *Select Department* card | If the password requirements are not fulfilled, the template redirects to the embedded change-password panel instead of rendering the menu (`template.xhtml`, `passwordRequirementsFulfilled` panel) |
 | **Change Password page** (`/admin/users/change_password.xhtml`) | Three-field form (Name / Username / New Password / Re-enter) with optional **Force Password Reset on Next Login** button | When the form is rendered (to display the relevant rule text) and when the new password is saved (validation) |
 
-> The same logic also fires on the embedded post-login change-password screen (`ezcomp/pages/admin/change_password.xhtml`) — that screen prints the active rules ("Password must include uppercase, lowercase, a number, and a special character", "Password must be changed every N days", etc.) directly from these configuration values so users see only the rules that are currently enforced.
+> The same logic also fires on the embedded post-login change-password screen (`resources/ezcomp/pages/admin/change_password.xhtml`) — that screen prints the active rules ("Password must include uppercase, lowercase, a number, and a special character", "Password must be changed every N days", etc.) directly from these configuration values so users see only the rules that are currently enforced.
 
 ## Where to Edit These Options
 

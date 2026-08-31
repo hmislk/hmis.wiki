@@ -25,7 +25,7 @@ When a cashier clicks **End Shift** (`navigateToCreateShiftEndSummaryBillForHand
 | Page | Description |
 |---|---|
 | `cashier/shift_end_summery_bill.xhtml` | Summary view — totals by payment method |
-| `cashier/shift_end_summery_bill_list.xhtml` | List view — all bills in the shift |
+| `cashier/shift_end_summary_bill_list.xhtml` | List view — all bills in the shift |
 | `cashier/shift_end_summery_bill_by_bills.xhtml` | Alternative grouping by individual bills |
 
 ## Print Options

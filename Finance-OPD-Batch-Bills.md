@@ -35,7 +35,7 @@ This mode presents a **list** of pre-bills ready for payment rather than scannin
 | Page | Purpose |
 |---|---|
 | `opd/opd_search_pre_bill.xhtml` | Search and list pre-bills |
-| `opd/opd_pre_settle.xhtml` | Pre-bill settlement entry |
+| `opd/opd_pre_bill.xhtml` | Pre-bill creation (`OpdPreBillController`) |
 | `opd/opd_bill_pre_settle.xhtml` | Bill-level pre-settlement view |
 
 ## Pharmacy Pre-Bills

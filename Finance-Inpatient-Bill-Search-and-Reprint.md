@@ -85,7 +85,7 @@ See [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Can
 
 | Item | Detail |
 |---|---|
-| Search pages | `inward/inward_search_service.xhtml`, `…_professional.xhtml`, `…_professional_estimate.xhtml`, `…_provisional.xhtml`, `…_final.xhtml`, `…_final_check.xhtml`, `…_intrim.xhtml`, `…_payment.xhtml`, `…_deposit.xhtml`, `…_refund.xhtml` |
+| Search pages | `inward/inward_search_service.xhtml`, `inward/inward_search_professional.xhtml`, `inward/inward_search_professional_estimate.xhtml`, `inward/inward_search_provisional.xhtml`, `inward/inward_search_final.xhtml`, `inward/inward_search_final_check.xhtml`, `inward/inward_search_intrim.xhtml`, `inward/inward_search_payment.xhtml`, `inward/inward_search_deposit.xhtml`, `inward/inward_search_refund.xhtml` |
 | Query layer | `SearchController` (per-type `createInward…Bills()` methods) |
 | Navigation / actions | `InwardSearch`, `BillSearch` |
 | Per-admission bill lists | `InwardReportControllerBht` |

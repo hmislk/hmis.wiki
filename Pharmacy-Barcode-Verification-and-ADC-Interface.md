@@ -14,7 +14,7 @@ Each AMP (Actual Medicinal Product) in the formulary can be assigned one or more
 - **Batch barcode**: identifies a specific batch/lot (e.g., GS1-128 encoding batch number, expiry date, serial number).
 
 Barcodes are imported in bulk via:
-**Main Menu → Pharmacy → Admin → Import Barcodes** (`amp_import_barcode.xhtml`, `pharmacy_item_import_barcode.xhtml`)
+**Main Menu → Pharmacy → Admin → Import Barcodes** (`pharmacy/pharmacy_item_import_barcode.xhtml`, `pharmacy/pharmacy_item_import_by_barcode.xhtml`)
 
 Or set individually on the AMP record:
 **Main Menu → Pharmacy → Admin → AMP → [Edit Item] → Barcode**
@@ -126,7 +126,7 @@ This report supports controlled substance register reconciliation and regulatory
 
 | Item | Detail |
 |---|---|
-| Barcode import pages | `amp_import_barcode.xhtml`, `pharmacy_item_import_barcode.xhtml` |
+| Barcode import pages | `pharmacy/pharmacy_item_import_barcode.xhtml`, `pharmacy/pharmacy_item_import_by_barcode.xhtml` (both via `PharmacyController`) |
 | Barcode field | `barcode` on `Item` / `ItemBatch` entities |
 | ADC integration class | `com.divudi.ws.pharmacy.AdcIntegrationApi` |
 | ADC issue controller | `PharmacyIssueController` (source for ADC-originated issues) |
