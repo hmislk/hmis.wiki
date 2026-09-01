@@ -7,6 +7,8 @@ It replaces the need to check deposits, payments, post-final payments, and credi
 > **Note (issue [#23258](https://github.com/hmislk/hmis/issues/23258)):** this is the per-BHT financial breakdown formerly documented under the "Summary" report title. The report content did not change — only which page title it's shown under, to match what users expect from a "Detail" report versus the plain payment log now shown on the [Summary report](Inward-BHT-Deposit-and-Credit-Settlement-Summary-Report).
 >
 > **Note (issue [#23262](https://github.com/hmislk/hmis/issues/23262)):** the inpatient Billing panel has three separate money-in buttons — **Make a Deposit**, **Make a Payment**, and **Post Final Payment** — and this report previously did not keep them apart: **Make a Payment** amounts were shown under the **Deposit** columns, and genuine **Make a Deposit** amounts were not shown at all. The report now has three distinct column groups — **Deposit**, **Payment**, and **Post Payment** — each broken down Cash / Card / Credit / Other, followed by a **Grand Total** column summing all three.
+>
+> **Note (issue [#23262](https://github.com/hmislk/hmis/issues/23262) retest):** the on-screen summary line that used to appear below the table ("Grand Total Deposits: … Grand Total Payments: … Grand Total Post Payments: … Grand Total Credit Settlements: …") duplicated figures already shown in the **Total Deposits**, **Total Payments**, **Total Post Payments**, and **Credit Settled** column footers — and it broke the **Excel** and **PDF** exports, appearing as an extra unlabeled row with a single raw, unformatted number after the real data. It has been removed; all four totals remain visible via their column footers, and both exports now end cleanly at the totals row.
 
 ## Where to Find It
 
@@ -68,13 +70,13 @@ The report shows one row per BHT (admission). Money the patient paid in is split
 
   Once an amount is billed to a credit company it is treated as no longer the patient's responsibility, even if the insurer hasn't paid it yet — that outstanding amount shows up in **Credit Balance**, not in **Total Balance**.
 
-Column totals are shown in the table footer, and grand totals for deposits, payments, post payments, and credit settlements are shown below the table.
+Column totals — including the deposits/payments/post-payments/credit-settled grand totals — are shown in the table footer, one value per column.
 
 ## Example
 
 ![BHT Deposit and Credit Settlement Detail report showing separate Deposit, Payment and Post Payment column groups](images/23262-detail-three-payment-groups.png)
 
-*One BHT with Rs 5,000 recorded via Make a Deposit (Deposit Cash) and Rs 5,000 via Make a Payment (Payment Cash 3,000 + Payment Card 2,000). The two are shown in separate column groups; Grand Total is Rs 10,000. Below the table: "Grand Total Deposits: 5,000.00 | Grand Total Payments: 5,000.00 | Grand Total Post Payments: 0.00".*
+*One BHT with Rs 5,000 recorded via Make a Deposit (Deposit Cash) and Rs 5,000 via Make a Payment (Payment Cash 3,000 + Payment Card 2,000). The two are shown in separate column groups; Grand Total is Rs 10,000.*
 
 ## Exporting
 
@@ -82,6 +84,12 @@ Results can be exported using the buttons above the results table:
 - **Print**
 - **Excel**
 - **PDF**
+
+Excel and PDF exports mirror the on-screen table exactly, including the column-footer totals row — there is no extra summary row beyond it.
+
+![PDF export: last data row (OPDCARD/43473) is followed directly by the bold column-footer totals row, with no extra unlabeled row in between](images/23262-pdf-export-no-wreckage-row.png)
+
+*PDF export after the fix — the last data row is followed directly by the totals row (Deposit 4,272.00 / Payment 2,500.00 / Post Payment 600.00 / Grand Total 7,372.00, etc.), matching the on-screen column footers.*
 
 ## Related Reports
 
