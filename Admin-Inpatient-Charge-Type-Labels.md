@@ -83,6 +83,12 @@ To bundle charge types together:
    **Final Bill Order** of whichever member charge type has the lowest
    number.
 
+![Inward Charge Type Labels page on the qa3 test instance showing MealCharges and MaintainCharges both configured with Final Bill Group = "Room Charges"](images/23340-qa3-final-bill-group-config.png)
+
+*Live on qa3.carecode.org (Coop test instance) — `MealCharges` and
+`MaintainCharges` both set to the same Final Bill Group text, configured
+through the REST Config API described below.*
+
 This only takes effect on the **Bundled Custom 1** Final Bill format — an
 opt-in print layout a hospital enables from the Final Bill reprint screen's
 Custom Bills tab (see [Inpatient Final Bill](Finance-Inpatient-Final-Bill#custom-bills--bundled-charge-types)).

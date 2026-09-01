@@ -78,6 +78,17 @@ under one "Room Charges" heading) instead of a line per charge type.
 - Reports (Invoice Journal, Charge Type Breakdown) always keep showing
   every charge type separately, regardless of this setting.
 
+![Bundled Custom 1 print on the qa3 test instance, with the charge table highlighted where the configured Final Bill Group label prints](images/23340-qa3-bundled-custom-1-live.png)
+
+*Live render on qa3.carecode.org (Coop test instance) — the Bundled Custom
+1 format opened from the Custom Bills tab. Patient name, BHT number, room,
+address, guardian, and the two attending doctors' names are redacted for
+this screenshot; the charge amounts and totals are real test data. This
+particular bill only carries a `RoomCharges` charge, so the grouped line
+prints alone — with Meal or Maintain charges also present on a bill, they
+would sum into the same "Room Charges" line, as demonstrated locally in
+PR [#23382](https://github.com/hmislk/hmis/pull/23382).*
+
 ## Technical Reference
 
 | Item | Detail |
