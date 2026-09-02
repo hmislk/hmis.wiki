@@ -63,6 +63,22 @@ The cashier does not need to manually enter a discount — it is applied based o
 
 Membership programmes are stored as `MembershipScheme` entities. Member records link `Patient` to `MembershipScheme` with validity dates. Discount records are `OpdMemberShipDiscount` and `InwardMemberShipDiscount` entities. The `membershipController.navigateToMembershipAdministrationIndex()` method navigates to the hub.
 
+## Set Up — Make All Pharmacy Items Discountable
+
+The **Set Up** tab's **Make All Pharmacy Items Discountable** button navigates to a
+dedicated page rather than applying the change immediately:
+
+1. Click **Make All Pharmacy Items Discountable** — this opens a review page listing
+   every non-retired, non-Store-department pharmacy item that is not currently
+   discountable.
+2. Click **Process** to load the affected items into the table (shown below).
+3. Review the list, then click **Update** and confirm the prompt to apply the
+   change — every listed item's discount-allowed flag is set to `true`.
+
+![Make All Pharmacy Items Discountable review page listing items not currently discountable](Admin-Membership-Administration-MakeAllPharmacyItemsDiscountable.png)
+
+![Confirmation prompt and success message after applying the change](Admin-Membership-Administration-MakeAllPharmacyItemsDiscountable-Confirm.png)
+
 ## Related Features
 
 - [Discount Configuration](Admin-Discount-Configuration)
