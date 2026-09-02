@@ -11,10 +11,15 @@ Room Change moves a currently admitted patient from one room to another. Guardia
 **Controller:** `RoomChangeController.recreate()`  
 **Privilege:** `InwardRoomRoomChange`
 
+> **Deprecated.** The page itself now shows a banner directing staff to
+> **Patient Room Details** (from the Interim Bill or Admission Profile page)
+> for room management going forward. This page is kept only as a fallback
+> and will be removed later.
+
 ### Steps
 
-1. Search for the patient by name, BHT number, or PHN. Filter by institution if needed.
-2. Select the patient from the auto-complete results.
+1. Search for the patient by name, BHT number, PHN, or MRN. Filter by institution if needed. Scanning a barcode that exactly matches one PHN/BHT/MRN auto-selects that admission and advances immediately — no click needed. If the scan matches more than one admission (e.g. a patient with several active admissions), the normal dropdown appears for manual selection.
+2. If manual selection is needed, pick the patient from the auto-complete results.
 3. The current room details are shown.
 4. Select the new room from the available vacancy list.
 5. The change date/time defaults to now but can be adjusted.
@@ -36,7 +41,23 @@ Room Change moves a currently admitted patient from one room to another. Guardia
 **Controller:** `RoomChangeController.recreate()`  
 **Privilege:** `InwardRoomGurdianRoomChange`
 
-Follows the same process as a patient room change, but applies to the guardian's room assignment rather than the patient's. Guardian room charges are tracked separately.
+> **Deprecated.** Same banner and fallback status as Room Change above.
+
+Follows the same process as a patient room change — including the same
+barcode-friendly PHN/BHT/MRN search with auto-select — but applies to the
+guardian's room assignment rather than the patient's. Guardian room charges
+are tracked separately.
+
+A query matching more than one admission (e.g. a patient with several active
+admissions sharing one PHN) shows the normal dropdown for manual selection
+instead of auto-advancing:
+
+![Multiple matches listed for manual selection](images/23165-06-guardian-multiple-matches.png)
+
+Picking a row (or auto-advancing on an exact single match) leads to the same
+Patient Details / Room Details screen used to make the change:
+
+![Guardian Room Change screen after a patient is selected](images/23165-07-guardian-manual-select.png)
 
 ---
 
