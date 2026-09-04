@@ -35,6 +35,43 @@ On the Pharmaceutical Management page, select the tab titled 'Medicine Component
 The 'Medicine Component Management' tab provides a platform to manage VTMs individually.
 On the left side of the page, you will find a list of VTMs. This list can be filtered based on your input to quickly locate specific VTMs.
 
+## VTMs Are Scoped by Department Type
+
+Every VTM carries a **department type** — **Pharmacy**, **Store** or **Lab** — and each
+department type has its own VTM management screen under **Pharmacy Administration**:
+
+| Department type | Tab | Typical example |
+| --- | --- | --- |
+| Pharmacy | Pharmacy Item Management → VTMs | Amoxicillin |
+| Store | Store Item Management → VTMs | A4 Papers |
+| Lab | Lab Item Management → VTMs | Troponin T Test Kit |
+
+Each screen lists, searches and saves only the VTMs of its own department type. A VTM added
+on the Store screen does not appear on the Lab or Pharmacy screen, and vice versa.
+
+The **Add New** and **Edit** buttons on these screens require the `PharmacyItemNameEdit`
+privilege for the department you are currently logged in to. If they appear greyed out,
+the logged-in department does not carry that privilege.
+
+## Duplicate Names and Codes
+
+The name and code of a VTM must be unique **within its own department type**, not across the
+whole system. The same name may be used once per department type.
+
+For example, "Mirror" can exist as a Lab VTM and, separately, as a Store VTM:
+
+![Lab VTM list showing Mirror and Mirror Stand](images/issue-23484-lab-vtm-list.png)
+
+![Store VTM list showing the same two names as separate Store VTMs](images/issue-23484-store-vtm-list.png)
+
+Adding a second VTM with the same name **inside one department type** is still rejected, and
+the message names the department so it is clear which list the clash is in:
+
+![Saving a second Store VTM named Mirror is rejected with "A VTM with this name already exists in the Store department"](images/issue-23484-duplicate-within-department-blocked.png)
+
+The same rule applies to the optional **Code** field: a code only has to be unique among the
+VTMs of the same department type.
+
 ## Viewing and Editing VTMs
 By selecting a VTM from the list on the left, its details (including the VTM name and description) will be displayed on the right side of the page.
 To edit a VTM, make the necessary changes in the displayed fields and click 'Save'. A confirmation message will appear upon successful saving.
