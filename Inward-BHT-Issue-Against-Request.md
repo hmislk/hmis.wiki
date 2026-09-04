@@ -68,7 +68,27 @@ fields together, not just one or the other.*
 
 **If a requested item is out of stock** in the auto-selected batch, use
 **Select a Substitute** next to the requested item name instead — it opens
-a dialog listing other available batches/items to replace it with.
+a dialog listing other available batches to issue from, including
+**alternative brands** (other AMPs under the same generic/VMP, e.g. a
+different manufacturer's version of the same drug) when the requested item
+has any configured, not just other batches of the exact same item. This
+matches the substitute suggestions already shown to ward staff when they
+create the request (see [Inward BHT Medicine Request](Inward-BHT-Medicine-Request))
+and to pharmacy staff on the [Direct Issue to BHT](Direct-Issue-to-BHTs-from-Pharmacy)
+screen (issue #23470 — previously this dialog only ever showed the
+originally requested item's own batches, never true alternative brands).
+
+![Select a Substitute dialog listing alternative brands (Levo 500, Levocil 500mg Tablet) alongside other batches of the requested Leflox 500mg tablet](images/23470-fix-substitute-dialog-shows-alternatives.png)
+
+*Requesting "Leflox 500mg tablet" — the dialog now offers its alternative
+brands "Levo 500" and "Levocil 500mg Tablet" in addition to other batches
+of Leflox itself.*
+
+![Issuing Items row after Replace — Issuing Bill Item now shows the selected substitute brand](images/23470-fix-substitute-replaced-row.png)
+
+*After clicking Replace on "Levocil 500mg Tablet", the row's Issuing Bill
+Item, Expiry and Qty update to the substitute batch while Requested Item
+still shows what the ward originally asked for.*
 
 Both paths — the inline Issuing Bill Item field and the Select a Substitute
 dialog — keep the row's Gross Value, Margin, and Net Total, and the Bill
