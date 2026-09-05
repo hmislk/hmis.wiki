@@ -65,6 +65,24 @@ The Service Details tab breaks the same figures down per item/investigation:
 
 Users without the Show Service Charges privilege see only the Charge Type / Total columns and the plain Total Charges summary — the breakdown columns are hidden, not shown as zero.
 
+## Medicine and Consumable Charges — Issue and Return Detail
+
+The "Medicine and Consumable Charges" tab breaks the Pharmacy/ETU/Inward/
+Theatre/Store/Inventory charge-type totals down into the individual bills
+that make them up. Each department sub-tab lists every medicine **issue**
+(`View Issue`) and every **return/cancellation** (`View Returns`, shown with
+a negative Bill Total) for that department, in one combined, chronologically
+sorted table — the footer Total already nets issues against returns, matching
+the charge-type figure shown above.
+
+For an admission with many pharmacy transactions, all rows for a department
+render together (the table is not paginated or scroll-clipped) — scroll the
+page, not a nested box, to see the rest:
+
+![Medicine issue table showing both issue and return rows for a department with many transactions](images/23511-medicine-issue-table-after-all-rows-visible.png)
+
+*All 26 Pharmacy rows for this admission — 18 issues and 8 returns/cancellations — render in one list; the footer Total already reflects the net of issues minus returns.*
+
 ## Partial Payment Against Interim Bill
 
 The Interim Bill page itself has no payment form — payments and deposits are
