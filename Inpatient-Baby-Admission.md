@@ -42,7 +42,7 @@ The form is identical to the standard admission form with the following differen
 | BHT | Auto-generated per the selected admission type's sequence |
 | Consultant | The paediatrician or neonatologist in charge |
 | Medical Officer | Admitting officer |
-| Room | The baby's room (may be the same physical room as the mother) |
+| Room | **Optional** — leave blank to have the baby stay in the mother's room (the default for a routine delivery); select a room only when the baby needs one of their own (e.g. NICU) |
 | Parent Admission | Pre-populated from the mother's BHT — links the records |
 
 ---
@@ -59,12 +59,38 @@ Click **Admit**. The controller calls `AdmissionController.saveSelected()`, whic
 
 1. Validates all required fields
 2. Creates the baby's `PatientEncounter` with `parentEncounter` set to the mother's BHT
-3. Assigns the room and records admission time
+3. Assigns a room only if one was selected; otherwise the baby's `currentPatientRoom` stays unset and the baby is understood to be staying in the mother's room
 4. Redirects to the baby's **Admission Profile Dashboard**
 
 The **Inpatient Dashboard** button on the form returns to the mother's profile without creating a baby admission.
 
+![Admit a Baby form, room field left blank](images/23509-baby-admission-form.png)
+
+*A room-less baby admission — "Room No" is marked optional and left blank; the baby stays in the mother's room.*
+
 ---
+
+## NIC and Phone Number Are Not Required for a Baby
+
+If your hospital has turned on "Patient NIC is Required in Patient Admission" or "Patient Phone Number is Required in Patient Admission" (**Administration → Application Options**) so that adult admissions must have these details, a baby admission is exempted from both — a newborn has no NIC of their own yet, and a phone number can be filled in later once staff use **Copy Address & Phone to Baby** with the mother's number, or filled in from the baby's own admission-profile edit page. Both checks still apply normally to non-baby admissions.
+
+![Printed baby admission confirmation with Room and Mobile No left blank](images/23509-baby-admission-no-phone-required.png)
+
+*Baby admission confirmation: Room and Mobile No are both blank, and the admission still went through even with "Patient Phone Number is Required in Patient Admission" turned on.*
+
+---
+
+## Adding Services and Settling the Bill for a Room-less Baby
+
+A baby admitted with no room of their own (the common case above) can still have services and investigations added and the bill settled normally from **Inward Add Services**, exactly like any other BHT — the billing department falls back to the baby's own admitting department instead of a room's when no room is assigned. (Prior to issue [#23509](https://github.com/hmislk/hmis/issues/23509), adding a service to a room-less baby admission incorrectly failed with "Please Set Room or Bed For This Patient".)
+
+![Service added to a room-less baby admission with no error](images/23509-baby-service-added-no-room.png)
+
+*X RAY added to a room-less baby's BHT — no room-required error.*
+
+![Settled bill for a room-less baby admission](images/23509-baby-bill-settled.png)
+
+*The baby's bill settles normally, billed to the RADIOLOGY department resolved from the encounter rather than a room.*
 
 ## Related Articles
 
