@@ -81,7 +81,12 @@ To remove a service that was added in error:
 2. Confirm the removal
 3. The entry is removed and the surgery bill total is updated
 
-> **Note:** Removal is only possible while the admission is not finalised.
+> **Note:** Removal is only possible while the admission is not finalised, and
+> — from the Surgery Workbench specifically — only while the surgery itself
+> is still **Pending Validation**. Once a surgery is validated
+> (**Completed**), the **Remove** button on its Timed Services tab is
+> disabled and the removal is also rejected server-side. See
+> [Surgery Bill Summary / Validate](Theatre-Surgery-Bill-Validation#what-gets-locked).
 
 ## Understanding Messages
 

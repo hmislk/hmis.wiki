@@ -92,6 +92,13 @@ holds even if a page was left open before validation happened:
 
 ![Blocked attempt to issue medicines to a validated surgery](images/surgery_bill_validation_04_locked_error.png)
 
+The lock also covers **removing** a Timed Service that was added before
+validation — the Surgery Workbench's **Remove** button on the Timed Services
+tab is disabled once the surgery shows **Completed**, and the server rejects
+the removal even if that disabled state is bypassed:
+
+![Remove disabled on a validated surgery's timed service](images/surgery_bill_validation_07_remove_disabled_after_validate.png)
+
 ## Reverting Validation
 
 If a correction is needed after validation, an authorised user (privilege
