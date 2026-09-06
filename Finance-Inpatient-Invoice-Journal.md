@@ -55,6 +55,41 @@ without needing a code change:
 This ordering is independent of the Final Bill's own charge-type order,
 which is unaffected by this setting (issue [#23340](https://github.com/hmislk/hmis/issues/23340)).
 
+### Deposit, Final Payment, and Credit Company Due columns
+
+After the charge-type columns and Net Total, the report shows five
+reconciliation columns:
+
+| Column | Meaning |
+|---|---|
+| Total Final Payment | Total paid via the **Make a Payment** button (`BillTypeAtomic.INWARD_PAYMENT`) |
+| Total Deposit | Total paid via the **Make a Deposit** button (`BillTypeAtomic.INWARD_DEPOSIT`) |
+| Credit Settlement | Amount already settled/received from the credit company for this admission |
+| Credit Company Due | Amount still **outstanding** — owed by the credit company but not yet settled |
+| Credit Company | Name of the credit company/companies funding this admission, if any |
+
+**"Total Final Payment" was previously mislabeled "Total Deposits".** Before
+issue [#23518](https://github.com/hmislk/hmis/issues/23518), this column was
+named "Total Deposits" but actually queried `INWARD_PAYMENT` bills — a
+naming bug left over from when "Make a Payment" and "Make a Deposit" were a
+single combined feature (see [Inward Payment vs Deposit](https://github.com/hmislk/hmis/blob/development/developer_docs/billing/inward-payment-vs-deposit.md)
+for the historical split). It has been renamed to correctly describe what it
+has always shown; the genuine deposit total ("Total Deposit") and the
+outstanding "Credit Company Due" figure are new. "Credit Company Due" is
+computed dynamically per credit-company commitment bill
+(`netTotal − CreditBean.getSettledAmountByCompany(...)`), the same
+authoritative pattern used by the Inward Credit Company Debtor Report
+(`credit/inward_credit_company_debtor_report.xhtml`) — see
+[Inward CC Settlement Tracking](https://github.com/hmislk/hmis/blob/development/developer_docs/billing/inward-cc-settlement-tracking.md)
+— so it stays correct even after a settlement is cancelled.
+
+![Inpatient Invoice Journal report showing the Net Total, Total Final Payment, Total Deposit, Credit Settlement, Credit Company Due, and Credit Company columns for two admissions](images/23518-invoice-journal-deposit-payment-due-columns.png)
+
+*Right-hand columns of the report: one admission with a genuine deposit (Total Deposit 223,587.97, no credit company), and one insurance-funded admission with an unsettled Credit Company Due of 56,350.10 — patient names and BHT numbers redacted.*
+
+All five columns get footer grand-totals and are included automatically in
+Excel/PDF export and Print, the same as every other column on this report.
+
 ## Use Cases
 
 ### Internal Accounting Reconciliation
