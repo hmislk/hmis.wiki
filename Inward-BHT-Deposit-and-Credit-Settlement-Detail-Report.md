@@ -72,6 +72,20 @@ The report shows one row per BHT (admission). Money the patient paid in is split
 
 Column totals — including the deposits/payments/post-payments/credit-settled grand totals — are shown in the table footer, one value per column.
 
+## Configure Columns
+
+*(Issue [#23515](https://github.com/hmislk/hmis/issues/23515))* Some hospitals don't need every column above. A collapsible **Configure Columns** panel sits directly above the results table, with one checkbox per column. Unchecking a column hides it immediately; the choice is saved automatically per user (no "Save" button) and is remembered the next time you open this report.
+
+![BHT Deposit and Credit Settlement Detail report with every column checked](images/23515-bht-payment-detail-all-columns.png)
+
+*Every column visible — the default state.*
+
+![BHT Deposit and Credit Settlement Detail report with Post Payment Other and Credit Company unchecked](images/23515-bht-payment-detail-columns-hidden.png)
+
+*Same report with "Post Payment Other" and "Credit Company" unchecked via Configure Columns — both columns and their footer totals disappear, and the remaining columns shift left.*
+
+Whichever columns you uncheck are omitted consistently from the on-screen table, **Print**, **Excel**, and **PDF** — all four surfaces always agree, including the column-footer totals.
+
 ## Example
 
 ![BHT Deposit and Credit Settlement Detail report showing separate Deposit, Payment and Post Payment column groups](images/23262-detail-three-payment-groups.png)

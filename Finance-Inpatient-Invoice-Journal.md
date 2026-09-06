@@ -24,19 +24,39 @@ Main Menu → Financial Reports → **Inward Invoice Journal**
 
 ## Report Columns
 
+One row per admission. The current fixed columns are:
+
 | Column | Description |
 |---|---|
-| Bill Date | Date the bill was created |
 | BHT No | Bed Head Ticket / admission reference |
 | Patient Name | Admitted patient |
-| Ward | Ward where the patient was admitted |
-| Charge Category | InwardChargeType (Room, Nursing, Investigation, etc.) |
-| Gross Amount | Total charge before discounts |
-| Discount | Any price adjustments applied |
-| Net Amount | Gross − Discount |
-| Payment Method | Cash, Credit, Insurance, etc. |
-| Accounting Code | GL code for journal entry (if configured) |
-| Remarks | Notes or reference |
+| Admitted / Discharged | Admission and discharge dates |
+| Final Bill No | The admission's confirmed final bill number |
+| Admission Type | BHT, OPD Card, or another configured admission type |
+| *(one column per InwardChargeType)* | See "Charge-type column order is configurable" below |
+| Discount / Service Charge / Gross Total | Shown only when the "Inpatient Reports - Show Gross Value, Discount and Service Charge" config option is enabled |
+| Net Total | Gross − Discount + Service Charge (always shown) |
+| Total Final Payment | Sum of final-bill payments for the admission |
+| Total Deposit | Sum of "Make a Deposit" amounts |
+| Credit Settlement | Amount settled by a credit company |
+| Credit Company Due | Outstanding balance still owed by the credit company |
+| Credit Company | Name of the credit company billed, if any |
+
+Column totals are shown in the table footer.
+
+### Configure Columns
+
+*(Issue [#23515](https://github.com/hmislk/hmis/issues/23515))* A collapsible **Configure Columns** panel sits above the results table, with one checkbox per fixed column listed above (the per-charge-type columns and the Discount/Service Charge/Gross Total columns are not included — those are controlled separately, by the data itself and by the config option respectively). Unchecking a column hides it immediately; the choice is saved automatically per user and remembered the next time you open this report.
+
+![Inpatient Invoice Journal with every configurable column checked](images/23515-invoice-journal-all-columns.png)
+
+*Every column visible — the default state.*
+
+![Inpatient Invoice Journal with Patient Name unchecked](images/23515-invoice-journal-patient-name-hidden.png)
+
+*Same report with "Patient Name" unchecked via Configure Columns — the column disappears and the remaining columns shift left.*
+
+Whichever columns you uncheck are omitted consistently from the on-screen table, **Print**, **Excel**, and **PDF** — all four surfaces always agree.
 
 ### Charge-type column order is configurable
 

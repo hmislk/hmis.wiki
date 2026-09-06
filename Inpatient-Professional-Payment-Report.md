@@ -62,6 +62,22 @@ The Detailed view adds per-entry **Added Fee Date**, **Paid Date**, **Paid Bill 
 
 ---
 
+## Configure Columns
+
+*(Issue [#23515](https://github.com/hmislk/hmis/issues/23515))* Some hospitals don't need every column on this report. Each of the Summary and Detailed views has its own **Configure Columns** panel — a collapsible "Configure Columns" bar directly above its table — with one checkbox per column. Unchecking a column hides it from that table immediately; the choice is saved automatically per user (no separate "Save" step) and is remembered the next time you open the report.
+
+![Inpatient Professional Payment Report, Detailed view, with every column checked](images/23515-professional-payment-detailed-all-columns.png)
+
+*Detailed view with every column visible — the default state.*
+
+![Inpatient Professional Payment Report, Detailed view, with the Comments column unchecked](images/23515-professional-payment-detailed-comments-hidden.png)
+
+*Same report with the "Comments" column unchecked via Configure Columns — the column disappears from the table and the remaining columns shift left.*
+
+Whichever columns you uncheck are omitted consistently from the on-screen table, **Print**, **Excel**, and **PDF** — all four surfaces always agree. The Summary and Detailed views remember their column choices separately, since they have different column sets.
+
+---
+
 ## Export
 
 Both Summary and Detailed views can be exported to **Excel** or **PDF**, or sent to **Print**, using the buttons above each table — these respect whichever filters (report type, date basis, admission type, etc.) were used for the on-screen results.
