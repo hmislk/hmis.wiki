@@ -12,6 +12,22 @@ Ranks pharmacy items by stock movement (quantity or cost value) over a selected 
 
 A **Bill Type** filter narrows the report to specific transaction types; leaving it empty is intended to mean "All".
 
+## QIH Columns (September 2026)
+
+The Non Movement table was missing the **Value of QIH** and **QIH** (Quantity
+In Hand) columns that the Fast and Slow Movement tables already showed —
+so there was no way to see current stock for a non-moving item from this
+report. Both columns (and their Excel/PDF exports) now compute the same way
+as the other two report types, department-aware when a specific department
+is selected:
+
+![Non Movement Report showing Value of QIH and QIH columns](images/23506-non-movement-report-qih-columns.png)
+
+*Non Movement Report for Main Pharmacy: the last two columns, Value of QIH
+and QIH, now show current stock per item.*
+
+([Issue #23506](https://github.com/hmislk/hmis/issues/23506))
+
 ## Recent Fixes (July 2026)
 
 - **Bill Type filter now actually implements "All" when left empty.** Previously an empty bill-type selection produced an empty `IN (...)` clause internally (so the header said "All" but the query effectively matched nothing / behaved inconsistently). `fillMoving()`, `fillMovingQty()`, and `fillDepartmentNonmovingStocks()` now resolve an empty selection to the full bill-type list.
