@@ -100,6 +100,12 @@ Tick one or more items in the **Bill Item Detail** table, enter a comment, and c
 
 Return is unavailable once the bill is cancelled or fully returned (all rows already returned show under **Returned** and cannot be re-selected). Cancel and Return are mutually exclusive on the same bill — once anything has been returned, **To Cancel** is disabled for that bill.
 
+Like Cancel, Return also refuses a **checked** bill — *"This bill is already checked. A checked bill's services cannot be returned."* Use **Mark As Uncheck** first if the return is legitimate. This mirrors the existing Cancel guard (see above) and closes a gap where a checked bill's services could previously be returned with no validation at all (issue #23579).
+
+![Return button blocked with an error message on a checked bill, still on the Service Reprint screen](images/23579-return-blocked-checked-bill.png)
+
+*Return blocked on a checked bill — the error message is shown and the flow never reaches the Return screen.*
+
 ## Technical Reference
 
 | Item | Detail |
