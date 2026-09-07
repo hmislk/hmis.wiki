@@ -59,12 +59,18 @@ The timed services table shows all recorded entries for this surgery:
 | **Service Name** | The timed item name |
 | **Start Time** | When the service began |
 | **Stopped Time** | When the service ended (blank if not yet finalised) |
-| **Total** | Calculated charge (duration × rate) |
+| **Total** | Calculated charge (duration × rate) — only shown to users with the **NursingIPBillingViewRates** privilege |
 | **Date Added** | When this record was created |
 | **Added By** | System user who recorded the entry |
 | **Update / Remove** | Edit the entry or remove it |
 
 Entries shown in red indicate deleted/removed services.
+
+> **Note:** The **Total** column is hidden for staff who don't hold the
+> **NursingIPBillingViewRates** privilege — the same privilege that gates
+> rate/value visibility on other inpatient billing screens. Staff without it
+> still see the rest of the table (service name, times, dates) but not the
+> charge value.
 
 ## How the Charge is Calculated
 
