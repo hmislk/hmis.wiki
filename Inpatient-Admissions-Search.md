@@ -74,7 +74,32 @@ Standard admissions show no badge.
 
 ## Navigating to a Patient
 
-Click any row to navigate to the **Admission Profile Dashboard** for that BHT. All clinical and billing actions are accessible from there.
+Each result row carries its own action buttons in the **Actions** column:
+
+| Button | Icon | Opens |
+|---|---|---|
+| Inpatient Dashboard | Bed | The [Admission Profile Dashboard](Inpatient-Admission-Profile-Dashboard) for that BHT — all clinical and billing actions are reached from there |
+| Nursing WorkBench | Stethoscope | The [Nursing WorkBench](Inpatient-Nursing-Workbench) for that admission (needs the `NursingWorkBench` privilege) |
+| Patient Profile | Doctor | The patient's OPD/patient profile |
+| Convert | Repeat | Converts a non-BHT registration into a full admission — only shown when the patient has no room and the "Enable Button to Convert Admissions to new Admission" option is on |
+
+![Admissions Search result row with its Actions buttons](images/23577-admissions-search-baby-row.png)
+
+*A search result row: the bed icon in Actions opens that BHT's Inpatient Dashboard.*
+
+### When the Dashboard button opens Room Admission instead
+
+If your hospital has **turned off** the option "Patient admission and room assignment are
+simultaneous processes." (**Administration → Manage Institutions → Preferences → Application
+Options**), room assignment is a separate step done after admission. For an admission that is still
+waiting for a room, the **Inpatient Dashboard** button deliberately takes you to the **Admit to
+Room** page first, so the room gets assigned before anything else happens on that BHT. Once the room
+is assigned — or once the patient is discharged or their payment is finalised — the same button
+opens the dashboard as normal.
+
+**Baby admissions are exempt from this.** A baby stays in the mother's room and never gets a room of
+its own, so the button always opens the baby's dashboard directly, whichever way that option is set.
+See [Inpatient — Baby Admission](Inpatient-Baby-Admission).
 
 ---
 

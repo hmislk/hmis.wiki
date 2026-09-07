@@ -70,6 +70,28 @@ The **Inpatient Dashboard** button on the form returns to the mother's profile w
 
 ---
 
+## Opening the Baby's Dashboard
+
+The baby has its own **Admission Profile Dashboard**, reached the same way as any other BHT:
+
+- **From the mother** — the "Baby Admissions" panel on her Admission Profile lists every baby linked
+  to her BHT; click one to open it. The baby's dashboard carries a **Baby Admission — Mother: …**
+  tag at the top and a **Mother's Inpatient Profile** button to go back.
+- **From Admissions Search** — *Inpatient → Search → Admissions*, search the baby's BHT number, then
+  click the bed icon in the **Actions** column.
+
+![Baby's Inpatient Dashboard opened from Admissions Search](images/23577-baby-dashboard-from-search.png)
+
+*The baby's dashboard: the "Baby Admission — Mother: …" tag names the mother's BHT, and Room
+Management correctly shows "Not admitted to any room".*
+
+A room-less baby reaches its dashboard by both routes regardless of how the option "Patient
+admission and room assignment are simultaneous processes." is set — the room-assignment step that
+other admissions are sent through first does not apply to a baby, because the baby stays in the
+mother's room. See [Inpatient — Admissions Search](Inpatient-Admissions-Search).
+
+---
+
 ## NIC and Phone Number Are Not Required for a Baby
 
 If your hospital has turned on "Patient NIC is Required in Patient Admission" or "Patient Phone Number is Required in Patient Admission" (**Administration → Application Options**) so that adult admissions must have these details, a baby admission is exempted from both — a newborn has no NIC of their own yet, and a phone number can be filled in later once staff use **Copy Address & Phone to Baby** with the mother's number, or filled in from the baby's own admission-profile edit page. Both checks still apply normally to non-baby admissions.
@@ -96,3 +118,4 @@ A baby admitted with no room of their own (the common case above) can still have
 
 - [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) — standard adult/paediatric admission flow
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — the dashboard opened after admission
+- [Inpatient — Admissions Search](Inpatient-Admissions-Search) — finding the baby's BHT and opening its dashboard
