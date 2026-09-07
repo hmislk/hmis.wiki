@@ -36,6 +36,7 @@ Before nursing discharge can be confirmed, the system enforces:
    - **medicines issued by Pharmacy but not yet received by the Ward**
    - a ward return not yet accepted by Pharmacy
    - a direct-issue return not yet processed
+3. **No pending lab investigations** — any investigation ordered for the admission must have been pushed through **Send to Lab**. An investigation still sitting at Ordered, Barcode Generated, or Sample Collected blocks discharge; once its sample is sent to lab, it no longer blocks (later lab-side statuses such as Accepted or Approved don't matter). An investigation whose bill was cancelled, or whose bill item was returned/refunded, does not count as pending.
 
 When anything is pending, the page lists the blocking items and the **Confirm Nursing Discharge** button stays disabled until they are resolved:
 
@@ -43,12 +44,20 @@ When anything is pending, the page lists the blocking items and the **Confirm Nu
 
 *Nursing discharge blocked: each pending pharmacy item is listed with its reason, and **Confirm Nursing Discharge** stays disabled until they are resolved.*
 
+![Nursing discharge blocked, listing lab investigations not yet sent to lab](images/23578-nursing-discharge-blocked-lab-investigations.png)
+
+*Nursing discharge blocked: four investigations (FBC, CRP, Creatinine, Electrolytes) are still "Ordered" and have not been sent to lab, so **Confirm Nursing Discharge** stays disabled.*
+
+![Nursing discharge unblocked once all investigations have been sent to lab](images/23578-nursing-discharge-unblocked-after-send-to-lab.png)
+
+*Once all four investigations are sent to lab, the warning panel clears and **Confirm Nursing Discharge** becomes enabled.*
+
 ---
 
 ## Confirming Nursing Discharge
 
 1. Navigate to the **Nursing Discharge** page from the Admission Profile or Nursing Workbench.
-2. If prerequisites are not met, the page shows the blocking reason (active room or pending pharmacy items) and the Confirm button is disabled. Use **Refresh Pending Items** after resolving them to re-check without leaving the page.
+2. If prerequisites are not met, the page shows the blocking reason (active room, pending pharmacy items, or pending lab investigations) and the Confirm button is disabled. Each prerequisite has its own **Refresh Pending Items** button to re-check that one without leaving the page.
 3. If all checks pass, click **Confirm Nursing Discharge**.
 
 On success:
