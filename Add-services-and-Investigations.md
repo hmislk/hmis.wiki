@@ -85,6 +85,8 @@ After settling, the page switches to print preview, showing the bill(s) created 
 - **"Quantity is missing." / "Quantity cannot be negative." / "Quantity cannot be a decimal."** — fix the quantity field for a quantity-required item
 - **"This item has no fee configured and cannot be added."** — no fee is set up for this item in your current context (neither a site-specific fee nor a base fee); ask your administrator to configure a fee before it can be billed
 - **"Please set Category to Item"** — the item's master data is incomplete; ask your administrator to fix it under item management
+- **"Cannot settle: this admission has no current room. Assign a room first."** — this admission's type normally requires a room and none is assigned; ask a supervisor to assign a room under Room administration before settling
+- **"Cannot settle: the patient's current room has no room facility charge configured."** — the assigned room is missing its facility-charge configuration; ask your administrator to fix the room's facility charge before settling
 
 ## Best Practices
 
