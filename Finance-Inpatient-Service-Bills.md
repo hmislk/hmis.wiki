@@ -84,7 +84,21 @@ A cancelled bill is retained for audit — see [Inpatient — Bill Cancellations
 
 ### Returning (partial refund)
 
-Where only part of a service bill should be reversed — one investigation out of several, for example — use **Return** instead of **To Cancel**. Return is unavailable once the bill is cancelled or fully returned. Cancel and Return are mutually exclusive on the same bill.
+**Cancellation always reverses the whole bill.** There is no way to cancel only some line items — if you need to reverse *some but not all* items on a bill, that is a **Return**, not a cancellation. This is a deliberate, application-wide rule (not specific to service bills): see [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview).
+
+Open the bill and, on the **Service Reprint** screen, click **Return** (sitting right next to **To Cancel**):
+
+![Service Reprint screen showing the Return and To Cancel buttons side by side, with all four fee lines from a two-item bill](images/23555-service-reprint-return-vs-cancel.png)
+
+*Service Reprint screen — **Return** (partial, item-level) and **To Cancel** (whole bill) are separate, adjacent actions.*
+
+Tick one or more items in the **Bill Item Detail** table, enter a comment, and click **Refund Bill**. The **Total Refund** figure updates live to the sum of only the ticked items — the rest of the bill stays active and billable:
+
+![Return screen with one of two items ticked, showing the Total Refund updated to only that item's value](images/23555-return-page-item-selected.png)
+
+*Return screen — only the ticked item (DENTAL X RAY, 750.00) counts toward Total Refund; the untouched X RAY item remains on the active bill.*
+
+Return is unavailable once the bill is cancelled or fully returned (all rows already returned show under **Returned** and cannot be re-selected). Cancel and Return are mutually exclusive on the same bill — once anything has been returned, **To Cancel** is disabled for that bill.
 
 ## Technical Reference
 
