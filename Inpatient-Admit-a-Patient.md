@@ -76,10 +76,24 @@ If the hospital configures admission and room assignment as **separate processes
 Click **Admit**. The controller runs `checkBeforeAdmit()`, which validates:
 
 - All required fields are filled
-- The patient is not already admitted (unless multiple simultaneous admissions are enabled)
 - The selected room is not already occupied
 
 On success, the BHT is created and the screen redirects to the **Admission Profile Dashboard** for the new admission.
+
+### Duplicate Active Admission Check
+
+If the patient already has another active (undischarged) admission, behaviour depends on the config key `Inward Admission - Enforce Hard Block on Duplicate Active Admission` (boolean, default `false`):
+
+| Config Value | Behaviour |
+|---|---|
+| `false` (default) | A **Patient Already Admitted Warning** dialog appears. Staff can click **Cancel — Do Not Admit** or override it with **Yes, Proceed with Admission** |
+| `true` | The admission is rejected with an error message ("This patient already has an active (undischarged) admission...") and there is no way to override it from the UI |
+
+![Patient Already Admitted Warning dialog shown on the Admit a Patient page when the config key is off, offering Cancel or Yes Proceed with Admission](images/23514_soft_block_warning_dialog.png)
+
+![Error message rejecting the admission when the hard-block config key is on, with no override button available](images/23514_hard_block_rejection_message.png)
+
+This check also applies to Baby Admission and to converting an OPD/non-BHT encounter to a full admission — only the hard-block rejection applies there; those forms have no soft-warning dialog. Editing the patient's own already-active admission does not trigger this check against itself.
 
 ---
 
