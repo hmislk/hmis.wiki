@@ -14,7 +14,12 @@ The report format is attached to an investigation. When a report is printed for 
 
 ## Accessing Report Format Management
 
-Go to **Menu > Admin > LIMS > Report Templates** (or **Menu > Admin > LIMS > Investigations > Report Format**).
+Go to **Menu > Administration > Manage Lab Services > Report Templates > Report Format Templates**
+(or **Menu > Admin > LIMS > Investigations > Report Format**).
+
+![Report Format Templates screen: format dropdown, item list, item details, positioning and font settings, with a live preview of the common template on the right](images/23529-report-format-templates.png)
+
+*The Report Format Templates screen. The right-hand panel is a live preview of the common template — the patient-details block at the top and the signature block lower down — and the Positioning and Font panels on the left edit whichever row is selected.*
 
 ---
 
@@ -37,6 +42,44 @@ After creating the format, add report items to define the layout. See [Report It
 4. Save the investigation.
 
 All new reports generated for this investigation will use the selected format. Previously approved reports retain their original layout.
+
+---
+
+## The Common Template
+
+Every report format also carries a **common template** — the rows that print on *every* report
+produced in that format, whichever investigation it is. These are edited on the same **Report Format
+Templates** screen, and they are separate from the per-investigation result rows described under
+[Report Items & Layout](https://github.com/hmislk/hmis/wiki/LIMS-Admin-Report-Items).
+
+The common template holds:
+
+- the **patient-details block** — patient name, age, gender, referring doctor, reference/bill number,
+  collected and approved dates, sample type, BHT
+- the **signature block**
+- the **footer**, including any separator lines
+
+Each row is positioned the same way as a report item: **Left**, **Top**, **Width** and **Height** as
+percentages of the page, with **Font Size** in points. Because the coordinates are percentages, the
+block keeps its shape when the paper size changes.
+
+### Pre-printed stationery
+
+This block is what has to move when reports are printed onto **pre-printed stationery** — paper that
+already carries the hospital's letterhead, a coloured band, or a footer. If the patient-details block
+lands on top of a pre-printed band, select each row of the block in turn and increase its **Top**
+value by the same amount, so the whole block moves down together and stays aligned.
+
+Work through the block one row at a time and change only the value you mean to change. Moving a
+single row on its own leaves it out of line with the rest of the block.
+
+### Changing the common template through the API
+
+The common template can also be read and updated through the `/api/report-formats` REST endpoints,
+which is the practical way to shift a whole block: list the rows, then send one small update per row.
+Support engineers should use this rather than editing the database directly — a direct database
+change is not picked up until the application is restarted, whereas a change made through the screen
+or the API takes effect immediately.
 
 ---
 
