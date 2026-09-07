@@ -50,6 +50,29 @@ When a bill is cancelled:
 
 ---
 
+## Nursing Discharge Restriction (Service Bills)
+
+Once a patient's nursing discharge has been confirmed (**Inward > Search > Admissions > Nursing WorkBench > Nursing Discharge**), the **Return** and **To Cancel** actions on that patient's inward service bills (`/inward/inward_reprint_bill_service.xhtml`, reached via **Inward > Search > Service Bill**) are disabled by default:
+
+![Return and To Cancel enabled before nursing discharge](images/23576-before-nursing-discharge-toolbar.png)
+
+*Before nursing discharge: both Return and To Cancel are enabled.*
+
+![To Cancel disabled after nursing discharge](images/23576-after-nursing-discharge-toolbar.png)
+
+*After nursing discharge: To Cancel is disabled. Return stays enabled here only because this user holds the escape-hatch privilege below.*
+
+This mirrors the nursing-discharge check that already existed for **Add Charges** (`InwardAddChargesAfterNursingDischarge`). Each action has its own escape-hatch privilege for staff who genuinely need to act after nursing discharge:
+
+| Action | Escape-hatch privilege |
+|---|---|
+| Return | `InwardProcessReturnAfterNursingDischarge` |
+| Cancel | `InwardProcessCancelAfterNursingDischarge` |
+
+A user without the relevant privilege sees the button disabled in the UI; the same check is enforced server-side (`InwardSearch.navigateToCancelInpatientBill()` / `.cancelBillService()`, `InwardServiceRefundController.navigateToRefundInwardServiceBill()` / `.refundInwardServiceBill()`), so the restriction cannot be bypassed by a direct form submission.
+
+---
+
 ## Audit Trail
 
 Every cancellation records:
