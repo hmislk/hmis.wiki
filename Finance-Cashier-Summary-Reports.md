@@ -21,9 +21,19 @@ Cashier summary reports show what each cashier collected during a selected perio
 |---|---|
 | OPD Bills | OPD service bills |
 | Pharmacy | Retail sales, wholesale |
-| Inward Payments | Inward deposits, inward appointment fees, deposit refunds |
-| Inward Payment Cancellations | Deposit cancellations, appointment cancellations |
+| Inward Payments | Interim "Make a Payment" inward payments, inward appointment deposit bills, post-discharge payments |
+| Inward Payment Cancellations | Interim payment cancellations, appointment deposit cancellations, post-discharge payment cancellations |
+| Inward Payment Refunds | Interim payment refunds, refund cancellations, post-discharge payment refunds |
+| Inward Deposits | "Make a Deposit" inward deposit bills (including ones created by converting an appointment deposit — issue #23507) |
+| Inward Deposit Cancellations | Inward deposit cancellations |
+| Inward Deposit Refunds | Inward deposit refunds and refund cancellations |
 | Channelling | Channel cash, paid, agent, pro-payment, agency commission |
 | Credit Company Settlements | OPD and inward credit company payments received |
 | Patient Deposits | Patient deposit bills |
 | Petty Cash | Petty cash issued and returned |
+
+Prior to issue #23507, Inward Deposits (the "Make a Deposit" workflow) and
+post-discharge payments were entirely absent from Cashier Summary and
+Cashier Detailed — only interim "Make a Payment" and appointment deposits
+were shown. Both reports now cover every inward deposit/payment bill type,
+including their cancellations and refunds.
