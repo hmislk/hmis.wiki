@@ -82,8 +82,8 @@ reconciliation columns:
 
 | Column | Meaning |
 |---|---|
-| Total Final Payment | Total paid via the **Make a Payment** button (`BillTypeAtomic.INWARD_PAYMENT`) |
-| Total Deposit | Total paid via the **Make a Deposit** button (`BillTypeAtomic.INWARD_DEPOSIT`) |
+| Total Final Payment | Total paid via the **Make a Payment** button (`BillTypeAtomic.INWARD_PAYMENT`), net of any cancellation or refund |
+| Total Deposit | Total paid via the **Make a Deposit** button (`BillTypeAtomic.INWARD_DEPOSIT`), net of any cancellation or refund |
 | Credit Settlement | Amount already settled/received from the credit company for this admission |
 | Credit Company Due | Amount still **outstanding** — owed by the credit company but not yet settled |
 | Credit Company | Name of the credit company/companies funding this admission, if any |
@@ -106,6 +106,21 @@ authoritative pattern used by the Inward Credit Company Debtor Report
 ![Inpatient Invoice Journal report showing the Net Total, Total Final Payment, Total Deposit, Credit Settlement, Credit Company Due, and Credit Company columns for two admissions](images/23518-invoice-journal-deposit-payment-due-columns.png)
 
 *Right-hand columns of the report: one admission with a genuine deposit (Total Deposit 223,587.97, no credit company), and one insurance-funded admission with an unsettled Credit Company Due of 56,350.10 — patient names and BHT numbers redacted.*
+
+> **Note (issue [#23539](https://github.com/hmislk/hmis/issues/23539)):**
+> refunding or cancelling a deposit/payment previously left "Total Deposit"
+> / "Total Final Payment" unchanged at their full, un-deducted value — a
+> refund creates a separate `_REFUND` bill (own billTypeAtomic, negative
+> amount) rather than altering the original, so the query only matching
+> the single original billTypeAtomic never saw it. Both totals now match
+> the full 4-type family already used elsewhere in the codebase for the
+> same scenario (`INWARD_DEPOSIT`/`INWARD_PAYMENT` +
+> `_CANCELLATION` + `_REFUND` + `_REFUND_CANCELLATION`), summed with each
+> row's natural sign, so a refund or cancellation is correctly deducted.
+>
+> ![Inpatient Invoice Journal report showing Total Deposit correctly reduced after a partial refund](images/23539-invoice-journal-refund-deducted.png)
+>
+> *A Rs 5,000 deposit with a Rs 1,000 refund now shows Total Deposit = 4,000.00 (test patient; other rows' patient names redacted).*
 
 All five columns get footer grand-totals and are included automatically in
 Excel/PDF export and Print, the same as every other column on this report.
