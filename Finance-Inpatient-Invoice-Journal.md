@@ -72,6 +72,27 @@ without needing a code change:
 
 *Room Charges (Report Order 139) now appears before Professional Charge (default Report Order 300), reversing their previous enum-declaration order — patient names redacted.*
 
+### Assisting Charge has its own column only if your hospital separates it
+
+By default a doctor's fee is filed as a **Professional Charge** when the staff member is a
+consultant, and as an **Assisting Charge** otherwise (nurses, junior doctors, assistants), so the
+journal shows both columns.
+
+Hospitals that bill both as a single doctor's fee enable the setting *"Professional Fee and
+Assisting Fees are shown as one charge type on the final bill."*. Every inpatient doctor's fee is
+then a professional charge, and the Assisting Charge column is not shown at all — its values are
+included in Professional Charge instead:
+
+![Inpatient Invoice Journal for a hospital that merges the two: Professional Charge sits directly between Operation Theatre Charges and Room Charges, with no Assisting Charge column](images/23543-invoice-journal-merged-professional.png)
+
+*With the setting enabled, Professional Charge carries the consultant and assisting fees together — the second row's 13,000.00 is a 7,000.00 consultant fee plus a 6,000.00 assisting fee. Patient names redacted.*
+
+The same setting governs the rest of the system consistently: the final bill shows one doctors'
+section rather than two, the interim bill drops its separate Assisting Charges tab, Assisting Charge
+disappears from the charge-type pickers on the charge-type reports, and the
+[Professional & Other Fee Summary](Finance-Professional-Other-Fee-Summary-Report) counts assisting
+fees in its Professional Fee Total.
+
 This ordering is independent of the Final Bill's own charge-type order,
 which is unaffected by this setting (issue [#23340](https://github.com/hmislk/hmis/issues/23340)).
 

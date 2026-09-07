@@ -38,8 +38,8 @@ The table can be wider than your screen — scroll horizontally within the resul
 | Discharged | Date of discharge |
 | Final Bill No | Reference of the confirmed final bill, if one exists yet |
 | Admission Type | e.g. BHT, OPD Card |
-| **Professional Fee Total** | Consultant charges only, net of any discount/service charge applied specifically to those charges |
-| **Other Fee Total** | Everything else on the bill (admission fee, room charges, nursing, medicine, lab, assisting-staff/nursing fees, etc.), net of any discount/service charge applied to those charges |
+| **Professional Fee Total** | Doctor's fees, net of any discount/service charge applied specifically to those charges. Whether assisting-staff fees are included depends on a hospital setting — see [What Counts as "Professional Fee"?](#what-counts-as-professional-fee) |
+| **Other Fee Total** | Everything else on the bill (admission fee, room charges, nursing, medicine, lab, etc.), net of any discount/service charge applied to those charges |
 | **Net Total** | Professional Fee Total + Other Fee Total — always equal to the admission's total net bill amount |
 
 A footer row totals every column, and a summary line below the table repeats the three grand totals.
@@ -55,13 +55,21 @@ Illustrative example — actual figures will reflect your own admissions:
 | OPDCARD/512 | N. Silva | 07 Aug 26 | 07 Aug 26 | 1002401 | OPD Card | 3,500.00 | 4,100.00 | 7,600.00 |
 | **Grand Total** | | | | | | **11,500.00** | **32,850.00** | **44,350.00** |
 
-The second row (S. Fernando) shows an admission with no consultant fee at all — Professional Fee Total is 0.00 and the whole bill falls under Other Fee Total, which is expected for admission types that don't carry a separate consultant charge.
+The second row (S. Fernando) shows an admission with no doctor's fee at all — Professional Fee Total is 0.00 and the whole bill falls under Other Fee Total, which is expected for admission types that don't carry a separate consultant charge.
 
 ## What Counts as "Professional Fee"?
 
-This is the one thing worth understanding before relying on the report: **Professional Fee Total is Consultant fees only.** Assisting staff (nurses, junior doctors, etc.) fees are *not* counted as professional fees here — they fall under Other Fee Total instead, alongside room charges, medicine, lab, and everything else.
+This is the one thing worth understanding before relying on the report, and it depends on how your hospital is configured.
 
-This matches how the report is meant to be read: "professional fee" means specifically what's owed to/charged for the consultant, not the whole clinical staff cost.
+**By default, Professional Fee Total is Consultant fees only.** Assisting staff (nurses, junior doctors, etc.) fees are *not* counted as professional fees — they fall under Other Fee Total instead, alongside room charges, medicine, lab, and everything else. Read this way, "professional fee" means specifically what's owed to/charged for the consultant, not the whole clinical staff cost.
+
+**If your hospital bills professional and assisting fees as a single charge, Professional Fee Total includes both.** Hospitals that do not separate the two enable the setting *"Professional Fee and Assisting Fees are shown as one charge type on the final bill."*, and the whole system then treats every inpatient doctor's fee as a professional charge: the Assisting Charge column disappears from the [Inpatient Invoice Journal](Finance-Inpatient-Invoice-Journal), the final bill shows a single doctors' section, and this report counts assisting fees in Professional Fee Total rather than Other Fee Total.
+
+To tell which applies to you, check whether the Invoice Journal shows a separate Assisting Charge column for an admission that has assisting fees. If it does, the setting is off and the default above applies.
+
+![Professional & Other Fee Summary for a hospital that merges professional and assisting fees, showing Professional Fee Total, Other Fee Total and Net Total per admission](images/23543-professional-fee-summary-merged.png)
+
+*With the merge setting enabled, the second row's Professional Fee Total of 13,000.00 includes a 6,000.00 assisting fee that would otherwise have fallen under Other Fee Total. Patient names redacted.*
 
 ## Use Cases
 
