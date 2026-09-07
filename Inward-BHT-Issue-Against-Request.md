@@ -119,10 +119,21 @@ same already-claimed batch.*
 
 ### Adding Extra Items Manually
 
-Besides issuing against the requested items, the **Add Items** panel (top
-left of the screen) lets pharmacy staff add an item/batch to the bill that
-wasn't part of the original request — e.g. issuing something the ward
-needs but didn't explicitly request.
+Besides issuing against the requested items, the **Add Additional Items**
+panel (top left of the screen, renamed from "Add Items" for clarity — issue
+#23563) lets pharmacy staff add an item/batch to the bill that wasn't part
+of the original request — e.g. issuing something the ward needs but didn't
+explicitly request.
+
+This panel is visible by default. A hospital that wants pharmacy staff to
+issue **only** against what was actually requested can hide it — for every
+department — via the `Adding new items for inpatient requests are
+allowed.` application configuration option, without a code change or
+deploy.
+
+![BHT Issue page showing the panel renamed to "Add Additional Items", visible by default](images/23563-add-additional-items-renamed.png)
+
+*The panel renamed from "Add Items" to "Add Additional Items", shown here in its default visible state while issuing against request Inward//26/050549 for BHT/57817.*
 
 1. Search for the item in **Medicines/Devices** and pick a batch from the
    suggestions (Item, Code, Generic, Rate, Stocks, Expiry are shown per
