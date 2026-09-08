@@ -38,7 +38,39 @@ Reservations are created through the **Add Appointment** / **Appointment Admissi
 
 ## Converting a Reservation to an Admission
 
-When the patient arrives, use `Inpatient → Appointment → Appointment Admission` to convert the reservation into an active admission. This picks up the pre-selected room and converts the status accordingly.
+When the patient arrives, the reservation is converted into an active admission. There are two routes:
+
+1. **From the Reservation Calendar** — click the reservation block, then **Admit** on the **Reservations Details** dialog. The admission screen (`Inpatient → Appointment → Patient Admit`) opens with the patient, room, and appointment bill already attached.
+2. **From the menu** — `Inpatient → Appointment → Appointment Admission`, then pick the reservation.
+
+Both pick up the pre-selected room and appointment bill and carry the reservation forward to the admission.
+
+![Reservations Details dialog with the Admit button](images/23615-reservation-details-admit.png)
+
+*The Reservations Details dialog opened from a calendar block. **Admit** takes the reservation straight to the admission screen. (Patient, doctor, mobile and appointment number are blacked out here.)*
+
+![Admission screen opened from the Admit button](images/23615-admission-screen-after-admit.png)
+
+*After **Admit**: the "Admit a Patient" screen opens with the reserved patient loaded and the **Appointment** tab available. (Patient details blacked out.)*
+
+### Admission Window
+
+Admission from a reservation is allowed only within a time window around the reservation, not only on the reservation's calendar day. The window is:
+
+- from a configurable number of hours **before** `Reserve From` — `Inward - Reservation Admission Early Window (Hours)` (default **24**), and
+- until a configurable number of hours **after** the reservation end — `Inward - Reservation Admission Grace Period (Hours)` (default **24**). When a reservation has no explicit `Reserve To`, `Reserve From` is used as the end.
+
+Outside the window, **Admit** shows **"Reservation not yet open for admission"** (too early) or **"Reservation Expired"** (too late) and no admission is created. A reservation with no `Reserve To` is treated as valid (matching how the calendar lists it) — it is not rejected just for lacking an end date.
+
+Both values are `ConfigOption` rows of type `LONG`, editable at **Administration → Manage Institutions → Preferences → Application Options**.
+
+![Admission-window ConfigOption rows in Application Options](images/23615-admission-window-config-options.png)
+
+*The two admission-window keys in Application Options, both defaulting to 24 hours.*
+
+![Reservation Expired growl when outside the admission window](images/23615-admission-window-expired.png)
+
+*With the grace period set to 0, admitting a reservation whose window has already passed is blocked with "Reservation Expired".*
 
 ---
 
