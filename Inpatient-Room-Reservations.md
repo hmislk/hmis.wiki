@@ -62,7 +62,7 @@ Admission from a reservation is allowed only within a time window around the res
 
 Outside the window, **Admit** shows **"Reservation not yet open for admission"** (too early) or **"Reservation Expired"** (too late) and no admission is created. A reservation with no `Reserve To` is treated as valid (matching how the calendar lists it) — it is not rejected just for lacking an end date.
 
-Both values are `ConfigOption` rows of type `LONG`, editable at **Administration → Manage Institutions → Preferences → Application Options**.
+Both values are `ConfigOption` rows of type `LONG`, resolved **per department first** — a `"<Department> - Inward - Reservation Admission …"` row overrides the plain application-scoped row, which in turn falls back to the 24-hour default. Edit the application-wide value at **Administration → Manage Institutions → Preferences → Application Options**, or set a department-specific value at **Department Options**.
 
 ![Admission-window ConfigOption rows in Application Options](images/23615-admission-window-config-options.png)
 
