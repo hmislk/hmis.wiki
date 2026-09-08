@@ -97,6 +97,18 @@ This check also applies to Baby Admission and to converting an OPD/non-BHT encou
 
 ---
 
+## Automatic Admission Charges
+
+If the hospital has configured them, a fixed set of routine charges — an admission charge, a resident M.O. charge, a nursing care charge, an ETU charge — is billed automatically the moment the admission is saved. The amount can differ by admission type and by whether the admission is **Cash** or **Credit**, so the payment method chosen on this form affects what is charged.
+
+The charges appear as ordinary inward service bills on the BHT, exactly as if they had been added by hand on *Add Services / Investigations to BHT*, and show on the interim and final bill under their own charge types. Nothing is charged if the hospital has not configured any.
+
+The price is fixed at the moment of admission. Converting the admission between cash and credit later does **not** re-price a charge that has already been billed — correct it with a cancellation or a return plus a re-bill.
+
+See [Admin — Inpatient Automatic Admission Charges](Admin-Inpatient-Automatic-Admission-Charges).
+
+---
+
 ## Config Button
 
 Administrators can reach the Inpatient Admission configuration screen directly from this page using the **Config** button (visible to users with the `Admin` privilege). This opens the application options filtered to "Admission" keys. See [Admin — Inpatient Module Behaviour Config Keys](Admin-Inpatient-Module-Behaviour-Config-Keys).
@@ -110,4 +122,5 @@ Administrators can reach the Inpatient Admission configuration screen directly f
 - [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details) — correcting admission fields after the fact
 - [Inpatient — Cancel Admission](Inpatient-Cancel-Admission) — voiding an admission created in error
 - [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types) — configuring admission types and BHT sequences
+- [Admin — Inpatient Automatic Admission Charges](Admin-Inpatient-Automatic-Admission-Charges) — routine charges billed automatically on admission
 - [Admin — Inpatient BHT Number Management](Admin-Inpatient-BHT-Number-Management) — resetting a BHT/OPD-card counter via the UI, AI Assistant, or API

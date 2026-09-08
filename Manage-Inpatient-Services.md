@@ -1,7 +1,7 @@
 * Admission Types
 
 > * [Manage Admission Types](https://github.com/hmislk/hmis/wiki/Manage-Admission-Types)
-> * Admission Items and Fees
+> * [Automatic Admission Charges](https://github.com/hmislk/hmis/wiki/Admin-Inpatient-Automatic-Admission-Charges)
 
 * Rooms
 > * Facility Categories

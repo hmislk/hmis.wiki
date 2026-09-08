@@ -19,10 +19,15 @@ An admission can only be cancelled if:
 
 If any of these conditions are not met, the system will block the cancellation and display an appropriate message. Reverse or cancel the dependent transactions first before attempting to cancel the admission.
 
+**Automatic admission charges are the exception.** Charges billed automatically at admission (see [Admin — Inpatient Automatic Admission Charges](Admin-Inpatient-Automatic-Admission-Charges)) do not have to be cancelled by hand first — cancelling the admission reverses them for you.
+
+One of those charge bills can still block the cancellation if it genuinely may not be reversed: it has been checked, it has already been returned, or a doctor payment has been made against it. The message names the bill and the reason. Resolve that first, then cancel the admission.
+
 ---
 
 ## What Cancellation Does
 
+- Reverses any automatic admission charges with contra-bills, before anything else is touched
 - Sets the admission (`PatientEncounter`) status to cancelled
 - Releases the room back to vacancy
 - Removes the patient from the room occupancy board
@@ -43,3 +48,4 @@ The system prompts for a reason before completing the cancellation. The reason i
 - [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details) — correct admission fields without cancelling
 - [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) — create a new admission after cancelling an erroneous one
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — central dashboard for the BHT
+- [Admin — Inpatient Automatic Admission Charges](Admin-Inpatient-Automatic-Admission-Charges) — charges reversed automatically when an admission is cancelled
