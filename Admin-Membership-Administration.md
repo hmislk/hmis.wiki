@@ -63,6 +63,33 @@ The cashier does not need to manually enter a discount — it is applied based o
 
 Membership programmes are stored as `MembershipScheme` entities. Member records link `Patient` to `MembershipScheme` with validity dates. Discount records are `OpdMemberShipDiscount` and `InwardMemberShipDiscount` entities. The `membershipController.navigateToMembershipAdministrationIndex()` method navigates to the hub.
 
+## Manage Membersip Data and Manage Discounts tabs
+
+The **Manage Membersip Data** tab (Change Membership) and the **Manage Discounts**
+tab (Membership Schemes, Allowed Payment Methods, Channelling Discounts, Inward
+Discounts for Memberships, and the three OPD Discount buttons) each navigate to a
+dedicated page rendered alongside the same accordion menu:
+
+![Membership Administration accordion with Manage Metadata, Manage Membersip Data, Manage Discounts, and Set Up tabs](images/23074-membership-admin-tabs.png)
+
+*Membership Administration index — the accordion tabs on the left drive navigation
+into the panel on the right.*
+
+![Change Membership page reached from the Manage Membersip Data tab](images/23074-change-membership-page.png)
+
+*Change Membership — lists members/persons so their membership scheme can be
+updated in bulk.*
+
+![Membership Schemes page reached from the Manage Discounts tab](images/23074-membership-schemes-page.png)
+
+*Membership Schemes — add/edit membership scheme definitions (MEMBER, STAFF, VIP
+MEMBER, …).*
+
+![Pharmacy Membership Discount Matrix page reached from the Manage Discounts tab](images/23074-pharmacy-discount-matrix-page.png)
+
+*OPD Discounts for Members by Pharmaceutical Category — one of the discount-matrix
+pages under Manage Discounts.*
+
 ## Set Up — Make All Pharmacy Items Discountable
 
 The **Set Up** tab's **Make All Pharmacy Items Discountable** button navigates to a
