@@ -49,6 +49,35 @@ reserved to date must be after it.
 The same screen carries **Cancel Appointment**, which requires a cancellation reason,
 and **Print Appointment** for the reservation receipt.
 
+## Refund
+
+![Manage Appointment screen showing the Refund button](images/23571-01-manage-appointment-refund-button.png)
+
+If the appointment/admission is called off entirely and the patient wants their
+deposit back in cash, use **Refund**. It's shown next to **Cancel Appointment** and
+requires the `InwardBilling` privilege; it's only available for the original
+deposit bill — not once it has already been cancelled or refunded.
+
+Refund opens the **Appointment Deposit Refund** page, pre-filled with the bill's
+full remaining amount (partial refunds are also supported — reduce the **Amount**
+field before confirming):
+
+![Appointment Deposit Refund page with the bill details and payment method](images/23571-02-appointment-deposit-refund-page.png)
+
+Choose a **Payment Method** (Card/Cheque/Slip show their own detail fields) and
+click **Refund**, confirming the prompt. This creates a new refund bill,
+negative-valued, linked back to the original deposit — it appears in the
+**Daily Return**, **Cashier Summary**, and **Cashier Detailed** reports the same
+day, under the existing Inward Payment/Deposit refund sections:
+
+![Refund completed confirmation with the new refund bill number](images/23571-03-refund-completed-confirmation.png)
+
+**View Bill Receipt** from the confirmation panel opens the same view/reprint page
+described in [Appointment Deposit Conversion — Receipts and Payment Reports](Appointment-Deposit-Conversion-Receipts-and-Payment-Reports), now correctly
+labelled **Appointment Deposit Refund Receipt** (not a cancellation receipt):
+
+![Appointment Deposit Refund Receipt](images/23571-04-refund-receipt.png)
+
 ---
 
 [Back](https://github.com/hmislk/hmis/wiki/Inward)

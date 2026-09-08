@@ -59,6 +59,17 @@ The department-wide report is useful for finding a specific payment when you don
 
 Both reports' **View** buttons route to the correct receipt page regardless of bill type (deposit, deposit cancellation, appointment bill, or appointment cancellation) — you don't need to know which type a bill is before clicking View.
 
+## Refunding an Appointment Deposit
+
+If an appointment is never converted or admitted and the patient wants their
+deposit back in cash instead, use **Refund** on the [Manage Appointment](Inward-Manage-Appointments) screen rather than
+converting it. This routes through the same appointment bill view/reprint page
+described above, adding a third receipt variant — **Appointment Deposit Refund
+Receipt** — alongside the existing Bill and Cancellation Receipt views, correctly
+labelled and distinct from a cancellation (it carries its own Payment record and
+a negative amount, rather than reversing the bill outright). See
+[Inward Manage Appointments — Refund](Inward-Manage-Appointments#refund) for the full flow.
+
 ## Access Control
 
 The Nursing Dashboard's **Payments** panel is gated by the **Nursing Workbench - Payments Panel** privilege, assignable through **Administration → User Roles → Manage Privileges** under the **Nursing Work Bench → Nursing Workbench Panels** section, alongside the other Nursing Workbench panel privileges (Edit, Clinical Data, Room Management, Service, Operation Theatre, Pharmaceuticals, Reports).
