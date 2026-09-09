@@ -29,6 +29,31 @@ In the section "Discharge" you can discharge a patient or cancel the discharge. 
 
 You can select "Recalculate" to calculate the charges that will be displayed under the section "Charges"
 
+## Running Timed Services Are Counted in the Balance at Their Live Amount
+
+A timed service that has been started but not yet stopped (its **Stopped Time**
+is still blank) keeps accruing charge for every minute it runs. On the Interim
+Bill, that running charge is now calculated **as if the service ended at the
+moment you open or Recalculate the bill** — and it is included in the
+charge-type total, the **Total Charges**, and the **Due** amount, not only in
+the **Timed Service Charges** tab.
+
+Previously the tab showed the up-to-the-minute figure but the Summary totals and
+the patient balance used only the amount the service was priced at when it was
+first added, so the two disagreed and the balance under-stated what the patient
+actually owed for a long-running service (issue #23607 / #23606).
+
+![Interim Bill Summary and Charges showing a running "TEST Running Oxygen (per-min)" timed service at its live accrued amount, matching between the Timed Service Charges tab and the charge-type total that feeds Total Charges and Due](images/23607-interim-bill-running-timed-service-live-total.png)
+
+*A still-running timed service (Stopped Time blank) shows the same live amount in the Timed Service Charges tab and in the Oxygen Charges row of the Charges grid, and that amount is carried into Total Charges and Due. Clicking Recalculate a few minutes later shows the figure grown by the additional elapsed time.*
+
+This is a **display-time calculation only** — opening or recalculating the
+Interim Bill does **not** stop the service or write the interim amount back. The
+service stays running; its Stopped Time is set (and the amount frozen) only when
+someone stops it from the [Add Timed Services](https://github.com/hmislk/hmis/wiki/Add-Timed-Services)
+page, or when the patient is discharged. Nursing discharge still cannot be
+completed while any timed service is still running — stop them first.
+
 ## Outside Charges on the Printed Interim Bill
 
 When an [Outside Charge](https://github.com/hmislk/hmis/wiki/Add-Outside-Charges) has been added to the admission, the printed/reprinted Interim Bill now lists it **by its own item name**, instead of only showing the shared charge category it belongs to (e.g. "Instrument Charges").
