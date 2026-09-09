@@ -76,7 +76,18 @@ Once every bill under the surgery is checked, the **Validate Surgery** button
 becomes available. Click it and confirm — the surgery flips to **Completed**,
 recording who validated it and when.
 
-![Surgery validated](images/surgery_bill_validation_03_validated.png)
+**Any still-running timed service under this surgery also blocks
+validation** — even if every bill is checked. If a timed service was added
+(from the Surgery Workbench's Timed Services tab) but never stopped (its End
+Time left blank), clicking Validate Surgery fails with *"Cannot validate: N
+timed service(s) under this surgery are still running. Stop them first."*
+Stop each one (set its End Time and click Update) before retrying:
+
+![Surgery validation blocked while a timed service is still running](images/23633-surgery-validate-blocked-running-timed-service.png)
+
+Once it's stopped, validation succeeds normally:
+
+![Surgery validated after the timed service was stopped](images/23633-surgery-validate-succeeds-after-stop.png)
 
 ### What Gets Locked
 

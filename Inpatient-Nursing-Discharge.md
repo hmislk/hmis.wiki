@@ -37,6 +37,7 @@ Before nursing discharge can be confirmed, the system enforces:
    - a ward return not yet accepted by Pharmacy
    - a direct-issue return not yet processed
 3. **No pending lab investigations** — any investigation ordered for the admission must have been pushed through **Send to Lab**. An investigation still sitting at Ordered, Barcode Generated, or Sample Collected blocks discharge; once its sample is sent to lab, it no longer blocks (later lab-side statuses such as Accepted or Approved don't matter). An investigation whose bill was cancelled, or whose bill item was returned/refunded, does not count as pending.
+4. **No running timed services** — any Inward timed service (e.g. oxygen, nebulization, ventilator time) added on this admission or a child encounter that has not yet been stopped (Stopped Time left blank) blocks discharge with *"Cannot confirm nursing discharge: N timed service(s) are still running and must be stopped first."* Stop each one from **Manage Inward Timed Services** (its row's **Update** button) before retrying.
 
 When anything is pending, the page lists the blocking items and the **Confirm Nursing Discharge** button stays disabled until they are resolved:
 
@@ -66,13 +67,28 @@ On success:
 - `patientEncounter.nursingDischargedBy` = logged-in user
 - A notification is raised (`NursingDischarge` notification type)
 
-The Admission Profile button for Nursing Discharge turns green.
+The Admission Profile button for Nursing Discharge turns green, and the page
+shows a confirmation banner:
+
+![Nursing discharge confirmed once all prerequisites — including no running timed services — are met](images/23631-nursing-discharge-confirmed.png)
 
 ---
 
 ## Cancelling Nursing Discharge
 
 If nursing discharge was confirmed in error it can be reversed — but only if **physical discharge has not yet been confirmed**. Click **Cancel Nursing Discharge** on the same page. The three fields are cleared and billing is re-blocked.
+
+---
+
+## Effect on Timed Services
+
+Once nursing discharge is confirmed, the Inward **Manage Inward Timed
+Services** page locks all three actions for that admission's timed
+services — **Add**, **Update** (stopping/re-pricing a service), and
+**Remove** — with *"Cannot change timed services: nursing discharge has
+been confirmed for this patient."* A user holding the
+`InwardAddChargesAfterNursingDischarge` privilege can still make changes
+after nursing discharge, the same override that already applied to Add.
 
 ---
 
