@@ -87,6 +87,40 @@ If two bars overlap horizontally, the patient was billed for two rooms at the sa
 
 ---
 
+## Room Time Overlap Warnings
+
+The page also checks each room stay against the others and flags conflicts directly on the row, so a problem does not have to be spotted by eye on the timeline.
+
+- A red **Room Time Overlap Detected** tag appears beside the page title whenever any row on the page is in conflict.
+- The conflicting row itself carries a red **Overlap** tag. Hover it to see exactly what the conflict is.
+
+There are two different kinds of conflict, and the hover text tells them apart:
+
+| Conflict | What it means | Hover text |
+|---|---|---|
+| **Same patient, two rooms** | This admission has two room stays whose times run into each other | *Overlaps with Room 511 wm (Active)* |
+| **Two patients, same room** | Another admission is recorded in this same room over the same period | *Overlaps with Room 103 wm — held by BHT/…, dd Mmm yyyy HH:mm to still in room* |
+
+![Room Details row flagged with an Overlap tag; the hover text names the other patient's BHT number, name and stay window](images/23641-room-overlap-tooltip.png)
+
+*The Overlap tag on the room row. The hover text names the other admission holding the room, so staff can go to that BHT and correct it. (Patient identifiers replaced in this screenshot.)*
+
+The second kind is the one that needs care: the room is not free, and nothing on **this** patient's screen is wrong. The fix belongs on the other admission — usually its room stay was never closed when that patient actually moved or went home. Open that BHT's own Room Details page and set the correct discharge time there.
+
+Withdrawn (removed) room records are ignored by this check, so correcting a room stay by removing a wrong row and adding a fresh one does not leave a permanent warning behind.
+
+### Saving a row that is in conflict
+
+Pressing **Save Changes** on a conflicting row asks for confirmation first and repeats the same explanation:
+
+![Room Time Overlap Warning dialog shown when saving a room whose times conflict with another stay](images/23641-room-overlap-save-confirmation.png)
+
+*The confirmation shown before saving a conflicting room stay.*
+
+The warning does not block the save — choosing **Yes, Save Anyway** stores the row as entered. It is there so a genuine double-booking is noticed rather than saved silently. Only override it when the overlap is intentional and understood.
+
+---
+
 ## Navigation
 
 - **Inpatient Dashboard** — return to the Admission Profile for this BHT
