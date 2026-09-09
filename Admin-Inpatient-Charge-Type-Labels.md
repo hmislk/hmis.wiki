@@ -40,7 +40,7 @@ ordering numbers, plus a Final Bill Group:
 | Column | Purpose |
 |---|---|
 | Report Order | Controls the left-to-right column order of charge types in the [Inpatient Invoice Journal](Finance-Inpatient-Invoice-Journal) report. |
-| Final Bill Order | Controls the print order of charge types (or charge-type groups — see below) on the **Bundled Custom 1** Final Bill format. Not used by the standard Final Bill print, which keeps its own fixed layout. |
+| Final Bill Order | Controls the print order of charge types (or charge-type groups — see below) on the Final Bill print formats that honour grouping: the standard Final Bill, Custom Bill, Custom Bill 2, Custom Bill 3 (Letterhead), and Bundled Custom 1. On the first four it only takes effect once the *Bundle Grouped Charge Types* setting is switched on (see below); until then each format keeps its existing order. |
 | Final Bill Group | Free text, blank by default. See [Bundling Charge Types on the Final Bill](#bundling-charge-types-on-the-final-bill) below. |
 
 Both order numbers default to a value derived from the charge type's position in the
@@ -65,11 +65,21 @@ neighbour was customized.
 Some hospitals want their Final Bill *print* to show several charge types as
 one combined line — for example Room Charges, Meal Charges, and Maintain
 Charges added together under a single "Room Charges" heading — without
-changing how those same charge types appear anywhere else. **Reports and
-the standard Final Bill print are never affected by this setting** — the
+changing how those same charge types appear anywhere else. **Reports are
+never affected by this setting** — the
 [Inpatient Invoice Journal](Finance-Inpatient-Invoice-Journal) and the
 Charge Type Breakdown report always keep the full, granular per-type
-figures, and the default Final Bill print is untouched.
+figures.
+
+Bundling is **off by default**. Two things switch it on:
+
+- On the **standard Final Bill** and the **Custom Bill / Custom Bill 2 /
+  Custom Bill 3 (Letterhead)** formats, an admin must turn on the
+  `Inward Final Bill - Bundle Grouped Charge Types` application setting
+  (Admin → Application Options, or ask CareCode). Until then these prints
+  are byte-for-byte unchanged, regardless of any Final Bill Group values.
+- The **Bundled Custom 1** format always applies the grouping whenever it
+  is shown — it has no separate on/off for bundling.
 
 To bundle charge types together:
 
@@ -89,14 +99,22 @@ To bundle charge types together:
 `MaintainCharges` both set to the same Final Bill Group text, configured
 through the REST Config API described below.*
 
-This only takes effect on the **Bundled Custom 1** Final Bill format — an
-opt-in print layout a hospital enables from the Final Bill reprint screen's
-Custom Bills tab (see [Inpatient Final Bill](Finance-Inpatient-Final-Bill#custom-bills--bundled-charge-types)).
-Professional Charge and Assisting Charge (doctor/nurse fees) can never be
-folded into a bundle — they always print with their own per-staff amount
-breakdown, since that detail matters for claims and payouts.
+With `Inward Final Bill - Bundle Grouped Charge Types` switched on, this
+takes effect on the **standard Final Bill** print (the one shown right
+after generating the bill and on the reprint screen's *Final Bill* tab) and
+on the **Custom Bill**, **Custom Bill 2**, and **Custom Bill 3
+(Letterhead)** formats in the reprint screen's Custom Bills tab (see
+[Inpatient Final Bill](Finance-Inpatient-Final-Bill#custom-bills--bundled-charge-types)).
+The **Bundled Custom 1** format applies it with no extra switch. The Custom
+formats each still need switching on from that tab's **Settings** dialog
+before they appear at all. Professional Charge and Assisting Charge
+(doctor/nurse fees) can never be folded into a bundle — they always print
+with their own per-staff amount breakdown, since that detail matters for
+claims and payouts.
 
-(Issue #23340 follow-up.)
+(Issue [#23340](https://github.com/hmislk/hmis/issues/23340) introduced this on
+Bundled Custom 1; issue [#23651](https://github.com/hmislk/hmis/issues/23651)
+extended it to the standard Final Bill and the other Custom formats.)
 
 ### Changing labels, order, and grouping via REST API or AI Chat
 

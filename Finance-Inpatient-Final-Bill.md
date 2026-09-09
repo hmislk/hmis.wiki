@@ -61,20 +61,24 @@ Professional fees for consultants and surgeons may be settled with the final bil
 
 ### Custom Bills — Bundled Charge Types
 
-The reprint screen's **Custom Bills** tab offers alternate print layouts
-alongside the standard Final Bill, each one an admin can turn on or off for
-their own hospital. One of these, **Bundled Custom 1**, prints the same
-charges but lets an admin combine several charge types into one summed
-line (for example, Room Charges + Meal Charges + Maintain Charges all
-under one "Room Charges" heading) instead of a line per charge type.
+An admin can combine several charge types into one summed line on the Final
+Bill *print* — for example, Room Charges + Meal Charges + Maintain Charges
+all under one "Room Charges" heading — instead of a line per charge type.
 
-- The format only appears in the Custom Bills tab once an admin enables
-  "Show 'Bundled Custom 1' format" from the tab's **Settings** dialog.
 - Which charge types get combined, and under what label, is configured
   once for the whole hospital on the [Inpatient Charge Type Labels](Admin-Inpatient-Charge-Type-Labels#bundling-charge-types-on-the-final-bill)
-  admin page — nothing to choose at print time.
-- Every other print format (the standard Final Bill included) is completely
-  unaffected — this is purely an additional, opt-in layout.
+  admin page (the **Final Bill Group** column) — nothing to choose at print
+  time.
+- On the **standard Final Bill** print (shown after generation and on the
+  reprint screen's *Final Bill* tab) and the **Custom Bill**, **Custom Bill
+  2**, and **Custom Bill 3 (Letterhead)** formats, the combining only
+  happens when the `Inward Final Bill - Bundle Grouped Charge Types`
+  application setting is on. **Bundled Custom 1** applies it with no extra
+  switch. The Custom formats each still need switching on from the **Custom
+  Bills** tab's **Settings** dialog before they appear at all.
+- With that setting off (the default), every format prints exactly as it
+  does today, regardless of any Final Bill Group values — the feature is
+  inert by default.
 - Reports (Invoice Journal, Charge Type Breakdown) always keep showing
   every charge type separately, regardless of this setting.
 
@@ -88,6 +92,17 @@ particular bill only carries a `RoomCharges` charge, so the grouped line
 prints alone — with Meal or Maintain charges also present on a bill, they
 would sum into the same "Room Charges" line, as demonstrated locally in
 PR [#23382](https://github.com/hmislk/hmis/pull/23382).*
+
+![Standard Final Bill print with Room Charges and Meal Charges combined into one Room & Board line by a Final Bill Group](images/23651-final-bill-group-standard-print.png)
+
+*Standard Final Bill print (reprint screen's *Final Bill* tab) for a local
+test bill after setting **Final Bill Group = "Room & Board"** on both Room
+Charges (5,800.00) and Meal Charges (1,006.25) — they now print as one
+**Room & Board 6,806.25** line, every other charge type still on its own
+line, and the Total (223,587.97) unchanged. Patient, guardian, doctor and
+cashier names redacted; amounts are real local test data. Verified in
+PR [#23651](https://github.com/hmislk/hmis/pull/23651) across all five
+formats.*
 
 ## Technical Reference
 
