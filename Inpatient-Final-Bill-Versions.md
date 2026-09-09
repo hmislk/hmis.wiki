@@ -47,6 +47,22 @@ Once approved, the version's status updates (`Available` or `Confirmed`, per the
 
 **Approval is permanent and per-version** — once approved, a version stays approved even if it's later cancelled or retired. It never carries over: creating a new version (via **Create New Version**) always produces a fresh version that starts Pending Approval again, exactly like the first one did.
 
+## Viewing / Printing a Version
+
+**View / Print** opens the version on `/inward/inward_reprint_bill_final.xhtml`, with the bill laid out under several format tabs — **Final Bill**, **Hospital Bill**, **Professional Bill**, **Final Bill Summary**, **Credit Company Letter**, and **Custom Bills**. Each preview has a **With Professional Fee** toggle in its header: ticked, the printed **Net Total** is the version's full net total (hospital charges + professional fees − discount); unticked, the preview switches to a hospital-only figure for a copy that omits professional fees.
+
+The toggle now defaults to **ticked** on every route into this page, so the **Net Total** shown in the Final Bill and Custom Bill tabs matches the version's stored Net Total — the same figure as the **Net Total** column in the versions list and the **Bill Details** summary card — as soon as the page opens.
+
+![Final Bill tab after opening a version via Manage Final Bills, With Professional Fee ticked and Net Total matching the versions list](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/23652-01-final-bill-tab-net-total-correct.png)
+
+*Final Bill tab on open: "With Professional Fee" is ticked and the Net Total (223,587.97) matches the versions list and the Bill Details card.*
+
+![Custom Bills tab showing Custom Bill 2, Custom Bill 3 and Bundled Custom 1 formats all with the same Net Total](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/23652-02-custom-bills-tab-net-total-correct.png)
+
+*Custom Bills tab: every custom format prints the same Net Total as the Final Bill tab.*
+
+Earlier releases left this toggle unticked when a version was opened from **Manage Final Bills → View / Print** (and from the Admission Profile **Final Bill** button when only one version existed), so those tabs first rendered a lower, hospital-only Net Total until the toggle was ticked by hand — while the same version opened from **Final Bill Search** looked correct. See [issue #23652](https://github.com/hmislk/hmis/issues/23652).
+
 ## Numbering
 
 All versions of one admission's final bill share the **same base bill number** — the institution/department prefix and sequence number are fixed at whatever version 1 used — with a plain incrementing suffix for the version:
