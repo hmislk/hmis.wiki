@@ -83,6 +83,52 @@ page, not a nested box, to see the rest:
 
 *All 26 Pharmacy rows for this admission — 18 issues and 8 returns/cancellations — render in one list; the footer Total already reflects the net of issues minus returns.*
 
+## Timed Service Charges — Checking
+
+Each timed service added to an admission is billed on its own inward service
+bill, so the **Timed Service Charges** tab carries the same verification
+(“checking”) step as the other charge tabs. Alongside the service and its
+times, each row shows the **Bill No** it was billed on, a **Status** badge, and
+**Checked By** / **Checked At** once it has been verified:
+
+![Timed Service Charges tab showing a checked row and a pending row](images/23606-timed-service-checking.png)
+
+*Top row is checked — its times and the Update/Remove buttons are greyed out, and only Uncheck remains. Bottom row is still pending, so it can still be edited, removed or checked.*
+
+| Control | What it does |
+|---|---|
+| **Check** | Marks that timed service's bill as verified. Needs the *Inward Check* privilege. Disabled while the service is still running — enter a **Stopped Time** and press **Update** first, because a running service's charge is still growing. |
+| **Uncheck** | Reverses the check, reopening the row for editing. Needs the *Inward Uncheck* privilege. |
+| **View Bill** | Opens the timed service's own bill, where it can also be checked, returned or cancelled. **Back To Interim** returns here. |
+
+**A checked timed service is frozen.** Its Start and Stopped Times become
+read-only and **Update** and **Remove** are disabled, so a charge somebody has
+verified cannot then change underneath that verification. To correct a checked
+service, uncheck it first, make the change, and check it again.
+
+Rows showing **No Separate Bill** are timed services added from the Surgery
+Dashboard, or added before timed services were billed individually. They are
+charged through the admission rather than on a bill of their own, so there is
+no separate bill for a cashier to check.
+
+### Unchecked timed services block the final bill
+
+The final bill cannot be created while any inward bill on the admission is
+still unchecked — timed services included. Attempting it returns to the interim
+bill with:
+
+![Final bill blocked because inward service bills are unchecked](images/23606-final-bill-blocked.png)
+
+*Create Final Bill refuses while a timed service bill is still pending check.*
+
+Check the remaining services (the **Status** column shows which are pending) and
+the final bill proceeds. Staff holding the *Inward Bill Settle Without Check*
+privilege may settle anyway and are shown a warning instead of a block.
+
+Whether this gate applies at all is controlled by the application option
+**“Inward bills must be checked before the final bill is settled”**, which is on
+by default.
+
 ## Partial Payment Against Interim Bill
 
 The Interim Bill page itself has no payment form — payments and deposits are
