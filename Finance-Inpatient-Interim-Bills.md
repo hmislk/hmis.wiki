@@ -129,6 +129,23 @@ Whether this gate applies at all is controlled by the application option
 **“Inward bills must be checked before the final bill is settled”**, which is on
 by default.
 
+## Checking a Professional Fee, Deposit, or Payment Row
+
+Professional payments are typically entered by one staff member and verified
+("checked") by another before the final bill can be settled — the same
+check/uncheck pattern used elsewhere on this page (see *Timed Service Charges
+— Checking* above). The **Professional Fees**, **Assistant Charges**,
+**Deposits & Payments**, and **Post Final Payment** tabs each carry an **Added
+User** column (who entered the row) and a **Checked User** / **Checked At**
+pair (who verified it, and when) that fills in once a reviewer opens the
+row's own bill and clicks **Mark As Checked**:
+
+![Professional Fees tab showing the Checked User column populated with the reviewing staff member's name](images/23605-professional-fees-checked-user.png)
+
+*The Checked User column shows the actual staff member who clicked Mark As
+Checked on the fee bill — distinct from the Added User who originally entered
+the fee.*
+
 ## Partial Payment Against Interim Bill
 
 The Interim Bill page itself has no payment form — payments and deposits are
