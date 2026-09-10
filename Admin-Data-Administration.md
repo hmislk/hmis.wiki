@@ -77,8 +77,8 @@ Create and list custom data entry form designs using the form builder.
 The **missing_database_fields.xhtml** page performs a schema audit — comparing the current database schema against a reference version and identifying any fields that are missing from the database tables. This is used to detect incomplete database migrations.
 
 It features:
-- **DDL Version Check** — compares the wiki DDL version against the stored `DATABASE_DDL_VERSION` ConfigOption
-- If versions differ, runs the full legacy field scan
+- **DDL Version Check** — compares the wiki DDL version against the stored `DATABASE_DDL_VERSION` ConfigOption, treating the stored version as current only when it's a real, parseable version string that is already at or after the wiki's; an older, unset, or unrecognized stored value (e.g. a hospital whose schema was never checked) is treated as not-yet-current
+- If the stored version isn't confirmed current, runs the full legacy field scan
 - Displays a list of missing fields with migration SQL
 
 Navigate via the Search & Lists section or directly from the metadata index.
