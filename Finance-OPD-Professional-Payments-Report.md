@@ -58,7 +58,7 @@ Payment bills are stored as negative amounts (money leaving the hospital) and th
 
 ![OPD Professional Payments report showing the Gross, WHT and Value column totals](images/opd_professional_payments_report_totals.png)
 
-*The results table for a single day. The totals row under the columns gives the gross fees, the withholding tax deducted, and the net paid.*
+*The results table for a single day. The totals row under the columns gives the gross fees, the withholding tax deducted, and the net paid. Cashier and consultant names are obscured in this screenshot.*
 
 ---
 
@@ -74,7 +74,7 @@ All three carry the Gross, WHT and Value totals, so an exported copy reconciles 
 
 ![Print view of the OPD Professional Payments report with the filter header and the column totals](images/opd_professional_payments_report_print.png)
 
-*The print view: the filters used are printed in the header block, and the same Gross, WHT and Value totals appear beneath the table.*
+*The print view: the filters used are printed in the header block, and the same Gross, WHT and Value totals appear beneath the table. Cashier and consultant names are obscured in this screenshot.*
 
 ---
 
