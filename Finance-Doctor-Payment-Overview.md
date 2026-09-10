@@ -54,6 +54,7 @@ See [Finance - WHT Report](Finance-WHT-Report) for the reporting workflow.
 | Article | Description |
 |---|---|
 | [Finance - OPD Doctor Payments](Finance-OPD-Doctor-Payments) | Pay OPD professional fees, view history |
+| [Finance - OPD Professional Payments Report](Finance-OPD-Professional-Payments-Report) | Review OPD professional payment receipts with gross, WHT and net totals |
 | [Finance - Inpatient Professional Fees](Finance-Inpatient-Professional-Fees) | Create, pay, cancel, and reprint inward and surgery professional fee bills |
 | [Finance - Professional Payment Searches](Finance-Professional-Payment-Searches) | Search outstanding and completed professional payments |
 | [Finance - WHT Report](Finance-WHT-Report) | Generate and print the Withholding Tax report |

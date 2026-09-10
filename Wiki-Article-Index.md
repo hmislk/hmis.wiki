@@ -54,6 +54,7 @@ Complete list of all wiki articles grouped by module. Links use the GitHub Wiki 
 ### Doctor Payments and WHT
 - [Doctor Payment Overview](Finance-Doctor-Payment-Overview)
 - [OPD Doctor Payments](Finance-OPD-Doctor-Payments)
+- [OPD Professional Payments Report](Finance-OPD-Professional-Payments-Report)
 - [Inpatient Professional Fees](Finance-Inpatient-Professional-Fees)
 - [Professional Payment Searches](Finance-Professional-Payment-Searches)
 - [WHT Report](Finance-WHT-Report)
