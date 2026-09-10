@@ -110,5 +110,6 @@ Excel and PDF exports mirror the on-screen table exactly, including the column-f
 ## Related Reports
 
 - **[BHT Deposit and Credit Settlement Summary](Inward-BHT-Deposit-and-Credit-Settlement-Summary-Report)** — the line-level payment log behind this report (one row per individual deposit, payment, post payment, or credit settlement transaction).
+- **[BHT Deposit Detail](Inward-BHT-Deposit-Detail-Report)** — a separate, simpler line-level report (one row per transaction) filterable by deposit, payment, or post-final-payment type, without the credit-company/balance columns shown here.
 
 > **Note:** The older **BHT Deposit Summary** report has been retired, as this report now covers its use case along with post-final payments and credit billing/settlement.
