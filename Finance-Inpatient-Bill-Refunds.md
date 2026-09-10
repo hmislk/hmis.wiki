@@ -35,6 +35,28 @@ A refund can also be started **from the bill being refunded**: open a deposit th
 
 Where the admission's payment has already been finalised, the screen applies additional checks before allowing the refund, and credit admissions are treated differently from cash ones.
 
+## Partial Refunds
+
+You do **not** have to refund a payment or deposit in one go. A payment of Rs. 2,000 can be refunded as Rs. 1,500 now and Rs. 500 later; each refund is its own bill linked back to the original. The **Inward Refund Payment** screen pre-fills the **remaining refundable balance** (original amount minus everything already refunded against it) as the amount, and blocks a refund that would exceed that balance.
+
+The **Refund** button on **Deposit Reprint** / **Payment Reprint** stays available for as long as a refundable balance remains, so you can come back to the same bill for the rest:
+
+![Refund button still enabled after a partial refund](images/23646-partial-refund-button-still-enabled.png)
+
+*After refunding Rs. 1,500 of a Rs. 2,000 deposit, **Refund** is still enabled (Rs. 500 outstanding). **To Cancel** is greyed out — once any refund exists the deposit can no longer be cancelled outright.*
+
+Once the whole amount has been refunded, **Refund** greys out:
+
+![Refund button disabled once fully refunded](images/23646-full-refund-button-disabled.png)
+
+*With the full Rs. 2,000 refunded across two bills, both **Refund** and **To Cancel** are disabled.*
+
+Every refund against the bill is listed on the admission's **Deposits & Payments** tab alongside the original:
+
+![Original deposit followed by its two partial refund bills](images/23646-deposit-with-two-partial-refunds.png)
+
+*The Rs. 2,000 deposit (`Inward//26/050558`) with its two partial refunds of −1,500 and −500.*
+
 ## What a Refund Creates
 
 | Attribute | Value |
@@ -51,7 +73,7 @@ The refund is a bill in its own right, linked to the bill it reverses — the or
 
 ## Refunding a Deposit
 
-Deposits taken through **Make a Deposit** are refunded the same way, and the resulting bill is marked `INWARD_DEPOSIT_REFUND` so deposit refunds stay distinguishable from payment refunds in reports. The most direct route is **Deposit Search → Deposit Reprint → Refund**; the same screen's **To Cancel** cancels the deposit outright instead, which is the right action when the deposit should never have been taken at all.
+Deposits taken through **Make a Deposit** are refunded the same way, and the resulting bill is marked `INWARD_DEPOSIT_REFUND` so deposit refunds stay distinguishable from payment refunds in reports. The most direct route is **Deposit Search → Deposit Reprint → Refund**; the deposit can be refunded in one go or in parts (see [Partial Refunds](#partial-refunds) above). The same screen's **To Cancel** cancels the deposit outright instead, which is the right action when the deposit should never have been taken at all — but only while the deposit is untouched; as soon as any refund has been raised against it, **To Cancel** is disabled and the balance must be returned through **Refund**.
 
 See [Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit) and [BHT Deposits](Finance-BHT-Deposits).
 
