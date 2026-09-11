@@ -146,6 +146,33 @@ data. This bill is unapproved, so no Approved by/on line prints. Verified
 locally for issue [#23600](https://github.com/hmislk/hmis/issues/23600)
 across all eight Final Bill print formats.*
 
+### Professional Bill Print — Trailing Blank Page (fixed)
+
+The **Professional Bill** print button, on the reprint screen's *Professional
+Bill* tab, used to produce a second, completely blank page after the real
+content — every shared print format wraps its content in a `div.a4bill`, and
+`printing.css` forces `page-break-after: always` on that class so several
+bills printed back-to-back start clean pages between each other. Printed
+*alone*, as the Professional Bill button does, that same rule left a forced
+break after the only content there was, with nothing to fill the page it
+broke to.
+
+The fix is scoped to this one composite (`finalProfessionalBill.xhtml`) —
+it does not touch the shared `printing.css` rule other multi-bill print
+flows still rely on for separation.
+
+![Professional Bill print, before the fix — page 1 of 2 has the correct content, page 2 is entirely blank](images/23713-professional-bill-print-before.png)
+
+*Before: printing the Professional Bill produced a 2-page PDF with the
+consultant fee table on page 1 and nothing at all on page 2. Patient name and
+BHT No redacted; consultant names and fee amounts are real local test data.*
+
+![Professional Bill print, after the fix — a single page with no trailing blank page](images/23713-professional-bill-print-after.png)
+
+*After: the same bill now prints as a single page — "Page 1 of 1" — with no
+trailing blank page. Verified locally for issue
+[#23713](https://github.com/hmislk/hmis/issues/23713).*
+
 ## Technical Reference
 
 | Item | Detail |
