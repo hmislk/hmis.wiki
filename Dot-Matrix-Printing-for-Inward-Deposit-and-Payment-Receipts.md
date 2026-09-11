@@ -70,12 +70,25 @@ The `.prn` file must reach the LQ-310 as **raw bytes**. Pick one option.
 5. Log off / on. Now **Print (Raw Text)** → file lands in `C:\hmis-print\` →
    agent prints it → file is deleted. Fully hands-off.
 
+### Task Scheduler needs admin rights you don't have
+
+Some cashier PCs won't let a standard account create a Task Scheduler entry. Use a per-user Startup folder launcher instead, no admin rights required anywhere in this path.
+
+Step 1: Save a one-line VBScript as `C:\hmis-print\start-agent-hidden.vbs` that runs `powershell.exe -NoProfile -ExecutionPolicy Bypass -File` against `C:\hmis-print\raw-text-print-agent.ps1` with a hidden window style, using `WScript.Shell.Run` with its last argument set to `0` for hidden and `False` for not waiting.
+
+Step 2: Copy that `.vbs` file into the current user's Startup folder at `C:\Users\<you>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\`.
+
+Step 3: Log off and back on, or double-click `start-agent-hidden.vbs` to start it immediately without waiting for the next log-on. Windows will now launch the agent silently and hidden every time this user logs in, the same end result as the Task Scheduler route in step 4 above, without needing elevation.
+
+
+
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
 | Control codes (`←@`, `←x`) printed literally on the page | The transport is stripping / re-encoding 8-bit bytes. Set ConfigOption **`Inward Raw Text Receipt Emit ESC/P Codes` = false** for pure ASCII. |
 | Nothing prints, no error | Printer share name / LPT path wrong in the script. Test with the Option 1 `copy /b` command first. |
+| `copy /b` fails with "Access is denied" even though the printer is browsable | The account lacks file-share permission on the print queue. Point `$PrinterPath` at the printer's installed connection name instead (Settings > Printers & scanners, e.g. `Deposit on 192.168.x.x`) so the agent sends bytes via the Windows Print Spooler API rather than a raw SMB copy. |
 | Prints half the receipt then ejects the whole form | Form length in the driver ≠ your stationery. Set the custom paper size to the real form length; the raw path emits one form-feed at the end. |
 | Two copies of the receipt on screen | The dot-matrix preview is meant to be hidden until you print. If it shows, the `Inward Payment Bill Dot Matrix Paper` config is on — that is expected (it makes the monospace receipt the default preview). |
 | Body still overlaps pre-printed header | Increase `Inward Dot Matrix Receipt Top Margin Lines` (Dot-Matrix button) or `Inward Raw Text Receipt Top Margin Lines` (Raw Text button). |
