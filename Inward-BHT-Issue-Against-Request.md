@@ -99,6 +99,33 @@ currently selected:
 
 ![Grid and Bill Details totals matching after editing the quantity](images/23328-evidence-qty-edit-sync.png)
 
+**Substituting to a different strength scales the allowed quantity.** When
+the Issuing Bill Item is switched to a different strength of the same drug
+(e.g. the ward requested Amoxicillin 500mg × 10, but the pharmacist issues
+Amoxicillin 250mg instead), the maximum Qty the row will accept scales by
+the strength ratio between the two items rather than staying capped at the
+originally requested unit count — 10×500mg and 20×250mg deliver the same
+total dose, so both are allowed. This only applies when both items have
+strength master data (`strengthOfAnIssueUnit`/`strengthUnit`) recorded and
+share the same unit; otherwise the plain unit-count cap from before still
+applies unchanged (issue #23718).
+
+![Qty stuck at 10 after substituting to Amoxicillin 250mg — the cap ignored the strength change](images/23718-before-qty-reverts-to-10.png)
+
+*Before the fix: substituting the 500mg request to 250mg capsules still
+capped Qty at the original 10 units, silently reverting any higher value.*
+
+![Qty of 20 accepted after substituting to Amoxicillin 250mg — the cap now scales by strength](images/23718-after-qty-scaled-to-20.png)
+
+*After the fix: the same substitution now accepts Qty 20 — the correct
+dose-equivalent quantity — and Gross/Margin/Net recalculate for it.*
+
+![Qty of 21 clamped back to 20, not 10 — the cap is still enforced, just correctly scaled](images/23718-fix-cap-clamps-at-scaled-max.png)
+
+*The cap is still enforced: an attempt to enter more than the scaled
+maximum (21, when 20 is correct) clamps back down to 20, not to the old
+unscaled 10.*
+
 The grid also has an **Expiry** column, showing the expiry date of the
 batch currently assigned to each row, so a pharmacist can scan for
 near-expiry stock across the whole bill without expanding every row
@@ -186,7 +213,10 @@ added row doesn't.*
   reduce the quantity
 - **"Cannot issue `<n>` units of `<item>`. Only `<remaining>` units
   remaining to be issued."** — the edited quantity exceeds what's left
-  unissued on the original request for that item
+  unissued on the original request for that item. When the issuing item is
+  a different strength than what was requested, `<remaining>` is already
+  scaled for that strength difference (see above) — it is not necessarily
+  the same number of units that was originally requested
 - **"This batch is already in the bill. Edit the existing row's quantity
   instead."** — appears when **+ Add** is used to pick a batch that's
   already on the bill (auto-assigned or previously added manually); edit
