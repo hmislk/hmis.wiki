@@ -104,34 +104,36 @@ cashier names redacted; amounts are real local test data. Verified in
 PR [#23651](https://github.com/hmislk/hmis/pull/23651) across all five
 formats.*
 
-### Professional Charge — the Doctor List Adds Up to the Total
+### Professional Charge — the Printed Lines Add Up to the Total
 
 On every Final Bill print (standard, Custom Bill, Custom Bill 2, Custom Bill 3,
 Bundled Custom 1, Green Sheet, VAT, Cancelled) and on the **Professional Bill**,
-the doctors listed under **Professional Charge** always add up to the
-Professional Charge amount:
+the lines under **Professional Charge** add up to the Professional Charge amount.
 
-- **Doctor fees charged on a service bill are listed against the doctor.** An
-  MRI "REPORTING - Dr ..." item billed by the Diagnostic Centre is an example.
-  If the same doctor also has a professional fee, the two are printed as one
-  combined amount.
-- **Any part of the Professional Charge that has no doctor** prints as its own
-  line, **Other Professional Charges**. This covers a service item charged under
-  Professional Charge with only a hospital fee. The label can be changed with
-  the application option `Inward Final Bill - Label For Professional Charges
-  Without A Doctor`.
+A doctor is **named** only when the fee was entered through **Add Professional
+Fee**. Professional charges that arrive any other way — a service item whose
+charge type is Professional Charge, such as an MRI "REPORTING - Dr ..." item
+billed by the Diagnostic Centre with the radiologist's fee bundled in — are
+summed into one **Other Professional Charges** line. The label is the
+application option `Inward Final Bill - Label For Other Professional Charges`.
 
-![Custom Bill 3 print: Professional Charge 4,000.00 with two doctors and an Other Professional Charges line that together add up to it](images/23723-custom-bill-3-professional-charge.png)
+![Final bill print where the bundled MRI reporting fee prints as Other Professional Charges](images/23723-b-bundled-other-professional-charges.png)
 
-*Custom Bill 3 for a local test admission. Doctor A 2,000.00 + Doctor B
-1,000.00 (500.00 reporting fee from the MRI service bill + 500.00 professional
-fee) + Other Professional Charges 1,000.00 = the 4,000.00 Professional Charge.
-Patient details are cropped out and doctor names replaced.*
+*One admission, the same doctor billed both ways: 5,000.00 of fees entered
+through Add Professional Fee are named, and 500.00 bundled inside the MRI
+reporting item prints as Other Professional Charges — together the 5,500.00
+Professional Charge. Doctor name replaced, patient details cropped; amounts are
+local test data.*
 
-A final bill saved before this behaviour existed stores only professional-fee
-doctors in its list. When reprinted, its service-bill doctor fees appear in the
-**Other Professional Charges** line instead of under the doctor's name, so the
-lines still add up.
+**To get a doctor named on the bill**, enter the fee through Add Professional
+Fee, and have an administrator provide the service without its professional
+component so the charge isn't billed twice. See
+[Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation#professional-fees-on-the-final-bill)
+for the two setups side by side.
+
+Older final bills print the same way when reprinted: anything not entered as a
+professional fee falls into the Other Professional Charges line, so the lines
+still add up.
 
 ### Header/Logo and Generated-by / Approved-by Stamps
 

@@ -64,26 +64,30 @@ See [Application-Level Configuration](Admin-Application-Level-Configuration) for
 
 ## Professional Fees on the Final Bill
 
-The **Profesionall Fee** panel below the charge types lists one row per doctor, with the doctor's total fee and an **Adjusted Value**. Every doctor fee that makes up the **Professional Charge** total is listed there:
+**A doctor is named on the bill only when the fee was entered through [Add Professional Fee](Finance-Inpatient-Professional-Fees).** The **Profesionall Fee** panel below the charge types lists one row per doctor, with that doctor's total and an **Adjusted Value**.
 
-- fees added through **Add Professional Fee**, and
-- doctor fees charged on a **service bill**. For example, an MRI "REPORTING - Dr ..." item billed by the Diagnostic Centre carries the radiologist's fee.
+Professional charges can also arrive a second way: through a **service item whose charge type is Professional Charge** — for example an MRI "REPORTING - Dr ..." item billed by the Diagnostic Centre, where the radiologist's fee is bundled into the service. Those are **not** listed per doctor. They are added together and printed as a single **Other Professional Charges** line under Professional Charge, and the panel shows the same figure as a note under the table.
 
-If the same doctor has both, their row shows the combined amount. Click **View** to see each fee on its own line with its bill number. That's the quickest way to spot a fee that was entered twice, such as a reporting fee already on the MRI bill that was also added as a professional fee.
+So there are two ways to bill an MRI for an inpatient, and they print differently:
 
-![Final bill Profesionall Fee panel with two doctors and the line for professional charges without a doctor](images/23723-final-bill-professional-fee-table.png)
+| How it is set up | What the bill shows |
+|---|---|
+| An MRI item **without** a professional component, plus the radiologist's fee entered through **Add Professional Fee** | The MRI under its own charge type (e.g. Scanning Charges) and the doctor **named** under Professional Charge |
+| An MRI item with the professional fee **bundled into it** | The bundled part under Professional Charge as **Other Professional Charges**, with no doctor name |
 
-*Doctor B's 1,000.00 combines a 500.00 reporting fee from the MRI service bill with a 500.00 professional fee. The line underneath is a service item charged under Professional Charge with no doctor attached. The three add up to the 4,000.00 Professional Charge total. Doctor names are replaced; amounts are local test data.*
+![Final bill print where the MRI is a Scanning Charge and the radiologist is named under Professional Charge](images/23723-a-separate-professional-fee-named.png)
 
-In the **Fee Breakdown** popup, fees from a service bill show their amount as plain text rather than an editable box. They belong to that service bill, so change them there (a return or cancellation of the service bill), not on the final bill. Fees from professional fee bills stay editable.
+*MRI billed without a professional component: Scanning Charges 3,000.00 on its own line, and the 2,500.00 professional fee named under Professional Charge. Doctor name replaced; amounts are local test data.*
 
-![Fee Breakdown popup showing a professional fee bill row with an editable adjusted value and a service bill row that is read-only](images/23723-fee-breakdown-service-bill-row.png)
+![Final bill print where the bundled MRI reporting fee prints as Other Professional Charges](images/23723-b-bundled-other-professional-charges.png)
 
-*The same doctor on two bills: `Inward/INWPRO/...` (a professional fee, editable) and `OPDDC//...` (the MRI service bill, read-only). Doctor name replaced.*
+*The same doctor, billed both ways on one admission: her 5,000.00 of entered professional fees is named, while the 500.00 bundled into the MRI reporting item prints as Other Professional Charges. The two add up to the 5,500.00 Professional Charge total.*
 
-**Professional charges without a doctor.** Some service items are charged under Professional Charge with the whole amount as a hospital fee and no doctor, for example a reporting item set up without a staff fee. No doctor row can show those, so the panel shows their total on a separate line: *Professional charges without a doctor (from service bills)*.
+**If a hospital wants a doctor named on the bill**, the fee has to be entered through Add Professional Fee. If that doctor's charge keeps arriving bundled inside a service item, ask an administrator for a version of that service **without** the professional component, and enter the doctor's fee separately.
 
-**Adjusting a doctor's fee** changes the Professional Charge adjusted total only by the amount you changed. Doctor fees from service bills and the no-doctor charges stay in the total. For example, lowering a 2,000.00 fee to 1,500.00 on a 4,000.00 Professional Charge gives an adjusted total of 3,500.00. As with any category, Save Final Bill is blocked while adjusted and actual totals differ, if that check is switched on (see above).
+The label of the line can be changed with the application option `Inward Final Bill - Label For Other Professional Charges` (default "Other Professional Charges").
+
+**Adjusting a doctor's fee** changes the Professional Charge adjusted total only by the amount you changed — charges that came in through service items stay in the total. For example, lowering a 2,000.00 fee to 1,500.00 on a 4,000.00 Professional Charge gives an adjusted total of 3,500.00. As with any category, Save Final Bill is blocked while adjusted and actual totals differ, if that check is switched on (see above).
 
 ---
 
