@@ -202,6 +202,26 @@ added row doesn't.*
 5. The bill preview opens, confirming the item(s), quantity, and totals
    that were actually issued
 
+*The printed bill preview (when the `Pharmacy Request Issue Bill is
+PosHeaderPaper` configuration option is enabled, which is the default paper
+type) shows the RATE and VALUE columns, and the Net Total line, only when
+the same `Nursing IP Billing - Show Rate and Value` configuration option and
+`NursingIPBillingViewRates` privilege that gate the on-screen Issuing Items
+grid (above) are both satisfied — a user without the privilege sees only
+ITEM and QTY on the printed slip. This mirrors the gating already used by
+[Inward Issue Reprint](Inward-Issue-Reprint) for the same bill type
+(issue #23719).*
+
+![Printed bill for a privileged user — RATE, VALUE, and Net Total are shown](images/23719-print-with-rate-privilege.png)
+
+*With `NursingIPBillingViewRates` and the config option both on: RATE 23.59,
+VALUE 47.19, Net Total 47.19.*
+
+![Printed bill without the privilege — only ITEM and QTY are shown](images/23719-print-without-rate-privilege.png)
+
+*Without the privilege (or with the config option off): the RATE/VALUE
+columns and Net Total line are omitted entirely — same bill, same item.*
+
 ## Understanding Messages
 
 - **"Please select the staff member (porter) who will carry the medicines
@@ -238,7 +258,8 @@ just resolve the stock shortage and retry.*
 
 - `NursingIPBillingViewRates` (combined with the `Nursing IP Billing -
   Show Rate and Value` configuration option) — required to see the
-  Gross/Margin/Net columns and the Bill Details financial breakdown
+  Gross/Margin/Net columns and the Bill Details financial breakdown on
+  screen, and the RATE/VALUE/Net Total on the printed bill preview
 - `IPBillingViewDiscount` — required to see the Discount column/total
 
 ## Related Features
