@@ -171,6 +171,7 @@ Complete list of all wiki articles grouped by module. Links use the GitHub Wiki 
 - [Cancelling and Refunding a Channel Booking](Cancelling-and-Refunding-a-Channel-Booking)
 - [Rescheduling a Channel Booking](Rescheduling-a-Channel-Booking)
 - [Transferring a Channel Booking](Transferring-a-Channel-Booking)
+- [Settling a Channel Booking Payment](Settling-a-Channel-Booking-Payment)
 - [Channel Scheduling Overview](Channel-Scheduling-Overview)
 - [Channel Session Instances](Channel-Session-Instances)
 - [Channel Session Type — Slot Based](Channel-Session-Type-Slot-Based)

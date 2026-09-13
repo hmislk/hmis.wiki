@@ -50,6 +50,7 @@ From a past booking result you can:
 
 ## Related Articles
 
+- [Settling a Channel Booking Payment](Settling-a-Channel-Booking-Payment)
 - [Cancelling and Refunding a Channel Booking](Cancelling-and-Refunding-a-Channel-Booking)
 - [Rescheduling a Channel Booking](Rescheduling-a-Channel-Booking)
 - [Channel Bill Search](Channel-Bill-Search)

@@ -1,5 +1,7 @@
 * [User Access and Security Management](https://github.com/hmislk/hmis/wiki/User-Access-and-Security-Management)
 
+* [Channelling Management](https://github.com/hmislk/hmis/wiki/Channelling-Overview)
+
 * [Pharmacy Management](https://github.com/hmislk/hmis/wiki/Pharmacy-Management)
 
 * [OPD Management](https://github.com/hmislk/hmis/wiki/OPD-Management)

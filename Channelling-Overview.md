@@ -98,7 +98,10 @@ Contact your system administrator if any menu items are not visible.
 
 - [Creating a New Channel Booking](Creating-a-New-Channel-Booking)
 - [Channel Booking View and Search](Channel-Booking-View-and-Search)
+- [Settling a Channel Booking Payment](Settling-a-Channel-Booking-Payment)
+- [Channel Past Bookings Search](Channel-Past-Bookings-Search)
 - [Channel Queue](Channel-Queue)
 - [Channel Session Type: Slot-Based](Channel-Session-Type-Slot-Based)
 - [Channel Session Type: Token / Unlimited](Channel-Session-Type-Token-Unlimited)
 - [Channel Scheduling Overview](Channel-Scheduling-Overview)
+- [Channel Reports Overview](Channel-Reports-Overview)
