@@ -9,5 +9,6 @@
 * [Expiary date adjustment](https://github.com/hmislk/hmis/wiki/Expiary-date-adjustment)
 * [Create new batch](https://github.com/hmislk/hmis/wiki/Create-New-Batch)
 * [Large-Scale Stock Verification](https://github.com/hmislk/hmis/wiki/Pharmacy-Large-Scale-Stock-Verification) - Reconciling a full physical stock count against system records
+* [Pharmacy Adjustment Approval Workflow](https://github.com/hmislk/hmis/wiki/Pharmacy-Adjustment-Approval-Workflow) - Optional second-person approval for stock qty, rate, and expiry-date adjustments
 
 [Back to Pharmacy](https://github.com/hmislk/hmis/wiki/Pharmacy)
