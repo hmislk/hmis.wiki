@@ -21,7 +21,6 @@ This module can manage a chain of Wholesale or Retail Pharmacies
 * [Receive](https://github.com/hmislk/hmis/wiki/Pharmacy-Transfer-Receive)
 
 ## Consumption
-_(As of July 2026, the main menu item for this section is labeled "Consumption" instead of "Disposal"; the underlying feature/URLs are unchanged.)_
 * [Issue (Disposal)](https://github.com/hmislk/hmis/wiki/Pharmacy-Issue)
 * [Disposal Return](https://github.com/hmislk/hmis/wiki/Disposal-Issue-Returns)
 
