@@ -91,6 +91,34 @@ Click **Finalize**. Confirm the prompt **"Are you sure you want to finalize this
 
 ![Request approved](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/transfer_12_request_approved.png)
 
+### 1.7 Reject the request
+
+If the request should not go ahead, the person approving it can reject it
+instead. Approval happens inside the requesting department, so rejecting means
+your department has decided not to authorise its own request — it is not the
+supplying department refusing to supply. Rejecting is final: a rejected request
+cannot be approved afterwards, and a new request must be raised instead.
+
+1. Open the approval view as in step 1.6.
+2. Click **Reject**, next to **Approve** at the top right.
+3. Enter a **reason for rejection**. This is required — the request will not be
+   rejected without one.
+4. Click **Reject Request**.
+
+You are returned to the **Approve Requests** list, where the request now shows
+**Cancelled at**, **Cancelled By** and the **Reason** in red, and its **Approve
+Request** button is greyed out. The request stays visible in that list rather
+than disappearing, so everyone can see it was rejected and why.
+
+Rejecting moves no stock, and the request is never sent to the supplying
+department. Nothing has been issued at this stage, so there is nothing to
+reverse — the request is simply closed with a reason recorded against it.
+
+> **Who can reject?** The same permission that allows approving a transfer
+> request (`PharmacyDisbursementRequestApproval`). If **Approve** is greyed out
+> for you, **Reject** will be too.
+
+
 ---
 
 ## Stage 2 — Issue the Stock
