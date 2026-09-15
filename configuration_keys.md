@@ -154,6 +154,9 @@
 | Pharmacy Direct Purchase - Give Item Details and Teh Add | pharmacy/pharmacy_purchase.xhtml |
 | Pharmacy Inward Direct Issue Bill is FiveFiveCustom3 | inward/pharmacy_bill_issue_bht.xhtml |
 | Pharmacy Inward Direct Issue Bill is PosHeaderPaper | inward/pharmacy_bill_issue_bht.xhtml |
+| Pharmacy PO - SMS Template | pharmacy/pharmacy_purhcase_order_approving.xhtml, pharmacy/pharmacy_purhcase_order_approving_native.xhtml, pharmacy/pharmacy_reprint_po.xhtml, pharmacy/pharmacy_reprint_po_native.xhtml |
+| Pharmacy PO - Show Send SMS Button | pharmacy/pharmacy_purhcase_order_approving.xhtml, pharmacy/pharmacy_purhcase_order_approving_native.xhtml, pharmacy/pharmacy_reprint_po.xhtml, pharmacy/pharmacy_reprint_po_native.xhtml |
+| Pharmacy PO - Warn When Item Is On An Open Purchase Order | pharmacy/pharmacy_purhcase_order_request.xhtml, pharmacy/pharmacy_purhcase_order_request_native.xhtml |
 | Pharmacy Retail Sale Bill is FiveFiveCustom3 | pharmacy/pharmacy_bill_retail_sale.xhtml, pharmacy/pharmacy_fast_retail_sale.xhtml |
 | Pharmacy Retail Sale Bill is FiveFivePaper | pharmacy/pharmacy_bill_retail_sale.xhtml, pharmacy/pharmacy_fast_retail_sale.xhtml |
 | Pharmacy Retail Sale Bill is PosHeaderPaper | pharmacy/pharmacy_bill_retail_sale.xhtml, pharmacy/pharmacy_bill_retail_sale_for_cashier.xhtml, pharmacy/pharmacy_fast_retail_sale.xhtml, pharmacy/pharmacy_fast_retail_sale_for_cashier.xhtml |

@@ -16,4 +16,20 @@ When the PO is finalised, we can print the PO request.
 
 ![screencapture-qa-carecode-org-qa1-faces-pharmacy-pharmacy-purhcase-order-request-xhtml-2025-05-27-08_19_40](https://github.com/user-attachments/assets/9a84510e-e24c-48ac-b637-808124008ee0)
 
+## Warning when an item is already on an open purchase order
+
+When you add an item that is already on another purchase order that has not yet received its goods, a warning appears at the top of the page listing those purchase order numbers.
+
+![Warning shown when adding an item that is already on an open purchase order](images/23811-po-open-po-warning.png)
+
+*Adding Cataflam 50mg Tab warns that it is already on two purchase orders awaiting goods — and the item is still added as line 01.*
+
+This is a warning only, never a block. The item is always added, so you can still order deliberately from a second supplier, or top up an order that is only partly covered. The warning counts purchase orders across the whole hospital, both approved orders still waiting for goods and finalised requests not yet approved. Once the goods for a line arrive on a GRN, that order stops triggering the warning.
+
+![No warning for an item whose earlier order has already been received](images/23811-po-no-warning.png)
+
+*Fexet 60mg Tab adds as line 02 with no warning, because its earlier purchase order has already been received.*
+
+Administrators can turn the warning off with the configuration option **Pharmacy PO - Warn When Item Is On An Open Purchase Order**.
+
 [Back](https://github.com/hmislk/hmis/wiki/Pharmacy-Ordering)
