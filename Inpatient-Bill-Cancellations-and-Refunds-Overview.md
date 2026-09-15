@@ -71,6 +71,26 @@ This mirrors the nursing-discharge check that already existed for **Add Charges*
 
 A user without the relevant privilege sees the button disabled in the UI; the same check is enforced server-side (`InwardSearch.navigateToCancelInpatientBill()` / `.cancelBillService()`, `InwardServiceRefundController.navigateToRefundInwardServiceBill()` / `.refundInwardServiceBill()`), so the restriction cannot be bypassed by a direct form submission.
 
+### The escape-hatch privilege does NOT override a processed lab sample or a validated surgery
+
+The privileges above only unlock cancel/return for a bill that is still genuinely **pending** — nothing has been done with it yet. They are not a blanket override. Once a lab sample has been accepted for testing, an OPD bill has started lab processing, or a surgery has been validated/closed, cancellation and return are blocked **unconditionally** — no privilege, including the ones above, can bypass this (issue #23576, reopened 2026-09-08 after the initial fix above missed this).
+
+![To Cancel enabled for a privileged user even though the sample has already been accepted](images/23576-cancel-enabled-privileged-user.png)
+
+*The "To Cancel" button is enabled here because this user holds `InwardProcessCancelAfterNursingDischarge` — but the bill's lab investigation has already reached `SAMPLE_ACCEPTED`.*
+
+![Cancellation blocked with "This bill is processed in the Laboratory."](images/23576-blocked-sample-accepted.png)
+
+*Submitting the cancellation is still blocked server-side, with "This bill is processed in the Laboratory." — the privilege only covers pending bills.*
+
+| Bill type | What locks it | Enforced in |
+|---|---|---|
+| Inward service bill (incl. lab/OPD investigations billed as an inward service) | Lab sample reaches `SAMPLE_ACCEPTED` or later, or a report has been entered | `InwardSearch.checkCancelBill()` / `.checkInvestigation()` (cancel), `InwardServiceRefundController.checkLabSampleGuard()` (return) |
+| OPD bill | Same lab-processing check | `BillSearch.cancelOpdBill()` (cancel), `BillSearch.sampleHasBeenCollected()` via `.refundOpdBill()` (return) |
+| Surgery bill | Surgery has been validated (`Bill.completed`, set by **Validate Surgery**, `InwardSurgeryValidate`) | `InwardSearch.cancelSurgeryBill()` |
+
+A regular (non-lab) inward service that is still pending remains cancellable/returnable by a user holding the nursing-discharge escape-hatch privilege, exactly as documented above — that behavior is unchanged.
+
 ---
 
 ## Audit Trail
