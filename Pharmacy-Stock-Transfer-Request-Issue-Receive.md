@@ -70,6 +70,19 @@ Click **Save**. A confirmation message **"Transfer Request Successfully Created"
 
 ![Request saved](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/transfer_08_request_saved.png)
 
+#### Edit a saved request before finalizing
+
+A saved request can be changed until it is finalized.
+
+1. On the **Transfer Requests** tab, click **Finalize Requests**, then **Search**.
+2. Click **Edit and Finalize Request** on the request.
+3. Add items as in step 1.3, or click **Remove** on any item that is no longer needed.
+4. Click **Save**.
+
+A removed item stays removed: it does not come back when the request is opened again, and it is not included when the request is approved.
+
+![Saved request reopened after removing an item](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/transfer_08a_edit_request_item_removed.png)
+
 ### 1.5 Finalize the request
 
 Click **Finalize**. Confirm the prompt **"Are you sure you want to finalize this transfer request? This action cannot be undone."** A message **"Transfer Request Successfully Finalized"** confirms the request is ready for approval.
