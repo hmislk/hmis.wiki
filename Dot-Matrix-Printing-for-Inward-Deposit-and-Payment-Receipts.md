@@ -53,32 +53,48 @@ The `.prn` file must reach the LQ-310 as **raw bytes**. Pick one option.
 
 ### Option 2 — Watched-folder agent (recommended for daily use)
 
-1. Copy `raw-text-print-agent.ps1` (from the repo,
-   `developer_docs/printing/raw-text-print-agent.ps1`) to `C:\hmis-print\`.
-2. Edit the three settings at the top: `$WatchFolder`, `$PrinterPath`
-   (`\\localhost\LQ310` or `\\.\LPT1`), `$FileGlob`.
-3. In **Chrome → Settings → Downloads**: set **Location** to `C:\hmis-print\`
+The agent sends raw bytes to the printer's **local UNC share**, so the printer
+must be shared on the cashier PC itself. No admin rights are needed anywhere in
+this procedure.
+
+1. **Share the printer locally**: Printer Properties → **Sharing** tab → tick
+   "Share this printer". Any share name will do — the agent looks it up from
+   the printer name.
+2. Copy the contents of `tools/client-print-agent/` (from the repo) to
+   `C:\hmis-print\`.
+3. Copy `print-agent-config.example.json` to `print-agent-config.json` in that
+   same folder and set:
+   - `WatchFolder` — where Chrome saves the `.prn` files, e.g. `C:\hmis-print`
+   - `PrinterPath` — the **exact** installed printer name from
+     *Settings > Printers & scanners* (e.g. `DEPOSIT`), the one you just shared
+   - `FileGlob` — `inward-*.prn`
+   - `PollSeconds` — how often to check the folder, e.g. `2`
+4. In **Chrome → Settings → Downloads**: set **Location** to `C:\hmis-print\`
    and turn **OFF** "Ask where to save each file".
-4. **Task Scheduler → Create Task**:
-   - General: "Run whether user is logged on or not" is *not* needed — use
-     "Run only when user is logged on".
-   - Triggers: **At log on** (of the cashier user).
-   - Actions: Start a program —
-     `powershell.exe`
-     arguments:
-     `-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\hmis-print\raw-text-print-agent.ps1"`
-5. Log off / on. Now **Print (Raw Text)** → file lands in `C:\hmis-print\` →
-   agent prints it → file is deleted. Fully hands-off.
+5. Put a shortcut to `start-agent-hidden.vbs` in the current user's Startup
+   folder, `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup`, so the
+   agent starts hidden at every logon. (This replaces the old Task Scheduler
+   route, which many cashier PCs won't allow for a standard account.)
+6. Log off / on, or double-click the shortcut to start it immediately. Confirm
+   `agent.log` — written **next to the script**, not in the watch folder —
+   shows a `watching ... -> <printer> (\\...\...)` line.
 
-### Task Scheduler needs admin rights you don't have
+Now **Print (Raw Text)** → file lands in `C:\hmis-print\` → agent prints it →
+file is deleted. Fully hands-off.
 
-Some cashier PCs won't let a standard account create a Task Scheduler entry. Use a per-user Startup folder launcher instead, no admin rights required anywhere in this path.
+### How the agent handles failures
 
-Step 1: Save a one-line VBScript as `C:\hmis-print\start-agent-hidden.vbs` that runs `powershell.exe -NoProfile -ExecutionPolicy Bypass -File` against `C:\hmis-print\raw-text-print-agent.ps1` with a hidden window style, using `WScript.Shell.Run` with its last argument set to `0` for hidden and `False` for not waiting.
-
-Step 2: Copy that `.vbs` file into the current user's Startup folder at `C:\Users\<you>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\`.
-
-Step 3: Log off and back on, or double-click `start-agent-hidden.vbs` to start it immediately without waiting for the next log-on. Windows will now launch the agent silently and hidden every time this user logs in, the same end result as the Task Scheduler route in step 4 above, without needing elevation.
+- Each file is renamed to `.processing` before printing, so the same receipt
+  can never be picked up and printed twice.
+- If the printer is unavailable, the job is retried a few times and then moved
+  to a `failed\` subfolder — not retried forever on every poll.
+- If the agent is killed mid-job (reboot, logoff, crash), the leftover
+  `.processing` file is moved to `failed\` at the next startup. It is
+  deliberately **not** reprinted, because the interrupted run may already have
+  sent it to the spooler. Check whether it printed before re-dropping it into
+  the watch folder.
+- Starting the agent twice over the same folder is blocked by a named mutex, so
+  a manual start on top of the Startup one cannot double-print.
 
 
 
@@ -87,8 +103,11 @@ Step 3: Log off and back on, or double-click `start-agent-hidden.vbs` to start i
 | Symptom | Fix |
 |---|---|
 | Control codes (`←@`, `←x`) printed literally on the page | The transport is stripping / re-encoding 8-bit bytes. Set ConfigOption **`Inward Raw Text Receipt Emit ESC/P Codes` = false** for pure ASCII. |
-| Nothing prints, no error | Printer share name / LPT path wrong in the script. Test with the Option 1 `copy /b` command first. |
-| `copy /b` fails with "Access is denied" even though the printer is browsable | The account lacks file-share permission on the print queue. Point `$PrinterPath` at the printer's installed connection name instead (Settings > Printers & scanners, e.g. `Deposit on 192.168.x.x`) so the agent sends bytes via the Windows Print Spooler API rather than a raw SMB copy. |
+| Nothing prints, no error | Printer share name / LPT path wrong. Test with the Option 1 `copy /b` command first. |
+| `agent.log` shows `FATAL: no printer named '<name>' is installed` | `PrinterPath` in `print-agent-config.json` must match the printer's exact name in *Settings > Printers & scanners*. |
+| `agent.log` shows `FATAL: printer '<name>' is not shared` | The agent sends raw bytes via the printer's local UNC share. Printer Properties → **Sharing** → "Share this printer". |
+| Agent starts and logs `watching ...` but nothing prints | Check the `failed\` subfolder of the watch folder — undeliverable jobs are moved there rather than retried forever. `agent.log` names each one. |
+| `copy /b` to a *remote* share fails with "Access is denied" | The account lacks file-share permission on the print server's queue. Share the printer **locally** on the cashier PC instead and point `PrinterPath` at that local printer, so the agent uses `\\<this-pc>\<sharename>` and needs no permission on the remote server. |
 | Prints half the receipt then ejects the whole form | Form length in the driver ≠ your stationery. Set the custom paper size to the real form length; the raw path emits one form-feed at the end. |
 | Two copies of the receipt on screen | The dot-matrix preview is meant to be hidden until you print. If it shows, the `Inward Payment Bill Dot Matrix Paper` config is on — that is expected (it makes the monospace receipt the default preview). |
 | Body still overlaps pre-printed header | Increase `Inward Dot Matrix Receipt Top Margin Lines` (Dot-Matrix button) or `Inward Raw Text Receipt Top Margin Lines` (Raw Text button). |
