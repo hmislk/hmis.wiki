@@ -15,6 +15,17 @@ report doesn't show directly.
 > (`POST_FINAL_BILL_INWARD_PAYMENT`), or all three combined — and a
 > **Configure Columns** panel to hide columns a hospital doesn't need.
 
+> **Note (issue [#23825](https://github.com/hmislk/hmis/issues/23825)):**
+> **Admission Status** and **Report Type** now both default to **Any
+> status** / **All** on first navigation — the previous defaults
+> (**Discharged and final bill completed** / **Inpatient Deposits**) silently
+> excluded real payments belonging to admissions still awaiting a completed
+> final bill. **Date Basis** gained a **Payment Date** option. **Bill No** is
+> now the first column, and rows sort by Bill No. The results table also
+> shows a separate amount column per payment method actually present in the
+> results (e.g. **Cash**, **Credit Card**), alongside the existing single
+> **Payment Method** column.
+
 ## Where to Find It
 
 **Inward → Admissions → Inpatient Analytics → Payment Reports → BHT Deposit
@@ -25,14 +36,14 @@ Detail**
 | Filter | Description |
 |---|---|
 | From / To | Date range for the report |
-| Date Basis | Filter by **Admission Date** or **Discharge Date** |
-| Admission Status | e.g. Discharged and final bill completed, Admitted but not discharged, Any status |
+| Date Basis | Filter by **Admission Date**, **Discharge Date**, or **Payment Date** (the date the payment itself was recorded) |
+| Admission Status | **Any status** (default), or restrict to e.g. Discharged and final bill completed, Admitted but not discharged |
 | Admission Type | Restrict to a specific admission type, or leave as **All** |
 | Payment Method | Restrict to a specific payment method, or leave as **All Methods** |
 | Institution | Restrict to a specific institution, or leave as **All Institutions** |
 | Site | Restrict to a specific site, or leave as **All Sites** |
 | Department | Restrict to a specific department, or leave as **All Departments** (list narrows based on the Institution/Site chosen) |
-| Report Type | **Inpatient Deposits** (default — money recorded via **Make a Deposit**), **Inpatient Payment** (money recorded via **Make a Payment**), **Post Discharge Payments** (money recorded via **Post Final Payment**, after the final bill is confirmed), or **All** (all three combined) |
+| Report Type | **All** (default — all three transaction types combined), **Inpatient Deposits** (money recorded via **Make a Deposit**), **Inpatient Payment** (money recorded via **Make a Payment**), or **Post Discharge Payments** (money recorded via **Post Final Payment**, after the final bill is confirmed) |
 
 Click **Generate** to run the report.
 
@@ -40,22 +51,27 @@ Click **Generate** to run the report.
 
 *Default **Inpatient Deposits** report type — the Report Type filter sits at the end of the filter grid; patient names redacted.*
 
+![BHT Deposit Detail filter panel on fresh navigation, showing Admission Status as Any status and Report Type as All, and the results header row with Bill No first followed by per-payment-method columns Cash, Credit Card, Online Settlement](images/23825-bht-deposit-detail-defaults-and-columns.png)
+
+*Fresh navigation (issue [#23825](https://github.com/hmislk/hmis/issues/23825)): **Admission Status** = Any status, **Report Type** = All by default; results header shows **Bill No** first, then per-payment-method columns.*
+
 ## Report Columns
 
 One row per individual payment transaction:
 
+- Bill No
 - BHT No
 - Patient Name
 - Admission Type
 - Admitted
 - Discharged
-- Bill No
 - Date / Time
 - Payment Method
 - Amount
+- One column per payment method actually present in the results (e.g. **Cash**, **Credit Card**) — each row's amount appears only under its own method's column, blank otherwise
 - Reference No
 
-The footer shows a running total per payment method plus a **Grand Total**.
+Rows are sorted by Bill No. The footer shows a running total per payment method plus a **Grand Total**.
 
 ## Configure Columns
 
