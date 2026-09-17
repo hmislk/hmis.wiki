@@ -30,8 +30,6 @@ You need the **ReportsExpiryItem** privilege to see this button.
 
 Click **Process** to run the report.
 
-> **Note:** The **Dosage Form** and **Department Type** filters apply to the Stock List and Item List only. The Detailed Report does not currently apply them.
-
 ## Report Types
 
 ### Stock List (Default)
