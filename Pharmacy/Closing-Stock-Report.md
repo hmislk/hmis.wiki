@@ -316,7 +316,7 @@ The report can show stock at three different scopes:
 
 - **Current Stock Report** - For current (live) stock levels
 - **Stock Ledger Report** - For detailed transaction history
-- **Expiry Report** - For upcoming expiries
+- [Expiry Item Report](Expiry-Item-Report) - For upcoming expiries
 - **Reorder Level Report** - For items needing replenishment
 
 ## Support

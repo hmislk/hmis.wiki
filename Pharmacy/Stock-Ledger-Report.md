@@ -590,7 +590,7 @@ Each shows the stock value using different pricing.
 - **Closing Stock Report** - For stock position at a specific date
 - **Bin Card Report (Batch)** - Batch-level transaction history
 - **Bin Card Report (Item)** - Item-level transaction history
-- **Expiry Report** - For upcoming expiries
+- [Expiry Item Report](Expiry-Item-Report) - For upcoming expiries
 - **Stock Transfer Report** - Specialized transfer reporting
 
 ## Support

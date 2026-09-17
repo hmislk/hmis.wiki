@@ -34,6 +34,7 @@ This module can manage a chain of Wholesale or Retail Pharmacies
 * [Summaries & Reports](https://github.com/hmislk/hmis/wiki/Pharmacy-Summaries-&-Reports)
 * [Pharmacy Analytics](https://github.com/hmislk/hmis/wiki/Pharmacy-Analytics)
 * [Closing Stock Report](https://github.com/hmislk/hmis/wiki/Pharmacy/Closing-Stock-Report) - Historical stock positions with item-wise and batch-wise views
+* [Expiry Item Report](https://github.com/hmislk/hmis/wiki/Pharmacy/Expiry-Item-Report) - Stock on hand expiring within a date range, by batch or by item
 
 ## Administration
 * [Administration](https://github.com/hmislk/hmis/wiki/Pharmacy-Administration)

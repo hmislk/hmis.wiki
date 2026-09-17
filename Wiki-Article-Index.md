@@ -144,6 +144,7 @@ Complete list of all wiki articles grouped by module. Links use the GitHub Wiki 
 - [Pharmacy Bill Number Configuration](Pharmacy/Pharmacy-Bill-Number-Configuration)
 - [Pharmacy Sale Mandatory Fields Configuration](Pharmacy/Pharmacy-Sale-Mandatory-Fields-Configuration)
 - [Closing Stock Report](Pharmacy/Closing-Stock-Report)
+- [Expiry Item Report](Pharmacy/Expiry-Item-Report)
 - [Disposal Issue Returns](Pharmacy/Disposal-Issue-Returns)
 - [Disposal Issue Search](Pharmacy/Disposal-Issue-Search)
 - [Purchase GRN Search Report](Pharmacy/Purchase-GRN-Search-Report)
