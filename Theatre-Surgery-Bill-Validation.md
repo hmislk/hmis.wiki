@@ -76,18 +76,33 @@ Once every bill under the surgery is checked, the **Validate Surgery** button
 becomes available. Click it and confirm — the surgery flips to **Completed**,
 recording who validated it and when.
 
-**Any still-running timed service under this surgery also blocks
-validation** — even if every bill is checked. If a timed service was added
-(from the Surgery Workbench's Timed Services tab) but never stopped (its End
-Time left blank), clicking Validate Surgery fails with *"Cannot validate: N
-timed service(s) under this surgery are still running. Stop them first."*
-Stop each one (set its End Time and click Update) before retrying:
+**A still-running timed service also blocks validation**, even when every
+bill is checked. A timed service is still running if it was added from the
+Surgery Workbench's Timed Services tab with its **End Time** left blank.
+While any are running, the summary shows *"N timed service(s) still running
+(enter an End Time)"* next to the status badge and **Validate Surgery** stays
+disabled:
 
-![Surgery validation blocked while a timed service is still running](images/23633-surgery-validate-blocked-running-timed-service.png)
+![Validate Surgery disabled while a timed service is still running](images/23835-surgery-validate-disabled-running-timed-service.png)
 
-Once it's stopped, validation succeeds normally:
+*Every bill is checked, but Validate Surgery is disabled because one timed service has no End Time.*
 
-![Surgery validated after the timed service was stopped](images/23633-surgery-validate-succeeds-after-stop.png)
+A running timed service's bill can't be checked either, because its charge
+keeps growing until it stops. **Mark As Checked** on that bill fails with
+*"Cannot check: N timed service(s) on this bill are still running. Enter an
+End Time and press Update first."*:
+
+![Mark As Checked refused on a running timed service bill](images/23835-timed-service-bill-check-refused-running.png)
+
+*The timed service bill stays unchecked until its services have an End Time.*
+
+To finish: open **Add Timed Services** from the Surgery Workbench, set the
+End Time on each running service and click **Update**. Then check the timed
+service bill and validate as usual:
+
+![Surgery validated after the timed service was given an End Time](images/23835-surgery-validated-after-end-time.png)
+
+*The surgery shows Completed after the End Time was entered, the bill checked and Validate Surgery clicked.*
 
 ### What Gets Locked
 
