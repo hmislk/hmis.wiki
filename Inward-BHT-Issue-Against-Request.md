@@ -204,29 +204,31 @@ added row doesn't.*
 
 *The printed bill preview (when the `Pharmacy Request Issue Bill is
 PosHeaderPaper` configuration option is enabled, which is the default paper
-type) shows the RATE and VALUE columns, and the Net Total line, based on
-the `Pharmacy Bill Sent to Ward - Show Rate and Value` configuration
-option — an institution-level print policy, independent of the
-`NursingIPBillingViewRates` privilege and the `Nursing IP Billing - Show
-Rate and Value` option that gate the on-screen Issuing Items grid (above).
-The option defaults to `true` (print rate/value, matching prior behaviour
-for most institutions); an admin can switch it off for hospitals that don't
-want rates on the physical slip handed to the ward, without affecting what
-authorized Pharmacy staff see on screen (issue #23834). Previously this
-print was gated by the same privilege+option pair as the screen — that
-coupling has been removed.*
+type) shows the RATE and VALUE columns, and the Net Total line, only when
+the viewing user holds the `NursingIPBillingViewRates` privilege **and**
+the `Pharmacy Bill Sent to Ward - Show Rate and Value` configuration option
+is on — a user without the privilege never sees rate/value, on screen or on
+the printout, regardless of this option. The option is an institution-level
+policy layered on top of that privilege: it decides whether a *privileged*
+user's printout includes rate/value, independent of the separate
+`Nursing IP Billing - Show Rate and Value` option that (combined with the
+same privilege) gates the on-screen Issuing Items grid (above). It defaults
+to `true` (print rate/value for privileged users, matching prior
+behaviour); an admin can switch it off for hospitals that don't want rates
+on the physical slip handed to the ward at all (issue #23834).*
 
 ![Printed bill with the config option on — RATE, VALUE, and Net Total are shown](images/23834-print-config-true-show-rate.png)
 
-*`Pharmacy Bill Sent to Ward - Show Rate and Value` = true (default): RATE
-17.85, VALUE 17.85, Net Total 17.85 — shown regardless of the viewing
-user's `NursingIPBillingViewRates` privilege.*
+*`Pharmacy Bill Sent to Ward - Show Rate and Value` = true (default), viewed
+by a user with `NursingIPBillingViewRates`: RATE 17.85, VALUE 17.85, Net
+Total 17.85.*
 
 ![Printed bill with the config option off — only ITEM and QTY are shown](images/23834-print-config-false-hide-rate.png)
 
 *`Pharmacy Bill Sent to Ward - Show Rate and Value` = false: the RATE/VALUE
 columns and Net Total line are omitted entirely — same bill, same item,
-same user.*
+same privileged user. (A user without `NursingIPBillingViewRates` sees this
+same reduced view regardless of the option's value.)*
 
 ## Understanding Messages
 
@@ -262,12 +264,13 @@ just resolve the stock shortage and retry.*
 
 ## Permissions
 
-- `NursingIPBillingViewRates` (combined with the `Nursing IP Billing -
-  Show Rate and Value` configuration option) — required to see the
-  Gross/Margin/Net columns and the Bill Details financial breakdown on
-  screen. Does **not** affect the printed bill preview — that's controlled
-  solely by the `Pharmacy Bill Sent to Ward - Show Rate and Value`
-  configuration option (see above)
+- `NursingIPBillingViewRates` — required to see the Gross/Margin/Net
+  columns and the Bill Details financial breakdown on screen (combined with
+  the `Nursing IP Billing - Show Rate and Value` configuration option), and
+  required to ever see RATE/VALUE/Net Total on the printed bill preview
+  (combined with the separate `Pharmacy Bill Sent to Ward - Show Rate and
+  Value` configuration option — see above). Without this privilege, neither
+  the screen nor the print shows rate/value, regardless of either option
 - `IPBillingViewDiscount` — required to see the Discount column/total
 
 ## Related Features
