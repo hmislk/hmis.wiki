@@ -208,14 +208,17 @@ type) shows the RATE and VALUE columns, and the Net Total line, only when
 the viewing user holds the `NursingIPBillingViewRates` privilege **and**
 the `Pharmacy Bill Sent to Ward - Show Rate and Value` configuration option
 is on — a user without the privilege never sees rate/value, on screen or on
-the printout, regardless of this option. The option is an institution-level
-policy layered on top of that privilege: it decides whether a *privileged*
-user's printout includes rate/value, independent of the separate
-`Nursing IP Billing - Show Rate and Value` option that (combined with the
-same privilege) gates the on-screen Issuing Items grid (above). It defaults
-to `true` (print rate/value for privileged users, matching prior
-behaviour); an admin can switch it off for hospitals that don't want rates
-on the physical slip handed to the ward at all (issue #23834).*
+the printout, regardless of this option. The same option, combined with
+`IPBillingViewDiscount`, also gates the Discount line, so switching it off
+suppresses every monetary field on the printout, not just rate/value. The
+option is an institution-level policy layered on top of those privileges:
+it decides whether a *privileged* user's printout includes pricing at all,
+independent of the separate `Nursing IP Billing - Show Rate and Value`
+option that (combined with the same privileges) gates the on-screen
+Issuing Items grid (above). It defaults to `true` (print for privileged
+users, matching prior behaviour); an admin can switch it off for hospitals
+that don't want any pricing on the physical slip handed to the ward
+(issue #23834).*
 
 ![Printed bill with the config option on — RATE, VALUE, and Net Total are shown](images/23834-print-config-true-show-rate.png)
 
@@ -271,7 +274,12 @@ just resolve the stock shortage and retry.*
   (combined with the separate `Pharmacy Bill Sent to Ward - Show Rate and
   Value` configuration option — see above). Without this privilege, neither
   the screen nor the print shows rate/value, regardless of either option
-- `IPBillingViewDiscount` — required to see the Discount column/total
+- `IPBillingViewDiscount` — required to see the Discount column/total on
+  screen, and required to ever see it on the printed bill preview (combined
+  with the same `Pharmacy Bill Sent to Ward - Show Rate and Value`
+  configuration option that gates RATE/VALUE for print). Without this
+  privilege, neither the screen nor the print shows the discount,
+  regardless of the option
 
 ## Related Features
 
