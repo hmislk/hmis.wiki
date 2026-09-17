@@ -57,6 +57,16 @@ With both privileges granted, every column and total prints correctly, matching 
 
 ![Printed bill with Gross, Service Charge, Discount, and Net Total all shown correctly](images/23317-fix-confirmed-with-privilege.png)
 
+**"ISSUE BILL" native print format:** if the **Pharmacy Inward Direct Issue Bill is PosHeaderPaper** print-format option is enabled, this page instead prints a separate 72mm "ISSUE BILL" header format. Its RATE/VALUE columns and Net Total row are controlled by the **`Pharmacy Bill Sent to Ward - Show Rate and Value`** application config (default: **on**, combined with the `Nursing IP Billing View Rates` privilege) — the same config used by the [Inward BHT Issue Against Request](Inward-BHT-Issue-Against-Request) page's print, so both ward-issue printouts stay consistent.
+
+Default (config on): RATE, VALUE, and Net Total print:
+
+![ISSUE BILL format with RATE, VALUE, and Net Total shown](images/23873-issue-bill-show-rate-true.png)
+
+Config switched off: only ITEM and QTY print, no RATE/VALUE columns or Net Total:
+
+![ISSUE BILL format with RATE/VALUE and Net Total hidden](images/23873-issue-bill-show-rate-false.png)
+
 ---
 
 ## Direct Issue vs Issue Discharge Medicines
