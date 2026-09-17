@@ -4,7 +4,13 @@ Inward > Services & Items > Add Timed Services
 
 **1. Search and Select BHT**
 
-You can search using the patient's name or the BHT number.
+You can search using the patient's name or the BHT number. Any timed services
+already added for this admission load immediately in the **Consumed Timed
+Service** list below — you don't need to add a new service first to see them.
+
+*Previously added timed services listed immediately on opening the page for a
+patient (patient details redacted).*
+![Previously added timed services listed on load](images/23836-fixed-existing-services-on-load.png)
 
 **2. Select a timed service**
 
