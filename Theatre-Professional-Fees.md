@@ -44,9 +44,17 @@ For each doctor/staff member to be paid:
 
 2. Select the **Speciality** from the autocomplete — this filters the doctor list
 3. Select the **Doctor / Staff** from the autocomplete (filtered by speciality)
-4. Enter a **Description** (optional — e.g., "Surgeon fee for appendicectomy")
-5. Enter the **Fee** amount
-6. Click **Add Professional Fee** — the entry appears in the "Unsaved Fees" table
+4. Check the **Fee Category** dropdown, positioned right after Doctor/Staff — it defaults automatically based on who was selected, but can be changed:
+
+| Staff selected | Default Fee Category |
+|---|---|
+| Consultant | Consultant Fee |
+| Doctor (not a consultant) | Assistant Fee |
+| Any other staff (e.g. anaesthetist recorded as a technician, nurse) | Technician Fee |
+
+5. Enter a **Description** (optional — e.g., "Surgeon fee for appendicectomy")
+6. Enter the **Fee** amount
+7. Click **Add Professional Fee** — the entry appears in the "Unsaved Fees" table
 
 Repeat for each additional doctor. Multiple fee lines can be added in a single session.
 
@@ -58,6 +66,7 @@ The **Unsaved Fees** table shows all fee lines added in this session but not yet
 |---|---|
 | **Role** | Clinical role |
 | **Doctor / Staff** | Name of the fee recipient |
+| **Fee Category** | Consultant Fee / Assistant Fee / Technician Fee — set on the entry form above |
 | **Description** | Optional note |
 | **Fee** | Amount to be paid |
 
