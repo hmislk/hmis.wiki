@@ -70,10 +70,29 @@ Users without the Show Service Charges privilege see only the Charge Type / Tota
 The "Medicine and Consumable Charges" tab breaks the Pharmacy/ETU/Inward/
 Theatre/Store/Inventory charge-type totals down into the individual bills
 that make them up. Each department sub-tab lists every medicine **issue**
-(`View Issue`) and every **return/cancellation** (`View Returns`, shown with
-a negative Bill Total) for that department, in one combined, chronologically
-sorted table — the footer Total already nets issues against returns, matching
-the charge-type figure shown above.
+(`View Issue`) and every **return/cancellation** (`View Returns`/`View
+Return`, shown with a negative Bill Total) for that department, in one
+combined, chronologically sorted table — the footer Total always exactly
+matches the charge-type figure shown above, because both are computed from
+the same set of bills (issue #23871).
+
+This includes returns made through the **porter-based ward return** flow
+(*Inpatient Dashboard → Return Medicines to Pharmacy*, see
+[Inward Ward Return to Pharmacy](Inward-Ward-Return-to-Pharmacy)), which is a
+different underlying bill shape from a direct-issue or on-request return —
+it now appears as its own negative row here too, with a **View Return**
+button that reprints it:
+
+![Medicine and Consumable Charges list showing a porter-flow ward return as its own negative row](images/23871-medicine-list-porter-return-row.png)
+
+*Row 9 (`Inward//26/050563`, -19.40) is a porter-flow ward return — it nets against the Pharmacy Medicine total the same as any other return, and reprints via its own View Return button.*
+
+When *Medicine, Sort by the type of department that issued it.* is on (the
+department-split tabs shown above), a return is listed and totalled under the
+department that **issued** the medicine, not the department that processed
+the return — so a porter return initiated from the ward still counts against
+the issuing pharmacy's Medicine total, matching where the original issue was
+charged.
 
 For an admission with many pharmacy transactions, all rows for a department
 render together (the table is not paginated or scroll-clipped) — scroll the

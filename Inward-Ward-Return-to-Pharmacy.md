@@ -77,6 +77,8 @@ Pharmacy staff can now see this return in their pending acceptance list and rece
 
 > **Important:** Once you confirm the return, the ward's stock is immediately reduced. Ensure quantities are correct before confirming.
 
+The return also deducts from the patient's Medicine charge total right away, and appears as its own negative row in the Interim Bill's **Medicine and Consumable Charges** tab — see [Inpatient Interim Bills § Medicine and Consumable Charges](Finance-Inpatient-Interim-Bills#medicine-and-consumable-charges--issue-and-return-detail).
+
 ### Returning Part of a Bill and Coming Back Later
 
 You do not have to return everything on a bill at once. If you return only part of a received quantity, the bill stays in the list with the remaining balance available. The next time you open the return screen, the **Already Returned** column reflects the earlier return, and the **Returnable** quantity is reduced accordingly.
@@ -192,5 +194,6 @@ Contact your system administrator if you need this access.
 - [Inward Issue Cancellation](Inward-Issue-Cancellation) — Cancel a pharmacy issue (pharmacy side)
 - [Pharmacy Inward Issue](Pharmacy-Inward-Issue) — Pharmacy-side workflows for inpatient medicines
 - [Pharmacy Pack Transactions and Ward Stock](Pharmacy-Pack-Transactions-and-Ward-Stock) — How ward stock is managed
+- [Inpatient Interim Bills](Finance-Inpatient-Interim-Bills) — where this return shows up in the patient's running bill
 
 [Back to Pharmacy](Pharmacy)
