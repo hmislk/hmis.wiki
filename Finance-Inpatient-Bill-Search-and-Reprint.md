@@ -50,6 +50,15 @@ Requires the `InwardSearch` privilege.
 | **Deposit Search** | Deposit bills (`INWARD_DEPOSIT`) | Deposit Reprint → **Print**, **To Cancel**, **Refund** |
 | **Refund Search** | Payment and deposit refunds | Refund reprint |
 
+**Payment Search** and **Deposit Search** both list results in bill-number order,
+newest first, and both carry a **Download as Excel** button beside **Search**. The
+download contains every row the search found, in the same order as the screen — not
+just the page you are looking at.
+
+These two searches return at most 1,000 bills. If a search reaches that limit, a
+warning appears above the results saying so; narrow the date range or add a filter
+to see the rest.
+
 > Outside-charge bills have no search screen of their own and are **not** returned by Service Bill search — reach them from the Inpatient Dashboard. See [Inpatient Outside Charges](Finance-Inpatient-Outside-Charges).
 
 ## Search Criteria
