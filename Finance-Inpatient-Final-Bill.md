@@ -59,6 +59,16 @@ Professional fees for consultants and surgeons may be settled with the final bil
 - **Correcting a settled bill** — a settled final bill is never edited in place. A new **version** is created instead; see [Inpatient — Final Bill Versions](Inpatient-Final-Bill-Versions) for creating a corrected version, retiring a bad one, and emailing a version to the patient
 - **Cancelling** — `inward/inward_cancel_bill_final.xhtml`; see [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview)
 
+### Custom Bill 3 (Letterhead) — patient details
+
+Custom Bill 3 always prints the patient's address, NIC, phone, guardian and
+corporate sponsor in the detail block at the top of the bill. There is nothing
+to switch on: these are part of the format.
+
+The **Settings** dialog on the Custom Bills tab controls which *formats* are
+offered (and the per-field choices for Custom Bill 2) — it has no per-field
+settings for Custom Bill 3.
+
 ### Custom Bills — Bundled Charge Types
 
 An admin can combine several charge types into one summed line on the Final
