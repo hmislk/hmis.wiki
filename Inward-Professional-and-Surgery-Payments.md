@@ -66,6 +66,27 @@ Click **Settle Professional Payment** in the panel header. Confirm the dialog. T
 
 Use the standard print button in the preview header. The voucher includes the doctor's name, the period covered, the fees paid, the WHT deducted, and the net amount.
 
+### Cancelling a settled payment
+
+A settled professional payment can be reversed in full.
+
+**Top menu -> Payment Management -> Professional Payments - Inward -> List Completed
+Professional Payments -> Search -> View Bill -> To Cancel.**
+
+On the cancellation screen, choose the payment method the money comes back as, type a
+reason in the comment box (required - the cancellation is refused without one), click
+**Cancel** and confirm. The system writes an exact-opposite contra bill, marks the
+original as cancelled, and returns the fees to the professional's due list so they can
+be settled again.
+
+A cash cancellation **puts money back into your drawer**, so it does not require any
+particular drawer balance - you can cancel a payment even when your cash in hand is
+lower than the bill value, or negative. Your drawer is credited by the bill amount when
+the cancellation completes.
+
+Cancellation is always whole-bill. To reverse only some of the fees on a payment, cancel
+the bill and settle the remaining fees again.
+
 ## Inward Surgery Payment
 
 This screen is specialised for surgery-related payments — surgeon's fee, anaesthetist's fee, assistant's fee, and any theatre-fee splits configured per procedure.
