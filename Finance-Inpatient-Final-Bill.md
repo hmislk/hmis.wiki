@@ -65,6 +65,12 @@ Custom Bill 3 always prints the patient's address, NIC, phone, guardian and
 corporate sponsor in the detail block at the top of the bill. There is nothing
 to switch on: these are part of the format.
 
+An admission can be sponsored by more than one credit company. All of them are
+listed on the **Credit Company** line, separated by commas, and the line shows
+whenever the admission has a sponsor registered - it does not depend on the
+bill's own payment method. Where the same company has been registered twice
+against one admission, it is listed once.
+
 The **Settings** dialog on the Custom Bills tab controls which *formats* are
 offered (and the per-field choices for Custom Bill 2) — it has no per-field
 settings for Custom Bill 3.
