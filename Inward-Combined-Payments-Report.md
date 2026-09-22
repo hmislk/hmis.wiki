@@ -68,6 +68,8 @@ what the selected view shows:
 - **Summary** exports the per-type totals table.
 - **Grouped** and **Details** views export every bill, in the same order as
   on screen — all rows, not just the page currently displayed.
+- In a **Grouped** view the workbook also has a second sheet, **Totals**, with
+  the group subtotals and a grand total, as shown above the rows on screen.
 
 ## Related Reports
 
