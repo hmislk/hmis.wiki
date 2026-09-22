@@ -119,5 +119,7 @@ Columns**.
 
 ## Related Reports
 
+- [Combined Inward Payments Report](Inward-Combined-Payments-Report) — deposits, payments, post-final-bill payments and their refunds in one report, with Summary, Grouped and Details views
+
 - **[BHT Deposit and Credit Settlement Detail](Inward-BHT-Deposit-and-Credit-Settlement-Detail-Report)** — one row per BHT (admission), with the full deposit/payment/post-payment/credit breakdown, rather than one row per transaction.
 - **[BHT Deposit Detail with Credit Companies](Inward-BHT-Deposit-Detail-with-Credit-Companies-Report)** — a separate, Coop-specific sibling report with an extra Credit Companies column; this report is unaffected and unchanged by it.
