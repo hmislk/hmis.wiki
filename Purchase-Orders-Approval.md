@@ -41,4 +41,22 @@ The link is signed and does not expire in normal use. A link that has been alter
 
 Administrators can hide the button with the configuration option **Pharmacy PO - Show Send SMS Button**, and change the message wording with **Pharmacy PO - SMS Template**. The template understands `{po_no}`, `{institution}`, `{supplier}`, `{net_total}` and `{link}`.
 
+## Cancelling an approved Purchase Order
+
+If a PO was approved by mistake, and no GRN has been raised against it yet, it can be cancelled directly from its print view.
+
+**Path:** Pharmacy > Procurement > GRN > Create GRN from PO > search for the PO > View PO
+
+![Approved PO print view with the Cancel button in the header](images/23941-po-native-view-cancel-button.png)
+
+*The Cancel button sits next to Send SMS and Legacy View. It needs the **PharmacyOrderCancellation** privilege and is disabled once the bill is already cancelled.*
+
+Cancel opens the same comment-entry confirmation page as elsewhere in the app - enter a reason and confirm. If a GRN already exists for this PO, cancellation is refused with a message telling you so; raise a Return instead (see [Pharmacy Procurement GRN Returns](Pharmacy-Procurement-GRN-Returns)).
+
+![Purchase order after cancellation, showing the Cancelled watermark and negative total](images/23941-po-cancelled-confirmation.png)
+
+*Once cancelled, the PO request goes back to the PO Approval list so it can be re-approved if needed.*
+
+Administrators can hide this button entirely with the configuration option **Pharmacy Purchase Order Bill can be Cancelled**.
+
 [Back](https://github.com/hmislk/hmis/wiki/Pharmacy-Ordering)
