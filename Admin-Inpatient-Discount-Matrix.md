@@ -74,8 +74,41 @@ If a category already has an active row with exactly the same scheme, department
 
 ---
 
+## Services & Investigations — Giving One Discount on All Services
+
+Example: *Life* members get 5% off all inpatient services and investigations.
+
+1. Open *Administration → Manage Inpatient Services → Discount Matrix → Inward Discount Matrix - Services and Investigations*.
+2. Pick the **Discount Scheme**. In **Category**, tick the header checkbox to select all. The list contains service categories, service sub-categories and investigation categories, each labelled with its type.
+3. Leave Department, Admission Type, BHT Type and Credit Company blank. Enter the **Discount %** and click **Add**.
+
+It works exactly like the pharmacy page: one row per category, duplicates skipped, other fields kept, and **Fill** filters the list by the current selections. The list also has a **Category Type** column.
+
+![Services and investigations discount rows for Life](images/24038-service-discount-list.png)
+
+*Life at 5% across service and investigation categories, filtered with Fill.*
+
+### Discount setup checks
+
+A category discount reaches a service or investigation only if:
+- the item has a **Category**. Investigations whose Category is blank use their Legacy Investigation Category (see [List Investigations](List-Investigations)).
+- **both** the item and its fee have **Discount Allowed** ticked.
+
+The collapsible **Discount setup checks** panel at the bottom of the page counts what would block the discount. Nothing changes until you click an action:
+- **Store as Category**: copies the Legacy Investigation Category into Category for investigations where Category is blank.
+- **Allow Discounts**: turns on Discount Allowed for all active items of the ticked types (Investigation, Service, Inward Service) *and all their fees*. Only use it when the hospital's policy is that every such item may be discounted.
+
+![Discount setup checks panel](images/24038-discount-setup-checks.png)
+
+*After both actions, all counts are 0.*
+
+The same tools are available through the API: `POST /api/investigations/copy-legacy-category` (dry run, add `?apply=true` to run), `POST /api/services/items/bulk-discount-allowed` and `POST /api/services/fees/bulk-margin` (with `discountAllowed`).
+
+---
+
 ## How the Discount Is Applied
 
+- **Services & investigations (inpatient service bills):** each fee gets `discount % × fee value`, when both the item and the fee allow discounts.
 - **Pharmacy (native Direct Issue to BHT, including issues made from an Item Request):** each line gets `discount % × gross value`. The per-unit discount is stored on the line, and the bill's net total is after the discount.
 - **Cancellation** of such a bill creates an exact opposite bill, with the discount reversed in full.
 - **BHT Issue Return:** the returned quantity is credited at the discounted net rate. The return bill records its share of the discount, so the patient is never credited more than they were charged.

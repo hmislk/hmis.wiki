@@ -9,6 +9,7 @@ First, fill in the fields provided, which includes,
 > * Item Code
 > * Description
 > * Category
+>   *(If an older record shows a "Legacy Investigation Category" under this field, that value is used while Category is blank, and saving stores it as the Category. See [List Investigations](List-Investigations).)*
 > * Sample
 > * Container
 > * Analyzer
