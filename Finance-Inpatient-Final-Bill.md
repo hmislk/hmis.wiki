@@ -75,6 +75,36 @@ The **Settings** dialog on the Custom Bills tab controls which *formats* are
 offered (and the per-field choices for Custom Bill 2) — it has no per-field
 settings for Custom Bill 3.
 
+### Custom Bill 3 — Due Amount Breakdown by Payer
+
+When an admission's payment responsibility is split across one or more
+credit companies (and/or the patient has a co-payment portion), Custom Bill 3
+prints one **"Due from &lt;Company&gt;"** line per credit company that still
+has an outstanding balance on this bill, instead of a single lump "Due
+Amount" figure. A **"Due from Patient"** line is added when the patient
+still owes a portion after all company commitments are accounted for. Rows
+are only shown when their own due is greater than zero — a company that has
+already been fully paid, or a patient with nothing outstanding, simply gets
+no line.
+
+For a plain self-pay (non-credit) bill, or a credit bill with no registered
+companies, the original single "Due Amount" line is shown unchanged.
+
+Each company's due is computed the same way as the **Credit Company Debtor
+Report** (Inward → Admissions → Inpatient Analytics → Payment Reports) — the
+company's committed amount (fixed at settlement) minus whatever has actually
+been settled against it since — so the two always agree. The patient's due
+is derived as whatever of the bill's net total was not committed to any
+company, less anything the patient has already paid, so the printed
+breakdown always reconciles back to the bill's own Net Total.
+
+*Custom Bill 3 for an admission with two credit companies committed to
+different amounts. Patient name, BHT/bill numbers, address, phone and
+guardian are redacted for this screenshot; the credit company names and
+amounts are real local test data.*
+
+![Custom Bill 3 showing a per-credit-company Due Amount breakdown](images/24001-custom-bill3-due-breakdown.png)
+
 ### Custom Bills — Bundled Charge Types
 
 An admin can combine several charge types into one summed line on the Final
