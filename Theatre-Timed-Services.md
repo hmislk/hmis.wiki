@@ -85,7 +85,25 @@ Example: If "OT Time" is configured at 500 per hour and the surgery ran for 2.5 
 To remove a service that was added in error:
 1. Click the **Remove** button next to the entry in the table
 2. Confirm the removal
-3. The entry is removed and the surgery bill total is updated
+3. The entry stays in the table (it is not deleted from view) but is marked
+   as removed: the **Date** column shows a red **"Deleted at &lt;date/time&gt;"**
+   line under the original add date, and the **Added By** column shows a red
+   **"Deleted by &lt;name&gt;"** line. The **Remove** button for that row is
+   then disabled, and the surgery bill total is updated to exclude the
+   removed service.
+
+Before removal, the row's **Date**/**Added By** columns show only the
+original add date and the user who added it:
+
+![Timed service before removal, with an active Remove button](images/23796-before-remove-timed-service.png)
+
+*Before removal: the service is active and its Remove button is enabled.*
+
+After clicking **Remove**, the same row now shows the red "Deleted at"/"Deleted by" history and the Remove button is disabled:
+
+![Timed service after removal, showing red Deleted at / Deleted by history](images/23796-after-remove-timed-service.png)
+
+*After removal: the row records when and by whom the service was removed, and Remove is disabled.*
 
 > **Note:** Removal is only possible while the admission is not finalised, and
 > — from the Surgery Workbench specifically — only while the surgery itself
