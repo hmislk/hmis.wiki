@@ -1,56 +1,92 @@
 # Admin — Inpatient Discount Matrix
 
-The Inpatient Discount Matrix configures discount rules that are automatically applied to the final bill. Discounts can be set for services & investigations, pharmacy items, and room facility charges, and can be applied per patient type, credit company, or payment mode.
+The Inpatient Discount Matrix sets discount rules that are applied automatically to inpatient bills. There are separate rules for services & investigations, pharmacy items, and room facility charges. A rule can be limited to a discount scheme (membership), department, admission type, BHT type (payment method) or credit company.
 
-**Page:** `Admin → Manage Inpatient Services → Discount Matrix`  
-**XHTML:** (accessed via `InwardDiscountMatrixController`)  
-- Services & Investigations: `navigateToDiscountMatrixServiceInvestigation()`  
-- Pharmacy: `navigateToDiscountMatrixPharmacy()`  
-- Room Facility Charges: `navigateToDiscountMatrixRoomCharges()`  
-**Controller:** `InwardDiscountMatrixController`  
+**Menu:** *Administration → Manage Inpatient Services → Discount Matrix* (then pick one of the three buttons)
+**Controller:** `InwardDiscountMatrixController`
 **Privilege:** `InwardAdministration`
 
 ---
 
 ## Discount Types
 
-Three separate discount matrices exist, each for a different charge category:
+There are three separate discount matrices, one for each type of charge:
 
-| Category | Applies To |
+| Matrix | Applies To |
 |---|---|
-| Services & Investigations | Service bills, investigation bills |
-| Pharmacy | Pharmacy BHT issue bills |
-| Room Facility Charges | Room occupancy charges |
+| Services & Investigations | Inpatient service and investigation bills |
+| Pharmacy | Medicines issued to a BHT (Direct Issue, and issues made from an Item Request) |
+| Room Facility Charges | Room, linen, maintenance and other room charge types |
 
 ---
 
-## Discount Matrix Fields
+## Fields
 
-| Field | Notes |
+| Field | Blank means |
 |---|---|
-| Item or Category | The service, investigation, or room category to which the discount applies |
-| Discount % | Percentage discount |
-| Patient Type / Credit Company | Restrict the discount to a specific patient type or credit company |
-| Active | Toggle to enable or disable a discount rule |
+| Discount Scheme | Required. The patient's scheme is chosen on the admission (e.g. *Life*) |
+| Department | All departments |
+| Category (Pharmaceutical / Service) | *See the warning below* |
+| Admission Type | All admission types |
+| BHT Type | All BHT types (Cash, Credit …) |
+| Credit Company | All companies. A company-specific row takes priority over a blank one |
+| Discount % | 0–100 |
+
+> ⚠️ **Do not leave the category blank to mean "all medicines".** A row with a scheme and a blank category is the scheme's catch-all fallback. It is also used by the Services & Investigations lookup, so it would discount services too. To give one discount on every medicine, add a row for every pharmaceutical category, as described below.
 
 ---
 
-## Duplicate Prevention
+## Pharmacy — Giving One Discount on All Medicines
 
-The system prevents duplicate discount rules for the same item/category + patient type combination (Issue [#20061](https://github.com/hmislk/hmis/issues/20061)). Adding a duplicate will display a validation error.
+Example: *Life* members get 2.5% off all inpatient medicines.
+
+1. Open *Administration → Manage Inpatient Services → Discount Matrix → Inward Discount Matrix - Pharmacy*.
+2. **Discount Scheme:** type and pick the scheme (e.g. *Life*).
+3. **Pharmaceutical Category:** open the list and tick the checkbox in its header to **select all** categories. You can also tick individual categories, or type in the filter box to find them.
+4. Leave Department, Admission Type, BHT Type and Credit Company blank so the rule applies to everyone on the scheme.
+5. **Discount %:** enter the percentage (e.g. `2.5`) and click **Add**.
+
+![All pharmaceutical categories selected for the Life scheme at 2.5%](images/24029-pharmacy-discount-select-all-categories.png)
+
+*All categories ticked for the Life scheme at 2.5%. The selected names are shown on one line.*
+
+One row is created for each selected category, and a message such as **"120 added"** appears. The scheme, department, BHT type and % stay filled in after saving, so you can go on adding rows for other categories. Only the category selection is cleared.
+
+### Duplicates are skipped
+
+If a category already has an active row with exactly the same scheme, department, admission type, BHT type and credit company, it is **skipped rather than duplicated**. The message shows how many were added and how many were skipped. For example, selecting all categories again shows *"Nothing added - all 55 selected categories already have this discount"*. To change an existing percentage, edit it in the list instead.
+
+![Adding the same discount again skips every category](images/24029-pharmacy-discount-duplicates-skipped.png)
+
+*Adding the same discount a second time: every category already has it, so nothing is duplicated.*
+
+### Finding rows — Fill
+
+**Fill** lists the pharmacy discount rows, **filtered by whatever is currently selected above**: scheme, department, categories, admission type, BHT type and credit company. Fields left blank don't filter. For example, pick *Life* and click **Fill** to see only the Life rows. The list is paged (25 rows by default, up to 200), and blank values are shown as *All Departments / All Admission Types / All BHT Types / All Companies*.
+
+![Pharmacy discount list filtered to the Life scheme](images/24029-pharmacy-discount-list-filtered.png)
+
+*Fill with the Life scheme selected lists only the Life rows, across several pages.*
+
+### Doing the same through the API
+
+`POST /api/inward-discount-matrix` accepts `categoryIds` (a list) instead of `categoryId` and creates one row per category, skipping duplicates. See `developer_docs/api/using-apis/API_INWARD_DISCOUNT_MATRIX.md` in the code repository.
 
 ---
 
-## How Discounts Are Applied
+## How the Discount Is Applied
 
-When the final bill is processed (`BhtSummeryController.updateTotal()`), the discount matrix is evaluated for each bill line item. Matching discount rules are applied, and the discounted amounts appear as separate line items in the bill breakdown.
+- **Pharmacy (native Direct Issue to BHT, including issues made from an Item Request):** each line gets `discount % × gross value`. The per-unit discount is stored on the line, and the bill's net total is after the discount.
+- **Cancellation** of such a bill creates an exact opposite bill, with the discount reversed in full.
+- **BHT Issue Return:** the returned quantity is credited at the discounted net rate. The return bill records its share of the discount, so the patient is never credited more than they were charged.
+- **Interim / final bill:** the Pharmacy total is the sum of the bills' net totals, so it is already net of discount, cancellations and returns.
 
-The lookup tries the most specific row first and falls back to broader rows: **Item → Category → Parent Category → Department → any department/category** (a fully blank row, matching every item under that payment scheme). Leaving **Department** and **Item or Category** blank on a row is a deliberate way to apply one discount percentage to everything under a payment scheme, instead of adding a row per department/category — useful for schemes (e.g. membership discounts) that should apply uniformly regardless of which lab or ward processes the item. See [[Membership-Discount-Troubleshooter]] if a configured discount isn't showing up.
+The lookup tries the most specific row first and then broader ones: **Item → Category → Parent Category → Department → scheme-wide (blank category)**. At each level a row for the admission's scheme wins over a row without a scheme. See [[Membership-Discount-Troubleshooter]] if a configured discount isn't showing up.
 
 ---
 
 ## Related Articles
 
-- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) — discounts applied here
-- [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments) — per-BHT price overrides (different from discounts)
+- [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) — where discounts show on the bill
+- [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments) — service charge / margin (different from discounts)
 - [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) — navigation overview
