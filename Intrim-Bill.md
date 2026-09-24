@@ -54,6 +54,20 @@ someone stops it from the [Add Timed Services](https://github.com/hmislk/hmis/wi
 page, or when the patient is discharged. Nursing discharge still cannot be
 completed while any timed service is still running — stop them first.
 
+## Why the Interim Bill Won't Match the Final Bill While the Patient Is Still Admitted
+
+The Interim Bill is a **running snapshot as of the moment you open or Recalculate it**, not a preview of the eventual Final Bill. While the patient is still admitted, it will normally read **lower** than the Final Bill turns out to be, for three separate reasons:
+
+1. **Room Charges keep growing.** The **Room Charges** tab (and the "Room Charges" figure quoted elsewhere on the Interim Bill) is not just the room rate — it's the sum of several duration-based components calculated together: Room Charge, Maintenance Charge, Administration Charge, MO Charge, Nursing Charge, Linen Charge, and Medical Care Charge. Several of these (e.g. Administration Charge, Maintenance Charge) are calculated per elapsed day/duration bracket, using the discharge time if the patient has already been discharged, or **the current time** if the patient is still admitted. So this figure keeps increasing the longer the patient stays, and changes every time you reopen or Recalculate the bill.
+
+2. **Running Timed Services keep growing.** As described above, any timed service that hasn't been stopped yet is priced **as if it ended right now** — so its charge, and everything it feeds into (Total Charges, Due), also keeps climbing until someone stops it or the patient is discharged.
+
+3. **Some charges may simply not have been entered yet.** Services, investigations, medicine issues, professional fees, or outside charges that hadn't been billed/posted at the moment the Interim Bill was generated obviously can't appear on it — they show up later once billed, and then appear on the Final Bill. This isn't a calculation quirk like the first two; it's just that the Interim Bill can only ever total up what has been entered into the system so far.
+
+**Practical effect:** comparing an Interim Bill printed/viewed *before* discharge against the Final Bill printed *after* discharge will very often show the Final Bill as **higher** — even with nothing done wrong and no charge type silently "added." The gap is the combination of (1) and (2) continuing to accrue, plus (3) any charges posted in the meantime.
+
+**If you need the Interim Bill to match the Final Bill exactly:** discharge the patient first (see [Inpatient Room Discharge](Inpatient-Room-Discharge)), make sure every charge for the stay has actually been entered/billed, and only then view/print the Interim Bill. Once discharged, the duration-based components (Room Charges, and any still-running timed service once stopped) are calculated using the same fixed discharge time as the Final Bill, so the figures will agree — provided nothing further gets billed to the encounter afterwards. An Interim Bill taken while the patient is still admitted, or before all charges are posted, should be treated as an estimate as of that moment, not a fixed figure to reconcile against the eventual Final Bill.
+
 ## Outside Charges on the Printed Interim Bill
 
 When an [Outside Charge](https://github.com/hmislk/hmis/wiki/Add-Outside-Charges) has been added to the admission, the printed/reprinted Interim Bill now lists it **by its own item name**, instead of only showing the shared charge category it belongs to (e.g. "Instrument Charges").
