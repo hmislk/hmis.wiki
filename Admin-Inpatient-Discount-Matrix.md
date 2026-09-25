@@ -106,9 +106,31 @@ The same tools are available through the API: `POST /api/investigations/copy-leg
 
 ---
 
+## Room Charges — Different Discounts by Room Category
+
+Example (Life): Room Charges 30% for Standard rooms and 5% for Deluxe / Super Deluxe rooms. Linen and Maintenance 5% for every room.
+
+1. Open *Administration → Manage Inpatient Services → Discount Matrix → Inward Discount Matrix - Room Facility Charges*.
+2. Pick the **Discount Scheme**.
+3. **Room Charge Types:** tick one or more (e.g. *Room Charges*).
+4. **Room Categories:** tick the categories this % applies to (e.g. *Standard*, *Standard Dup*). Leave it blank for a row that applies to **every room**.
+5. Enter the **Discount %** and click **Add**. One row is created per charge type × room category, and existing identical rows are skipped.
+6. Repeat for the other rates, e.g. *Room Charges* × the Deluxe-type categories at 5%, then *Linen Charges* + *Maintain Charges* with no room category at 5%.
+
+When a room is charged, the discount comes from the row for **that room's category** if one exists, otherwise from the all-rooms row. Each room of a stay is treated on its own, so a patient who moves from a Standard to a Deluxe room gets 30% for the Standard days and 5% for the Deluxe days.
+
+![Room charge discounts per room category](images/24011-room-charge-discounts.png)
+
+*Life: Room Charges 30% for A/C and 5% for Non A/C, plus Linen and Maintenance 5% for all rooms.*
+
+API: `POST /api/inward-discount-matrix` with `scope=room`, `inwardChargeTypes` and optional `roomCategoryIds`.
+
+---
+
 ## How the Discount Is Applied
 
-- **Services & investigations (inpatient service bills):** each fee gets `discount % × fee value`, when both the item and the fee allow discounts.
+- **Services & investigations (inpatient service bills):** each fee gets `discount % × fee value`, when both the item and the fee allow discounts. The interim bill shows the discounts stored when the services were billed. **At final-bill settle the discount is applied again to every service on the admission using the patient's current scheme**, so services billed before the scheme was set on the admission are discounted too.
+- **Room charges, linen, maintenance and other room charge types:** worked out per room, by that room's category, on the interim and final bill. The discount is shown on the Room Charges tab, and the room line total is net of it.
 - **Pharmacy (native Direct Issue to BHT, including issues made from an Item Request):** each line gets `discount % × gross value`. The per-unit discount is stored on the line, and the bill's net total is after the discount.
 - **Cancellation** of such a bill creates an exact opposite bill, with the discount reversed in full.
 - **BHT Issue Return:** the returned quantity is credited at the discounted net rate. The return bill records its share of the discount, so the patient is never credited more than they were charged.
