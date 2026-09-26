@@ -24,6 +24,11 @@ OPD bills can be searched, viewed, and reprinted at any time after creation. Thi
 3. Choose the print format (A4 or POS, based on configuration).
 4. Click **Print**. The receipt is rendered for printing.
 
+When the department uses the 5×5 Custom 3 OPD bill (`OPD Sale Bill is FiveFiveCustom3`),
+a **Print (Raw Text)** button next to **Print** sends the duplicate straight to a
+dot-matrix printer in the printer's own font — see
+[OPD Bill — Raw Text (Dot-Matrix) Printing](OPD-Bill-Raw-Text-Dot-Matrix-Printing).
+
 ### Original Bill Reprint
 
 `opd/original_bill_reprint.xhtml` reprints the bill in its original format exactly as it was printed at time of creation — useful when the patient requires an exact duplicate.
