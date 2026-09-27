@@ -20,6 +20,7 @@ Inpatient (inward) professional fees are charges owed by the hospital to doctors
 4. In the fee entry panel, select the **Doctor / Staff** member using the autocomplete field.
 5. Select the **Role** (e.g., Consultant, Anaesthetist, Assistant Surgeon, Registrar).
 6. Enter the **Fee Amount** for this staff member and role.
+   For a free consultation, turn on the **FOC** switch and leave the amount at 0.00. The doctor is then listed as "Free of Charge" on the final bill (see [Final Bill Generation](Inpatient-Final-Bill-Generation#free-of-charge-consultations)).
 7. Click **Add Fee** to add the line to the bill. Repeat for each staff member.
 8. Review the list of fee lines. Use the delete icon to remove any incorrect line.
 9. Verify the **Total Professional Fee** displayed.

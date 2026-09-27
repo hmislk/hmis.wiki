@@ -89,6 +89,23 @@ The label of the line can be changed with the application option `Inward Final B
 
 **Adjusting a doctor's fee** changes the Professional Charge adjusted total only by the amount you changed — charges that came in through service items stay in the total. For example, lowering a 2,000.00 fee to 1,500.00 on a 4,000.00 Professional Charge gives an adjusted total of 3,500.00. As with any category, Save Final Bill is blocked while adjusted and actual totals differ, if that check is switched on (see above).
 
+### Free-of-charge consultations
+
+A doctor who saw the patient without charging is still named on the final bill. Enter the fee through [Add Professional Fee](Finance-Inpatient-Professional-Fees) with the **FOC** (free of charge) switch turned on and the Fee Amount left at 0.00. On the final bill:
+
+- The doctor is listed under Professional Charges with **Free of Charge** in place of an amount.
+- The Professional Charges line still prints when free doctors are the only professional fees; its total stays 0.00.
+- Bill totals do not change.
+- A free fee whose professional bill was **cancelled** is not listed, the same as any cancelled fee.
+
+![Custom Bill 3 print listing a free-of-charge consultant under Consultant Fee](images/24085-fixed-custom-bill-3-free-of-charge.png)
+
+*Custom Bill 3: the consultant entered with FOC is listed as "Free of Charge". The Consultant Fee line reads 0.00 and the Total is unchanged. Doctor name redacted; amounts are local test data.*
+
+The wording can be changed with the application option `Inward Final Bill - Label For Free Professional Fee` (default "Free of Charge"). The same label is used on every final bill print format and on the Professional Bill print.
+
+This applies to final bills saved after the change. A final bill saved earlier is not rebuilt when it is reprinted, so a free doctor stays missing from it.
+
 ---
 
 ## Price Matrix Value (Service Charge Margin)
