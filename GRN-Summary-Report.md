@@ -107,3 +107,30 @@ Total** columns:
 the Direct Purchase Refund and GRN Return rows, positive for the Direct
 Purchase and GRN rows; PO Sub Total stays positive throughout; the GRN Sub
 Total footer (3,791.84) is the sum of the four signed row values.*
+
+## Sibling Report: "GRN and Direct Purchase" (`grn.xhtml`)
+
+**Analytics/Reports → Inventory Reports → 9. GRN** opens a second, older
+report — "GRN and Direct Purchase" — that queries the exact same underlying
+bills and shows its own **PO Sub Total**/**GRN Sub Total** columns, in both
+a **Summary** table and a per-item **Detail** table (toggle via the
+**Type** field), plus its own PDF and Excel exports. It shares
+`grn_summary_view.xhtml` for its **Print** button, so that page's fix
+(above) already covered it — but its on-screen tables and its own separate
+PDF/Excel exports had never been fixed by either #23604 or #24089 and still
+showed the pre-fix raw/absolute values. Fixed alongside #24089 using the
+same helper methods and sign rule as the rest of this page.
+
+![GRN and Direct Purchase report, Summary view: signed GRN Sub Total, positive PO Sub Total](images/grn-and-direct-purchase-report-01-signed-amounts.png)
+
+*"GRN and Direct Purchase" report, Summary view, Main Pharmacy, 20–28 Sep
+2026 — same four bills, same signed GRN Sub Total / positive PO Sub Total
+convention, same footer total (3,791.84).*
+
+> **Field name note**: this report's own **Department** filter maps to
+> `Bill.department` (the department/store that owns the bill — use this to
+> scope to e.g. Main Pharmacy). Its separate **Store** filter maps to
+> `Bill.toDepartment`, which is typically unset on GRN/Direct Purchase bills
+> — setting it alongside Department will usually return **zero rows**. Use
+> Department only unless you specifically need to filter by stock
+> destination.
