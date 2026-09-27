@@ -73,7 +73,7 @@ A user without the relevant privilege sees the button disabled in the UI; the sa
 
 ### The escape-hatch privilege does NOT override a processed lab sample or a validated surgery
 
-The privileges above only unlock cancel/return for a bill that is still genuinely **pending** — nothing has been done with it yet. They are not a blanket override. Once a lab sample has been sent to the laboratory (or accepted for testing), an OPD bill has started lab processing, or a surgery has been validated/closed, cancellation and return are blocked **unconditionally** — no privilege, including the ones above, can bypass this (issue #23576, reopened 2026-09-08 after the initial fix above missed this; the threshold was tightened from "accepted" to "sent to lab" in issue #23598). Returning a sent-to-lab test shows *Cannot return "<test>" - this test has already been sent to the Laboratory.*; cancelling shows "This bill is processed in the Laboratory."
+The privileges above only unlock cancel/return for a bill that is still genuinely **pending** — nothing has been done with it yet. They are not a blanket override. Once a lab sample has been collected from the patient, an OPD bill has started lab processing, or a surgery has been validated/closed, cancellation and return are blocked **unconditionally** — no privilege, including the ones above, can bypass this (issue #23576, reopened 2026-09-08 after the initial fix above missed this; the threshold was tightened from "accepted" to "sent to lab" in issue #23598, then from "sent to lab" to "sample collected" in a 2026-09-27 follow-up to #23598). Returning a collected-sample test shows *Cannot return "<test>" - the sample has already been collected for this test.*; cancelling shows "This bill is processed in the Laboratory."
 
 ![To Cancel enabled for a privileged user even though the sample has already been accepted](images/23576-cancel-enabled-privileged-user.png)
 
@@ -85,7 +85,7 @@ The privileges above only unlock cancel/return for a bill that is still genuinel
 
 | Bill type | What locks it | Enforced in |
 |---|---|---|
-| Inward service bill (incl. lab/OPD investigations billed as an inward service) | Lab sample reaches `SAMPLE_SENT` or later, or a report has been entered | `InwardSearch.checkCancelBill()` / `.checkInvestigation()` (cancel), `InwardServiceRefundController.checkLabSampleGuard()` (return) |
+| Inward service bill (incl. lab/OPD investigations billed as an inward service) | Lab sample reaches `SAMPLE_COLLECTED` or later, or a report has been entered | `InwardSearch.checkCancelBill()` / `.checkInvestigation()` (cancel), `InwardServiceRefundController.checkLabSampleGuard()` (return) |
 | OPD bill | Same lab-processing check | `BillSearch.cancelOpdBill()` (cancel), `BillSearch.sampleHasBeenCollected()` via `.refundOpdBill()` (return) |
 | Surgery bill | Surgery has been validated (`Bill.completed`, set by **Validate Surgery**, `InwardSurgeryValidate`) | `InwardSearch.cancelSurgeryBill()` |
 
