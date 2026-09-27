@@ -56,10 +56,29 @@ which direction the money moved.
 This applies consistently across the on-screen table, the **PDF** export
 (including its **Total** footer row, which is the absolute value of the
 underlying net — purchases minus cancellations/returns — not a sum of the
-displayed per-row magnitudes), and the **Excel** (Download) export, which
-mirrors whatever the on-screen table shows.
+displayed per-row magnitudes), the **Excel** (Download) export (which
+mirrors whatever the on-screen table shows), and the **Print** view (see
+below).
 
 The **Stock Amount** column is unaffected by this change and can still show
 a negative value (e.g. for a cancelled GRN, reflecting stock removed) — it
 reflects a separate, pre-existing sign convention on stock valuation that is
 tracked separately.
+
+## Print View Also Shows Positive Amounts
+
+Clicking **Print** opens a separate printable page
+(`grn_summary_view.xhtml`) with its own **PO Sub Total** and **GRN Sub
+Total** columns — a different pair of fields from the main table's
+**Amount**/**Dis. Amount** columns above. Until issue #23604 was reopened
+and fixed a second time, this page still printed the raw signed value, so
+an ordinary GRN or Direct Purchase row showed a negative number here even
+after the main table and PDF were already fixed. Both sub-total columns,
+and the footer **Total** row beneath them, now show a plain magnitude the
+same way the rest of the report does:
+
+![GRN Summary Report Print view showing positive PO Sub Total and GRN Sub Total for ordinary GRN and Direct Purchase rows](images/grn-summary-report-04-print-view-positive-amounts.png)
+
+*Print view, Main Pharmacy, 20–27 Sep 2026 — all four rows (a Direct
+Purchase Refund, a GRN Return, a Direct Purchase, and an ordinary GRN) show
+positive PO Sub Total / GRN Sub Total, including the Total footer row.*
