@@ -28,7 +28,13 @@ If you were already working on a patient earlier in your session and just want t
 
 ![Add service/investigation screen](https://github.com/user-attachments/assets/80aefbbc-8923-45aa-b8d9-8f43ccb9472d)
 
-- Use the department shortcut buttons (OPD, Laboratory, Radiology, Scanning, Theatre, etc.) to filter the item list to a specific department, or search directly in the **Investigation or Service** box
+- Use the department shortcut buttons (OPD, Laboratory, Radiology, Scanning, Theatre, etc.) to filter the item list to a specific department, or search directly in the **Investigation or Service** box. Items are grouped under these buttons by the department that **owns** the service, not the department it is mapped to — a service owned by Main Pharmacy appears under **Main Pharmacy** even when it is mapped to Inward
+- If a service is missing from the list, check with your administrator that it is mapped to your department (see [Manage Department Item Mappings](Manage-Department-Item-Mappings)) — some departments only list mapped items
+
+![Department buttons with the grouping hint beneath them](images/24079-add-services-department-grouping.png)
+
+*The hint under the department buttons explains how items are grouped.*
+
 - Select the item. If the item requires a **Quantity**, enter it (whole numbers only)
 - If the item supports billing **Priority** (e.g. Normal/Urgent), select it
 - Add any free-text **Details/Comment** and adjust the **Date** if needed

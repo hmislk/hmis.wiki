@@ -1,13 +1,19 @@
-Path: Administration > Manage Items > Item Mapping > Department Item Mapping
+Path: Administration > Manage Items > Item Mapping > Manage Department Item Mappings
 
-![screencapture-qa-carecode-org-qa1-faces-admin-items-manage-department-item-mappings-xhtml-2025-04-29-08_31_06](https://github.com/user-attachments/assets/211d8d92-f3da-4cc2-933d-a2f34d5f53a3)
+![Manage Department Item Mapping page with an OPD service and an Inward service mapped to the Inward department](images/24079-department-item-mapping.png)
 
+*The left table lists every active investigation, service and inward service. The right table shows what is already mapped to the selected department.*
 
-First, select a department, then select the items that should be mapped to that department. Then select "Add Items to Department", then all the selected items will be mapped to the selected department.
+Departments whose **Inward Item Listing Strategy** is *Items mapped to the logged department* only offer mapped items on *Inward → Services & Items → Add Services & Investigations*. A newly created service must be mapped here (or through the Item Mapping API) before staff can bill it.
 
+## Steps
 
-To see the items that have already been mapped, select "Fill Items Added for Department".
+1. Select the **Department**.
+2. Click **Fill Items Added For Department** to see the items already mapped (right-hand table).
+3. In **All Items**, filter by name if needed, tick the items to map, and click **Add Items to Department**. The new mappings appear in **Items Mapped** straight away.
 
-To remove items added to a department, select the relevant items and then select "Remove Selected".
+The **All Items** list is refreshed every time you open this page, so services created a moment ago (on the service admin screens or through the API) are included. The **Item Type** column tells investigations, services and inward services apart.
+
+To remove mappings, tick them in **Items Mapped** and click **Remove Selected**.
 
 [Back](https://github.com/hmislk/hmis/wiki/Manage-Items)
