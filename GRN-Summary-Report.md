@@ -94,19 +94,27 @@ Total** columns:
 
 - **GRN Sub Total** is the same underlying field as the main table's
   **Amount** column, and follows the identical sign rule: positive for
-  Approved, negative for Cancelled/Returned. The footer **Total** row is
-  the sum of the displayed per-row values.
+  Approved, negative for Cancelled/Returned.
 - **PO Sub Total** is a different concept — it references the value of the
   *linked* Purchase Order/GRN bill for comparison, not this row's own money
   movement — and intentionally keeps showing a plain positive magnitude
   regardless of row type. It is not part of the Amount sign rule.
 
+Both footer **Total** rows are the sum of the values displayed in the rows
+above them — not a separate calculation. A CodeRabbit review on PR #24090
+caught this for PO Sub Total: an earlier version of the fix computed its
+footer from a *different* net calculation
+(`calculateTotalPOAmount()`, which nets a reversal against its own
+`netTotal` rather than its linked bill's) wrapped in `Math.abs()`, which for
+a mixed purchase/refund batch produced a footer smaller than the sum of the
+rows above it. Fixed to sum each row's displayed value directly.
+
 ![GRN Summary Report Print view: GRN Sub Total signed, PO Sub Total always positive](images/grn-summary-report-06-print-view-signed-amounts.png)
 
 *Print view, Main Pharmacy, 20–27 Sep 2026 — GRN Sub Total is negative for
 the Direct Purchase Refund and GRN Return rows, positive for the Direct
-Purchase and GRN rows; PO Sub Total stays positive throughout; the GRN Sub
-Total footer (3,791.84) is the sum of the four signed row values.*
+Purchase and GRN rows; PO Sub Total stays positive throughout; both footer
+totals (10,879.98 and 3,791.84) are the sum of the four rows above them.*
 
 ## Sibling Report: "GRN and Direct Purchase" (`grn.xhtml`)
 
