@@ -62,10 +62,25 @@ Shows all charges already recorded, organised by type:
 |---|---|
 | **Professional Fees** | All fee bills with role, doctor name, and amount |
 | **Timed Services** | Timed service records with start/stop times and totals |
+| **Theatre Charges** | Each theatre stay for this surgery (theatre room, time accepted into theatre, time returned or *In theatre*), its time-based charge (blocks × rate) and the fixed charges attached to the theatre room, with a total per stay |
 | **Services** | Theatre service items grouped by department |
 | **Pharmacy Issues** | Medicines and consumables issued to this surgery |
 
-The running **Bill Total** is displayed at the bottom of the summary panel.
+### Bill Details — Running Totals
+Below the action buttons, **Bill Details** shows what the surgery has cost so far, by charge type:
+
+- Services & Investigations
+- Timed Services
+- Professional Fees
+- Medicines & Store Issues
+- Theatre Charges (estimate)
+- **Total**
+
+Theatre charges are calculated up to the current time while the patient is still in theatre, so the figure grows with the length of the stay. The interim and final inpatient bills apply the final calculation (including any room price matrix adjustment), so the billed amount can differ slightly from the estimate.
+
+Theatre charges appear only when the patient was sent to theatre **with this surgery selected** on *Send to Theatre*, and has been accepted by the theatre.
+
+![Surgery Workbench — Bill Details and Theatre Charges](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/surgery-workbench-theatre-charges.png)
 
 ## Working with the Workbench
 
