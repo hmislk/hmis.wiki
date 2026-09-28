@@ -339,6 +339,7 @@ Complete list of all wiki articles grouped by module. Links use the GitHub Wiki 
 - [Admin Inpatient Admission Items and Fees](Admin-Inpatient-Admission-Items-and-Fees)
 - [Admin Inpatient Automatic Admission Charges](Admin-Inpatient-Automatic-Admission-Charges)
 - [Admin Inpatient Timed Services](Admin-Inpatient-Timed-Services)
+- [Admin Inpatient Packages](Admin-Inpatient-Packages)
 - [Admin Inpatient Theatre Services](Admin-Inpatient-Theatre-Services)
 - [Admin Inpatient Surgery Types and Clinical Procedures](Admin-Inpatient-Surgery-Types-and-Clinical-Procedures)
 - [Admin Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments)

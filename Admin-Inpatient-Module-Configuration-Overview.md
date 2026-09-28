@@ -19,6 +19,7 @@ The administration page uses a two-column layout: the left column (25%) shows th
 | **Admission Types** | Admission Types, Automatic Admission Charges, BHT Number Management |
 | **Surgery Types** | Surgery Types |
 | **Rooms** | Facility Categories, Rooms, Room Fees |
+| **Packages** | Manage Inpatient Packages |
 | **Services** | Time-based Service Categories, Time-based Services, Time-based Services Charges, Surgeries, Surgeries upload |
 | **Price Matrix** | Price Adjustment — Service, Investigation, Pharmacy, Store |
 | **Discount Matrix** | Discount Matrix — Services & Investigations, Pharmacy, Room Facility Charges |
@@ -39,6 +40,7 @@ The administration page uses a two-column layout: the left column (25%) shows th
 | BHT Number Management | [Admin — Inpatient BHT Number Management](Admin-Inpatient-BHT-Number-Management) |
 | Room Categories, Rooms, Room Fees | [Admin — Room Categories, Rooms, and Room Fees](Admin-Inpatient-Room-Categories-Rooms-Fees) |
 | Timed Services | [Admin — Inpatient Timed Services](Admin-Inpatient-Timed-Services) |
+| Inpatient Packages | [Admin — Inpatient Packages](Admin-Inpatient-Packages) |
 | Surgery Types & Clinical Procedures | [Admin — Surgery Types and Clinical Procedures](Admin-Inpatient-Surgery-Types-and-Clinical-Procedures) |
 | Discount Matrix | [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix) |
 | Price Adjustments | [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments) |
