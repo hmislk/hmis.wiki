@@ -2,89 +2,106 @@
 
 ## Overview
 
-The **GRN Summary Report** lists Pharmacy GRNs and Direct Purchases for a
-date range — one row per bill, whichever combination of **Approved**,
-**Cancelled**, or **Returned** it currently is — with the bill's **Amount**,
-**Dis. Amount** (discount), and **Stock Amount** (value posted to stock).
+The **GRN Summary Report** lists Pharmacy GRNs, Direct Purchases, their
+cancellations, and their returns for a date range, one row per bill. Each
+row shows the bill's **Amount**, **Dis. Amount** (discount) and **Stock
+Amount** (value posted to stock). A **Total** row under the table adds up
+all three columns for the whole result, not just the page on screen.
 
 ## Where to Find It
 
-**Analytics/Reports → Inventory Reports → 15. GRN Summary Report**, or
-navigate directly to `reports/inventoryReports/grn_summary_report.xhtml`.
+**Analytics/Reports → Inventory Reports → 15. GRN Summary Report**.
 Set a date range, optionally narrow by **Institution**, **Site**,
-**Department/Store**, **Payment Mode**, or **Purchase Type** (GRN vs. Direct
-Purchase), and click **Process**.
+**Department/Store**, **Payment Mode**, or **Purchase Type**, and click
+**Process**.
 
 > The report button is privilege-gated per department
 > (`ReportsGrnSummaryReport`), separately from which department's *data* you
 > point the report at with the **Department/Store** filter. If the button is
 > missing from your current department's Inventory Reports tab, it may only
-> be granted for a different department you also have access to — switch to
+> be granted for a different department you also have access to. Switch to
 > that department to reach the menu entry, then use the report's own
 > **Department/Store** filter to select the department whose GRNs you
 > actually want to see.
 
-## Amount Column Sign: Positive = Received, Negative = Reversed
+## Purchase Type Filter
 
-The **Amount** column shows a *signed* value that reflects whether the row
-added value to stock or reversed a prior receipt:
+| Option | Shows |
+|---|---|
+| **All Types** | Everything below |
+| **GRN** | GRNs **and GRN cancellations** |
+| **Direct Purchase** | Direct Purchases **and Direct Purchase cancellations** |
+| **GRN Return** | Approved GRN Returns only |
+| **Direct Purchase Return** | Approved Direct Purchase Returns only |
 
-- **Approved** GRN / Direct Purchase — **positive** (value received).
-- **Cancelled** or **Returned** GRN / Direct Purchase — **negative** (value
-  reversed).
+Each purchase option carries its own cancellations, so that option's
+**Total** row gives the correct net value for the period (issue #24107).
 
-This has changed twice on the same issue (#23604), so it's worth stating the
-history plainly:
+![GRN Summary Report filtered to GRN Return](images/24107-grn-return-option-page.png)
 
-1. Originally, HMIS printed `Bill.netTotal` raw. Internally this field is
-   signed the *opposite* way — negative for an Approved purchase (money
-   out), positive for a Cancelled/Returned reversal (money back in) — so
-   every ordinary Approved row showed a confusing negative number.
-2. The first fix (issue #23604, closed 2026-09-11) made every row an
-   absolute value, so *everything* displayed positive, including
-   Cancelled/Returned rows. This satisfied "purchases shouldn't look
-   negative" but broke the opposite, equally real expectation that a
-   Return/Cancellation — money leaving the GRN total — should read as
-   negative like a deduction. The issue was reopened over this.
-3. The current, final behavior (below) instead **flips the sign** of the
-   internal value for display (`display = -1 * Bill.netTotal`), rather than
-   taking its absolute value. This makes an Approved row positive **and** a
-   Cancelled/Returned row negative, satisfying both expectations from the
-   same rule.
+*Purchase Type = GRN Return: one approved return, shown as a negative
+Amount and Stock Amount, with the Total row underneath. GRN numbers,
+invoice numbers and vendor names are masked in this screenshot.*
 
-**Internal storage is unchanged throughout** — `Bill.netTotal` is still
-negative for Approved purchases and positive for reversals in the database,
-exactly as it always has been. Only the on-screen/PDF/Excel/Print
-*display* value is derived differently.
+## Which Bills Are Included
 
-![GRN Summary Report table: Approved rows positive, Returned rows negative](images/grn-summary-report-05-signed-amounts.png)
+- **GRNs and Direct Purchases** are included once they have a bill number,
+  i.e. once they were received. Saved-but-never-received drafts have no
+  bill number, never moved stock, and are left out.
+- **GRN Returns and Direct Purchase Returns** are included only after they
+  are **approved** (issue #24110). A return that has only been saved or
+  finalized has not reduced stock yet, so it does not appear until it is
+  approved.
+- **Cancellations** are always included.
 
-*Main Pharmacy, 20–27 Sep 2026. Rows 1–2 (Direct Purchase Refund, GRN
-Return) show negative Amount; rows 3–4 (Direct Purchase, GRN, both
-Approved) show positive Amount.*
+## How Cancellations Count Towards a Period
 
-A Cancelled GRN behaves the same as a Return — e.g. `MPGRNCAN/33`
-("Pharmacy GRN Cancelled") shows Amount **-85,897.50** (previously
-+85,897.50 under the abs-value behavior, and the original raw negative
-before that).
+Every row belongs to the period by **its own** date. A cancellation is
+therefore counted in the period in which the cancellation was made,
+whatever the date of the bill it cancels:
 
-This sign rule applies consistently across the on-screen table, the **PDF**
-export (including its **Total** footer row — the sum of the displayed
-per-row signed values, not a separate absolute-value calculation), the
-**Excel** (Download) export (which mirrors whatever the on-screen table
-shows), and the **Print** view (see below).
+- **GRN received and cancelled inside the period**: two rows appear. The
+  original shows **+X** with Status **Approved (Cancelled)**, and the
+  cancellation shows **−X** with Status **Cancelled**. They net to zero in
+  the Total.
+- **GRN received before the From date but cancelled inside the period**:
+  only the cancellation row appears (**−Y**), and it reduces this period's
+  Total. The original GRN was already counted in the earlier period.
 
-The **Dis. Amount** (discount) column is *not* part of this sign rule — it
-continues to show a plain magnitude (`Math.abs`) regardless of row type, as
-no complaint has been raised about it and its internal sign convention is
-inconsistent with `netTotal`'s (see
-[Pharmacy financial-total sign convention inconsistent across bill types
-(#21070)](https://github.com/hmislk/hmis/issues/21070) for background).
+Example: 10 GRNs in the period, 1 of them cancelled in the period, and 1
+cancellation of a GRN from an earlier period. The Total is the sum of the
+10 GRNs minus both cancellations.
 
-The **Stock Amount** column is unaffected by any of this and can still show
-a negative value (e.g. for a cancelled GRN, reflecting stock removed) — it
-reflects a separate, pre-existing sign convention on stock valuation that is
-tracked separately.
+![Direct Purchase cancelled within the period: original and cancellation net to zero](images/24107-direct-purchase-cancel-pair.png)
+
+*A Direct Purchase received and cancelled on the same day: +5,088.00
+"Approved (Cancelled)" and −5,088.00 "Cancelled". GRN numbers, invoice
+numbers and vendor names are masked.*
+
+## Amount Sign: Positive = Received, Negative = Reversed
+
+**Amount**, **Dis. Amount** and **Stock Amount** all follow one rule,
+decided by the **type of bill**:
+
+- **GRN / Direct Purchase**: **positive** (value received).
+- **Cancellation or Return** of either: **negative** (value reversed).
+
+Earlier versions derived the sign from the stored value
+(`display = -1 × Bill.netTotal`, issue #23604). That broke for GRN
+Returns: depending on which return screen created them, their `netTotal`
+is stored as either positive or negative, so some returns showed a
+**positive** Amount (issue #24108). The sign is now taken from the bill
+type, and only the size of the stored value is used, so every return
+reads negative however it was saved. **Internal storage is unchanged.**
+
+The discount and stock columns use the same rule, so the three **Total**
+figures net correctly: a cancellation's discount and stock value are
+subtracted, not added.
+
+The rule applies to the on-screen table and its **Total** row, the **PDF**
+export (its Total row sums the displayed values), the **Excel** (Download)
+export (it exports the on-screen table, including the Total row), and the
+**Print** view (see below).
 
 ## Print View Follows the Same Sign Rule
 
@@ -92,9 +109,9 @@ Clicking **Print** opens a separate printable page
 (`grn_summary_view.xhtml`) with its own **PO Sub Total** and **GRN Sub
 Total** columns:
 
-- **GRN Sub Total** is the same underlying field as the main table's
-  **Amount** column, and follows the identical sign rule: positive for
-  Approved, negative for Cancelled/Returned.
+- **GRN Sub Total** is the same value as the main table's **Amount**
+  column and follows the identical sign rule: positive for GRN / Direct
+  Purchase, negative for cancellations and returns.
 - **PO Sub Total** is a different concept — it references the value of the
   *linked* Purchase Order/GRN bill for comparison, not this row's own money
   movement — and intentionally keeps showing a plain positive magnitude
@@ -128,6 +145,11 @@ a **Summary** table and a per-item **Detail** table (toggle via the
 PDF/Excel exports had never been fixed by either #23604 or #24089 and still
 showed the pre-fix raw/absolute values. Fixed alongside #24089 using the
 same helper methods and sign rule as the rest of this page.
+
+Because it loads its bills the same way, the rules in
+[Which Bills Are Included](#which-bills-are-included) apply to it too: it
+leaves out unapproved returns and never-received drafts (issues #24107,
+#24110).
 
 ![GRN and Direct Purchase report, Summary view: signed GRN Sub Total, positive PO Sub Total](images/grn-and-direct-purchase-report-01-signed-amounts.png)
 
