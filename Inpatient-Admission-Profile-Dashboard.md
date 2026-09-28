@@ -65,6 +65,13 @@ The dashboard is organised into four columns. Within each column, panels that mi
 - **Add Estimated Professional Fee** — record fee estimates
 - **Add Timed Services** — record ongoing time-based charges (room rent, oxygen)
 
+### Package Panel
+- Shows the admission's current [Inpatient Package](Admin-Inpatient-Packages), or "No Package"
+- **Change Package** — add, swap, or remove the package on this admission, with an audit trail of the
+  change ([Inpatient — Change Package](Inpatient-Change-Package)); disabled once the admission is
+  discharged; requires `InwardPackageChange` privilege (panel itself requires
+  `InpatientDashboardPanelPackage`)
+
 ### Room Status Panel (grey)
 - Shows the current room assignment(s), with admission time and a **View** link
 - **Room Details** — view current room assignment and history ([Inpatient — Patient Room Details](Inpatient-Patient-Room-Details))
@@ -187,4 +194,5 @@ The banner is hidden automatically once **Mark as Verified** is clicked. See [Pr
 - [Inpatient — Hold Professional Payments](Inpatient-Hold-Professional-Payments) — block professional/surgery fee payout for this BHT without affecting charge entry
 - [Inpatient — Professional Payments Report](Inpatient-Professional-Payments-Report) — hold/release individual professional fees for this admission instead of the whole BHT
 - [Inpatient — Make a Payment and Make a Deposit](Inpatient-Make-a-Payment-and-Make-a-Deposit) — collecting money from the patient during the admission
+- [Inpatient — Change Package](Inpatient-Change-Package) — add, change, or remove the package recorded on this admission
 - [Search Inpatient Direct Issue By Bill](Search-Inpatient-Direct-Issue-By-Bill) / [Search Inpatient Direct Issue Returns](Search-Inpatient-Direct-Issue-Returns) — the general, date-filtered, all-patient pharmacy search pages

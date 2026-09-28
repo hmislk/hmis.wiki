@@ -86,3 +86,4 @@ active component's fixed price.
 - [Admin — Inpatient Automatic Admission Charges](Admin-Inpatient-Automatic-Admission-Charges) — the additive-charge alternative to a package
 - [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types)
 - [Admin — Inward Add Services / Fee Configuration](Admin-Inward-Add-Services-Fee-Configuration)
+- [Inpatient — Change Package](Inpatient-Change-Package) — changing the package on an already-admitted encounter (record-only, does not touch billing)

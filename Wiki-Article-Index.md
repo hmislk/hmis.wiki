@@ -235,6 +235,7 @@ Complete list of all wiki articles grouped by module. Links use the GitHub Wiki 
 - [Inpatient Patient Transfer Between Wards](Inpatient-Patient-Transfer-Between-Wards)
 - [Inpatient Nursing Workbench](Inpatient-Nursing-Workbench)
 - [Inpatient Admission Profile Dashboard](Inpatient-Admission-Profile-Dashboard)
+- [Inpatient Change Package](Inpatient-Change-Package)
 - [Inpatient EHR Overview](Inpatient-EHR-Overview)
 - [Inpatient EHR Clinical Assessment and Notes](Inpatient-EHR-Clinical-Assessment-and-Notes)
 - [Inpatient EHR Ward Medications](Inpatient-EHR-Ward-Medications)
