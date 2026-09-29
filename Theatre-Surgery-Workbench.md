@@ -80,6 +80,8 @@ Theatre charges are calculated up to the current time while the patient is still
 
 Theatre charges appear only when the patient was sent to theatre **with this surgery selected** on *Send to Theatre*, and has been accepted by the theatre.
 
+Bill Details, and the amount columns in the Timed Services and Theatre Charges tabs, are shown only to users with the **NursingIPBillingViewRates** privilege. Users without it can still add and review the items, but can't see the amounts.
+
 ![Surgery Workbench — Bill Details and Theatre Charges](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/surgery-workbench-theatre-charges.png)
 
 ## Working with the Workbench
