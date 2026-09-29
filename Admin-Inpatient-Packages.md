@@ -11,11 +11,12 @@ package components)
 **Privilege:** `InwardPackageAdministration`
 
 This is different from [Inpatient Automatic Admission Charges](Admin-Inpatient-Automatic-Admission-Charges),
-which is a set of *additive* charges layered on top of normal itemised billing. A package *replaces*
-itemised billing for the stay with one fixed price.
+which is a set of *additive* charges layered on top of normal itemised billing. A package instead sets the
+**final bill's price** for whatever categories it covers, once the stay is priced.
 
-> This page covers **configuring** a package. Admitting a patient *by* a package and how a package prices
-> an actual admission's bill is separate, later work — not covered here.
+> This page covers **configuring** a package. For how a package is attached to an admission, changed later,
+> and how it actually prices the final bill, see [Inpatient — Change Package](Inpatient-Change-Package) and
+> [Inpatient — Final Bill Generation § Package Admissions](Inpatient-Final-Bill-Generation#package-admissions).
 
 ---
 
@@ -68,16 +69,25 @@ active component's fixed price.
 
 ## Technical Notes (Admin/Developer)
 
-- `InpatientPackage` holds `admissionType`, `roomCategory`, `includedRoomDurationHours`, `totalPrice`, and
-  a `chargeTypeAmounts` element collection (`InwardChargeType` name → amount). `fixedRoomCharge` is still
-  present on the entity — it is no longer editable directly, and is mirrored from the `RoomCharges` entry
-  in `chargeTypeAmounts` on save so that the (separate, out-of-scope) admission-application code that reads
-  it keeps working unchanged.
+- `InpatientPackage` holds `admissionType`, `roomCategory`, `includedRoomDurationHours` (no longer consumed
+  by billing since the locking redesign — kept for backward compatibility, currently a no-op), `totalPrice`,
+  and a `chargeTypeAmounts` element collection (`InwardChargeType` name → amount). `fixedRoomCharge` is
+  still present on the entity and mirrored from the `RoomCharges` entry in `chargeTypeAmounts` on save, but
+  is no longer read by any billing code either.
 - `InpatientPackagePricing.calculateTotalPrice(Map<String, Double>, List<InpatientPackageItem>)` sums the
-  charge-type amounts and the active components' fixed prices.
+  charge-type amounts and the active components' fixed prices into the package's total price.
+  `InpatientPackagePricing.calculateChargeTypeAllocations(...)` and `calculatePackageExcess(...)` (added
+  when admission-by-package billing was implemented) derive the final bill's per-category package values
+  and excess amount from that same data — see
+  [Inpatient — Final Bill Generation § Package Admissions](Inpatient-Final-Bill-Generation#package-admissions).
 - The charge-category list on the page comes from `enumController.getInwardChargeTypesForSetting()` — the
   same filtered/hospital-configured list used by [Charge Type Labels](Admin-Inpatient-Charge-Type-Labels).
-- `InpatientPackageItem` / `InpatientPackageItemController` (Manage Components) are unchanged.
+  The computed `PackageExcessCharges` charge type is deliberately excluded from this list
+  (`allowToSetItems=false`) since it isn't something a package can be configured with — it only ever appears
+  as a calculated line on the final bill.
+- `InpatientPackageItem` / `InpatientPackageItemController` (Manage Components) still auto-create a bill row
+  per component at admission time, but as ordinary, fully editable/removable rows — nothing about a package
+  admission is locked or restricted during the stay.
 
 ---
 
@@ -86,4 +96,5 @@ active component's fixed price.
 - [Admin — Inpatient Automatic Admission Charges](Admin-Inpatient-Automatic-Admission-Charges) — the additive-charge alternative to a package
 - [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types)
 - [Admin — Inward Add Services / Fee Configuration](Admin-Inward-Add-Services-Fee-Configuration)
-- [Inpatient — Change Package](Inpatient-Change-Package) — changing the package on an already-admitted encounter (record-only, does not touch billing)
+- [Inpatient — Change Package](Inpatient-Change-Package) — changing the package on an already-admitted encounter
+- [Inpatient — Final Bill Generation § Package Admissions](Inpatient-Final-Bill-Generation#package-admissions) — how a package prices the final bill

@@ -8,12 +8,12 @@ already-admitted encounter, with every change recorded as an audit event.
 **Controller:** `PackageChangeController`
 **Privileges:** `InpatientDashboardPanelPackage` (Package panel visibility), `InwardPackageChange` (Change Package button)
 
-> This screen only updates the **record** of which package the admission is under, and logs an audit
-> event. It does **not** touch billing — it never reverses or reapplies any package-based charges
-> already locked in for the admission (see [Admin — Inpatient Packages § Technical Notes](Admin-Inpatient-Packages)).
-> If the admission's current package already has billing rows locked in, changing the package here does
-> not reconcile them; that is a known limitation pending a separate, future redesign of how package
-> billing works.
+> This screen updates the **record** of which package the admission is under, and logs an audit event.
+> Since a package no longer locks in any billing rows during the stay, there is nothing to reverse or
+> reconcile when the package changes — the new package simply takes effect the next time the interim or
+> final bill is computed. See
+> [Inpatient — Final Bill Generation § Package Admissions](Inpatient-Final-Bill-Generation#package-admissions)
+> for how the package actually prices the bill.
 
 ---
 
@@ -55,4 +55,5 @@ category, and total price.
 ## Related Articles
 
 - [Admin — Inpatient Packages](Admin-Inpatient-Packages) — configuring packages and their pricing
+- [Inpatient — Final Bill Generation § Package Admissions](Inpatient-Final-Bill-Generation#package-admissions) — how a package prices the final bill
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — the parent dashboard page

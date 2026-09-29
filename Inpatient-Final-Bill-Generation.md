@@ -62,6 +62,24 @@ See [Application-Level Configuration](Admin-Application-Level-Configuration) for
 
 ---
 
+## Package Admissions
+
+For an admission under an [Inpatient Package](Admin-Inpatient-Packages), the final (and interim) bill prices differently from a normal admission — the patient is charged the package price, not the itemised real cost:
+
+- Every charge category the package covers (Room Charges, Nursing Care, MO Charges, etc. — whatever the package's Charge Type Amounts configure, plus any priced components) shows the **package's allocated amount** for that category, not the real amount actually incurred.
+- If the admission's real usage across all package-covered categories, added together, **exceeds** the package's total price, the difference appears as one additional line, **Package Excess Charges** — this is the only place real "over-usage" shows up, and it is a real, settleable, cancellable charge line like any other.
+- If real usage comes in **under** the package price, no Package Excess Charges line appears, and the bill totals to the full package price. To pass some of that saving back to the patient, use the normal **Adjusted Total**/Charge Type Discount on the relevant category row — there is no separate "package adjustment" control, it is the same mechanism described above.
+- Categories the package doesn't cover (e.g. discharge medicines on a package that only prices Room/Nursing/MO) bill completely normally, itemised as usual.
+- Everything charged *during* the stay — room assignment, services, professional fees, pharmacy issues — happens exactly like a non-package admission; nothing is price-locked or restricted while the patient is admitted. The package only changes what the final/interim bill *shows*, and only at bill-computation time.
+
+Attaching, changing, or removing the package on an admission is done from the Admission Profile's **Package** panel — see [Inpatient — Change Package](Inpatient-Change-Package).
+
+![Interim bill for a package admission: Room/Nursing/MO Charges show the package's allocated amounts, Pharmacy Medicine bills normally, and Package Excess Charges shows the amount real usage exceeded the package price](images/24158-over-budget-interim-bill.png)
+
+*Room Charges 30,000 + Nursing Care 15,000 + MO Charges 5,000 (the package's allocation) + Package Excess Charges 16,000 (real Room Charges usage of 66,000 exceeded the package) + Pharmacy Medicine 153.59 (not package-covered, billed normally) = 66,153.59, matching what the admission's real charges actually total.*
+
+---
+
 ## Professional Fees on the Final Bill
 
 **A doctor is named on the bill only when the fee was entered through [Add Professional Fee](Finance-Inpatient-Professional-Fees).** The **Profesionall Fee** panel below the charge types lists one row per doctor, with that doctor's total and an **Adjusted Value**.
@@ -167,3 +185,4 @@ Before discharge, an **Interim Bill** (running total) is available from the Admi
 - [Admin — Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix) — configuring discounts
 - [Admin — Inpatient Price Adjustments](Admin-Inpatient-Price-Adjustments) — configuring the service-charge margin matrix
 - [Inpatient Final Bill](Finance-Inpatient-Final-Bill) — the finance view: what the bill is made of, and reprinting, correcting or cancelling it
+- [Admin — Inpatient Packages](Admin-Inpatient-Packages) / [Inpatient — Change Package](Inpatient-Change-Package) — package pricing and how it changes the final bill
