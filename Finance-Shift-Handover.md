@@ -2,7 +2,7 @@
 
 ## Introduction
 
-A **shift handover** is the formal process by which a cashier transfers their shift's collections to the next cashier or supervisor at the end of their shift. The handover creates a documented record of everything transferred and requires explicit acceptance from the receiving party.
+A **shift handover** is the formal process by which a cashier transfers their shift's collections to the next cashier or supervisor at the end of their shift. The handover creates a documented record of everything transferred. The receiving party can accept it, but the sending cashier does not have to wait for that — see [After You Hand Over](#after-you-hand-over).
 
 ## Navigation
 
@@ -36,6 +36,20 @@ From the handover summary print, click **View Details** to open the detailed rec
 The **Handover Details Print** lists every float transaction for the shift under **Float Transactions**, showing the **Direction** (Float Sent / Float Received), **From User**, **To User**, and **Amount**. Each Float Sent and Float Received row shows the correct recipient name in the **To User** column, so you can confirm exactly who each float went to or came from.
 
 ![Handover Details Print showing the Float Transactions table with From User and To User populated for both Float Sent and Float Received rows](images/finance-handover-details-print-float-to-user.png)
+
+## After You Hand Over
+
+Once you click **Handover**, everything in that handover leaves your **Handover Current Shift** page — whether or not the receiving cashier has accepted it yet. Open **Handover Current Shift** again and the handed-over values are no longer there.
+
+This includes the **Net Float (Cash)** row. That row brings forward every float you received and have not yet handed over, including floats received in an earlier shift. When you hand over, all of those floats go with the handover and do not come back on a later shift.
+
+![Handover Current Shift after handing over: Total Collected Value, To Handover and Net To Handover are all 0.00](images/finance-shift-handover-after-handover-zero.png)
+
+*Handover Current Shift reopened straight after a handover that has not been accepted yet — nothing is left to hand over.*
+
+- The receiving cashier can still accept the handover later from **Shift Handovers to Accept**.
+- If you **Recall** the handover (from **My Handovers**), or the receiving cashier **Rejects** it, the values — including any floats it carried — return to your **Handover Current Shift** page so you can hand them over again.
+- To end your shift without waiting for the receiving cashier to accept, the administrator must enable the configuration option **Allow Shift End Without Handover Acceptance**. When it is off, **End Shift** waits until your handovers are accepted.
 
 ## Accepting a Handover
 
@@ -75,5 +89,5 @@ When **"Legacy Handover is enabled"** is true, additional options appear:
 | Reject | `navigateToRejectNewHandoverBill()` |
 | My handovers | `navigateToMyHandovers()` |
 | Reprint | `navigateToHandoverReprint()` |
-| Config keys | `"Current Shift Handover is enabled"`, `"Legacy Handover is enabled"`, `"Period Handover is enabled"` |
+| Config keys | `"Current Shift Handover is enabled"`, `"Legacy Handover is enabled"`, `"Period Handover is enabled"`, `"Allow Shift End Without Handover Acceptance"` |
 | PR references | #20808, #20798, #20797, #20813, #20815 |
