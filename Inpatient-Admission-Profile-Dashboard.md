@@ -81,7 +81,7 @@ The dashboard is organised into four columns. Within each column, panels that mi
 - **Room Change** — move patient to a different room ([Inpatient — Room Change and Guardian Room Change](Inpatient-Room-Change-and-Guardian-Room-Change))
 - **Guardian Room Change** — move the patient's guardian
 - **Initiate Transfer** — transfer the patient to another ward or department ([Inpatient — Patient Transfer Between Wards](Inpatient-Patient-Transfer-Between-Wards)) — visible only with `InwardRoomTransferInitiate` privilege
-- **Accept Patients** — accept incoming transfer requests — visible only with `InwardRoomPatientAccept` privilege; disabled when no pending requests exist
+- **Accept Patient** — accept this patient's incoming transfer request — visible only with `InwardRoomPatientAccept` privilege; enabled whenever *any* transfer request is pending for the logged-in department (not only for this patient). To see whether *this* patient is waiting to be accepted, use the [Pending Acceptance Banner](#pending-acceptance-banner)
 
 ---
 
@@ -174,6 +174,41 @@ Four action buttons are shown in the banner:
 | **Mark as Verified** | Clear the Provisional Emergency flag once all details have been confirmed. The banner disappears and the admission becomes a standard admission |
 
 The banner is hidden automatically once **Mark as Verified** is clicked. See [Provisional Emergency Admission](Provisional-Emergency-Admission) for the full workflow.
+
+---
+
+## Pending Acceptance Banner
+
+When this patient is waiting to be **accepted** somewhere, an amber banner is shown at the top of the profile, one line per pending request. It covers four situations:
+
+| Situation | Banner text starts with |
+|---|---|
+| A new admission waiting for the ward to accept the patient (only when admission and room assignment are separate steps) | *Not yet accepted — New admission: …* |
+| A transfer to another room or ward, waiting for the receiving ward | *Not yet accepted — Room transfer: …* |
+| The patient was sent to theatre, waiting for theatre to accept | *Not yet accepted — Sent to theatre: …* |
+| The patient is returning from theatre, waiting for the ward to accept | *Not yet accepted — Returning from theatre: …* |
+
+Each line shows the receiving room and department, and when and by whom the request was made.
+
+**If the request is for your logged-in department**, the banner says *Please accept the patient* and shows the matching button:
+
+| Situation | Button | Privilege needed |
+|---|---|---|
+| New admission / Room transfer | **Accept Patient** — opens the accept page for this patient | `InwardRoomPatientAccept` |
+| Sent to theatre | **Accept in Theatre** — opens this patient's Theatre Status page, where the acceptance is recorded | `TheatreAcceptPatient` |
+| Returning from theatre | **Accept Return from Theatre** — accepts the patient back after a confirmation | `WardAcceptTheatreReturn` |
+
+If you don't have the privilege, the message is shown without the button.
+
+![Pending acceptance banner — request for the logged-in department, with the Accept Patient button](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/inpatient-pending-acceptance-banner-same-dept.png)
+
+**If the request is for another department**, no button is shown. The banner names that department and asks you to contact a user from it:
+
+> *This must be accepted by THEATRE. Please ask a user from THEATRE to accept the patient.*
+
+![Pending acceptance banner — request for another department, no button](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/inpatient-pending-acceptance-banner-other-dept.png)
+
+The banner disappears as soon as the request is accepted (or cancelled). The same banner is shown on the [Nursing Workbench](Inpatient-Nursing-Workbench) under **Selected Patient**.
 
 ---
 

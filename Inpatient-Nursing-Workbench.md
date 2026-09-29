@@ -24,7 +24,9 @@ The department name is shown at the top. If no department is set in the session,
 
 ### Right Panel — Patient Actions (85% width)
 
-When a patient is selected, the panel shows two rows of command panels:
+When a patient is selected, a **Selected Patient** summary is shown first. If the patient is waiting to be accepted (new admission, room transfer, sent to theatre or returning from theatre), an amber *Not yet accepted* banner appears right below it, with an Accept button when the request is for your department. See [Pending Acceptance Banner](Inpatient-Admission-Profile-Dashboard#pending-acceptance-banner).
+
+Below that, the panel shows two rows of command panels:
 
 **Row 1:**
 - **Edit** — Edit Admission, Room Change, Guardian Room Change
