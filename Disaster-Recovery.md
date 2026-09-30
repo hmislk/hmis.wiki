@@ -553,24 +553,38 @@ The goal is not simply to recover technology.
 
 ## At a Glance
 
-    DISASTER RECOVERY
-            │
-    ┌───────┼────────┐
-    │       │        │
-    ▼       ▼        ▼
-  PREPARE  PROTECT  RECOVER
-    │       │        │
-    ▼       ▼        ▼
-  Identify Backups  Restore
-  Critical Data     Systems
-  Systems  Protection Services
-    │       │        │
-    └───────┼────────┘
-            │
-            ▼
-           TEST
-            │
-            ▼
-         IMPROVE
+The Disaster Recovery process can be summarized into five simple stages:
+
+| Stage | What It Means |
+|---|---|
+| **1. Prepare** | Identify critical systems, applications, and data that the business depends on. |
+| **2. Protect** | Create and protect backups and other recovery resources. |
+| **3. Recover** | Restore critical systems, applications, data, and services after a disruption. |
+| **4. Test** | Regularly test the recovery plan to make sure it works as expected. |
+| **5. Improve** | Identify problems found during testing or real incidents and update the DR plan. |
+
+### Disaster Recovery Flow
+
+**Prepare**  
+↓  
+Identify Critical Systems and Data  
+↓  
+**Protect**  
+↓  
+Backups and Data Protection  
+↓  
+**Recover**  
+↓  
+Restore Systems and Services  
+↓  
+**Test**  
+↓  
+Verify the Recovery Plan  
+↓  
+**Improve**  
+↓  
+Update and Strengthen the DR Plan  
+↓  
+**Repeat**
 
 > **Remember:** The best time to prepare for a disaster is **before it happens**.
