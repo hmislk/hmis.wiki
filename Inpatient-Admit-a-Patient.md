@@ -117,6 +117,7 @@ Administrators can reach the Inpatient Admission configuration screen directly f
 
 ## Related Articles
 
+- [Inpatient — Package Admission](Inpatient-Package-Admission) — starting here with a package pre-attached
 - [Inpatient — Baby Admission](Inpatient-Baby-Admission) — admitting a newborn linked to the mother's BHT
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — what opens after a successful admission
 - [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details) — correcting admission fields after the fact

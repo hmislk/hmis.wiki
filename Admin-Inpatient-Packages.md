@@ -39,7 +39,6 @@ Services, Price Matrix and the rest of the Inward admin screens (issue #24127).
 | Name | Free text, e.g. "Normal Ward Maternity Package" |
 | Admission Type | Which admission type this package applies to |
 | Room Category | Which room category this package applies to |
-| Included Room Duration (Hours) | How many hours of room time the package price covers |
 | Charge Type Amounts | A price against any number of [inward charge categories](Inward-BHT-Deposit-Detail-Report) (Room Charges, Nursing Care, M.O. Charges, Administration Fee, Medicine, …) — see below |
 | Total Package Price | Read-only. Recalculated on Save as the sum of every amount entered under Charge Type Amounts, plus any priced rows added under **Manage Components** |
 
@@ -69,11 +68,11 @@ active component's fixed price.
 
 ## Technical Notes (Admin/Developer)
 
-- `InpatientPackage` holds `admissionType`, `roomCategory`, `includedRoomDurationHours` (no longer consumed
-  by billing since the locking redesign — kept for backward compatibility, currently a no-op), `totalPrice`,
-  and a `chargeTypeAmounts` element collection (`InwardChargeType` name → amount). `fixedRoomCharge` is
-  still present on the entity and mirrored from the `RoomCharges` entry in `chargeTypeAmounts` on save, but
-  is no longer read by any billing code either.
+- `InpatientPackage` holds `admissionType`, `roomCategory`, `totalPrice`, and a `chargeTypeAmounts` element
+  collection (`InwardChargeType` name → amount). `includedRoomDurationHours` and `fixedRoomCharge` are still
+  present on the entity (and in the REST API / AI-chat tool schema) for backward compatibility, but neither
+  is read by any billing code, and `includedRoomDurationHours` was removed from this page's form (issue
+  #24193) since it had no field left to edit here.
 - `InpatientPackagePricing.calculateTotalPrice(Map<String, Double>, List<InpatientPackageItem>)` sums the
   charge-type amounts and the active components' fixed prices into the package's total price.
   `InpatientPackagePricing.calculateChargeTypeAllocations(...)` and `calculatePackageExcess(...)` (added
@@ -97,4 +96,5 @@ active component's fixed price.
 - [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types)
 - [Admin — Inward Add Services / Fee Configuration](Admin-Inward-Add-Services-Fee-Configuration)
 - [Inpatient — Change Package](Inpatient-Change-Package) — changing the package on an already-admitted encounter
+- [Inpatient — Package Admission](Inpatient-Package-Admission) — starting a new admission with a package pre-attached
 - [Inpatient — Final Bill Generation § Package Admissions](Inpatient-Final-Bill-Generation#package-admissions) — how a package prices the final bill
