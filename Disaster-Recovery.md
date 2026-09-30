@@ -1,6 +1,4 @@
-## # <html>
-<body>
-<!--StartFragment--><pre class="overflow-visible! px-0!" data-start="0" data-end="3061"><div class="relative w-full mt-4 mb-1"><div class=""><div class="contents"><div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl"><div class="relative h-full w-full border-radius-3xl bg-(--code-block-surface) corner-superellipse/1.1 overflow-clip rounded-3xl [--code-block-surface:var(--bg-elevated-secondary)] dark:[--code-block-surface:var(--composer-surface-primary)] lxnfua_clipPathFallback"><div class="relative"><div class="h-full min-h-0 min-w-0"><div class="h-full min-h-0 min-w-0"><div class=""><div class="relative"><div class=""><div class="relative z-0 flex max-w-full"><div id="code-block-viewer" dir="ltr" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼl ͼz"><div class="cm-scroller"><pre class="cm-content q9tKkq_readonly m-0 PDq2pG_selectionAnchorContainer"><code><span># Disaster Recovery (DR)
+# Disaster Recovery (DR)
 
 **Document Type:** Technical Wiki  
 **Audience:** All Employees, Engineering Teams, IT Teams, and Business Stakeholders  
@@ -14,7 +12,7 @@
 
 Think of DR like having a **spare tire for a car**. You hope you never need it, but if something goes wrong, having a prepared replacement helps you get back on the road quickly.
 
-&gt; **Key Idea:** Disaster Recovery is not just about keeping backups. It is about having a **planned, documented, and tested way to restore critical business services after a disruption.**
+> **Key Idea:** Disaster Recovery is not just about keeping backups. It is about having a **planned, documented, and tested way to restore critical business services after a disruption.**
 
 ---
 
@@ -60,114 +58,519 @@ Imagine an application has an **RTO of 2 hours**.
 
 If the application stops working at **10:00 AM**, the target is to restore it by approximately **12:00 PM**.
 
-```text
-10:00 AM                                      12:00 PM
-   │                                               │
-   ▼                                               ▼
-Incident occurs ─────────── 2 hours ────────► Recovery target</span></code><span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></pre></div></div></div></div></div></div></div></div><div class=""><div class=""></div></div></div></div></div></div></div></div></pre>
-<h3 data-section-id="1oyzzv" dir="auto" data-start="3063" data-end="3081">Simple Analogy</h3>
-<p dir="auto" data-start="3083" data-end="3121">Think of RTO like a restaurant saying:</p>
-<blockquote data-start="3123" data-end="3210">
-<p dir="auto" data-start="3125" data-end="3210">"If our kitchen stops working, we need to be serving customers again within 2 hours."</p>
-</blockquote>
-<p dir="auto" data-start="3212" data-end="3256">The <strong data-start="3216" data-end="3227">2 hours</strong> is the recovery time target.</p>
-<blockquote data-start="3258" data-end="3405">
-<p dir="auto" data-start="3260" data-end="3405"><strong data-start="3260" data-end="3274">Important:</strong> RTO is a target. Actual recovery time can vary depending on the incident, recovery method, available resources, and other factors.</p>
-</blockquote>
-<hr data-start="3407" data-end="3410">
-<h2 data-section-id="17rom12" dir="auto" data-start="3412" data-end="3449">3.2 Recovery Point Objective (RPO)</h2>
-<p dir="auto" data-start="3451" data-end="3497"><strong data-start="3451" data-end="3497">RPO = How much data can we afford to lose?</strong></p>
-<p dir="auto" data-start="3499" data-end="3607">The <strong data-start="3503" data-end="3537">Recovery Point Objective (RPO)</strong> defines the maximum acceptable amount of data loss, measured in time.</p>
-<h3 data-section-id="16zgw4u" dir="auto" data-start="3609" data-end="3620">Example</h3>
-<p dir="auto" data-start="3622" data-end="3668">Imagine a system has an <strong data-start="3646" data-end="3667">RPO of 30 minutes</strong>.</p>
-<p dir="auto" data-start="3670" data-end="3793">If the system fails at <strong data-start="3693" data-end="3705">10:00 AM</strong>, the organization should have a recovery point from approximately <strong data-start="3772" data-end="3792">9:30 AM or later</strong>.</p>
-<pre class="overflow-visible! px-0!" data-start="3795" data-end="4136"><div class="relative w-full mt-4 mb-1"><div class=""><div class="contents"><div class="relative"><div class="h-full min-h-0 min-w-0"><div class="h-full min-h-0 min-w-0"><div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl"><div class="h-full w-full border-radius-3xl bg-(--code-block-surface) corner-superellipse/1.1 overflow-clip rounded-3xl [--code-block-surface:var(--bg-elevated-secondary)] dark:[--code-block-surface:var(--composer-surface-primary)] lxnfua_clipPathFallback"><div class="pointer-events-none absolute end-1.5 top-1 z-2 md:end-2 md:top-1"></div><div class="relative"><div class="pe-11 pt-3"><div class="relative z-0 flex max-w-full"><div id="code-block-viewer" dir="ltr" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼl ͼz"><div class="cm-scroller"><pre class="cm-content q9tKkq_readonly m-0"><code><span>9:30 AM                                      10:00 AM
-   │                                             │
-   ▼                                             ▼
-Last acceptable recovery point ─────────────► System failure
-             │
-             │
-             └── Up to 30 minutes of data
-                 may potentially be lost</span></code></pre></div></div></div></div></div></div></div></div></div><div class=""><div class=""></div></div></div></div></div></div></pre>
-<h3 data-section-id="1oyzzv" dir="auto" data-start="4138" data-end="4156">Simple Analogy</h3>
-<p dir="auto" data-start="4158" data-end="4234">Imagine you are writing a document and your computer suddenly stops working.</p>
-<ul data-start="4236" data-end="4384">
-<li data-section-id="1f5gcfz" data-start="4236" data-end="4320">
-If you save your work every <strong data-start="4266" data-end="4280">30 minutes</strong>, you may lose up to 30 minutes of work.
-</li>
-<li data-section-id="1xj1nbe" data-start="4321" data-end="4384">
-If you save every <strong data-start="4341" data-end="4354">5 minutes</strong>, you may lose much less work.
-</li>
-</ul>
-<p dir="auto" data-start="4386" data-end="4443">This saving frequency relates to the idea behind <strong data-start="4435" data-end="4442">RPO</strong>.</p>
-<blockquote data-start="4445" data-end="4551">
-<p dir="auto" data-start="4447" data-end="4551"><strong data-start="4447" data-end="4460">Key Idea:</strong> A smaller RPO means the organization needs to recover from a more recent copy of the data.</p>
-</blockquote>
-<hr data-start="4553" data-end="4556">
-<h2 data-section-id="tcxqmi" dir="auto" data-start="4558" data-end="4575">3.3 RTO vs RPO</h2>
-<div dir="auto" class="group TyagGW_tableContainer TyagGW_tableContainerWithTableOfContents"><div tabindex="-1" class="TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Metric | Simple Question | Focus
--- | -- | --
-RTO | How long can we afford to be down? | Downtime
-RPO | How much data can we afford to lose? | Data loss
+    10:00 AM                                      12:00 PM
+       │                                               │
+       ▼                                               ▼
+    Incident occurs ─────────── 2 hours ────────► Recovery target
 
-</div></div>
-<hr data-start="14649" data-end="14652">
-<h2 data-section-id="1rlbbw3" dir="auto" data-start="14654" data-end="14675">10. Final Takeaway</h2>
-<p dir="auto" data-start="14677" data-end="14751"><strong data-start="14677" data-end="14751">Disaster Recovery is about being prepared before a disruption happens.</strong></p>
-<p dir="auto" data-start="14753" data-end="14796">An effective DR capability brings together:</p>
-<ol data-start="14798" data-end="15037">
-<li data-section-id="xxskvf" data-start="14798" data-end="14834">
-<strong data-start="14801" data-end="14834">Critical Asset Identification</strong>
-</li>
-<li data-section-id="1xd6uja" data-start="14835" data-end="14863">
-<strong data-start="14838" data-end="14863">Recovery Requirements</strong>
-</li>
-<li data-section-id="1aqrxiv" data-start="14864" data-end="14882">
-<strong data-start="14867" data-end="14882">RTO and RPO</strong>
-</li>
-<li data-section-id="pgq7q2" data-start="14883" data-end="14917">
-<strong data-start="14886" data-end="14917">Data Protection and Backups</strong>
-</li>
-<li data-section-id="w325lm" data-start="14918" data-end="14948">
-<strong data-start="14921" data-end="14948">Recovery Infrastructure</strong>
-</li>
-<li data-section-id="1puzf1p" data-start="14949" data-end="14977">
-<strong data-start="14952" data-end="14977">Documented Procedures</strong>
-</li>
-<li data-section-id="1vol99m" data-start="14978" data-end="15007">
-<strong data-start="14981" data-end="15007">Testing and Validation</strong>
-</li>
-<li data-section-id="17okkra" data-start="15008" data-end="15037">
-<strong data-start="15011" data-end="15037">Continuous Improvement</strong>
-</li>
-</ol>
-<p dir="auto" data-start="15039" data-end="15084">The goal is not simply to recover technology.</p>
-<blockquote data-start="15086" data-end="15234">
-<p dir="auto" data-start="15088" data-end="15234"><strong data-start="15088" data-end="15234">The goal of Disaster Recovery is to help the organization restore critical services and continue business operations after a major disruption.</strong></p>
-</blockquote>
-<hr data-start="15236" data-end="15239">
-<h2 data-section-id="13hjq2b" dir="auto" data-start="15241" data-end="15255">At a Glance</h2>
-<pre class="overflow-visible! px-0!" data-start="15257" data-end="15987"><div class="relative w-full mt-4 mb-1"><div class=""><div class="contents"><div class="relative"><div class="h-full min-h-0 min-w-0"><div class="h-full min-h-0 min-w-0"><div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl"><div class="h-full w-full border-radius-3xl bg-(--code-block-surface) corner-superellipse/1.1 overflow-clip rounded-3xl [--code-block-surface:var(--bg-elevated-secondary)] dark:[--code-block-surface:var(--composer-surface-primary)] lxnfua_clipPathFallback"><div class="pointer-events-none absolute end-1.5 top-1 z-2 md:end-2 md:top-1"></div><div class="relative"><div class="pe-11 pt-3"><div class="relative z-0 flex max-w-full"><div id="code-block-viewer" dir="ltr" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼl ͼz"><div class="cm-scroller"><pre class="cm-content q9tKkq_readonly m-0"><code><span>                 DISASTER RECOVERY
-                         │
-        ┌────────────────┼────────────────┐
-        │                │                │
-        ▼                ▼                ▼
-     PREPARE          PROTECT          RECOVER
-        │                │                │
-        ▼                ▼                ▼
-   Identify         Backups          Restore
-   Critical         Data             Systems
-   Systems          Protection       Services
-        │                │                │
-        └────────────────┼────────────────┘
-                         │
-                         ▼
-                       TEST
-                         │
-                         ▼
-                      IMPROVE</span></code></pre></div></div></div></div></div></div></div></div></div><div class=""><div class=""></div></div></div></div></div></div></pre>
-<blockquote data-start="15989" data-end="16070">
-<p dir="auto" data-start="15991" data-end="16070"><strong data-start="15991" data-end="16004">Remember:</strong> The best time to prepare for a disaster is <strong data-start="16048" data-end="16069">before it happens</strong>.</p></blockquote><!--EndFragment-->
-</body>
-</html>## 
+### Simple Analogy
+
+Think of RTO like a restaurant saying:
+
+> "If our kitchen stops working, we need to be serving customers again within 2 hours."
+
+The **2 hours** is the recovery time target.
+
+> **Important:** RTO is a target. Actual recovery time can vary depending on the incident, recovery method, available resources, and other factors.
+
+---
+
+## 3.2 Recovery Point Objective (RPO)
+
+**RPO = How much data can we afford to lose?**
+
+The **Recovery Point Objective (RPO)** defines the maximum acceptable amount of data loss, measured in time.
+
+### Example
+
+Imagine a system has an **RPO of 30 minutes**.
+
+If the system fails at **10:00 AM**, the organization should have a recovery point from approximately **9:30 AM or later**.
+
+    9:30 AM                                      10:00 AM
+       │                                             │
+       ▼                                             ▼
+    Last acceptable recovery point ─────────────► System failure
+                 │
+                 │
+                 └── Up to 30 minutes of data
+                     may potentially be lost
+
+### Simple Analogy
+
+Imagine you are writing a document and your computer suddenly stops working.
+
+- If you save your work every **30 minutes**, you may lose up to 30 minutes of work.
+- If you save every **5 minutes**, you may lose much less work.
+
+This saving frequency relates to the idea behind **RPO**.
+
+> **Key Idea:** A smaller RPO means the organization needs to recover from a more recent copy of the data.
+
+---
+
+## 3.3 RTO vs RPO
+
+| Metric | Simple Question | Focus |
+|---|---|---|
+| **RTO** | How long can we afford to be down? | Downtime |
+| **RPO** | How much data can we afford to lose? | Data loss |
+
+### Easy Way to Remember
+
+> **RTO = How quickly do we need to recover?**  
+> **RPO = How far back can we recover?**
+
+---
+
+## 4. Disaster Recovery Strategies
+
+Different systems may require different recovery strategies.
+
+The appropriate strategy depends on factors such as:
+
+- Business importance
+- RTO
+- RPO
+- Cost
+- Technical requirements
+- Recovery complexity
+
+Three common approaches are **Backup, Cold Site, and Hot Site**.
+
+---
+
+## 4.1 Backup
+
+A **backup** is a copy of data stored separately from the original data.
+
+Backups are primarily used to protect information from accidental deletion, corruption, system failures, or other forms of data loss.
+
+### Example
+
+    Original Data
+          │
+          ▼
+       Backup
+          │
+          ▼
+    Stored Separately
+
+### Advantages
+
+- Protects important data
+- Provides a recovery source
+- Usually costs less than maintaining a complete duplicate environment
+- Can be used to restore lost or corrupted data
+
+### Limitation
+
+A backup alone does not automatically restore the entire application or infrastructure.
+
+The organization still needs a **recovery process** for restoring systems and services.
+
+> **Key Idea:** A backup protects the data. Disaster Recovery provides the broader process for restoring the business service.
+
+---
+
+## 4.2 Cold Site
+
+A **Cold Site** is a recovery location that has the necessary infrastructure or facilities but is not immediately ready to run the organization's complete production environment.
+
+Additional setup and restoration work is required.
+
+### Typical Recovery Process
+
+    Production Failure
+           │
+           ▼
+    Activate Cold Site
+           │
+           ▼
+    Set Up Systems
+           │
+           ▼
+    Restore Data
+           │
+           ▼
+    Start Applications
+           │
+           ▼
+    Resume Operations
+
+### Characteristics
+
+- Lower ongoing cost
+- Requires more preparation during an actual disaster
+- Usually has a longer recovery time
+- Suitable for systems that do not require immediate recovery
+
+---
+
+## 4.3 Hot Site
+
+A **Hot Site** is a prepared recovery environment that is maintained in a ready-to-use state.
+
+It is designed to allow critical systems and services to be restored or transferred with minimal delay.
+
+### Typical Recovery Process
+
+    Production Failure
+           │
+           ▼
+    Activate Hot Site
+           │
+           ▼
+    Restore / Redirect Services
+           │
+           ▼
+    Verify Systems
+           │
+           ▼
+    Resume Operations
+
+### Characteristics
+
+- Faster recovery
+- Higher operating cost
+- Requires continuous maintenance
+- Suitable for systems with strict recovery requirements
+
+---
+
+## 4.4 Strategy Comparison
+
+| Strategy | Main Purpose | Recovery Speed | Relative Cost |
+|---|---|---|---|
+| **Backup** | Protect and restore data | Varies | Lower |
+| **Cold Site** | Provide a recovery location | Slower | Lower / Medium |
+| **Hot Site** | Provide a ready recovery environment | Faster | Higher |
+
+> **Note:** The most appropriate strategy depends on the business requirements of the system. A critical system may require a faster recovery approach than a non-critical system.
+
+---
+
+## 5. Disaster Recovery Planning Process
+
+A Disaster Recovery plan should be a structured and repeatable process.
+
+The following five steps provide a simple starting point.
+
+### Step 1 — Identify Critical Assets
+
+First, identify the systems, applications, infrastructure, and data that are important to the business.
+
+Examples include:
+
+- Customer-facing applications
+- Databases
+- Payment systems
+- Internal business applications
+- File storage
+- Authentication services
+- Network infrastructure
+
+For each critical system, identify its important dependencies.
+
+**Ask:**
+
+> **"What systems do we absolutely need to keep the business running?"**
+
+---
+
+### Step 2 — Define Recovery Requirements
+
+For each critical system, define its recovery requirements.
+
+At minimum, identify:
+
+- **RTO**
+- **RPO**
+- Business priority
+- System dependencies
+- Recovery requirements
+
+### Example
+
+| System | Priority | RTO | RPO |
+|---|---|---|---|
+| Customer Application | Critical | 2 hours | 30 minutes |
+| Internal Reporting | Medium | 8 hours | 4 hours |
+| Archive Storage | Low | 24 hours | 24 hours |
+
+> **Note:** These values are examples only. Actual RTO and RPO values should be determined based on business and technical requirements.
+
+---
+
+### Step 3 — Create and Protect Backups
+
+Identify the data that must be protected and establish an appropriate backup strategy.
+
+Define:
+
+- What needs to be backed up
+- How frequently backups should run
+- How long backups should be retained
+- Where backups should be stored
+- Who can access the backups
+- How backups will be restored
+- How backup failures will be detected
+
+### Important
+
+> **A backup is only useful if it can be successfully restored.**
+
+Backups should therefore be tested regularly.
+
+---
+
+### Step 4 — Document the Recovery Plan
+
+The DR plan should clearly explain what people need to do when a major disruption occurs.
+
+The plan should define:
+
+#### Roles and Responsibilities
+
+Identify who is responsible for:
+
+- Declaring or escalating the incident
+- Coordinating recovery
+- Restoring infrastructure
+- Restoring applications
+- Restoring data
+- Communicating with stakeholders
+- Confirming service recovery
+
+#### Recovery Procedures
+
+Document:
+
+1. What should happen when an incident occurs
+2. Who should be contacted
+3. Which systems should be recovered first
+4. Where recovery should take place
+5. How systems and data should be restored
+6. How recovery should be verified
+7. How normal operations should be resumed
+
+The instructions should be simple enough to follow during a high-pressure situation.
+
+---
+
+### Step 5 — Test the Plan
+
+A DR plan should be **tested regularly**.
+
+Having a document does not prove that the organization can actually recover its systems.
+
+Testing can reveal:
+
+- Missing backups
+- Unusable backups
+- Incorrect recovery procedures
+- Outdated contact information
+- Unexpected recovery times
+- Missing system dependencies
+- Access or permission problems
+- Unclear responsibilities
+
+### Example DR Test
+
+    1. Select a critical system
+              │
+              ▼
+    2. Simulate a failure
+              │
+              ▼
+    3. Follow the recovery procedure
+              │
+              ▼
+    4. Restore the system
+              │
+              ▼
+    5. Verify that it works
+              │
+              ▼
+    6. Record problems
+              │
+              ▼
+    7. Improve the DR plan
+
+> **Key Idea:** DR testing should be an ongoing activity, not a one-time event.
+
+---
+
+## 6. Disaster Recovery Lifecycle
+
+Disaster Recovery is not something an organization creates once and then forgets.
+
+A good DR program follows a continuous improvement cycle.
+
+    ┌───────────────┐
+    │    Identify   │
+    └───────┬───────┘
+            │
+            ▼
+    ┌───────────────┐
+    │     Plan      │
+    └───────┬───────┘
+            │
+            ▼
+    ┌───────────────┐
+    │    Protect    │
+    └───────┬───────┘
+            │
+            ▼
+    ┌───────────────┐
+    │     Test      │
+    └───────┬───────┘
+            │
+            ▼
+    ┌───────────────┐
+    │    Improve    │
+    └───────┬───────┘
+            │
+            └──────────► Repeat
+
+The DR plan should be reviewed whenever there are significant changes to:
+
+- Applications
+- Infrastructure
+- Business processes
+- System dependencies
+- Recovery requirements
+- Organizational responsibilities
+
+---
+
+## 7. Disaster Recovery vs Backup
+
+**Backup and Disaster Recovery are related, but they are not the same thing.**
+
+| Backup | Disaster Recovery |
+|---|---|
+| Creates copies of data | Provides an overall recovery approach |
+| Primarily protects data | Protects business service availability and recoverability |
+| Can be part of a DR strategy | Includes backups, people, processes, infrastructure, and procedures |
+| Focuses on restoring data | Focuses on restoring business operations |
+
+### Simple Example
+
+Having a copy of a database is a **backup**.
+
+Having:
+
+- The database backup
+- Recovery infrastructure
+- Documented recovery procedures
+- Responsible team members
+- Communication procedures
+- Tested restoration procedures
+
+is part of **Disaster Recovery**.
+
+---
+
+## 8. Key Disaster Recovery Principles
+
+A practical Disaster Recovery program should follow these principles.
+
+### 1. Know What Is Critical
+
+Not every system requires the same level of protection.
+
+Focus recovery efforts on the systems that are most important to business operations.
+
+### 2. Define RTO and RPO
+
+Recovery requirements should be measurable.
+
+Everyone involved should understand:
+
+- How quickly the system needs to be restored
+- How much data loss is acceptable
+
+### 3. Protect Important Data
+
+Critical data should have appropriate backup and protection mechanisms.
+
+### 4. Document the Process
+
+Recovery procedures should not depend on one person's memory.
+
+Clear documentation makes recovery easier when the situation is stressful.
+
+### 5. Test Regularly
+
+A recovery plan should be tested to verify that it works as expected.
+
+### 6. Keep the Plan Current
+
+The DR plan should be updated when systems, applications, infrastructure, or business requirements change.
+
+### 7. Learn From Tests and Incidents
+
+Problems discovered during DR testing or real incidents should be documented and used to improve the recovery process.
+
+---
+
+## 9. Quick Reference
+
+| Term | Meaning |
+|---|---|
+| **DR** | Disaster Recovery |
+| **DR Plan** | Documented approach for recovering systems and services |
+| **Backup** | A copy of data used for restoration |
+| **RTO** | Maximum acceptable time to restore a service |
+| **RPO** | Maximum acceptable amount of data loss measured in time |
+| **Cold Site** | Recovery location that requires setup before use |
+| **Hot Site** | Prepared recovery environment designed for rapid recovery |
+| **Recovery** | Process of restoring systems, data, and services |
+
+---
+
+## 10. Final Takeaway
+
+**Disaster Recovery is about being prepared before a disruption happens.**
+
+An effective DR capability brings together:
+
+1. **Critical Asset Identification**
+2. **Recovery Requirements**
+3. **RTO and RPO**
+4. **Data Protection and Backups**
+5. **Recovery Infrastructure**
+6. **Documented Procedures**
+7. **Testing and Validation**
+8. **Continuous Improvement**
+
+The goal is not simply to recover technology.
+
+> **The goal of Disaster Recovery is to help the organization restore critical services and continue business operations after a major disruption.**
+
+---
+
+## At a Glance
+
+    DISASTER RECOVERY
+            │
+    ┌───────┼────────┐
+    │       │        │
+    ▼       ▼        ▼
+  PREPARE  PROTECT  RECOVER
+    │       │        │
+    ▼       ▼        ▼
+  Identify Backups  Restore
+  Critical Data     Systems
+  Systems  Protection Services
+    │       │        │
+    └───────┼────────┘
+            │
+            ▼
+           TEST
+            │
+            ▼
+         IMPROVE
+
+> **Remember:** The best time to prepare for a disaster is **before it happens**.
