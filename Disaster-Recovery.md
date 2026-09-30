@@ -24,14 +24,14 @@ A **disaster** does not necessarily mean a large natural catastrophe. Any event 
 
 ### Common Disaster Scenarios
 
-- **Power Outages** — Extended loss of electrical power can make systems unavailable.
-- **Hardware Failures** — Servers, storage devices, or network equipment can fail.
-- **Cyberattacks** — Ransomware, malware, or other attacks can make systems or data unavailable.
-- **Human Error** — Accidental deletion or incorrect configuration can cause service or data loss.
-- **Software Failures** — Application failures or faulty deployments can interrupt business services.
-- **Data Corruption** — Data can become damaged or unusable.
-- **Natural Disasters** — Floods, fires, earthquakes, storms, and similar events can affect facilities and infrastructure.
-- **Third-Party Failures** — A critical cloud provider, vendor, or external service may become unavailable.
+- **Power Outages** - Extended loss of electrical power can make systems unavailable.
+- **Hardware Failures** - Servers, storage devices, or network equipment can fail.
+- **Cyberattacks** - Ransomware, malware, or other attacks can make systems or data unavailable.
+- **Human Error** - Accidental deletion or incorrect configuration can cause service or data loss.
+- **Software Failures** - Application failures or faulty deployments can interrupt business services.
+- **Data Corruption** - Data can become damaged or unusable.
+- **Natural Disasters** - Floods, fires, earthquakes, storms, and similar events can affect facilities and infrastructure.
+- **Third-Party Failures** - A critical cloud provider, vendor, or external service may become unavailable.
 
 ---
 
@@ -256,7 +256,7 @@ A Disaster Recovery plan should be a structured and repeatable process.
 
 The following five steps provide a simple starting point.
 
-### Step 1 — Identify Critical Assets
+### Step 1 - Identify Critical Assets
 
 First, identify the systems, applications, infrastructure, and data that are important to the business.
 
@@ -278,7 +278,7 @@ For each critical system, identify its important dependencies.
 
 ---
 
-### Step 2 — Define Recovery Requirements
+### Step 2 - Define Recovery Requirements
 
 For each critical system, define its recovery requirements.
 
@@ -302,7 +302,7 @@ At minimum, identify:
 
 ---
 
-### Step 3 — Create and Protect Backups
+### Step 3 - Create and Protect Backups
 
 Identify the data that must be protected and establish an appropriate backup strategy.
 
@@ -324,7 +324,7 @@ Backups should therefore be tested regularly.
 
 ---
 
-### Step 4 — Document the Recovery Plan
+### Step 4 - Document the Recovery Plan
 
 The DR plan should clearly explain what people need to do when a major disruption occurs.
 
@@ -358,7 +358,7 @@ The instructions should be simple enough to follow during a high-pressure situat
 
 ---
 
-### Step 5 — Test the Plan
+### Step 5 - Test the Plan
 
 A DR plan should be **tested regularly**.
 
