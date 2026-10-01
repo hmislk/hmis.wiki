@@ -51,6 +51,31 @@ The pencil button saves changes made to the row.
 
 ![Price matrix row after submitting the edit action](images/inward_price_adjustment_edit_submitted_row.png)
 
+## How the Price Band Is Chosen
+
+Each rule covers a price band from **From** to **To**. Both ends of the band are included, so a band can
+be entered as closed ranges such as:
+
+| From | To | Margin |
+|---|---|---|
+| 0.01 | 1 | 100% |
+| 1.01 | 10 | 98% |
+| 10.01 | 50 | 88% |
+| 50.01 | 100 | 88% |
+| 100.01 | 500 | 50% |
+
+- An item priced exactly on an edge (for example 50.00 or 100.00) falls in the band that ends at that
+  price, so it still gets its margin.
+- If two bands share an edge (for example 0–50 and 50–100), a price of exactly 50.00 uses the higher band.
+- For **pharmacy items**, the band is chosen by the item's **retail rate for one unit**. The quantity
+  issued does not change the band: issuing 3 units of an item with a retail rate of 50.00 uses the
+  10.01–50 band (88%), not the band for the line value of 150.00. This is the same for direct issues and
+  issues against a ward request.
+
+![Direct issue of 3 units at a retail rate of 50.00: the 88% band is used, giving a service charge of 132.00](images/24245-unit-rate-band-direct-issue.png)
+
+*Three units at 50.00 each: the band is chosen from the unit rate (50.00 → 88%), so the service charge is 132.00 and the net value 282.00.*
+
 ## How the Room Category Rule Is Chosen
 
 When a service is added to an inpatient or a theatre case, the system looks up the margin using the
