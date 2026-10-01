@@ -32,4 +32,23 @@ This is a warning only, never a block. The item is always added, so you can stil
 
 Administrators can turn the warning off with the configuration option **Pharmacy PO - Warn When Item Is On An Open Purchase Order**.
 
+## Hiding packs (AMPPs) from item selection
+
+Hospitals that never order packs can stop packs from being offered. Set the configuration option **Pharmacy - List Packs (AMPPs) in Item Selection** to **No** (Administration > Manage Institutions > Application Options). The default is **Yes**, which lists packs as before.
+
+When it is set to **No**:
+
+* **Select Any Item and Add** lists only the medicine itself (AMP), never its packs.
+* **Select and Add a supplier Item**, **Add All** and **Add Items Below ROL** skip any pack on the supplier's item list.
+
+![Searching for Admenta lists only the AMPs, no packs](images/24164-po-any-item-no-packs.png)
+
+*Searching "admenta" offers Admenta 10mg and admenta 5mg tab only; their 30-tablet packs are not listed.*
+
+![Add All adds the supplier's medicines without the pack](images/24164-po-add-all-no-packs.png)
+
+*Add All for Lanka pharmacy adds Admenta 10mg (line 01) but not the Admenta 10mg pack that is also on the supplier's list.*
+
+The same option hides packs on Direct Purchase, Purchase, Donation, Batch Create and Transfer Request. Purchase orders that already contain packs are not changed.
+
 [Back](https://github.com/hmislk/hmis/wiki/Pharmacy-Ordering)
