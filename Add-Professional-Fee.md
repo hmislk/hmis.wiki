@@ -34,6 +34,10 @@ Each professional fee's category is shown, using its friendly label, in the **Pr
 
 *Interim Bill → Professional Fees tab: each fee line shows the staff member and value; the Fee Category set on the entry form drives which bucket (Consultant / Assistant / Technician) the fee is classified under.*
 
+**Assigning a doctor to a package fee role**
+
+If the admission was made with an inpatient package that includes Professional Fee roles, those roles appear in the **Professional Fees for This Encounter** table when the admission starts. Each of these rows has a doctor search box and an **Assign** button in the **Assign Staff** column. Search for the doctor who actually provided the service and click **Assign**. The fee amount stays at the package price. The doctor must belong to the role's speciality, if the role has one. Fees you add yourself on this page do not show the Assign control.
+
 > **Note:** If your hospital has the "Professional Fee and Assisting Fees are shown as one charge type on the final bill" setting turned on, Consultant Fee and Assistant Fee entries are combined into one total on the final bill. Technician Fee is never combined — it always shows as its own total, regardless of that setting.
 
 [Back](https://github.com/hmislk/hmis/wiki/Inward)
