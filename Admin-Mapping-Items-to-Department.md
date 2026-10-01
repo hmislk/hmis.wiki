@@ -30,6 +30,7 @@ The screen is split into two columns:
 **Right column — Items Mapped (to selected department):**
 - Shows items currently mapped to the selected department
 - Columns: Name, Item Department, Mapped Institution, Mapped Department, Base Value
+- **Mapped Institution** is the institution that owns the mapped department
 - Select rows to remove them from the mapping
 
 ## Adding Items to a Department
@@ -70,7 +71,7 @@ Use **Item Counts by Department** from the item management index to see a summar
 
 ## Technical Notes (Admin/Developer)
 
-Department mappings are stored as `ItemMapping` entities with both `institution` and `department` set. `itemMappingController.fillItemMappingsForSelectedDepartment()` loads the current mappings; `addAllSelectedItemsToDepartment()` creates `ItemMapping(department=X, institution=X.institution, item=Y)` records; `removeSelectedItemMappingForDepartment()` deletes them. The billing engine filters items by matching `ItemMapping.department == currentDepartment` before showing them to the cashier.
+Department mappings are stored as `ItemMapping` entities with only `department` set — `institution` stays empty. An `ItemMapping` row has exactly one target (department, institution, or outside-charge site); filling `institution` on a department row would make it behave as an institution-wide mapping in institution-level item lists. The **Mapped Institution** column on the page shows the mapped department's institution (issue #24105). `itemMappingController.fillItemMappingsForSelectedDepartment()` loads the current mappings; `addAllSelectedItemsToDepartment()` creates `ItemMapping(department=X, item=Y)` records (or reactivates a retired one); `removeSelectedItemMappingForDepartment()` retires them. The billing engine filters items by matching `ItemMapping.department == currentDepartment` before showing them to the cashier.
 
 ## Related Features
 

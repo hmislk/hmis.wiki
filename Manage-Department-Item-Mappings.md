@@ -12,6 +12,10 @@ Departments whose **Inward Item Listing Strategy** is *Items mapped to the logge
 2. Click **Fill Items Added For Department** to see the items already mapped (right-hand table).
 3. In **All Items**, filter by name if needed, tick the items to map, and click **Add Items to Department**. The new mappings appear in **Items Mapped** straight away.
 
+![Items Mapped table filtered to a newly mapped X-ray service, showing its Mapped Institution and Mapped Department](images/24105-department-mapping-mapped-institution.png)
+
+*Items Mapped after adding a service: **Mapped Institution** shows the institution the selected department belongs to, and **Mapped Department** shows the department itself. Both columns can be filtered.*
+
 The **All Items** list is refreshed every time you open this page, so services created a moment ago (on the service admin screens or through the API) are included. The **Item Type** column tells investigations, services and inward services apart.
 
 To remove mappings, tick them in **Items Mapped** and click **Remove Selected**.
