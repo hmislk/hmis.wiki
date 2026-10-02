@@ -70,6 +70,7 @@ See [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy).
 | Search Inpatient Direct Issues | Inward → Pharmacy → Search Inpatient Direct Issues | Find pharmacy issue bills by bill or item |
 | Search Issue Returns | Inward → Pharmacy → Search Issue Returns | Find pharmacy return records |
 | View Pharmacy Requests | Inward → Pharmacy → View Pharmacy Requests | Search and view request history |
+| [Pharmacy Requested & Issued Drug Overview](https://github.com/hmislk/hmis/wiki/Pharmacy-Requested-and-Issued-Drug-Overview) | Pharmacy → Inpatient Medication Management → Pharmacy Requested & Issued Drug Overview | Compare one request's requested items with what was issued, line by line |
 
 ---
 

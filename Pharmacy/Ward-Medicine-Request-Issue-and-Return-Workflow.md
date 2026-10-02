@@ -156,6 +156,7 @@ A: Pharmacy staff with permission to accept BHT issue requests can also access *
 
 - [Inward Ward Return to Pharmacy](https://github.com/hmislk/hmis/wiki/Inward-Ward-Return-to-Pharmacy) — full detail on Step 4 (receive-bill-scoped return, preview, and cancellation)
 - [Direct Issue Return to Pharmacy](https://github.com/hmislk/hmis/wiki/Direct-Issue-Return-to-Pharmacy) — the separate, immediately-settled return flow for medicines issued directly to a BHT (not via a request)
+- [Pharmacy Requested & Issued Drug Overview](https://github.com/hmislk/hmis/wiki/Pharmacy-Requested-and-Issued-Drug-Overview) — compare a request's items with what was issued, line by line
 - [Request Medicine from Pharmacy](https://github.com/hmislk/hmis/wiki/Request-Medicine-from-Pharmacy)
 - [View Requests from Pharmacy](https://github.com/hmislk/hmis/wiki/View-Pharmacy-Requests)
 - [Ward Pharmacy BHT Substitute Functionality](https://github.com/hmislk/hmis/wiki/Ward-Pharmacy-BHT-Substitute-Functionality)
