@@ -13,7 +13,7 @@ HMIS integrates pharmacy dispensing and billing into a single workflow. Every di
 | Wholesale Billing | Main Menu → Pharmacy → Dispensing → Wholesale |
 | Pre-Settlement (Prior Auth) | Main Menu → Pharmacy → Billing → Pre-Settlement |
 | Sale Returns / Refunds | Main Menu → Pharmacy → Returns → Sale Return |
-| Pharmacy Bill Search | Main Menu → Pharmacy → Reports → Bill Search |
+| Pharmacy Bill Search | Main Menu → Pharmacy → Pharmacy Bill Search by Bill Type / by Bill Type Atomic; Pharmacy Analytics → Procurement Reports → Pharmacy Bill Search by Item |
 | Supplier Payment | Main Menu → Pharmacy → Procurement → Supplier Payment |
 
 ## Pharmacy Bill Types
@@ -104,11 +104,7 @@ Purchases from suppliers (via GRN) generate payable amounts. Supplier payments a
 
 ## Pharmacy Bill Search
 
-All pharmacy transactions are searchable through:
-
-**Main Menu → Pharmacy → Reports → Bill Search** (`PharmacyBillSearch`)
-
-Filter criteria: date range, bill type, patient, department, payment method, cashier.
+All pharmacy bills of the logged-in department can be searched by bill type, by exact bill type (atomic), or by an item they contain. See [Pharmacy Bill Search](Pharmacy-Bill-Search) for the menu paths, filters and result tables.
 
 ## Technical Reference
 

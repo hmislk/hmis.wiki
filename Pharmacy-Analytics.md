@@ -93,6 +93,7 @@
 > * Purcharse Bill with Supplier
 > * Pharmacy GRN Report
 > * Pharmacy GRN and purchase Report
+> * [Pharmacy Bill Search by Item](Pharmacy-Bill-Search)
 > * GRN Purchase Items by Supplier
 > * GRN Summary
 > * GRN Summary By Supplier
