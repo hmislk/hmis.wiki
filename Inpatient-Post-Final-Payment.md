@@ -23,6 +23,8 @@ The screen shows the **Final Bill Net Total**, **Paid So Far** and the live **Ba
 
 After **Pay**, the receipt is shown with these buttons: **New Payment**, **Print**, **View / Cancel**, **Settings**, **Interim Bill** and **Inpatient Dashboard**.
 
+**Interim Bill** opens the interim bill for the same admission the payment was just recorded for.
+
 ![Post final payment receipt toolbar with the View / Cancel button](images/24163-receipt-view-cancel-button.png)
 
 *After a payment is saved, **View / Cancel** opens that payment so it can be cancelled or refunded straight away.*
