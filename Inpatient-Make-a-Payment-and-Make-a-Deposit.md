@@ -1,6 +1,12 @@
 # Inpatient — Make a Payment and Make a Deposit
 
-The Inpatient Dashboard's **Billing** panel has two side-by-side buttons for collecting money from a patient during an admission: **Make a Payment** and **Make a Deposit**. They look and behave identically — same form, same payment methods, available at any point during the admission — but every bill they create is tagged and numbered separately, so cashiers, reports, and audits can always tell which is which.
+The Inpatient Dashboard's **Billing** panel has two side-by-side buttons for collecting money from a patient during an admission: **Make a Payment** and **Make a Deposit**. They use the same form and payment methods, available at any point during the admission, but every bill they create is tagged and numbered separately, so cashiers, reports, and audits can always tell which is which.
+
+**They are not interchangeable once a due amount is known for the admission:**
+- **Make a Payment** is capped at the amount still due, both before and after the final bill is generated. Once the interim bill has been processed at least once (or the final bill is confirmed), entering more than the outstanding due is rejected with *"Paying amount (X) cannot exceed the due amount (Y)."* Before the interim bill has ever been processed, there is no due figure to check against yet, so any amount is still accepted.
+- **Make a Deposit** has no such cap at any point during the admission — it is meant for advance money taken ahead of charges being finalized, with any excess refunded at discharge.
+
+![Make a Payment rejecting an amount above the due](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/24167_make_payment_overpayment_rejected.png)
 
 **Do not confuse either of these with:**
 - [Inpatient — Patient Deposits](Inpatient-Patient-Deposits) (`bht_deposit_of_admitted_patient.xhtml` and related pages) — an older, separate deposit-collection feature reached from a different part of the dashboard.
