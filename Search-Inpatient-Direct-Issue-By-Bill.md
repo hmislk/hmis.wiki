@@ -19,7 +19,9 @@ You can search direct issue bills by:
 
 ## Understanding Results
 
-Each row shows the bill's BHT No, Patient Name, Department, Billed At / Billed By (shown in red with cancellation details if the bill was cancelled), and Net Value. If any returns have already been made against a bill, they appear in a nested table alongside it, showing each return's bill number, date, user, and net total.
+Each row shows the bill's BHT No, Patient Name, Department, Billed At / Billed By (shown in red with cancellation details if the bill was cancelled), and Net Value. If any returns have already been made against a bill, they appear in a nested table alongside it, with one row per return showing its bill number, date, user, and net total.
+
+![Search results: a direct issue bill with its two returns listed once each in the nested table](images/24109-direct-issue-search-nested-returns.png)
 
 Clicking the **Bill No** opens the **Manage Direct Issue to BHT** page for that bill — from there you can view/print the bill, mark it checked, cancel it, or return unused items. See [Direct Issue Return to Pharmacy](Direct-Issue-Return-to-Pharmacy) for the return workflow.
 
