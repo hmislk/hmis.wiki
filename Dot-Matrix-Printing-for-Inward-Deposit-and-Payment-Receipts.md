@@ -16,6 +16,29 @@ On the deposit / payment print-preview screen (and their reprint screens):
 | **Print (Dot-Matrix)** | A clean monospace receipt, printed through the normal browser dialog. | LQ-310 with the ESC/P driver set to a native font (see below). Try this first. |
 | **Print (Raw Text)** | Downloads a `.prn` file of the receipt as raw text. A small agent on the PC sends it straight to the printer, bypassing the driver. | If **Print (Dot-Matrix)** is still not crisp enough. Matches how standalone billing apps print. |
 
+### Reprinting an original or a duplicate (Raw Text)
+
+If the first print fails (printer jam, breakdown, paper out), open the bill
+again from **Money icon → Payment Management → Inward Deposit → Deposit
+Search** (or **Payment Search**) and click the bill to open its reprint screen.
+The reprint screen has two Raw Text buttons:
+
+| Button | Prints |
+|---|---|
+| **Print Original (Raw Text)** | The receipt exactly as the first print — no **Duplicate** marker. Use this when the original never reached the patient. |
+| **Print Duplicate (Raw Text)** | The receipt with **\*\*Duplicate\*\*** beside the heading. Use this for a second copy. |
+
+![Deposit reprint toolbar](images/23764-deposit-reprint-toolbar.png)
+
+![Payment reprint toolbar](images/23764-payment-reprint-toolbar.png)
+
+Original reprints download as `inward-reprint-original-<bill no>.prn` and
+duplicates as `inward-reprint-<bill no>.prn`. Both match the agent's default
+`inward-*.prn` file pattern, so no agent change is needed.
+
+The **Back to Payments** button on both reprint screens returns to the Payment Management
+page.
+
 ## Track A — Print (Dot-Matrix): printer & Chrome settings
 
 1. Install the printer with the **Epson LQ-310 ESC/P2** driver (Windows "Add
