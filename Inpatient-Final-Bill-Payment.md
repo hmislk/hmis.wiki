@@ -54,7 +54,7 @@ See [Inward Admission — Insurance and Credit Company Details](Inward-Admission
 
 ## Payments After the Final Bill
 
-A payment collected after the final bill has been closed off is handled as a **post-final payment** on its own screens (`inward/inward_bill_post_final_payment.xhtml`, with its own refund and reprint pages), so it stays distinguishable from money collected before settlement.
+A payment collected after the final bill has been closed off is handled as a **post-final payment** on its own screens (`inward/inward_bill_post_final_payment.xhtml`, with its own refund and reprint pages), so it stays distinguishable from money collected before settlement. See [Inpatient — Post Final Payment](Inpatient-Post-Final-Payment) for how to take, view, cancel and refund one.
 
 ---
 
