@@ -2,6 +2,10 @@
 
 Inward > Services and Items > Add Professional Fee
 
+![Add Professional Fee page, with existing professional fees for the encounter listed below the entry form](images/24208-add-professional-fee-fixed-after.png)
+
+*Add Professional Fee page: the entry form on the right, and all professional fees already added for this encounter listed on the left.*
+
 **1. Search and Select BHT**
 
 You can search using the patient's name or the BHT number.
@@ -37,6 +41,12 @@ Each professional fee's category is shown, using its friendly label, in the **Pr
 **Assigning a doctor to a package fee role**
 
 If the admission was made with an inpatient package that includes Professional Fee roles, those roles appear in the **Professional Fees for This Encounter** table when the admission starts. Each of these rows has a doctor search box and an **Assign** button in the **Assign Staff** column. Search for the doctor who actually provided the service and click **Assign**. The fee amount stays at the package price. The doctor must belong to the role's speciality, if the role has one. Fees you add yourself on this page do not show the Assign control.
+
+A newly added fee shows up in the Interim Bill immediately — no need to reopen Interim Bill, re-process, or take any other action first:
+
+![Interim Bill Professional Fees tab showing a newly added Assistant Fee alongside existing fees](images/24210-interim-bill-assistant-fee-shown-immediately.png)
+
+*The fee just added (Assistant Fee, 750.00) appears alongside fees added earlier, without any extra steps.*
 
 > **Note:** If your hospital has the "Professional Fee and Assisting Fees are shown as one charge type on the final bill" setting turned on, Consultant Fee and Assistant Fee entries are combined into one total on the final bill. Technician Fee is never combined — it always shows as its own total, regardless of that setting.
 
