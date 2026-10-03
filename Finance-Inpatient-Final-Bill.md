@@ -181,6 +181,39 @@ Older final bills print the same way when reprinted: anything not entered as a
 professional fee falls into the Other Professional Charges line, so the lines
 still add up.
 
+### Technician Fee — Named Like Consultant Fee (fixed)
+
+When a hospital's final bill print uses the "bundle grouped charge types"
+layout (`Inward Final Bill - Bundle Grouped Charge Types`), **Technician
+Fee** now lists each technician/paramedical staff member by name under the
+charge line, exactly like **Consultant Fee** already does. Before the fix,
+Technician Fee printed only its total — the row silently dropped the
+per-staff breakdown that Consultant Fee and Assistant Fee already had,
+because `BhtSummeryController#getBundledFinalBillRows()` (and the matching
+block in each bundled print template) only excluded `ProfessionalCharge` and
+`DoctorAndNurses` from the generic "sum every other charge type into one
+row" bucket — `TechnicianAndParamedicalCharge` fell into that generic
+bucket, which has no staff-name logic at all.
+
+![Technician Fee before the fix: total only, no staff name, highlighted in red](images/24209-technician-fee-name-missing-before.png)
+
+*Before: Technician Fee prints as a bare total (red box) while Consultant
+Fee on the same bill lists both doctors by name. Patient name, phone and
+doctor names redacted; charge amounts are real local test data.*
+
+![Technician Fee after the fix: staff name now prints, highlighted in green](images/24209-technician-fee-name-fixed-after.png)
+
+*After: the same bill now lists the technician by name (green box), the
+same way Consultant Fee always has. Verified locally for issue
+[#24209](https://github.com/hmislk/hmis/issues/24209).*
+
+As with Consultant Fee, a technician is named only when the fee was entered
+through **Add Professional Fee** with the Technician category — this is
+unaffected by the fix. Whether that per-staff fee record is created at all
+still depends on the `Create Professional Bill Fees For Assistant Chargers`
+application option, same as before; this fix only repairs the *display* of
+that data once it exists, for the bundled print layout.
+
 ### Header/Logo and Generated-by / Approved-by Stamps
 
 Every Final Bill print format (standard, Custom Bill 2, Custom Bill 3 and 4,
