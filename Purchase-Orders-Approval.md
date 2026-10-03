@@ -1,5 +1,7 @@
 **Path:** Pharmacy > Procurement > Purchase Orders Approval
 
+> Staff who only need to *see* which orders are waiting for approval, without approving them, can use the [Purchase Order Status Report](Purchase-Order-Status-Report) under Pharmacy Analytics.
+
 ![screencapture-qa-carecode-org-qa1-faces-pharmacy-pharmacy-purhcase-order-list-to-approve-xhtml-2025-05-27-08_22_10](https://github.com/user-attachments/assets/9674d03b-3dff-4c07-97f0-f7d8cb30ead2)
 
 You can search PO requests using,

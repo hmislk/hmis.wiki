@@ -87,7 +87,7 @@
 
 * Procurement Reports
 > * Department Stock By Batch
-> * Purchase Orders Not Approved
+> * [Purchase Order Status](Purchase-Order-Status-Report)
 > * Department Stock By Batch to Upload
 > * Item - wise Purchase/Good Receive
 > * Purcharse Bill with Supplier
