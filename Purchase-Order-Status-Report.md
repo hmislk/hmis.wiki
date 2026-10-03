@@ -38,7 +38,7 @@ PO No, Created At, Created By, Finalized At, Finalized By, Approval No / Approve
 
 ## Access
 
-The button needs the **Pharmacy Analytics - Purchase Order Status** privilege (*Pharmacy Analytics > Procurement Reports* in the privilege tree). It is shown when the configuration option **Pharmacy Analytics - Show Purchase Orders Not Approved** is enabled. Click the ⭐ beside the button to add it to your Favorites tab.
+The button needs the **Purchase Order Status** privilege, found under *Pharmacy Analytics > Procurement Reports* in the privilege tree. It is shown when the configuration option **Pharmacy Analytics - Show Purchase Orders Not Approved** is enabled. Click the ⭐ beside the button to add it to your Favorites tab.
 
 ## Related
 
