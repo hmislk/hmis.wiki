@@ -50,6 +50,12 @@ The dashboard is organised into four columns. Within each column, panels that mi
 - **Mother's Inpatient Profile** — navigate to the mother's dashboard — only shown when the current BHT has a parent admission
 
 ### Billing Panel (hidden for baby admissions that have a parent BHT)
+- **Last Processing Summary** (users with the `Developers` privilege only) shows Total, Discount, Patient Paid, Credit Company Paid and Due Amount, with who processed them and when. Whenever a bill has been added to the BHT since the last calculation (a deposit, payment, refund, cancellation, service, professional fee or pharmacy issue), opening the dashboard recalculates the figures first. You no longer need to open the Interim Bill to bring them up to date. If nothing new was billed, the previous figures and their *Last Processed* time are kept. Room charges accrue with time, so the Total can still lag behind until the next bill or Interim Bill.
+
+![Billing panel after a Rs 1,000 deposit](images/24285-dashboard-after-deposit.png)
+
+*Straight after a Rs 1,000 deposit, Patient Paid shows 1,000.00 and the Due Amount has dropped by the same amount.*
+
 - **Interim Bill** — view the running total of all charges ([Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation))
 - **Provisional Bill** — shown instead of Interim Bill when a provisional bill exists
 - **Final Bill** — shown after discharge and payment finalisation
