@@ -16,7 +16,7 @@ The inpatient module provides dedicated cancellation and refund pages for each b
 | Refund bill | `/inward/inward_cancel_bill_refund.xhtml` | Cancels an already-issued refund |
 | Service bill | `/inward/inward_cancel_bill_service.xhtml` | Cancels a services & investigations bill |
 | BHT bill (general) | `/inward/bht_bill_cancel.xhtml` | General BHT bill cancellation |
-| Payment bill (older page) | `/inward/inward_cancel_bill_payment.xhtml` | Older payment cancellation page |
+| Other payment bills | `/inward/inward_cancel_bill_payment.xhtml` | Used for payment bill types that have no dedicated page above |
 
 Each of these pages (other than the general BHT bill page) has an **Inpatient Dashboard** button next to its back buttons, both before and after the bill is cancelled, so you can return to the patient's dashboard without searching for the admission again.
 

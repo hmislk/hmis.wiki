@@ -133,6 +133,7 @@ file is deleted. Fully hands-off.
 | `copy /b` to a *remote* share fails with "Access is denied" | The account lacks file-share permission on the print server's queue. Share the printer **locally** on the cashier PC instead and point `PrinterPath` at that local printer, so the agent uses `\\<this-pc>\<sharename>` and needs no permission on the remote server. |
 | Prints half the receipt then ejects the whole form | Form length in the driver ≠ your stationery. Set the custom paper size to the real form length; the raw path emits one form-feed at the end. |
 | Two copies of the receipt on screen | The dot-matrix preview is meant to be hidden until you print. If it shows, the `Inward Payment Bill Dot Matrix Paper` config is on — that is expected (it makes the monospace receipt the default preview). |
+| Ends of lines missing at the right edge (Raw Text button) | Lower `Inward Raw Text Receipt Line Width` (default 40) for that department — e.g. 36 — until every line fits on the paper. |
 | Body still overlaps pre-printed header | Increase `Inward Dot Matrix Receipt Top Margin Lines` (Dot-Matrix button) or `Inward Raw Text Receipt Top Margin Lines` (Raw Text button). |
 
 ## ConfigOption reference
@@ -145,4 +146,5 @@ file is deleted. Fully hands-off.
 | `Print Barcode on Inward Dot Matrix Receipt` | bool | false | global/dept | Include the (bitmap) barcode. Off for LQ. |
 | `Inward Raw Text Receipt Preprinted Stationery` | bool | false | dept-first | Same as its Dot-Matrix twin, for the Raw Text file. |
 | `Inward Raw Text Receipt Top Margin Lines` | int | 8 | dept-first | Blank leading lines in the Raw Text file. |
+| `Inward Raw Text Receipt Line Width` | int | 40 | dept-first | Characters per line in the Raw Text file (24–136). Lower it if the ends of lines are cut off at the right edge of the paper. |
 | `Inward Raw Text Receipt Emit ESC/P Codes` | bool | true | global/dept | Wrap the file in ESC/P init + form-feed. Turn off if the transport mangles control bytes. |
