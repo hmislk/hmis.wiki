@@ -9,13 +9,20 @@ The inpatient module provides dedicated cancellation and refund pages for each b
 | Bill Type | Page | Notes |
 |---|---|---|
 | Final bill | `/inward/inward_cancel_bill_final.xhtml` | Cancels the final bill; returns BHT to pre-settlement state |
-| Payment bill | `/inward/inward_cancel_bill_payment.xhtml` | Cancels a collected payment |
+| Deposit bill | `/inward/inward_cancel_bill_deposit.xhtml` | Cancels a deposit (Deposit Reprint → **To Cancel**) |
+| Payment bill | `/inward/inward_deposit_cancel_bill_payment.xhtml` | Cancels a payment made during the stay (Payment Reprint → **To Cancel**) |
 | Professional fee bill | `/inward/inward_cancel_bill_professional.xhtml` | Cancels a professional fee bill |
 | Provisional bill | `/inward/inward_cancel_bill_provisional.xhtml` | Cancels a provisional bill |
 | Refund bill | `/inward/inward_cancel_bill_refund.xhtml` | Cancels an already-issued refund |
 | Service bill | `/inward/inward_cancel_bill_service.xhtml` | Cancels a services & investigations bill |
 | BHT bill (general) | `/inward/bht_bill_cancel.xhtml` | General BHT bill cancellation |
-| Deposit payment | `/inward/inward_deposit_cancel_bill_payment.xhtml` | Cancels a deposit collection |
+| Payment bill (older page) | `/inward/inward_cancel_bill_payment.xhtml` | Older payment cancellation page |
+
+Each of these pages (other than the general BHT bill page) has an **Inpatient Dashboard** button next to its back buttons, both before and after the bill is cancelled, so you can return to the patient's dashboard without searching for the admission again.
+
+![Inpatient Dashboard button after cancelling a deposit](images/24284-deposit-cancel-dashboard-button.png)
+
+*The cancelled deposit's receipt header, with Inpatient Dashboard beside Back to Bill List.*
 
 ---
 
