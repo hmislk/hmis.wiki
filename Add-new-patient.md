@@ -71,3 +71,7 @@ The Registration Source is a permanent, read-only label on the patient record. I
 See also: [Blacklist a Patient](https://github.com/hmislk/hmis/wiki/Blacklist-a-Patient) | [Patient Registration Source](https://github.com/hmislk/hmis/wiki/Patient-Registration-Source) | [Kiosk Patient Self-Registration](https://github.com/hmislk/hmis/wiki/Kiosk-Patient-Self-Registration)
 
 [Back](https://github.com/hmislk/hmis/wiki/Electronic-Health-Record-(EHR))
+
+---
+
+**Related:** [Patient PVC Card — Setup and Printing](Patient-PVC-Card-Printing)

@@ -157,6 +157,7 @@ Complete list of all wiki articles grouped by module. Links use the GitHub Wiki 
 
 ## Channelling and OPD
 
+- [Patient PVC Card — Setup and Printing](Patient-PVC-Card-Printing) (with videos)
 - [Channelling Introduction](Channelling-‐-Introduction)
 - [Channelling Overview](Channelling-Overview)
 - [Channelling Navigation Guide](Channelling/Channelling-Navigation-Guide)
