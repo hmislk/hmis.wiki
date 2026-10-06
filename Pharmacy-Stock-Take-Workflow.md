@@ -9,7 +9,8 @@ This guide explains how to perform a pharmacy stock take using snapshot bills, E
 - Take a point-in-time snapshot of current stock (by department).
 - Export a guided or blind Excel sheet to conduct the physical count.
 - Enter real stock quantities in Excel and upload them to prepare a physical count bill.
-- You can upload multiple times for the same snapshot; nothing is saved until you click Save.
+- Review each upload: matched lines, skipped rows, and counted rows that are not in the snapshot (which you can add as new batches).
+- You can upload multiple times for the same snapshot; nothing is saved until you approve an upload.
 - Approve the physical count when ready to post adjustments to stock.
 - Use the View Variance report to see the initial stock, aggregated variances across all uploads, and the last physical count per item.
 
@@ -24,16 +25,11 @@ This guide explains how to perform a pharmacy stock take using snapshot bills, E
 
 ## Navigation
 
-- Stock Take Home: `Pharmacy → Adjustments → Stock Take`
-  - URL: `/pharmacy/adjustments/pharmacy_adjustment_index.xhtml`
-- Create Snapshot: `Stock Take` button → `Pharmacy Stock Take` page
-  - URL: `/pharmacy/pharmacy_stock_take.xhtml`
-- List Snapshots and Actions (View, Upload, View Variance): `Stock Take Bills` button
-  - URL: `/pharmacy/pharmacy_stock_take_list.xhtml`
-- Upload Adjustments for a Snapshot:
-  - URL: `/pharmacy/pharmacy_stock_take_upload.xhtml`
-- Variance Report for a Snapshot:
-  - URL: `/pharmacy/pharmacy_stock_take_variance.xhtml`
+- Stock Take Home: `Pharmacy → Adjustments` → `Stock Take` section
+- Create Snapshot: `Start New Stock Taking`
+- List Snapshots and Actions (View, Upload, Variance): `Manage Stock Takings` → set the dates → `List`
+- Upload counts for a snapshot: `Upload` on the snapshot's row
+- Variance Report for a snapshot: `Variance` on the snapshot's row
 
 ---
 
@@ -74,38 +70,52 @@ Important behavior:
 
 ---
 
-## Step 4 — Upload the Excel (Prepare Physical Count)
+## Step 4 — Upload the Excel and Review
 
-1. Open `Stock Take Bills` and locate your snapshot.
-2. Click `Upload Adjustments` for that snapshot.
-3. Use the page’s buttons to re-download the Guided or Blind sheet if needed.
-4. Select your completed Excel file and click `Parse Uploaded Sheet`.
-5. Review the preview of parsed items:
-   - System Qty (from snapshot)
-   - Real Qty (from Excel)
-   - Variance (Real − System)
+1. Open `Manage Stock Takings`, list your snapshot and click `Upload` on its row.
+2. Select your completed Excel file and click `Process Upload & Review`.
+3. The **Review Physical Count** page opens. A message shows how many rows were:
+   - **matched** to a line of the snapshot,
+   - **skipped** because `Real Stock Qty` was blank,
+   - **not in the snapshot**.
+4. The first table lists the matched lines: starting quantity, uploaded physical quantity and variance.
 
-Notes:
-- The system identifies items by `BillItem ID` first. If missing, it falls back to Item Code + Batch.
-- Uploading multiple times is allowed. Uploads do not save anything automatically.
+The system matches each row by its `BillItem ID`, so keep that column as it was downloaded.
+
+### Rows not in the snapshot
+
+A counted row whose `BillItem ID` is blank or belongs to no line of this snapshot is **not adjusted**. Examples are a batch that was never received into this department, an item added to the sheet by hand, or a typing mistake. These rows are listed under **Rows not in the snapshot**, with the sheet row number, so none disappears unnoticed.
+
+![Review page listing rows that are not in the snapshot](images/24337-stock-take-rows-not-in-snapshot.png)
+
+*Review Physical Count: one matched line, then four counted rows that are not in the snapshot. Two of them can be added as new batches. One has an unknown item code, and one has no batch number.*
+
+- **Download as Excel** saves the list so the rows can be checked or corrected.
+- The **Status** column says whether a row can be added:
+  - *Can be added as a new batch*: the item code was found and the row has a batch number and expiry date.
+  - *Item code not found*, *No batch number*, *No or unreadable expiry date* or *No retail rate*: correct the sheet and upload again.
+- Tick **Add as new batch** for each row you want included. When you approve, the system creates that batch (or reuses it if it already exists for the item with the same batch number and expiry) in this department, and sets its stock to the counted quantity in the same stock adjustment.
+- Rates for a new batch come from the row's `Purchase Rate`, `Retail Rate` and `Cost Rate` columns. If those are blank, the item's most recent batch is used.
+- Expired batches can be added. They then appear in expiry reports and can be discarded through the normal process.
+- Rows you leave unticked are not adjusted.
 
 ---
 
-## Step 5 — Save the Physical Count (When Ready)
+## Step 5 — Approve and Make Stock Adjustments
 
-- On the preview, click `Save Physical Count`.
-- This saves a Physical Count bill that references the Snapshot bill.
-- You may repeat upload and save again (multiple physical counts can reference the same snapshot) if you refine counts over time.
-
-Nothing affects stock quantities yet. This step only persists the physical count record(s) linked to the snapshot.
+- Add any upload comments, then click `Approve and Make Stock Adjustments` and confirm.
+- The system saves a Physical Count bill linked to the snapshot, creates a Stock Adjustment bill, and sets every line with a non-zero variance (including the ticked new batches) to the counted quantity.
+- A message confirms how many stock lines were updated. If some lines could not be applied, a warning says how many, so you can re-check them before completing the stock take.
+- You can upload again for the same snapshot, for example for areas counted later.
+- Approval requires the `PharmacyStockTakeApprove` privilege.
 
 ---
 
 ## Step 6 — View the Variance Report (Read-only)
 
-1. Go to `Stock Take Bills`.
-2. Click `View Variance` for your snapshot.
-3. The report shows one row per snapshot item:
+1. Go to `Manage Stock Takings` and list your snapshot.
+2. Click `Variance` on its row.
+3. The report shows one row per snapshot item (batches added from "Rows not in the snapshot" are on the Physical Count and Stock Adjustment bills, not in this report):
    - BillItem ID
    - Code, Item, Batch
    - Initial Stock (from snapshot)
@@ -117,19 +127,11 @@ This page is a read-only report. No editing occurs here.
 
 ---
 
-## Step 7 — Approve to Post Stock Adjustments
-
-- When satisfied with the counts and variances, approve the physical count (from the physical count context).
-- Approval creates a Stock Adjustment bill and posts non-zero variances to stock.
-- Approval requires appropriate privileges.
-
----
-
 ## Tips and Best Practices
 
 - Prefer using the `BillItem ID` column in Excel to ensure exact matching between the snapshot and your counts.
 - Keep `Real Stock Qty` blank for items you didn’t count yet; later uploads can complete the picture.
-- Save Physical Count only when you want to preserve your current progress. Approval can be done after final review.
+- Before approving, always check **Rows not in the snapshot**. Correct typing mistakes and upload again, or tick the rows that are real batches.
 - Use the `View Variance` report to spot check:
   - Large positive/negative variances
   - Whether all critical items have a recent physical count
@@ -139,13 +141,13 @@ This page is a read-only report. No editing occurs here.
 ## Troubleshooting
 
 - “No snapshot selected” warnings:
-  - Navigate from `Stock Take Bills` and use the action buttons on the correct row.
+  - Navigate from `Manage Stock Takings` and use the action buttons on the correct row.
 - Upload shows fewer rows than expected:
   - Ensure `Real Stock Qty` is filled for items you want processed.
   - Ensure the Excel headers remain intact; do not delete or rename `BillItem ID`, `Code`, `Batch`, or `Real Stock Qty` columns.
 - Items not matching:
-  - Verify `BillItem ID` in Excel matches the Snapshot’s item IDs for the selected snapshot.
-  - If relying on Code + Batch, confirm those values exactly match the snapshot.
+  - They are listed under **Rows not in the snapshot** on the review page.
+  - Verify `BillItem ID` in Excel matches the snapshot's item IDs. A sheet downloaded for a different snapshot will not match.
 - Variance seems duplicated:
   - Remember the Variance Report aggregates all saved physical counts referencing the snapshot.
 
@@ -154,7 +156,7 @@ This page is a read-only report. No editing occurs here.
 ## Data Flow Notes (For Awareness)
 
 - Snapshot Bill: captures items and quantities at a point in time.
-- Physical Count Bill(s): created only when you click `Save Physical Count`; link back to snapshot via `referenceBill`.
+- Physical Count Bill(s): created when you approve an upload; link back to snapshot via `referenceBill`.
 - Multiple Physical Counts: allowed per snapshot (there is no forward link from snapshot to a single physical count).
 - Approval: creates a Stock Adjustment bill and updates stock based on non-zero variances.
 
