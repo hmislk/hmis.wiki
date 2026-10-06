@@ -24,6 +24,29 @@ Each of these pages (other than the general BHT bill page) has an **Inpatient Da
 
 *The cancelled deposit's receipt header, with Inpatient Dashboard beside Back to Bill List.*
 
+### Cancellation receipts
+
+After a **deposit** or **payment** is cancelled, the Cancellation Bill panel shows the cancellation receipt in the paper format set for inward payment bills. Use the **Settings** button on the panel to change it:
+
+| Paper format setting | Cancellation receipt printed |
+|---|---|
+| POS Paper | POS receipt |
+| 5×5 Paper or 5×5 Custom 3 Paper | 5×5 receipt |
+| A4 Paper | A4 receipt |
+| None selected | POS receipt |
+
+The receipt shows the cancellation bill number, the original bill number, the cancellation date and time, the reason and the amount.
+
+![5x5 deposit cancellation receipt](images/24322-deposit-cancel-5x5.png)
+
+*A deposit cancellation receipt on 5×5 paper.*
+
+![A4 deposit cancellation receipt](images/24322-deposit-cancel-a4.png)
+
+*The same cancellation on A4 paper.*
+
+A cancelled **professional fee** bill always prints its cancellation receipt on 5×5 paper. It does not depend on a paper type.
+
 ---
 
 ## Refund Pages
