@@ -56,6 +56,8 @@ The dashboard is organised into four columns. Within each column, panels that mi
 
 *The panel says the totals are updated whenever a bill is added and that room charges keep accruing until the next update. The Last Processed time shows how fresh the figures are.*
 
+Once the admission's payment is finalized, the figures are no longer recalculated. The panel then shows **Not Updated - Payment Finalized**, and bills added afterwards (such as post-final payments) do not change these totals.
+
 ![Billing panel after a Rs 1,000 deposit](images/24285-dashboard-after-deposit.png)
 
 *Straight after a Rs 1,000 deposit, Patient Paid shows 1,000.00 and the Due Amount has dropped by the same amount.*
