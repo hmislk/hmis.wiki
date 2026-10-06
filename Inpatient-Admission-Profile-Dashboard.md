@@ -52,6 +52,10 @@ The dashboard is organised into four columns. Within each column, panels that mi
 ### Billing Panel (hidden for baby admissions that have a parent BHT)
 - **Last Processing Summary** (users with the `Developers` privilege only) shows Total, Discount, Patient Paid, Credit Company Paid and Due Amount, with who processed them and when. Whenever a bill has been added to the BHT since the last calculation (a deposit, payment, refund, cancellation, service, professional fee or pharmacy issue), opening the dashboard recalculates the figures first. You no longer need to open the Interim Bill to bring them up to date. If nothing new was billed, the previous figures and their *Last Processed* time are kept. Room charges accrue with time, so the Total can still lag behind until the next bill or Interim Bill.
 
+![Last Processing Summary header](images/24324-billing-panel-note.png)
+
+*The panel says the totals are updated whenever a bill is added and that room charges keep accruing until the next update. The Last Processed time shows how fresh the figures are.*
+
 ![Billing panel after a Rs 1,000 deposit](images/24285-dashboard-after-deposit.png)
 
 *Straight after a Rs 1,000 deposit, Patient Paid shows 1,000.00 and the Due Amount has dropped by the same amount.*

@@ -22,6 +22,8 @@ The Admissions Search page is the central hub for finding any active or past inp
 
 Leave all filters blank and click **Search** to list all recent admissions.
 
+Pressing **Enter** in any filter field runs **Search**, the same as clicking the button.
+
 ---
 
 ## Search By Admitted / Current Department (scope shortcut buttons)
