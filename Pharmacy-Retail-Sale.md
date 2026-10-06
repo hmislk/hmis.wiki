@@ -12,8 +12,18 @@ If a brand is out of stock, click the **Alternatives** (🔄) button on that ite
 **2. Enter Patient information**
 If the patient is already registered, a quick search using the phone number will fill in the patient details; if not patient information has to be entered.
 
-**3. Enter Paymnet details**
+If the selected patient has a membership (for example "Life Member"), the membership's **Discount Scheme** is selected automatically and the discount is applied to every item already in the bill. Selecting a patient without a membership clears the Discount Scheme.
+
+**3. Enter Payment details**
 Select the payment method (Ex: Cash, Card, Credit). Then add a discount scheme if applicable.
+
+Changing the payment method or the Discount Scheme before settling recalculates the discount, value and totals of all items already added. Each discount scheme can give a different percentage for each payment method, so switching from Cash to Card can change the discount.
+
+![Member discount scheme applied to items already in the bill](images/24351-retail-sale-member-scheme-applied.png)
+
+*A member patient was selected: the "Member" Discount Scheme was loaded automatically and both lines show the discounted value.*
+
+If an expected discount does not appear, see [Membership Discount Troubleshooter](Membership-Discount-Troubleshooter).
 
 **4. Enter referral Details**
 Here you can add the referring doctor and any comments if necessary.
