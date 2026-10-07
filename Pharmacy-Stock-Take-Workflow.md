@@ -115,13 +115,23 @@ A counted row whose `BillItem ID` is blank or belongs to no line of this snapsho
 
 1. Go to `Manage Stock Takings` and list your snapshot.
 2. Click `Variance` on its row.
-3. The report shows one row per snapshot item (batches added from "Rows not in the snapshot" are on the Physical Count and Stock Adjustment bills, not in this report):
+3. The report shows one row per counted snapshot item, followed by one row per batch added from "Rows not in the snapshot":
    - BillItem ID
    - Code, Item, Batch
    - Initial Stock (from snapshot)
    - Sum of Variances (across all saved physical counts for the snapshot)
    - Last Physical Count (from the most recent physical count)
-4. Use the `Print` button to print, or `Download` to export to Excel.
+   - Source: `Snapshot`, or `Added (not in snapshot)` for a batch added during the stock take. For an added batch, Initial Stock is the department's stock of that batch before it was counted (0 for a new batch).
+4. Use the `Print` button to print, or `Download` to export to Excel. Type `Added` in the Source filter to list only the added batches.
+5. `Variance Detailed Report` shows the same rows with quantities and values before and after the adjustment. Added batches are included there too.
+
+![Variance report filtered to batches added during the stock take](images/24350-variance-added-batches.png)
+
+*Variance report filtered on Source = Added: batches counted during the stock take that were not in the snapshot, with their initial stock and variance.*
+
+![Variance Detailed report filtered to added batches](images/24350-variance-detailed-added-batches.png)
+
+*Variance Detailed report, same filter: quantity before and after the adjustment for each added batch. The footer totals cover the whole stock take.*
 
 This page is a read-only report. No editing occurs here.
 
