@@ -190,6 +190,27 @@ time is blocked — the grid still shows only the original row.*
 requested row (top) keeps its Select a Substitute icon, the manually
 added row doesn't.*
 
+### Removing a Requested Row
+
+Each row in the Issuing Items grid has a **Remove** action alongside the
+row-edit pencil — use it to drop a requested item from the bill entirely,
+e.g. when the request's item has no usable stock and a plain substitute
+isn't appropriate. A removed row is simply dropped from the grid; nothing
+is issued for it.
+
+**Settling the bill after removing every originally-requested row and
+issuing only manually-added items used to crash with a server error**
+(issue #24358) — the reference back to the original request was derived
+from whichever row happened to be first in the grid, which broke once that
+row was a manually-added one with nothing requested behind it. This is
+fixed: the bill now settles normally regardless of which rows were removed
+or added, and still links back to the correct original request.
+
+![Bill settled successfully after removing both originally-requested rows and issuing only a manually-added item](images/24358-fix-settle-manual-only-item.png)
+
+*Both requested items removed, only a manually-added "Panadeine" row left
+on the bill — Issue to BHT now settles normally instead of erroring.*
+
 ### Settling the Bill
 
 1. Select the **Porter / Staff Carrying Medicines to Ward** — required

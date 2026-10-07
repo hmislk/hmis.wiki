@@ -41,6 +41,11 @@ There are several equivalent starting points — use whichever is closest to whe
 2. For each item you are returning, enter the **Returning Qty in Unit**. Leave items you are not returning at 0
    - The "Recievable" gross/margin/discount/net totals at the top update as you edit quantities
    - The item grid's **Margin Rate** column, and the "Recievable Margin Amount" total, correctly reflect the item's full original service charge even when the item was also sold at a discount — a full return always recovers exactly the same Gross/Margin/Discount/Net as the original sale
+   - A negative **Returning Qty in Unit** is rejected and the field resets to 0, the same way an over-balance quantity already was (issue #24360)
+
+![Returning Qty in Unit field reset to 0 after entering -3, with the item still showing its correct Balance Qty of 5](images/24360-fix-negative-qty-rejected.png)
+
+*Entering a negative quantity resets the field to 0 instead of being accepted into the return.*
 3. Click **Return**
 4. Confirm the **"Are you sure you want to return this items ?"** prompt
 
@@ -106,6 +111,7 @@ Returning items from a **Direct Issue to BHTs** bill and from an **Issue Dischar
 - **"No Bill Selected" / "No Bill Found"**: Reached this page without a bill in context — start again from **Manage Bill** on the Direct Issues list.
 - **"You can't return another department's Issue.please log to specific department"**: You are logged into a different department than the one that issued the bill. Log into the issuing department before returning (unless your institution has enabled a specific configuration allowing the receiving department to return as well).
 - **"You cant return over than ballanced Qty"**: You entered more than the item's returnable balance; the entered quantity is rejected.
+- **"Returning Qty cannot be negative"**: You entered a negative quantity in **Returning Qty in Unit**; the field resets to 0 (issue #24360 — previously a negative value was silently accepted and fed into the Recievable totals and the return bill).
 - **"Return comment is Mandatory.."**: Select or enter a **Reason for Return** before clicking **Return**.
 - **"Add Valied Return Quntity"**: All quantities are at 0 — enter a quantity for at least one item.
 - **"Cannot return medicines: nursing discharge has already been confirmed for this patient."**: The patient's nursing discharge has already been confirmed; returns are no longer possible for this admission.
