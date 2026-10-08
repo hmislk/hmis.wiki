@@ -85,6 +85,33 @@ If a sample was rejected in error:
 
 ---
 
+## Cancelling a Sample Collection
+
+Once a sample has been collected, its bill cannot be cancelled or refunded. If the bill must be cancelled (for example, the wrong test was billed or the patient left before the test was done), a laboratory user with the **Lab Revert Sample** privilege first cancels the sample collection.
+
+1. Open the sample. You can do this from either screen:
+   - **Laboratory Dashboard > Samples** tab
+   - **Lab > Sample Management**
+2. Tick the sample.
+3. Enter the **Reason for cancelling sample collection**.
+4. Click **Cancel Sample Collection** and confirm.
+
+**What this does:**
+- The sample goes back to **Barcode Generated**. Its collected, sent and received details are cleared.
+- Any draft (unapproved) results for the test are discarded.
+- The test no longer counts as collected, so the bill can now be cancelled or refunded.
+- The action is recorded in the audit log, with the reason.
+
+**When it is refused:**
+- The report has already been **approved or printed**.
+- The sample was never collected.
+- No reason was entered.
+- You do not have the **Lab Revert Sample** privilege. The button stays disabled.
+
+> **Note:** If **all** samples of a test are rejected, the test is treated as not collected. Its bill can then be cancelled or refunded without cancelling the sample collection.
+
+---
+
 ## Tips and Best Practices
 
 - Always document the rejection reason — this data feeds into quality monitoring reports.

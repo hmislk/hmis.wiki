@@ -21,6 +21,28 @@ OPD bills can be cancelled (voided) or refunded (cash returned to the patient). 
 
 > **Important:** A cancelled bill is not deleted — it remains in the system with `cancelled=true` for audit purposes. The bill items and fees remain visible for reporting.
 
+## Bills With a Collected Laboratory Sample
+
+Once the laboratory has collected a sample for a test on a bill, that bill **cannot be cancelled, refunded or returned by anyone**. No user privilege can override this. It applies to:
+- OPD individual bills
+- OPD batch bills
+- package bills
+- collecting centre bills
+
+If you try, the system shows a message like:
+
+> Cannot cancel this bill because the laboratory has already collected the sample for FBC (collected at 2026-10-08 09:30). Ask a laboratory user with the 'Lab Revert Sample' privilege to cancel the sample collection first.
+
+**If the bill genuinely needs to be cancelled or refunded:**
+1. Ask a laboratory user with the **Lab Revert Sample** privilege to cancel the sample collection. See [Cancelling a Sample Collection](LIMS-Sample-Rejection-and-Recollection#cancelling-a-sample-collection).
+2. After that, cancel or refund the bill as usual.
+
+A sample collection cannot be cancelled once the report has been approved or printed. From then on the bill stays as it is.
+
+A test whose samples have **all been rejected** counts as not collected, so its bill can be cancelled or refunded.
+
+Administrators can switch this protection off for a hospital with the application option **Block cancellation and refund of OPD, package and collecting centre bills once a lab sample is collected**. It is on by default.
+
 ## Bill Return / Refund (Cashier)
 
 For returning specific items and refunding the patient:
