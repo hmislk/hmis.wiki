@@ -21,9 +21,9 @@ OPD bills can be cancelled (voided) or refunded (cash returned to the patient). 
 
 > **Important:** A cancelled bill is not deleted — it remains in the system with `cancelled=true` for audit purposes. The bill items and fees remain visible for reporting.
 
-## Bills With a Collected Laboratory Sample
+## Bills With a Sample Accepted by the Laboratory
 
-Once the laboratory has collected a sample for a test on a bill, that bill **cannot be cancelled, refunded or returned by anyone**. No user privilege can override this. It applies to:
+Once the laboratory has **accepted** a sample for a test on a bill, that bill **cannot be cancelled, refunded or returned by anyone**. A sample that has only been collected or sent (not yet accepted by the laboratory) does not block anything. No user privilege can override this. It applies to:
 - OPD individual bills
 - OPD batch bills
 - package bills
@@ -31,7 +31,7 @@ Once the laboratory has collected a sample for a test on a bill, that bill **can
 
 If you try, the system shows a message like:
 
-> Cannot cancel this bill because the laboratory has already collected the sample for FBC (collected at 2026-10-08 09:30). Ask a laboratory user with the 'Lab Revert Sample' privilege to cancel the sample collection first.
+> Cannot cancel this bill because the laboratory has already accepted the sample for FBC (accepted at 2026-10-08 09:30). Ask a laboratory user with the 'Lab Revert Sample' privilege to cancel the sample collection first.
 
 **If the bill genuinely needs to be cancelled or refunded:**
 1. Ask a laboratory user with the **Lab Revert Sample** privilege to cancel the sample collection. See [Cancelling a Sample Collection](LIMS-Sample-Rejection-and-Recollection#cancelling-a-sample-collection).
@@ -41,7 +41,7 @@ A sample collection cannot be cancelled once the report has been approved or pri
 
 A test whose samples have **all been rejected** counts as not collected, so its bill can be cancelled or refunded.
 
-Administrators can switch this protection off for a hospital with the application option **Block cancellation and refund of OPD, package and collecting centre bills once a lab sample is collected**. It is on by default.
+Administrators can switch this protection off for a hospital with the application option **Block cancellation and refund of OPD, package and collecting centre bills once the laboratory has accepted a sample**. It is on by default.
 
 ## Bill Return / Refund (Cashier)
 
