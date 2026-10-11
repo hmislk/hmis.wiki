@@ -9,6 +9,15 @@ First, select the **department**, and then select "List Department Options". Onl
 
 *Department Options listed for one department — only rows scoped to that department appear.*
 
+The list includes two kinds of department option:
+
+- **Prefixed options** whose key starts with the department name, e.g. `OPD - Display Bill Details in Tooltip`.
+- **Department settings without a prefix**, such as the raw-text printing settings (`OPD Raw Text Bill Top Margin Lines`, `Inward Raw Text Receipt Line Width`). A setting of this kind appears here once it has been used in that department, for example after the first **Print (Raw Text)** from it.
+
+![Department Options for OPD filtered to "Raw Text", showing the OPD raw-text bill settings](images/department-options-department-linked-raw-text-rows.png)
+
+*Raw-text printing settings for the OPD department, editable with the Edit button like any other option.*
+
 ### Adding a brand-new option
 
 Select **Add New Option** to create a key that doesn't exist yet for the currently-selected department (the button is disabled until a department is picked). Enter the **Option Key** — just the part after the department name, e.g. `OPD Bill Receipt Title` for a key that will be saved as `OPD - OPD Bill Receipt Title` — pick a **Value Type**, enter an **Initial Value**, then select **Create**. If that key already exists for this department, the create is rejected.
