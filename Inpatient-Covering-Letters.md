@@ -86,24 +86,71 @@ Covering letters are commonly used for:
 
 ## Template Placeholders
 
-Document templates use placeholders that are automatically replaced with patient data when a letter is generated. Common placeholders include:
+Document templates use placeholders written in curly braces. When a letter is generated, each placeholder is replaced with the admission's data. The full list is also shown at the bottom of the template editor (**Inward Administration → Document Templates → Add Letter Template**).
+
+![Placeholder list in the letter template editor](images/21165-letter-placeholders.png)
+
+*The placeholder list shown under the template editor, including the credit company contact, commitment amount and final bill number.*
 
 | Placeholder | Replaced With |
 |---|---|
-| Patient name | Patient's full name with title |
-| BHT number | The admission's BHT number |
-| Age / Sex | Patient's age and gender |
-| Admission date | Date the patient was admitted |
-| Ward | Name of the ward where the patient is admitted |
-| Consultant | Name of the consulting doctor |
-| Diagnosis | Primary and secondary diagnoses |
-| Credit company name | Name of the selected credit company |
-| Policy number | Insurance policy number |
-| Current date | Today's date |
+| `{letter_date}` | Today's date |
+| `{name}` / `{patient_name}` | Patient's name with title |
+| `{age}`, `{sex}` | Patient's age and gender |
+| `{bht}` | The admission's BHT number |
+| `{doa}`, `{dod}` | Date of admission, date of discharge |
+| `{doctor}` | Admitting doctor |
+| `{institution}`, `{department}` | Hospital name, ward / department |
+| `{credit_company}` | Name of the selected credit company |
+| `{credit_company_address}` | Address of the credit company |
+| `{credit_company_contact}` | Contact person's name, as entered on the credit company's **Contact Person Details** tab |
+| `{policy_no}` | Policy number entered on the admission |
+| `{reference_no}` | Insurer reference number entered on the admission |
+| `{credit_limit}` | Credit limit entered for the credit company on the admission |
+| `{company_amount}` | The amount the selected credit company has committed to pay. After the final bill is processed this is the amount allocated to that company; before that it is the credit limit. Blank if neither exists |
+| `{final_bill}` | Total of the final bill (blank/zero until the final bill is processed) |
+| `{final_bill_no}` | Number of the current final bill, as printed on the final bill |
 
-Templates are created and managed by system administrators under **EMR → Settings → Document Templates**. See [Admin — Inpatient Form Templates](Admin-Inpatient-Form-Templates) for template configuration.
+Amounts are shown with thousand separators and two decimals (for example `99,000.00`). The credit company placeholders follow the credit company selected on the Letters page.
 
----
+Templates are created and managed by system administrators. See [Admin — Inpatient Form Templates](Admin-Inpatient-Form-Templates) for template configuration.
+
+### Example: Settlement of Medical Bill (single admission)
+
+To ask an insurer to settle one admission, create a letter template with text like the one below. Contact designation, hospital name, bank account details and the cheque wording are typed into the template as fixed text.
+
+```
+Date: {letter_date}
+
+{credit_company},
+{credit_company_contact},
+Senior Manager - Health Operation,
+{credit_company_address}
+
+Dear Sir/Madam,
+
+SETTLEMENT OF MEDICAL BILL
+Settlement of Hospital Charges Against Bill No {final_bill_no}
+{name}
+
+I wish to inform you that the above person has received treatment at this Hospital.
+Enclosed please find our bill for Rs. {company_amount} being his/her Hospital charges & Professional charges.
+You are kindly requested to remit this amount. Cheques to be written in favour of
+<hospital legal name> with the least possible, in the event of cheque payment.
+
+<bank account details>
+
+* Please note that prevailing bank overdraft interest rate will be applied for all overdue debts.*
+
+Thanking You,
+Yours' faithfully,
+Accountant
+{institution}
+```
+
+If your hospital quotes the full bill rather than the insurer's commitment, use `{final_bill}` instead of `{company_amount}` in the "Enclosed please find our bill for Rs." line.
+
+**Before generating:** enter the contact person on the credit company (**Administration → Manage Institutions → Credit Companies → Contact Person Details**), and make sure the final bill has been processed so the bill number and amounts are available.
 
 ## Multi-Credit-Company Support
 
