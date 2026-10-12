@@ -6,6 +6,12 @@ browser print path rasterises the page to a bitmap, which prints mushy and
 unreadable on an impact head. This page explains the two print options added to
 fix that and how to set up the client machine.
 
+## Video
+
+| Video | What it shows |
+|---|---|
+| [Raw Text printing for inpatient payment and deposit receipts](https://youtu.be/Hjr3UIW0_00) (about 3 min) | Cashiers and administrators: turning on Raw Text in Settings, setting the line width, printing a payment receipt as a `.prn` file, the one-time printer setup panel, and reprinting the original or a duplicate |
+
 ## Choosing the paper type
 
 The deposit, payment and reprint screens show the print buttons for the paper type chosen
@@ -14,8 +20,8 @@ Types* privilege):
 
 | Paper type | Set for | Buttons shown | Use with |
 |---|---|---|---|
-| POS / 5×5 / 5×5 Custom 3 / A4 | the whole hospital | **Print** | Laser / inkjet / POS printers. |
-| Dot-Matrix Paper (LQ-310) | the whole hospital | **Print** and **Print (Dot-Matrix)**: a clean monospace receipt printed through the browser dialog | LQ-310 with the ESC/P driver set to a native font (Track A below). Try this first. |
+| POS / 5×5 / 5×5 Custom 3 / A4 | the logged-in department | **Print** | Laser / inkjet / POS printers. |
+| Dot-Matrix Paper (LQ-310) | the logged-in department | **Print** and **Print (Dot-Matrix)**: a clean monospace receipt printed through the browser dialog | LQ-310 with the ESC/P driver set to a native font (Track A below). Try this first. |
 | Raw Text (Dot-Matrix) | the logged-in department | **Print (Raw Text)** only. The receipt downloads as a `.prn` file that the print agent sends straight to the printer. | When **Print (Dot-Matrix)** is still not crisp enough (Track B below). |
 
 When a department uses **Raw Text**, it replaces the other paper types on that department's
