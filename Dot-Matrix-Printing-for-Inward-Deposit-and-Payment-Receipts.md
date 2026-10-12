@@ -6,22 +6,34 @@ browser print path rasterises the page to a bitmap, which prints mushy and
 unreadable on an impact head. This page explains the two print options added to
 fix that and how to set up the client machine.
 
-## The three print buttons
+## Choosing the paper type
 
-On the deposit / payment print-preview screen (and their reprint screens):
+The deposit, payment and reprint screens show the print buttons for the paper type chosen
+in **Settings** (the cog on the receipt preview; needs the *Change Receipt Printing Paper
+Types* privilege):
 
-| Button | What it does | Use when |
-|---|---|---|
-| **Print** | The existing paper format (POS / 5×5 / A4 as configured). | Laser / inkjet / POS printers. |
-| **Print (Dot-Matrix)** | A clean monospace receipt, printed through the normal browser dialog. | LQ-310 with the ESC/P driver set to a native font (see below). Try this first. |
-| **Print (Raw Text)** | Downloads a `.prn` file of the receipt as raw text. A small agent on the PC sends it straight to the printer, bypassing the driver. | If **Print (Dot-Matrix)** is still not crisp enough. Matches how standalone billing apps print. |
+| Paper type | Set for | Buttons shown | Use with |
+|---|---|---|---|
+| POS / 5×5 / 5×5 Custom 3 / A4 | the whole hospital | **Print** | Laser / inkjet / POS printers. |
+| Dot-Matrix Paper (LQ-310) | the whole hospital | **Print** and **Print (Dot-Matrix)**: a clean monospace receipt printed through the browser dialog | LQ-310 with the ESC/P driver set to a native font (Track A below). Try this first. |
+| Raw Text (Dot-Matrix) | the logged-in department | **Print (Raw Text)** only. The receipt downloads as a `.prn` file that the print agent sends straight to the printer. | When **Print (Dot-Matrix)** is still not crisp enough (Track B below). |
+
+When a department uses **Raw Text**, it replaces the other paper types on that department's
+screens. The preview then shows an approximate picture of the dot-matrix print. The
+**Raw Text (Dot-Matrix)** card in **Settings** also sets that department's top margin, line
+width, pre-printed stationery and which patient rows to print.
+
+A collapsed **Raw text printer setup (one-time per PC)** panel under the preview has the
+**Download print agent (.zip)** button and the short setup steps. Track B below has the
+full details.
 
 ### Reprinting an original or a duplicate (Raw Text)
 
 If the first print fails (printer jam, breakdown, paper out), open the bill
 again from **Money icon → Payment Management → Inward Deposit → Deposit
 Search** (or **Payment Search**) and click the bill to open its reprint screen.
-The reprint screen has two Raw Text buttons:
+When the department uses the Raw Text paper type, the reprint screen previews both copies
+and has two Raw Text buttons:
 
 | Button | Prints |
 |---|---|
@@ -83,8 +95,8 @@ this procedure.
 1. **Share the printer locally**: Printer Properties → **Sharing** tab → tick
    "Share this printer". Any share name will do — the agent looks it up from
    the printer name.
-2. Copy the contents of `tools/client-print-agent/` (from the repo) to
-   `C:\hmis-print\`.
+2. On a deposit or payment receipt screen, open **Raw text printer setup (one-time per PC)**
+   under the preview, click **Download print agent (.zip)** and unzip it to `C:\hmis-print\`.
 3. Copy `print-agent-config.example.json` to `print-agent-config.json` in that
    same folder and set:
    - `WatchFolder` — where Chrome saves the `.prn` files, e.g. `C:\hmis-print`
