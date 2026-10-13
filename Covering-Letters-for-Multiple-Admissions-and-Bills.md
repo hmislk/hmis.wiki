@@ -24,7 +24,7 @@ An administrator creates the templates once.
 1. Go to **Administration → Manage Inpatient Services → Document Templates**.
 2. Click **Add Covering Letter Template**.
 3. Enter a **Name** (for example "Dialysis Covering Letter").
-4. Under **Table columns**, tick the columns the table should show. They always print in this order: Ref No (printed as *BHT No* or *Bill No*), Date, Patient, Policy No, Amount. A **No** column is added first and a **Total** row last.
+4. Under **Table columns**, tick the columns the table should show. They always print in this order: Ref No (printed as *BHT No* or *Bill No*), Date, Patient, Policy No, Bill Amount, Company Amount. **Bill Amount** is the whole bill (for an admission, the final bill total). **Company Amount** is the credit company's share: for an admission, the amount committed to that company when the final bill was processed (the whole bill if no commitment was recorded); for an OPD credit bill it is the bill amount. Tick either or both. Each amount column gets its own total. A **No** column is added first and a **Total** row last.
 5. Write the letter in **Template Content**. Put `{rows_table}` where the table should go.
 6. Click **Save Template**.
 
@@ -44,7 +44,9 @@ To change a template later, use **List Covering Letter Templates** on the same t
 | `{credit_company}`, `{credit_company_address}`, `{credit_company_contact}` | The credit company chosen on the page, its address and its contact person |
 | `{name}` | Patient name, **only if every selected row is the same patient** |
 | `{policy_no}` | Policy / P/F/M No, **only if every selected row has the same number** |
-| `{total}`, `{count}` | Total amount and number of rows |
+| `{total}` | Total of the Bill Amount column |
+| `{company_total}` | Total of the Company Amount column |
+| `{count}` | Number of rows |
 | `{from_date}`, `{to_date}` | Earliest and latest date among the selected rows |
 | `{issuer}`, `{issuer_address}`, `{issuer_phone}` | The issuing institution's name, address and phone |
 | `{issuer_bank}`, `{issuer_branch}`, `{issuer_account_no}` | The issuing institution's bank, branch and account number |
@@ -61,7 +63,7 @@ To change a template later, use **List Covering Letter Templates** on the same t
 4. Select the **Credit Company** (required).
 5. Optionally select a **Patient** — useful for a dialysis letter.
 6. Set **From** and **To**. For admissions this is the discharge date; for OPD bills it is the bill date.
-7. For admissions you can also filter by **Admission Type** and **Department**. For OPD bills, **Only unsettled bills** (ticked by default) hides bills already paid by the company.
+7. For admissions you can also filter by **Admission Type** and **Department**. **Only unsettled** is unticked by default, so every matching BHT or bill is listed. Tick it to hide admissions or bills the credit company has already paid in full.
 8. Click **Fill**.
 9. Tick the rows to include. **Selected** and **Selected total** update as you tick.
 10. Choose the **Template** and click **Generate Letter**.
@@ -110,7 +112,7 @@ No template of type *CoveringLetter* exists yet. See [Before you start](#before-
 `{issuer_bank}`, `{issuer_branch}` and `{issuer_account_no}` come from the issuing institution's record. If they are not filled in there, type the bank details into the template as fixed text instead.
 
 ### "No records found"
-Check the date range (discharge date for admissions, bill date for OPD), the credit company, and — for OPD — whether **Only unsettled bills** is hiding bills that are already paid.
+Check the date range (discharge date for admissions, bill date for OPD), the credit company, and whether **Only unsettled** is ticked and hiding records the company has already paid.
 
 ## Related pages
 
