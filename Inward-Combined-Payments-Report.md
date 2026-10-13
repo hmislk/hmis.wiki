@@ -76,14 +76,17 @@ Above the results, four figures summarise the whole period: **Received**,
 **Download as Excel** appears once the report has been generated. It exports
 what the selected view shows:
 
-- **Summary** exports the per-type totals table.
-- **Grouped** and **Details** views export every bill, in the same order as
-  on screen — all rows, not just the page currently displayed.
+- **Summary** exports the per-type totals table, on a sheet named **Summary**.
+- **Grouped** and **Details** views export every bill on a sheet named
+  **Payments**, in the same order as on screen — all rows, not just the page
+  currently displayed.
 - Every export ends with a **Period totals** block under the table: Received,
   Refunded, Cancelled, Net and the number of cancelled bills, the same figures
   as the four boxes above the results.
-- In a **Grouped** view the workbook also has a second sheet, **Totals**, with
-  the group subtotals and a grand total, as shown above the rows on screen.
+- In a **Grouped** view the workbook opens on an extra first sheet with the
+  group subtotals and a grand total, as shown above the rows on screen:
+  **By Bill Type** (one line per bill type) or **By BHT** (one line per
+  admission). The **Payments** sheet follows it.
 
 ## Related Reports
 
