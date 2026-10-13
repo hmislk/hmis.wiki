@@ -5,7 +5,7 @@ This page allows authorised staff to change the payment method, discount scheme,
 **Page:** Inpatient Dashboard → **Edit Payment Details**  
 **XHTML:** `/inward/inward_edit_admission_payment.xhtml`  
 **Controller:** `BhtEditController`  
-**Privilege:** `InwardAdmissionsEditAdmission`
+**Privilege:** `InwardEditPaymentDetails`
 
 ---
 
@@ -43,20 +43,37 @@ Depending on your hospital's configuration, the **Claimable** checkbox may be au
 
 ## Credit Companies
 
-When the payment method is set to **Credit**, the **Credit Companies** panel appears:
+The **Credit Companies** panel is always available on this page, independent of the Payment Method field above it:
 
-1. Use the **Company Name** dropdown to search and select the credit company or insurer
+1. Use the **Company** dropdown to search and select the credit company or insurer
 2. Enter the **Credit Limit** (the maximum amount the company will cover for this admission)
-3. Optionally enter a **Description**, **Policy Number**, and **Reference Number**
-4. Click **Add Credit Company** to attach it to the admission
+3. Optionally enter a **Policy No** and **Reference No**
+4. Click **Add** to attach it to the admission
 
 Multiple credit companies can be added if the bill is to be split across more than one payer. The patient is responsible for any balance above the credit limits.
+
+Each row in the table has its own **Save** (disk) and **Remove** (trash) icons:
+
+- **Save** on a row updates that company's Credit Limit / Policy No / Reference No immediately.
+- **Remove** asks for confirmation ("Remove this credit company?") before proceeding. Clicking **Yes** retires that credit company immediately — this does **not** wait for, or depend on, the page-level **Save** button described below. If you remove a company you still need, add it again the same way; a previously-removed company can always be re-added.
+
+![Confirm Remove dialog on the Credit Companies panel](images/24471-edit-payment-details-confirm-dialog.png)
+
+*Clicking the trash icon on a credit company row asks for confirmation before removing it.*
+
+![Credit Companies table after confirming a removal](images/24471-edit-payment-details-after-remove.png)
+
+*After confirming, the row disappears from the table immediately — independent of the page's Save button.*
 
 ---
 
 ## Saving
 
-Click **Save** to apply the changes. The new payment details are immediately reflected on the admission record and will be used for all future billing on this admission.
+The **Save** button sits in the **Payment Details** panel's own header and only saves that panel's three fields: **Select Payment Method**, **Discount Scheme**, and **Claimable/Non-Claimable**. It does not touch the Credit Companies list — that list is self-saving, as described above. This separation is intentional: it lets you add, edit, or remove credit companies without affecting the payment method settings you haven't finished editing yet, and vice versa.
+
+![Save button inside the Payment Details panel header](images/24471-edit-payment-details-save-moved.png)
+
+*The Save button lives in the Payment Details panel's own header, making clear it only saves Payment Method / Discount Scheme / Claimable — not the Credit Companies list below it.*
 
 ---
 

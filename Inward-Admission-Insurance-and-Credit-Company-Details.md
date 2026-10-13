@@ -30,7 +30,19 @@ On the admission form, locate the **Payment Details** panel.
 
 4. Repeat for each additional insurer. A patient can have more than one credit company recorded — for example, a primary insurer and a secondary corporate credit scheme.
 
-5. The table shows each payer's name, credit limit, policy number, and reference number. Use the **×** button to remove an entry before saving.
+5. The table shows each payer's name, credit limit, policy number, and reference number. Use the **×** button to remove an entry before saving — this always removes the exact row you clicked, even when several credit companies are listed.
+
+![Payment Responsibility table with three credit companies added](images/24470-before-fix-admit-3-companies.png)
+
+*Three credit companies added to a new admission: People's Insurance, Sri Lanka Army - Suwa Sahana Fund, and Aitken Spence.*
+
+![Table after removing the middle row](images/24470-after-fix-remove-middle-company.png)
+
+*Clicking × on Sri Lanka Army (row 2) removes exactly that row — People's Insurance and Aitken Spence are untouched.*
+
+![Table after removing the last row](images/24470-after-fix-remove-last-company.png)
+
+*Clicking × on the last row (Aitken Spence) removes exactly that row, leaving only People's Insurance.*
 
 > **Note:** A warning is displayed at the bottom of the table reminding staff that the patient is responsible for any balance that exceeds the combined credit limits. The exact patient portion is calculated at the time of discharge billing.
 
@@ -71,10 +83,10 @@ Insurance and credit company details can be updated at any time while the patien
 
 4. To add a new credit company: fill in the entry form and click **Add**.
 5. To edit an existing entry: update the Credit Limit, Policy Number, or Reference Number directly in the table row and click the **Save** (disk) icon on that row.
-6. To remove an entry: click the **Remove** (trash) icon on that row.
-7. Click **Save** at the top to confirm all changes. Click **Inpatient Dashboard** to return without saving.
+6. To remove an entry: click the **Remove** (trash) icon on that row, then confirm in the **Confirm Remove** dialog that appears.
+7. The **Save** button in the **Payment Details** panel only applies to the Payment Method, Discount Scheme, and Claimable fields above the Credit Companies panel — it does not need to be clicked to save credit company changes. Click **Inpatient Dashboard** to return to the dashboard.
 
-Changes made here are persisted immediately and will be reflected in the final bill calculation.
+Every Add, row-level Save, and Remove in the Credit Companies panel is persisted immediately when clicked — none of them wait for the page-level Save button. A removed credit company can be added again at any time using the same **Add** form.
 
 ---
 
