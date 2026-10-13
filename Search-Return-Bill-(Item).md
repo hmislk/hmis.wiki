@@ -1,22 +1,36 @@
-**Path:** Pharmacy > Retail Transactions > Search Return Bill (Item)
+**Path:** Pharmacy > Sale > Search Return Bill (Item)
 
-![screencapture-qa-carecode-org-qa1-faces-pharmacy-pharmacy-search-return-bill-pre-xhtml-2025-06-05-08_00_44](https://github.com/user-attachments/assets/704ef39b-41bb-487c-aa98-ab2a9f8e892b)
+![Search Return Bill (Item) with one refund payment row per return](images/24483-after-single-refund-row.png)
 
-Here you can search return bills using,
-* From Date
-* To Date
-* Sale Bill No
+*Each item return lists its refund payment once, on the right, with the refunded amount.*
+
+You can search return bills by:
+* From Date and To Date
+* Sale Bill No (the original sale)
 * Return Bill No
-* Net Total
+* Net Total: type the amount as shown, e.g. `16.50`. Return amounts are stored as negative values, but you don't need to type the minus sign. A comma is accepted (`1,940.00`). If the value isn't a number, an error message appears.
 
-Then the following information about the bill will be displayed:
+Select **Search** to list the latest returns, or **Search All** to list every return in the date range.
+
+For each return, the page shows:
 * Sale Bill No
 * Return Bill No
 * Item Return At
 * Item Return By
+* The refund payment made for that return (Return Items and Payments), with its bill number, time, user and amount
 
-By selecting Cancel Return Bill Item under Actions, you can cancel the return bill.
+Select **View Bill** to open the item return bill. Select the blue button on a refund payment row to open the **Pharmacy Return Cash Bill Reprint**. From there you can reprint the refund bill or, if refund cancellation is allowed, cancel it.
 
-To see more details about the bill, select the View Bill Button.
+## Reprinting a refund bill
+
+![Pharmacy Return Cash Bill Reprint screen](images/24484-return-cash-reprint-screen.png)
+
+*The reprint screen. The blue Print button (native printers) is on the screen only.*
+
+**Reprint** prints only the bill. The Print button for native printers is not printed on the bill.
+
+![Printed refund bill without a Print button](images/24484-return-cash-reprint-print-view.png)
+
+*What the printer receives: the duplicate refund bill, without any buttons.*
 
 [Back](https://github.com/hmislk/hmis/wiki/Pharmacy-Sale)
