@@ -83,6 +83,7 @@ Inpatient Module
 * [Inpatient Analytics](https://github.com/hmislk/hmis/wiki/Inpatient-Analytics)
 
 * [Inpatient Covering Letters](https://github.com/hmislk/hmis/wiki/Inpatient-Covering-Letters)
+* [Covering Letters for Multiple Admissions and Bills](https://github.com/hmislk/hmis/wiki/Covering-Letters-for-Multiple-Admissions-and-Bills)
 
 [Back](https://github.com/hmislk/hmis/wiki/User-Manual)
 

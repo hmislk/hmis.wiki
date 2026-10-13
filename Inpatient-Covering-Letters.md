@@ -11,6 +11,8 @@ Covering letters are commonly used for:
 - Medical reports for employers or insurers
 - Any formal correspondence linked to an admission
 
+> **One letter for several admissions or bills?** For a dialysis covering letter listing several BHTs, or an OPD invoice listing several patients' bills, use [Covering Letters for Multiple Admissions and Bills](Covering-Letters-for-Multiple-Admissions-and-Bills) instead.
+
 **Page:** Admission Profile → Clinical Data → **Letters**
 **XHTML:** `/inward/inward_letters.xhtml`
 **Controller:** `InpatientClinicalDataController` / `DocumentTemplateController`
@@ -205,6 +207,7 @@ Access to the Letters page requires the **InpatientLetter** privilege. If the **
 
 ## Related Features
 
+- [Covering Letters for Multiple Admissions and Bills](Covering-Letters-for-Multiple-Admissions-and-Bills)
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard)
 - [Inpatient — Document Upload](Inpatient-Document-Upload)
 - [Admin — Inpatient Form Templates](Admin-Inpatient-Form-Templates)

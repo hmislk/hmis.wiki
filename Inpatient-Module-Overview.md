@@ -148,6 +148,7 @@ All inpatient actions branch from or return to the Admission Profile.
 | Ward medicine request/issue/return | [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow) |
 | Ward medication administration | [Ward Medication Administration and Stock Deduction](Ward-Medication-Administration-and-Stock-Deduction) |
 | Covering letters | [Inpatient Covering Letters](Inpatient-Covering-Letters) |
+| Covering letters for several BHTs / bills | [Covering Letters for Multiple Admissions and Bills](Covering-Letters-for-Multiple-Admissions-and-Bills) |
 | Send email | [Inpatient — Send Email](Inpatient-Send-Email) |
 | Document upload | [Inpatient — Document Upload](Inpatient-Document-Upload) |
 | Module administration | [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) |
