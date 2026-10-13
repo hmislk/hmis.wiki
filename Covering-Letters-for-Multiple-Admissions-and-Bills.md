@@ -30,7 +30,7 @@ An administrator creates the templates once.
 
 ![Covering letter template with table columns ticked](images/24462-covering-letter-template.png)
 
-*An OPD insurer invoice template: Ref No, Patient, Policy No and Amount are ticked, and the content uses `{rows_table}`, `{total}` and `{count}`.*
+*An OPD insurer invoice template: Ref No, Patient, Policy No and Bill Amount are ticked, and the content uses `{rows_table}`, `{total}` and `{count}`.*
 
 To change a template later, use **List Covering Letter Templates** on the same tab.
 
@@ -70,7 +70,7 @@ To change a template later, use **List Covering Letter Templates** on the same t
 
 ![Covering Letters page with admissions listed](images/24462-covering-letters-batch.png)
 
-*Admissions for one credit company. The last two rows show the Reference No of the letter they were already sent in.*
+*Admissions for one credit company, with the bill amount and the credit company's share. Rows already in a saved letter show its Reference No.*
 
 The letter opens in a print view. Click **Print** to print it, **Back to Batch** to return to your list, or **Saved Letters** to see all letters.
 
