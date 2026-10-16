@@ -9,7 +9,12 @@ When patients pay by **Card**, **Cheque**, **Bank Slip**, **eWallet**, or any ot
 - The bank confirms a deposit slip
 - The eWallet provider remits the batch
 
-The **Settlement** workflow records this confirmation. Once a non-cash payment has been settled, it leaves the cashier's responsibility — it no longer appears in any future handover.
+The **Settlement** workflow records this confirmation. Every settlement is a two-step process:
+
+1. The holder of the payments **submits a settlement request**.
+2. A different, authorised user **approves** (or rejects) it.
+
+Only after approval does the payment leave the cashier's responsibility. From then on it no longer appears in any handover.
 
 > Settlement is for **non-cash payments only**. Cash deposits use the existing [Bank Deposit](Cashbook#bank-deposits) workflow.
 
@@ -19,98 +24,109 @@ The **Settlement** workflow records this confirmation. Once a non-cash payment h
 
 A cashier who collects a non-cash payment hands the physical document over at shift end. The receiving cashier hands it over again at their shift end. This chain continues — typically ending at a main cashier or accounts officer — until the bank or processor confirms receipt.
 
-Until that external confirmation happens, the document **must** keep appearing in handovers because the holder is still physically responsible for it. The system does this automatically: any non-cash payment whose `currentHolder` is not `null` is included in that user's next handover.
-
-After Settlement, `currentHolder` is set to `null` and the payment is excluded from all future handovers.
+Until that confirmation is recorded **and approved**, the document keeps appearing in the holder's handovers, because the holder is still physically responsible for it.
 
 ---
 
-## How Settlement Works
+## Where to Find It
 
-### Step 1 — Pick a Department
+**Menu → Financial Transaction Manager → Drawer**:
 
-Open **Settle Non-Cash** from the Financial Transaction Manager menu. The page first asks you to choose a **department**. The dropdown lists only departments where you currently hold pending non-cash payments.
+- **Settle Non-Cash Payments** — submit a settlement request (privilege: *Settle Non-Cash Payments*)
+- **Non-Cash Settlement Approvals (n)** — approve or reject requests; *n* is the number waiting (privilege: *Approve Non-Cash Settlement*)
 
-> A single settlement bill always covers **one department**. If you hold payments from several departments, you settle each department separately. This keeps each department's cash book and audit trail clean.
+![Drawer menu with the settlement buttons](images/non-cash-settlement-menu.png)
 
-### Step 2 — Identify Pending Items
+*The Drawer section of the Financial Transaction Manager. The number in brackets is how many requests are waiting for approval.*
 
-After picking a department, the page lists every non-cash payment in that department that:
+---
 
-- Is currently held by you (`currentHolder` = you)
-- Has not yet been settled (`paymentSettled` = false)
-- Has been through at least one accepted handover (so the cash book already has the entry)
+## Step 1 — Submit a Settlement Request
 
-Items are grouped by payment method (Card, Cheque, Slip, eWallet, Online Settlement).
+1. Open **Settle Non-Cash Payments** and pick a **department**. The list shows only departments where you hold non-cash payments that are ready to settle.
+2. Tick the payments being settled in this batch. A payment is listed only if:
+   - you currently hold it,
+   - it has been through at least one accepted handover,
+   - it is not already in a settlement request waiting for approval, and
+   - it is not inside a handover you sent that has not been accepted yet.
+3. Enter the **Settlement Reference** (POS batch ID, bank deposit slip number, processor or eWallet remittance reference) and any comments.
+4. Click **Submit for Approval**.
 
-### Step 3 — Select and Enter References
+![Selecting payments for a settlement request](images/non-cash-settlement-submit.png)
 
-Tick the payments you are settling in this batch. Enter the external reference number for each (or for the whole batch if your bank/processor lodges them as one):
+*Tick the payments in the batch, enter the reference, then Submit for Approval.*
 
-| Method | Reference to capture |
+A **Settlement Request** slip is shown, marked **PENDING APPROVAL**, with a request number (NCSET-…). Print it if your process needs a paper copy. It has signature lines for **Requested By** and **Approved By**.
+
+![Settlement request slip pending approval](images/non-cash-settlement-pending-slip.png)
+
+*The request slip. Nothing is settled yet. The payments stay with you until the request is approved.*
+
+> A single request always covers **one department**. If you hold payments from several departments, submit one request per department.
+
+---
+
+## While a Request Is Waiting
+
+- The payments stay in your name, but they are **locked**: they cannot be picked for another request and cannot be handed over.
+- **You cannot end your shift or create a handover** until every request of yours has been approved, rejected or withdrawn. See [Starting and Ending a Shift](Finance-Starting-and-Ending-a-Shift).
+- Your waiting requests are listed at the top of the **Settle Non-Cash Payments** page. Use **Withdraw** to cancel one yourself, for example if you picked the wrong payments. The payments then return to your list.
+
+![My pending settlement requests with Withdraw](images/non-cash-settlement-my-pending.png)
+
+*Your waiting requests, with a Withdraw button for each.*
+
+---
+
+## Step 2 — Approve or Reject
+
+The approver opens **Non-Cash Settlement Approvals**. Waiting requests are always listed, whatever dates are set. Use the Status filter (Approved, Rejected, Cancelled) and the date range to look at past requests.
+
+1. Click **View** on a request to see its payments.
+2. Check them against the bank statement or the processor's batch report.
+3. Click **Approve**, or enter a **Rejection reason** and click **Reject**.
+
+![Approving a settlement request](images/non-cash-settlement-approval.png)
+
+*The approver sees the payments in the request. A rejection needs a reason.*
+
+You **cannot approve or reject your own request**. The buttons are disabled for the requester, and hovering over them explains why. Another user with the *Approve Non-Cash Settlement* privilege must act on it.
+
+### What approval does
+
+- Each payment is marked **settled** and leaves the cashier's responsibility. It no longer appears in any handover.
+- The settled amounts are **taken out of the requester's drawer**, separately for each payment method (Card, Cheque, Slip, …). Each one is recorded in the drawer history against the requester, with the approver as the person who made the entry.
+- The request and its settlement bill record who approved it and when.
+
+### What rejection does
+
+- The payments go back to the requester's list of payments to settle.
+- Nothing changes in the drawer.
+- The requester can end their shift and hand over again (if they have no other waiting request).
+
+> **The Cash Book is not updated by settlement.** The payment was recorded in the cash book at its first handover.
+
+---
+
+## Cancelling an Approved Settlement
+
+An approved settlement can be cancelled (whole settlement only). Cancellation:
+
+- returns the payments to the holder at the time of settlement, unsettled, so they appear in that holder's next handover;
+- puts the amounts back into that holder's drawer.
+
+Settlements made before the approval step was introduced never took money out of the drawer, so cancelling one of those does not put money back either.
+
+> **Bounced cheques and chargebacks are different.** If a cheque clears and is settled, then later bounces, that is a real financial discrepancy and is handled through a separate process — not by cancelling the settlement.
+
+---
+
+## Required Privileges
+
+| Privilege (Cash Transaction category) | Allows |
 |---|---|
-| Card | POS batch ID and/or processor settlement reference |
-| Cheque | Bank clearance confirmation; individual cheque numbers are already on the payment |
-| Slip | Bank deposit slip number |
-| eWallet | Provider's remittance reference number |
-
-### Step 4 — Submit
-
-The system creates a **Payment Settlement Bill** linking all selected payments. For each payment:
-
-- `paymentSettled` is set to **true**
-- `paymentSettlementBill` points to the new settlement bill
-- `currentHolder` is set to **null**
-
-These payments no longer appear in any cashier's handover or "Pending Settlement" view.
-
-> **The Cash Book is NOT updated by Settlement.** The payment was already recorded in the cash book at first handover. Settlement is a status transition, not a financial movement.
-
-### Step 5 — Print the Settlement Bill
-
-Immediately after submitting, the page switches to a **print preview** showing the newly created Payment Settlement Bill:
-
-- Institution, department, bill number, date, settled-by user, reference number, and any comments
-- A table of every payment included in the settlement (method, originating bill, reference, bank, amount)
-- The total settled amount
-- Two signature lines: **Settled By** and **Verified By**
-
-Two buttons are available at the top of the preview:
-
-- **Print** — opens the browser's print dialog with only the bill preview region
-- **Prepare New Settlement** — returns to the form to start another settlement
-
-When you leave the page and come back later, the print preview is **not** shown again — the page always opens in form mode, ready for a new settlement.
-
----
-
-## What Settlement is Not
-
-| Settlement is… | Settlement is NOT… |
-|---|---|
-| A status change marking that the bank/processor has confirmed the payment | A cash deposit (use **Bank Deposit** for cash) |
-| Available only after the payment has been through first handover | Available for cash payments — they are settled via denomination handover + Bank Deposit |
-| Reversible by cancelling the Payment Settlement Bill | A way to record bounced cheques or chargebacks — those go through a separate reconciliation process |
-
----
-
-## Cancelling a Settlement
-
-If a settlement was created in error (wrong items selected, wrong batch), it can be cancelled. Cancellation reverses the three field updates:
-
-- `paymentSettled` returns to **false**
-- `paymentSettlementBill` is cleared
-- `currentHolder` is restored to the user who held the payment at the time of settlement
-
-The payment re-enters the holder's pending list and will appear in their next handover.
-
-> **Bounced cheques and chargebacks are different.** If a cheque clears and is settled, then later bounces, that is a real financial discrepancy and is handled through the planned reconciliation process — not by cancelling the settlement.
-
----
-
-## Required Privilege
-
-To use Settle Non-Cash, a user must have the **Settle Non-Cash Payments** privilege assigned under the *Cash Transaction* category.
+| **Settle Non-Cash Payments** | Submit and withdraw settlement requests |
+| **Approve Non-Cash Settlement** | Approve or reject other users' settlement requests |
 
 ---
 
@@ -119,9 +135,9 @@ To use Settle Non-Cash, a user must have the **Settle Non-Cash Payments** privil
 | Term | Meaning |
 |---|---|
 | **Bank Deposit** | Cash physically deposited at the bank (existing workflow) |
-| **Settlement** | Non-cash payment confirmed by bank or processor (this workflow) |
-| **Pending Settlement** | A non-cash payment currently held by a user that has not yet been settled |
-| **Holder / `currentHolder`** | The user currently responsible for the physical document |
+| **Settlement request** | A batch of non-cash payments submitted as confirmed by the bank or processor, waiting for approval |
+| **Settlement** | An approved request: the payments are settled |
+| **Holder** | The user currently responsible for the physical document |
 
 ---
 

@@ -40,6 +40,16 @@ If you try to process a payment before starting a shift, the system displays a v
 4. If the shift end involves a handover to another cashier, proceed to [Shift Handover](Finance-Shift-Handover).
 5. Click **Confirm** to close the shift.
 
+### When You Cannot End Your Shift: Settlement Awaiting Approval
+
+If you have submitted a [Non-Cash Settlement](Non-Cash-Settlement) that has not yet been approved or rejected, the system will not let you end your shift or create a handover. **End Shift** and **Handover Current Shift** show a message naming the request:
+
+![End Shift blocked by a settlement awaiting approval](images/non-cash-settlement-shift-end-blocked.png)
+
+*End Shift is refused while settlement request NCSET-… is still waiting for approval.*
+
+To continue, ask an approver to approve or reject the request, or withdraw it yourself from **Settle Non-Cash Payments → My pending settlement requests**. No configuration option overrides this block.
+
 ### Shift End Summary Pages
 
 | Page | Purpose |
