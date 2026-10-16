@@ -24,6 +24,22 @@ Main Menu → Financial Transaction Manager → **Handover** tab
 
 > **Note:** You cannot hand over a shift to yourself. If you select your own name and click **Handover**, the system rejects it with **"Cannot handover to yourself. Please select a different user."** and no handover is created.
 
+### Floats and Shift Shortage Rows
+
+Rows with the type **Floats** are cash movements in or out of your drawer that are not collections, for example a **Deposit to Safe/Bank**, a withdrawal, or a float increase or decrease. They show the institution name like any other row, and a deposit shows as a negative cash amount.
+
+A shift shortage you recorded with **Record Shift Shortage** gets its own row. Its Institution column shows **Shortage Bill** in red (**Shift Shortage** on the receipts and on the receiving cashier's accept page). It is never combined with a bank deposit made on the same day.
+
+![Handover rows: a bank deposit shows the institution, and the shift shortage is a separate row labelled Shortage Bill](images/24555-after-handover-start.png)
+
+*A Rs 300 bank deposit (institution shown) and a separate Rs 50 shift shortage (Shortage Bill) on the Handover Current Shift page.*
+
+On the handover receipt, the **Shortage Transactions** section lists only shift shortage bills, not deposits or other float movements.
+
+![Handover receipt: the deposit shows the institution and the Shortage Transactions section lists only the shortage bill](images/24555-after-handover-view.png)
+
+*The handover receipt lists the deposit with its institution; only the shortage appears under Shortage Transactions.*
+
 ### Print Options
 
 From the handover summary print, click **View Details** to open the detailed receipt.
