@@ -63,6 +63,18 @@ The toggle now defaults to **ticked** on every route into this page, so the **Ne
 
 Earlier releases left this toggle unticked when a version was opened from **Manage Final Bills → View / Print** (and from the Admission Profile **Final Bill** button when only one version existed), so those tabs first rendered a lower, hospital-only Net Total until the toggle was ticked by hand — while the same version opened from **Final Bill Search** looked correct. See [issue #23652](https://github.com/hmislk/hmis/issues/23652).
 
+### Patient Panel
+
+The patient panel at the top left always shows the admitted patient of the bill being viewed. This page has no patient search, so a phone-number search left open on another screen (for example **Patient Admit**, where several patients share the same phone number and none was selected) no longer affects it.
+
+![Final Bill page with the patient panel showing the admitted patient's details](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/24417-after-final-bill-patient-details.png)
+
+*The patient panel shows the bill's patient (identifying values redacted), even after an unfinished shared-phone search on Patient Admit.*
+
+The panel can open in edit mode. Click the eye/pencil toggle in its header to switch between viewing and editing the patient's details.
+
+Earlier releases showed a list of every patient sharing that phone number, each with a **select** button, in place of the patient's details. See [issue #24417](https://github.com/hmislk/hmis/issues/24417). **Manage Final Bills** and **Provisional Bill Edit** use the same panel and had the same problem; they are fixed as well.
+
 ## Numbering
 
 All versions of one admission's final bill share the **same base bill number** — the institution/department prefix and sequence number are fixed at whatever version 1 used — with a plain incrementing suffix for the version:
