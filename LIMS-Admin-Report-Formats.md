@@ -117,6 +117,12 @@ After adding report items, use the **Preview** function (if available) or create
 
 ---
 
+## Reports With More Than One Page
+
+A report can have a second page, for example results on page 1 and analyzer graphics on page 2. See [Two-Page Lab Reports](https://github.com/hmislk/hmis/wiki/LIMS-Two-Page-Lab-Reports).
+
+---
+
 ## Tips
 
 - Start with a simple format (two or three columns) and test it before adding complex positioning.
