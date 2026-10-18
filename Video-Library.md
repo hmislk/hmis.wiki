@@ -12,6 +12,7 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 
 | Topic | Video | Language | Audience | Written article | Updated |
 |---|---|---|---|---|---|
+| New system updates, 28 June 2025 | [Watch](https://youtu.be/ZurEvi3-xqs) (4 min) | English | All users | — | 2025-06-28 |
 | How to log in and select your department | [Watch](https://youtu.be/kMYI3JRv5OQ) (under 1 min) | English | All users | — | 2026-09-26 |
 | How to log in and select your department | [Watch](https://youtu.be/iSDbi7o21zc) (under 1 min) | Sinhala | All users | — | 2026-09-26 |
 
@@ -78,6 +79,7 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | Topic | Video | Language | Audience | Written article | Updated |
 |---|---|---|---|---|---|
 | Direct transfer issue | [Watch](https://youtu.be/CYzMPuWkcAA) (3 min) | English | Pharmacy staff | — | 2025-06-24 |
+| Transfer issue by bill report | [Watch](https://youtu.be/nWOSQ8exCyM) (2 min) | English | Pharmacy managers | — | 2025-02-14 |
 | Issue to your own department (allow disposal issue to the same department) | [Watch](https://youtu.be/K3o1_W-pNo0) (2 min) | English | Pharmacy staff | — | 2026-09-26 |
 | Issue to your own department (allow disposal issue to the same department) | [Watch](https://youtu.be/ouKSNaihG44) (2 min) | Sinhala | Pharmacy staff | — | 2026-09-26 |
 | Issue button disabled after fully issuing in a disbursement | [Watch](https://youtu.be/lf-3q4gaIpE) (3 min) | English | Pharmacy staff | — | 2025-09-16 |
@@ -86,6 +88,8 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | Disposal issue process | [Watch](https://youtu.be/ipsmi5l-b9I) (8 min) | English | Pharmacy staff | — | 2025-08-07 |
 | Disposal returns | [Watch](https://youtu.be/Hj3s-T3o8WY) (4 min) | English | Pharmacy staff | — | 2025-10-03 |
 | Disposal issues in the Cost of Goods Sold report | [Watch](https://youtu.be/nsDQr3DObgo) (4 min) | English | Pharmacy managers | — | 2025-11-27 |
+| Pharmacy service charge on issue to inpatient requests | [Watch](https://youtu.be/D98_Mz6CvTA) (about 1 min) | English | Pharmacy staff and administrators | — | 2026-10-01 |
+| Pharmacy service charge on direct issue to inpatients | [Watch](https://youtu.be/uH9UtVBWdX8) (under 1 min) | English | Pharmacy staff and administrators | — | 2026-10-01 |
 
 ## Pharmacy: Stock and Reports
 
@@ -108,6 +112,9 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | Raw Text printing for inpatient payment and deposit receipts | [Watch](https://youtu.be/Hjr3UIW0_00) (3 min) | English | Cashiers and administrators | [Dot Matrix Printing for Inward Deposit and Payment Receipts](Dot-Matrix-Printing-for-Inward-Deposit-and-Payment-Receipts) | 2026-10-12 |
 | Inpatient Pharmacy Item Summary: how to open it | [Watch](https://youtu.be/s7tV_SCTAEM) (2 min) | English | Pharmacy and ward staff | — | 2026-09-27 |
 | Inpatient Pharmacy Item Summary: how to open it | [Watch](https://youtu.be/fmKeUoBZuv8) (3 min) | Sinhala | Pharmacy and ward staff | — | 2026-09-27 |
+| Create an inpatient package | [Watch](https://youtu.be/PT9tVi4kLgw) (about 1 min) | English | Administrators | — | 2026-10-01 |
+| Admit a patient using a package | [Watch](https://youtu.be/X9UlRVhXC3A) (about 1 min) | English | Admission staff | — | 2026-10-01 |
+| Interim bill charges panel: medicine margin and column headers | [Watch](https://youtu.be/zRXkA_Doj_s) (about 1 min) | English | Inpatient billing staff | — | 2026-10-01 |
 | Manage admission types | [Watch](https://youtu.be/PVmezmrXOHo) | Sinhala | Administrators | [Admission types article (Sinhala)](HIMS-හි-ඇතුළත්-වීමේ-වර්ග-කළමනාකරණය-කිරීම) | — |
 
 ## Laboratory (LIMS)
@@ -133,5 +140,5 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 - One row per video: a topic and a language each get one row. A new recording of the same topic **replaces** the old link in its row and changes the **Updated** date, so the page never lists two versions of one topic.
 - A new topic gets a new row under its module heading. The headings follow the [Wiki Article Index](Wiki-Article-Index).
 - The written article for the topic should show the same video link, in its own "Videos" section near the top.
-- Only public videos are listed. Unlisted and private videos on the channel are working copies and are left out.
+- Public and unlisted videos are listed (unlisted ones open from these links but do not appear on the channel page). Private videos are working copies and are left out.
 - Videos are made with the `demo-video` skill in the HMIS repository, which updates this page and the written article when it uploads a video.
