@@ -2,6 +2,8 @@
 
 Some lab reports need more than one printed page. A common example is **Full Blood Count**: page 1 shows the results and page 2 shows the analyzer's histograms and scattergrams. Reports are single-page unless you turn this feature on and add a second page to a report format, so reports you already use are not affected.
 
+**Video:** [Set up a two-page lab report and enter results](https://youtu.be/TLmczNwcP4E) (about 5 minutes). More videos are in the [Video Library](Video-Library).
+
 ---
 
 ## Before you start

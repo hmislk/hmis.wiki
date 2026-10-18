@@ -2,6 +2,8 @@
 
 Complete list of all wiki articles grouped by module. Links use the GitHub Wiki URL format (`wiki/Article-Name`).
 
+[Video Library](Video-Library): narrated step-by-step videos, grouped by module.
+
 ---
 
 ## Finance & Revenue Management

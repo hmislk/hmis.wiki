@@ -4,6 +4,7 @@
 * [User Manual](https://github.com/hmislk/hmis/wiki/User-Manual)
 * [Functions](https://github.com/hmislk/hmis/wiki/Functions)
 * [Wiki Article Index](https://github.com/hmislk/hmis/wiki/Wiki-Article-Index)
+* [Video Library](https://github.com/hmislk/hmis/wiki/Video-Library)
 * [Knowledgebase](https://github.com/hmislk/hmis/wiki/Knowledgebase)
 * [Developer Manual](https://github.com/hmislk/hmis/wiki/Developer-Manual)
 * [About hims](https://github.com/hmislk/hmis/wiki/About-Open-HMIS)
