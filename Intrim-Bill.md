@@ -68,6 +68,16 @@ The Interim Bill is a **running snapshot as of the moment you open or Recalculat
 
 **If you need the Interim Bill to match the Final Bill exactly:** discharge the patient first (see [Inpatient Room Discharge](Inpatient-Room-Discharge)), make sure every charge for the stay has actually been entered/billed, and only then view/print the Interim Bill. Once discharged, the duration-based components (Room Charges, and any still-running timed service once stopped) are calculated using the same fixed discharge time as the Final Bill, so the figures will agree — provided nothing further gets billed to the encounter afterwards. An Interim Bill taken while the patient is still admitted, or before all charges are posted, should be treated as an estimate as of that moment, not a fixed figure to reconcile against the eventual Final Bill.
 
+## Room Charges Are Up to Date the First Time You Open the Bill
+
+When you open the Interim Bill from **Inpatient → Billing → Interim Bill**, pick the patient and press **Continue**, the bill recalculates the room charges up to the current time before showing them. The **Room Charges** line in the Charges panel, the room row on the **Room Charges** tab, Total Charges and Due all show the same up-to-date amount, so you don't need to open the bill twice.
+
+![Charges panel Room Charges total matching the room row on the Room Charges tab on the first open of the Interim Bill](images/24582-after-first-open-current.png)
+
+*First open of the Interim Bill: the Room Charges total in the Charges panel matches the room row below it.*
+
+Opening the bill this way also records the patient's current total and due, which the Inpatient Dashboard billing panel shows. If the **Restrict Access to Intrim Bill if Provisional Bill is Created** option is on, an admission that has a Provisional Bill is blocked on this path too.
+
 ## Outside Charges on the Printed Interim Bill
 
 When an [Outside Charge](https://github.com/hmislk/hmis/wiki/Add-Outside-Charges) has been added to the admission, the printed/reprinted Interim Bill now lists it **by its own item name**, instead of only showing the shared charge category it belongs to (e.g. "Instrument Charges").
