@@ -6,21 +6,19 @@ The **inpatient invoice journal** is an accounting-focused report that lists all
 
 ## Navigation
 
-Main Menu → Inward → **Reports** → Invoice Journal
-OR
-Main Menu → Financial Reports → **Inward Invoice Journal**
+Inpatient menu (bed icon) → **Inpatient Analytics** → **BHT Summary Reports** tab → **Inpatient Invoice Journal**
 
 ## Generating the Invoice Journal
 
-1. Navigate to `inward/inward_report_invoice_journal.xhtml`.
-2. Set the **date range** (From Date, To Date).
+1. Open the report from the menu above.
+2. Set the **From** and **To** dates, and choose whether they apply to the **Discharge Date** or the **Admission Date**. When Admission Status is *Admitted but not discharged*, the dates always apply to the admission date.
 3. Select **filters** as needed:
-   - Ward or unit
-   - Charge category (All, or specific InwardChargeType)
-   - Bill status (Active, Cancelled, or both)
+   - **Admission Status**: Admitted but not discharged, Discharged but final bill not completed, Discharged and final bill completed (the default), or Any status
+   - **Admission Type**, for example BHT or OPD Card
+   - **Payment Method**
+   - **Institution**, **Site** and **Department**
 4. Click **Generate**.
-5. The report renders in the browser.
-6. Use **Export to Excel** to download for accounting software import.
+5. Use **Print**, **Excel** or **PDF** to export the results.
 
 ## Report Columns
 
@@ -145,6 +143,24 @@ authoritative pattern used by the Inward Credit Company Debtor Report
 
 All five columns get footer grand-totals and are included automatically in
 Excel/PDF export and Print, the same as every other column on this report.
+
+### Cancelled bills count as zero, matching the interim bill
+
+A cancelled service, investigation, professional fee, medicine issue or store issue adds nothing to the journal. Its column shows 0.00 for that admission, not a negative amount. The Net Total for each admission therefore matches the **Total Charges** on that patient's [Interim Bill](Finance-Inpatient-Interim-Bills).
+
+Example: an admitted patient has Room Charges 11,600, Nebulisation 1,000, an Echo of 3,000 and a Consultant Fee of 1,000. The Echo and the Consultant Fee are then cancelled. The journal shows Consultant Fee 0.00 and Net Total 12,600.00. There is no Echo column, because no admission in the results has an Echo charge left.
+
+![Inpatient Invoice Journal for admitted patients: the highlighted admission shows Consultant Fee 0.00, Room Charges 11,600.00, Nebulisation 1,000.00 and Net Total 12,600.00 after its Echo and Consultant Fee bills were cancelled](images/24548-after-journal.png)
+
+*The highlighted admission had its Echo and Consultant Fee bills cancelled. Both count as zero, and the Net Total is 12,600.00. Test data; patient names and BHT numbers redacted.*
+
+![Interim Bill summary for the same admission showing Gross Total 12,600.00 and Total Charges 12,600.00](images/24548-after-interim.png)
+
+*The Interim Bill for the same admission shows the same Total Charges: 12,600.00.*
+
+Before issue [#24548](https://github.com/hmislk/hmis/issues/24548), the journal left out the original bill but still counted its cancellation, so each cancelled charge was subtracted from the total. In this example the journal used to show Consultant Fee −1,000.00, Echo −3,000.00 and a lower Net Total than the interim bill. The [Professional & Other Fee Summary](Finance-Professional-Other-Fee-Summary-Report) had the same problem and is fixed in the same way.
+
+**Room charges for admitted patients** grow each day the patient stays. The journal shows the room charges as last calculated by the system, and opening the patient's Interim Bill brings them up to date. To compare the journal with an interim bill, open the interim bill first and then generate the journal.
 
 ## Use Cases
 

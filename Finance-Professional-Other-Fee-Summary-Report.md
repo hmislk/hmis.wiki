@@ -81,6 +81,10 @@ Finance staff reviewing a batch of admissions for revenue reporting can see at a
 
 Because Net Total on this report is always Professional Fee Total + Other Fee Total, and both are built from the same underlying billing data as the [Inpatient Invoice Journal](Finance-Inpatient-Invoice-Journal), the Net Total for a given admission should always match that admission's Net Total on the Invoice Journal. If the two ever disagree for the same admission and filters, that's worth reporting as a bug.
 
+### Cancelled fees count as zero
+
+A cancelled professional fee or a cancelled service bill adds nothing to this report, so it never shows as a negative amount. Before issue [#24548](https://github.com/hmislk/hmis/issues/24548), a cancelled consultant fee made Professional Fee Total negative (for example −1,000.00). It now shows 0.00, the same as the Invoice Journal and the Interim Bill.
+
 ## Filtering Tips
 
 - Leave Admission Status on the default ("Discharged and final bill completed") for finalized-bill reporting; switch to "Any status" if you also want to see admissions still in progress.
