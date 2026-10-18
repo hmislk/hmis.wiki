@@ -7,7 +7,7 @@ Some lab reports need more than one printed page. A common example is **Full Blo
 ## Before you start
 
 1. Turn the feature on: **Menu > Administration > Manage Institutions > Preferences > Application Options**, search for `Lab Report - Multi-page templates enabled`, click **Edit Option**, switch it on and **Save**.
-2. Only **General** (absolute-positioned) report formats can have a second page. Pathology and Microbiology formats stay single-page.
+2. Only **General** (absolute-positioned) report formats can have a second page. HtmlTemplate, Pathology and Microbiology formats stay single-page, and the designer does not show the **Pages** panel, the **Analyzer Image** button or the item **Page** selector for them.
 3. To show analyzer graphics on page 2, the analyzer must be set up to send its images to HMIS. The graphics appear on **new** reports, not on reports that were already saved without them.
 
 Switching the option off again returns every report to a single page straight away. Nothing needs to be redeployed.
@@ -29,6 +29,10 @@ Go to **Menu > Administration > Manage Lab Services > Manage Investigations > Li
 5. Click **Save Page Settings** after changing the settings below, and **Save** for item changes.
 
 **Remove Page** deletes the last page, and only when it has no items.
+
+![Designer of an HtmlTemplate report with no page controls](images/24569-designer-html-template-no-pages.png)
+
+*An HtmlTemplate format in the designer. There is no **Pages** panel or **Analyzer Image** button because only General formats can have a second page.*
 
 ---
 
