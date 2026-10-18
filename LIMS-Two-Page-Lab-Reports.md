@@ -30,6 +30,8 @@ Go to **Menu > Administration > Manage Lab Services > Manage Investigations > Li
 
 **Remove Page** deletes the last page, and only when it has no items.
 
+A page prints only when it has at least one item. A page that holds only its settings is not counted, so add an item (for example a Label, a Value or an Analyzer Image) to page 2 before you test the report.
+
 ![Designer of an HtmlTemplate report with no page controls](images/24569-designer-html-template-no-pages.png)
 
 *An HtmlTemplate format in the designer. There is no **Pages** panel or **Analyzer Image** button because only General formats can have a second page.*
