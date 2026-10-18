@@ -168,6 +168,27 @@ After issuing, a printable issue receipt is shown. The stock is now deducted fro
 
 ![Issue print preview](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/transfer_16_issue_print_preview.png)
 
+### 2.5 Cancel an approved request instead of issuing
+
+If an approved request should not be supplied at all, cancel it before anything is issued.
+
+1. In the **Issue for Requests** list, click **View Request** on the row.
+2. Click **Cancel Request** at the top right. The button is greyed out once an issue has been made against the request.
+3. Enter the reason in the **Cancellation comment (required)** box. The box is always empty when the dialog opens.
+4. Click **Yes**.
+
+![Cancel Request dialog with the required comment box](images/24517-cancel-dialog-comment-required.png)
+
+*The Cancel Request dialog. A reason must be typed before Yes will cancel the request.*
+
+If you click **Yes** with the box empty, or with only spaces in it, the request is not cancelled and the message **"Please Provide a comment to cancel the bill"** appears.
+
+![Error shown when the cancellation comment is missing](images/24517-cancel-blank-comment-blocked.png)
+
+*Clicking Yes without a comment leaves the request as it was and shows this error.*
+
+After a successful cancellation you are returned to the **Issue for Requests** list, and the cancellation is recorded with its own bill number and your comment.
+
 ---
 
 ## Stage 3 — Receive the Stock

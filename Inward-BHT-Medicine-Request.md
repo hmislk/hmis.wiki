@@ -49,19 +49,25 @@ You can cancel a request **only if the pharmacy has not yet issued medicines aga
 3. Click **View Request** on the relevant row
 4. On the request details page, click the **Cancel Request** button
    - If the button is greyed out (disabled), the pharmacy has already issued against this request and cancellation is not possible
-5. In the confirmation dialog, enter a reason for the cancellation in the comment box
+5. In the confirmation dialog, enter a reason for the cancellation in the **Cancellation comment (required)** box. The box is always empty when the dialog opens; a comment typed for an earlier cancellation is never carried over.
 6. Click **Yes** to confirm cancellation
 
-The request will be marked as cancelled. The cancellation details (who cancelled it and when) are displayed on the list page for audit purposes.
+![Cancel Request dialog with the required comment box](images/24517-bht-cancel-dialog-comment-required.png)
+
+*The Cancel Request dialog. A reason must be typed before Yes will cancel the request.*
+
+If the comment box is empty, or contains only spaces, the request is **not** cancelled and an error message asks for a comment.
+
+The request will be marked as cancelled and you are returned to the request list. The cancellation details (who cancelled it and when) are displayed on the list page for audit purposes.
 
 ## Understanding Messages
 
-### Success Messages
-- **"Request cancelled successfully"**: The request has been cancelled and the pharmacy will no longer see it in their pending issue list
+### After Cancelling
+No pop-up message is shown. You are returned to the request list, and the request is marked cancelled; the pharmacy will no longer see it in their pending issue list.
 
 ### Error Messages
 - **"This request has already been issued from pharmacy and can no longer be cancelled."**: The pharmacy has already processed an issue against this request. To reverse the issue, contact the pharmacy to cancel the issue bill separately.
-- **"Provide a comment to cancel the request."**: You must enter a reason in the comment box before confirming the cancellation
+- **"Provide Comment To Cancel !"**: The comment box was empty or contained only spaces. Enter a reason in the comment box before confirming the cancellation.
 
 ## Best Practices
 
