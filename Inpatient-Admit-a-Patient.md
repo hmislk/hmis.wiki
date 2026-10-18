@@ -80,6 +80,22 @@ Click **Admit**. The controller runs `checkBeforeAdmit()`, which validates:
 
 On success, the BHT is created and the screen redirects to the **Admission Profile Dashboard** for the new admission.
 
+### Missing Required Fields Are All Reported Together
+
+If several configurable required fields are missing — in the Patient Details, Guardian Details, or admin-configured Mandatory Fields groups — every missing field in that group is listed in the error banner from a single click of **Admit**. Earlier, only the first missing field in the group was reported; fixing it and resubmitting would just reveal the next one, forcing repeated submit/fix cycles (issue #24564).
+
+![Before the fix: submitting shows only the first missing field ("Patient Title is Required"), with no indication other fields are also missing](images/24564-before-one-error-per-submit.png)
+
+*Before: one missing-field error per submission attempt.*
+
+![After the fix: submitting with several missing Patient Details fields shows all of them at once (Title, Gender, Age, Address)](images/24564-after-patient-details-multi-errors.png)
+
+*After: all missing Patient Details fields reported together.*
+
+![After the fix: submitting with several missing Guardian Details fields shows all of them at once (NIC, Address, Mobile Number)](images/24564-after-guardian-multi-errors.png)
+
+*After: all missing Guardian Details fields reported together.*
+
 ### Duplicate Active Admission Check
 
 If the patient already has another active (undischarged) admission, behaviour depends on the config key `Inward Admission - Enforce Hard Block on Duplicate Active Admission` (boolean, default `false`):
