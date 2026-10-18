@@ -1,6 +1,6 @@
 # HMIS Video Library
 
-Short narrated videos that show a real HMIS screen step by step. Videos are grouped by module, in the same order as the [Wiki Article Index](Wiki-Article-Index). Each row links to the video and to the written article for the same topic.
+Short narrated videos that show a real HMIS screen step by step. Videos are grouped by module, in the same order as the [Wiki Article Index](Wiki-Article-Index). Each row links to the video and to the written article for the same topic. A module that is not listed has no videos yet.
 
 **Updated** is the date the video was last uploaded or replaced. If the screen in a video no longer matches your version of HMIS, read the written article, and tell us so we can record the video again.
 
@@ -38,10 +38,6 @@ Short narrated videos that show a real HMIS screen step by step. Videos are grou
 |---|---|---|---|---|---|
 | Set up the patient PVC card layout (front and back) | [Watch](https://youtu.be/_3i6au-1Or0) (about 3 min) | English | Administrators | [Patient PVC Card: Setup and Printing](Patient-PVC-Card-Printing) | 2026-10-05 |
 | Print a patient PVC card (front and back) | [Watch](https://youtu.be/xvFcELFmhzM) (about 1.5 min) | English | Front-desk staff | [Patient PVC Card: Setup and Printing](Patient-PVC-Card-Printing) | 2026-10-05 |
-
-## Finance, Channelling and OPD, Administration, Theatre
-
-No videos yet.
 
 ---
 
