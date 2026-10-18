@@ -16,9 +16,9 @@ The Summary Collection Report lists every channelling bill a cashier settled dur
 
 ## What the report shows
 
-![Summary Collection Report grouped into Cash and Card sections](images/24535-summary-collection-sections.png)
+![Summary Collection Report with filters, actions and payment-method sections](images/24534-summary-collection-filter-layout.png)
 
-*Bills grouped into a Cash section and a Card (Credit/Debit) section, each with its own subtotals. (Sample data.)*
+*Shift filters on top; Category and Payment Method filters with Apply Filters, Export to Excel and Print on one row; then one section per payment method with its own subtotals. (Sample data, names masked.)*
 
 ### Header
 
@@ -66,7 +66,7 @@ Spaces for the cashier's signature, the handover date and time, and the name and
 
 ## Filters
 
-After opening the report you can narrow it and click **Update**:
+After opening the report, choose filters in the row above the report and click **Apply Filters** (Export to Excel and Print are on the same row):
 
 - **Category**: only sessions of the selected service categories.
 - **Payment Method**: only bills paid by the selected methods. A Multiple Payment Methods bill is included when **any part** of it matches. Only the matching part is counted in the collection totals. For example, with **Credit Card** selected, a bill paid partly in cash and partly by card shows in the Multiple Payment Methods section. Only its card part counts towards the Card collection, so the total matches the card machine batch.
