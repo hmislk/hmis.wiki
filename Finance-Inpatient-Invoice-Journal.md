@@ -160,6 +160,8 @@ Example: an admitted patient has Room Charges 11,600, Nebulisation 1,000, an Ech
 
 Before issue [#24548](https://github.com/hmislk/hmis/issues/24548), the journal left out the original bill but still counted its cancellation, so each cancelled charge was subtracted from the total. In this example the journal used to show Consultant Fee −1,000.00, Echo −3,000.00 and a lower Net Total than the interim bill. The [Professional & Other Fee Summary](Finance-Professional-Other-Fee-Summary-Report) had the same problem and is fixed in the same way.
 
+**Timed services that are still running**, such as oxygen that hasn't been stopped yet, are charged up to the moment you generate the report, the same way the Interim Bill charges them. Generating the report again later shows a higher amount until the service is stopped.
+
 **Room charges for admitted patients** grow each day the patient stays. The journal shows the room charges as last calculated by the system, and opening the patient's Interim Bill brings them up to date. To compare the journal with an interim bill, open the interim bill first and then generate the journal.
 
 ## Use Cases
