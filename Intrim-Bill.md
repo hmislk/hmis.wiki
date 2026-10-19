@@ -23,6 +23,17 @@ When the config `'Medicine, Sort by the type of department that issued it.'` is 
 
 ![Fees and Details panel with renamed tabs and Excel/PDF export buttons on each tab](images/23339-fees-details-tabs-renamed-export.png)
 
+#### Exporting Medicine and Consumable Charges
+
+The **Excel** and **PDF** buttons on this tab export every medicine issue bill for the admission, not just the sub-tab you are looking at:
+
+* **Department sub-tabs on** — the Excel file has one sheet per department (ETU, Pharmacy, Inward, Theatre, Store, Inventory), and the PDF lists the department tables one after another. A department with no issues gets a sheet holding only the column headings.
+* **Department sub-tabs off** — the single medicine issue table is exported.
+
+Exported columns: Bill No, Billed At, Bill Total, Billed By, Checked By, Checked At and Comments. The Action buttons are left out. A cancelled bill shows its cancellation time and user in the same cell, e.g. `08 Aug 26 17:31  Cancelled at 08 Aug 26 17:35`.
+
+> Before this was fixed, these two buttons opened an error page whenever the department sub-tabs were turned on.
+
 In the section under "Summary" Total Charges, Amount Paid By Patient an the Due amount will be displayed.
 
 In the section "Discharge" you can discharge a patient or cancel the discharge. The discharge time will be displayed here. 
