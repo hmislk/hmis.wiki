@@ -43,7 +43,7 @@ Detail**
 | Institution | Restrict to a specific institution, or leave as **All Institutions** |
 | Site | Restrict to a specific site, or leave as **All Sites** |
 | Department | Restrict to a specific department, or leave as **All Departments** (list narrows based on the Institution/Site chosen) |
-| Report Type | **All** (default — all three transaction types combined), **Inpatient Deposits** (money recorded via **Make a Deposit**), **Inpatient Payment** (money recorded via **Make a Payment**), or **Post Discharge Payments** (money recorded via **Post Final Payment**, after the final bill is confirmed) |
+| Report Type | **All** (default — all three transaction types combined), **Inpatient Deposits** (money recorded via **Make a Deposit**), **Inpatient Payment** (money recorded via **Make a Payment**), or **Post Final Bill Payments** (money recorded via **Post Final Payment** to settle the balance due after the final bill is confirmed). A deposit or deposit refund made after the final bill, such as returning an excess deposit, is still a deposit and is listed under **Inpatient Deposits**, not here |
 
 Click **Generate** to run the report.
 
@@ -97,9 +97,9 @@ Switching **Report Type** re-runs the same query against a different
 inpatient **Make a Payment** screen (Payments → Cash → Cash For Receive →
 Inward Deposite → Payment); patient name redacted.*
 
-![BHT Deposit Detail report with Report Type set to Post Discharge Payments, showing one Post Final Payment transaction](images/23680-bht-deposit-detail-post-discharge-payments.png)
+![BHT Deposit Detail report with Report Type set to Post Final Bill Payments, showing one Post Final Payment transaction](images/23680-bht-deposit-detail-post-discharge-payments.png)
 
-*Report Type = **Post Discharge Payments** — shows a payment recorded through
+*Report Type = **Post Final Bill Payments** (labelled *Post Discharge Payments* before October 2026) — shows a payment recorded through
 the **Post Final Bill Payment** screen (Payments → Payment Management → Post
 Final Bill Payment → Payment) after the final bill was confirmed; patient name
 redacted.*

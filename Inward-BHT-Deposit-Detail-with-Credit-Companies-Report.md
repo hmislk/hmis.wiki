@@ -21,7 +21,7 @@ exactly as documented on the
 is the **Credit Companies** column at the end of the table.
 
 Each row still represents a single inpatient payment transaction (Deposit,
-Payment, or Post Discharge Payment), same as BHT Deposit Detail. The **Credit
+Payment, or Post Final Bill Payment), same as BHT Deposit Detail. The **Credit
 Companies** column shows, for that row's admission, every credit company on
 the admission's confirmed Final Bill — not the payment method of the row
 itself. An admission can have more than one credit company (e.g. a primary
