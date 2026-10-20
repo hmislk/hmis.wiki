@@ -48,10 +48,14 @@ The list shows all collecting centres in the format "Code - Name". Use the filte
 | **Percentage** | Commission percentage — the share of fees the collecting centre earns |
 | **Payment Method** | How the centre pays (e.g. cash, credit) |
 | **Select Fee List** | The named fee list applied to this centre's bills |
-| **Current Balance** | Outstanding balance (editable only by developers) |
+| **Current Balance** | Outstanding balance (read-only). It changes only through deposits, bills, payments and credit/debit notes, each of which is recorded in the centre's history. To correct a balance, raise a credit or debit note. |
 | **Standard Credit Limit** | The normal maximum credit |
 | **Allowed Credit Limit** | The current effective credit limit |
 | **Max Credit Limit** | The absolute maximum credit allowed |
+
+![Pricing tab with the current balance shown as read-only text](images/24614-admin-cc-pricing-balance-readonly.png)
+
+*Pricing tab: the current balance is shown as text; saving this page never changes it.*
 
 ### Contact Details Tab
 
