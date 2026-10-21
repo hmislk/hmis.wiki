@@ -88,6 +88,29 @@ For comprehensive disposal analytics:
 - Net values per item
 - Summary totals for the period
 
+### 5. Consumption (Reports page)
+**Purpose**: One report for consumption in four layouts: Summary, By Bill, By Bill Item and By Category
+**Navigation**: Menu → Reports → Inventory Reports → 2. Consumption
+**Privilege**: Reports Page - 2. Consumption
+
+**How to Use**:
+1. Set the date range (From/To dates)
+2. Optionally narrow by Institution, Site, Department, Item Department Type or Consumption Department
+3. Optionally select a **Category**, **Dosage Form** or **Item**
+4. Choose the **Report Type**
+5. Click "Process", then Print All, Download or PDF as needed
+
+**Filtering By Bill by Category, Dosage Form or Item**:
+In the **By Bill** report you can select a Category, Dosage Form or Item. The report then lists only the bills that contain matching items. Each bill's Purchase, Cost and Retail values count **only the matching items**, not the whole bill. The totals therefore equal the **By Bill Item** report run with the same filters.
+
+![Consumption report, By Bill, filtered by an item](images/24420-by-bill-with-item-filter.png)
+
+*By Bill report with an Item selected: only bills containing that item are listed, valued for that item only.*
+
+![Consumption report, By Bill, filtered by a category](images/24420-by-bill-with-category-filter.png)
+
+*By Bill report with a Category selected.*
+
 ## Understanding the Reports
 
 ### Key Terms
@@ -153,7 +176,7 @@ For comprehensive disposal analytics:
 A: Reports include regular disposals, cancelled disposals, and disposal returns for comprehensive tracking.
 
 **Q: Can I filter by specific items or medications?**
-A: Yes, use the Item Category filter in item reports, or use the Search Disposal Items feature for specific item searches.
+A: Yes, use the Item Category filter in item reports, or use the Search Disposal Items feature for specific item searches. In the Reports page **2. Consumption** report, every report type, including By Bill, accepts an Item, Category or Dosage Form filter.
 
 **Q: How far back can I generate reports?**
 A: Reports can go back as far as your system's data retention policy allows, typically several years.
