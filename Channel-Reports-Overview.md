@@ -42,6 +42,7 @@ Path: `/channel/channel_reports`
 | Channel Payment Session by Dates | Payment summary for a date range |
 | Income Reports | Channelling income by period, consultant, or speciality |
 | [Channel Income Daily Summary](Channel-Income-Daily-Summary) | Income by appointment date, with one column per payment method (Income Reports → Channel Income Daily Summery) |
+| [Income From Card Payments](Channel-Income-From-Card-Payments) | Card-paid bills with card amount, last four digits and bank (Income Reports → Income From Card Payments) |
 | [Summary Collection Report](Channel-Summary-Collection-Report) | A cashier's shift-end collection, grouped by payment method (Income Reports → Service Category User Shift Wise) |
 | Doctor Fee Summary | Consultant fee dues and payment status |
 | Agent Booking Report | Bookings made through each agency |
