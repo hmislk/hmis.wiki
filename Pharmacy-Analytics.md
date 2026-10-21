@@ -94,7 +94,7 @@
 > * Pharmacy GRN Report
 > * Pharmacy GRN and purchase Report
 > * [Pharmacy Bill Search by Item](Pharmacy-Bill-Search)
-> * GRN Purchase Items by Supplier
+> * [Free Items Received (GRN / Direct Purchase)](Free-Items-Received-Report)
 > * GRN Summary
 > * GRN Summary By Supplier
 > * GRN Bill Item Report
