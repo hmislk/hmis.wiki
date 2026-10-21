@@ -52,11 +52,14 @@ Each `CashBookEntry` records one transaction event. It stores:
 
 Entries are written in the following situations:
 
-- **Shift handover** — one entry per payment method when a cashier hands over to another user or to a supervisor
-- **Bank or safe deposit** — when funds are deposited out of the drawer, a separate entry records the outflow (added in PR #20757; prior to this release, deposits did not automatically create an entry)
-- **Fund transfer** — when cash or other instruments move between departments or sites
+The cash book holds the cash and non-cash collections a department, site and institution has in hand:
 
-Direct billing payments do **not** typically create cash book entries at the moment of billing. The configuration flag `doNotWriteCashBookEntriesAtBillingForAnyPaymentMethod` controls this behaviour and is enabled by default. Entries are instead consolidated at handover time.
+- **Handover accepted** — increases the balance, one entry per department and payment method
+- **Bank or safe deposit** — decreases the balance of the selected cash book (the logged department's by default)
+- **Withdrawal** from bank or safe — increases the balance
+- **Non-cash settlement approved** — decreases the balance of the settlement's department; cancelling the settlement increases it again
+
+Billing, bill cancellations and returns do **not** create cash book entries. Collections reach the cash book only when their handover is accepted.
 
 ---
 

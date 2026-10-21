@@ -96,15 +96,16 @@ You **cannot approve or reject your own request**. The buttons are disabled for 
 
 - Each payment is marked **settled** and leaves the cashier's responsibility. It no longer appears in any handover.
 - The settled amounts are **taken out of the requester's drawer**, separately for each payment method (Card, Cheque, Slip, …). Each one is recorded in the drawer history against the requester, with the approver as the person who made the entry.
+- The settled amounts are **taken out of the cash book** of the settlement's department, one entry per payment, under its payment method. The money has left the hospital's hands, so the department's cash book balance goes down.
 - The request and its settlement bill record who approved it and when.
 
 ### What rejection does
 
 - The payments go back to the requester's list of payments to settle.
-- Nothing changes in the drawer.
+- Nothing changes in the drawer or the cash book.
 - The requester can end their shift and hand over again (if they have no other waiting request).
 
-> **The Cash Book is not updated by settlement.** The payment was recorded in the cash book at its first handover.
+> **Cash book:** a payment enters the cash book when its handover is accepted, and leaves it when its settlement is approved. Submitting, rejecting or withdrawing a request does not touch the cash book.
 
 ---
 
@@ -113,9 +114,10 @@ You **cannot approve or reject your own request**. The buttons are disabled for 
 An approved settlement can be cancelled (whole settlement only). Cancellation:
 
 - returns the payments to the holder at the time of settlement, unsettled, so they appear in that holder's next handover;
-- puts the amounts back into that holder's drawer.
+- puts the amounts back into that holder's drawer;
+- puts the amounts back into the department's cash book.
 
-Settlements made before the approval step was introduced never took money out of the drawer, so cancelling one of those does not put money back either.
+Settlements made before the approval step was introduced never took money out of the drawer, so cancelling one of those does not put money back either. The same applies to the cash book: only settlements that took money out of it put money back when cancelled.
 
 > **Bounced cheques and chargebacks are different.** If a cheque clears and is settled, then later bounces, that is a real financial discrepancy and is handled through a separate process — not by cancelling the settlement.
 

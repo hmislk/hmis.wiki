@@ -13,10 +13,14 @@ Main Menu → Financial Transaction Manager → **Drawer** tab
 1. In the Drawer tab, click **Deposit to Safe/Bank**.
 2. The system navigates to `cashier/deposit_funds.xhtml`.
 3. Enter the deposit amount. Deposits are restricted to **cash only** — other payment methods are not permitted for deposits.
-4. Select the destination: safe or bank account.
-5. Enter denomination breakdown.
-6. Add an optional memo.
-7. Click **Save**. A cashbook entry is automatically created recording the outflow from the drawer to the safe/bank.
+4. Check the **Cashbook**. It is set to your logged department's cash book; pick another department's cash book if the money belongs there.
+5. Select the destination (**Deposit To**): safe or bank account.
+6. Add optional comments.
+7. Click **Deposit**. The deposited amount is taken out of your drawer and out of the selected cash book.
+
+![Deposit Funds page with the Cashbook already set to the logged department](images/24627-deposit-default-cashbook.png)
+
+*Deposit Funds: the Cashbook starts on the logged department's cash book (here Main Pharmacy) and can be changed before depositing.*
 8. The deposit print page opens for printing a receipt.
 
 ### Fields on the Deposit Page
@@ -35,9 +39,10 @@ Main Menu → Financial Transaction Manager → **Drawer** tab
 
 1. In the Drawer tab, click **Withdrawals**.
 2. The system navigates to `cashier/fund_withdrawal_bill.xhtml`.
-3. Enter the withdrawal amount, reason, and payment method.
-4. Click **Save**. A withdrawal bill is created and the drawer balance is reduced.
-5. Print the withdrawal receipt from `cashier/fund_withdrawal_bill_print.xhtml`.
+3. Select the payment method, enter the amount and click **Add**.
+4. Check the **Cashbook**. It is set to your logged department's cash book; pick another if needed.
+5. Click **Withdraw**. A withdrawal bill is created and the amount is added to the selected cash book.
+6. Print the withdrawal receipt from `cashier/fund_withdrawal_bill_print.xhtml`.
 
 ### Fields on the Withdrawal Page
 
@@ -50,7 +55,7 @@ Main Menu → Financial Transaction Manager → **Drawer** tab
 
 ## Cashbook Impact
 
-Every deposit automatically creates a cashbook entry (PR #20757). This ensures the cashbook accurately reflects all movements between the cashier drawer and the safe/bank, enabling daily reconciliation.
+The cash book shows what a department, site and institution has in hand. A deposit **reduces** the selected cash book, and a withdrawal **increases** it, for the payment method used. Both appear in the cash book entries and the daily cash book summaries, so the balance can be reconciled against the safe and bank records.
 
 ## Technical Reference
 
@@ -63,4 +68,3 @@ Every deposit automatically creates a cashbook entry (PR #20757). This ensures t
 | Deposit print | `cashier/deposit_funds_print.xhtml` |
 | Withdrawal page | `cashier/fund_withdrawal_bill.xhtml` |
 | Withdrawal print | `cashier/fund_withdrawal_bill_print.xhtml` |
-| PR reference | #20757 — cash-only deposits + automatic cashbook entry |

@@ -36,8 +36,16 @@ Cashbook entries are generated in the following events:
 
 ### ✅ Bank Deposits / Safe Deposits
 
-* When **cash** is deposited to bank or safe, a separate entry is added.
-* These entries allow downstream tracking of fund movements from drawer to secure holding.
+* When money is deposited to bank or safe, an entry **reduces** the cash book balance.
+* The deposit page selects the logged department's cash book by default; you may pick any other department's cash book.
+
+### ✅ Withdrawals
+
+* Money withdrawn from the bank or safe back into the hospital **increases** the cash book balance.
+
+### ✅ Non-Cash Settlement Approval
+
+* When a non-cash settlement (card processor settlement, cheque clearance, eWallet remittance) is approved, each settled payment **reduces** the cash book of the settlement's department. Cancelling the settlement puts the amounts back. See [Non-Cash Settlement](Non-Cash-Settlement).
 
 ---
 
@@ -45,7 +53,7 @@ Cashbook entries are generated in the following events:
 
 * **User-to-user float or re-handover** transactions do **not** create new cashbook entries.
 * The payment is only recorded **once**, at the point of the **original shift handover**.
-* **Non-cash settlement** (card processor settlement, cheque clearance, eWallet remittance) does **not** create a new cashbook entry either. The payment is already in the cashbook from first handover — settlement is a status change only. See [Non-Cash Settlement](Non-Cash-Settlement).
+* **Billing, cancellations and returns** (OPD, pharmacy, inward, patient deposits and others) do **not** create cashbook entries. Collections reach the cashbook only when their handover is accepted.
 
 ---
 
