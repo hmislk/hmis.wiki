@@ -20,7 +20,12 @@ Admissions with **no professional fees at all** still appear in the report (thei
 
 ## Search By
 
-- **Date Range** — filter admissions using **Date Basis** (see below) plus **From Date** / **To Date**.
+- **Date Range** — filter admissions using **Date Basis** (see below) plus **From Date** / **To Date**. When you open the report, **From Date** defaults to the start of today (00:00:00) and **To Date** to the end of today (23:59:59), so the whole of today is covered. Dates you change are kept for the rest of your session.
+
+![Inpatient Professional Payment Report opened from the menu, with From Date at 00:00:00 and To Date at 23:59:59 today](images/24442-fixed-todate-end-of-day.png)
+
+*On opening, the date range covers the whole of today: From Date 00:00:00, To Date 23:59:59.*
+
 - **BHT Range** — filter by picking a **From BHT** and **To BHT** admission (autocomplete by BHT number); every admission with an internal ID between the two, inclusive, is included. Date Basis and Admission Type still narrow the results in this mode where applicable (Admission Type still applies; Date Basis fields are hidden and not used).
 
 ---
