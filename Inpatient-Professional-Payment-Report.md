@@ -45,6 +45,32 @@ Use **Discharge Date** to match the same date used on the interim-bill discharge
 
 ---
 
+## Institution, Site and Department
+
+*(Issue [#24441](https://github.com/hmislk/hmis/issues/24441))* Three dropdowns choose which admissions the report covers. They filter on the institution, site and department **the admission was made under**:
+
+- **Institution** opens set to the institution you are logged into. Choose **All Institutions** to include every institution, including older admissions that have no institution recorded.
+- **Site** opens as **All Sites**.
+- **Department** opens as **All Departments**. Its list shows only departments of the chosen institution and site.
+
+The Date Basis, date range, BHT Range and Admission Type filters work inside this scope. The BHT Range autocomplete only offers admissions within it.
+
+Before this change, the report showed only admissions made from the department you were logged into. An admission made while logged into another department (for example, a laboratory or pharmacy) never appeared, whatever the Date Basis, so a fee added to it looked missing:
+
+![Before: Professional Fee Added Date search for one day lists only one admission](images/24441-before-fee-added-date.png)
+
+*Before: only the admission made from the Inward department appears. A fee added the same day to an admission made from the laboratory is missing.*
+
+![After: the same search lists both admissions](images/24441-fixed-all-departments.png)
+
+*After: with All Sites and All Departments, both admissions appear, including the older one admitted from the laboratory. Consultant names are blurred.*
+
+![After: Department set to Main Laboratory lists only that admission](images/24441-fixed-department-filter.png)
+
+*Choosing a Department limits the report to admissions made from that department. Here it is Main Laboratory.*
+
+---
+
 ## Admission Type
 
 A dropdown to restrict the report to one admission type — **BHT**, **OPD Card**, or any other admission type configured for the hospital (e.g. CT Card) — or leave it on **All** to include every type. Useful for hospitals like Galle Co-Operative that admit patients under both a physical BHT and an OPD-card-based short admission, where the two need to be reported on separately.
@@ -85,7 +111,7 @@ Whichever columns you uncheck are omitted consistently from the on-screen table,
 
 ## Export
 
-Both Summary and Detailed views can be exported to **Excel** or **PDF**, or sent to **Print**, using the buttons above each table — these respect whichever filters (report type, date basis, admission type, etc.) were used for the on-screen results.
+Both Summary and Detailed views can be exported to **Excel** or **PDF**, or sent to **Print**, using the buttons above each table — these respect whichever filters (report type, date basis, institution/site/department, admission type, etc.) were used for the on-screen results.
 
 ---
 
