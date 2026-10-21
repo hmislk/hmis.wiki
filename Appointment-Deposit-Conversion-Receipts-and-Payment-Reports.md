@@ -55,7 +55,11 @@ From the **Nursing Dashboard**, a new **Payments** panel (alongside the existing
 
 The department-wide report is useful for finding a specific payment when you don't already know which admission it belongs to — for example, when reconciling a batch of receipts at the end of a shift.
 
-![Department-wide filterable Payments report](images/22783-02-department-payments-report.png)
+When you open the report, **From Date** defaults to the start of today (00:00:00) and **To Date** to the end of today (23:59:59), so payments made later today are included. Dates you change are kept for the rest of your session.
+
+![Department Payments & Cancellations report opened from the Nursing WorkBench, with From Date at 00:00:00 and To Date at 23:59:59 today](images/24640-fixed-todate-end-of-day.png)
+
+*On opening, the date range covers the whole of today: From Date 00:00:00, To Date 23:59:59.*
 
 Both reports' **View** buttons route to the correct receipt page regardless of bill type (deposit, deposit cancellation, appointment bill, or appointment cancellation) — you don't need to know which type a bill is before clicking View.
 
