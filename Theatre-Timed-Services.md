@@ -41,14 +41,14 @@ The service appears in the consumed timed services table.
 
 ### Step 3 — Finalise the Service (Set End Time)
 
-If the end time is not known when the service is first recorded, you can finalise it later:
+If the end time is not known when the service is first recorded, finish it
+later:
 
-1. Find the service in the timed services table
-2. Click the **Update** button (or **Finalise** button) next to the service
-3. Set the **End Time** (when the resource use concluded)
-4. Click **Save** — the system recalculates the duration and charge
-
-> **Tip:** If you click **Finalise** without setting an end time, the system sets the end time to the current time automatically.
+- **Ending now:** press **Stop** on the service's row. The current time
+  becomes its **End Time**, the charge is worked out up to now, and the service
+  stays on the bill. **Stop** shows only on a service that is still running.
+- **Ending at an earlier time:** enter the **End Time** on the row and press
+  **Update**. The system works out the duration and charge again.
 
 ### Step 4 — Review the Timed Services
 
@@ -62,9 +62,9 @@ The timed services table shows all recorded entries for this surgery:
 | **Total** | Calculated charge (duration × rate) — only shown to users with the **NursingIPBillingViewRates** privilege |
 | **Date Added** | When this record was created |
 | **Added By** | System user who recorded the entry |
-| **Update / Remove** | Edit the entry or remove it |
+| **Update / Stop / Delete** | Save edited times, stop a running service now, or delete a service entered by mistake |
 
-Entries shown in red indicate deleted/removed services.
+Entries shown in red are deleted services.
 
 > **Note:** The **Total** column is hidden for staff who don't hold the
 > **NursingIPBillingViewRates** privilege — the same privilege that gates
@@ -80,36 +80,48 @@ The system uses the start and end times to calculate:
 
 Example: If "OT Time" is configured at 500 per hour and the surgery ran for 2.5 hours, the charge would be 1,250.
 
-## Removing a Timed Service
+## Stop or Delete: Do Not Say "Remove"
 
-To remove a service that was added in error:
-1. Click the **Remove** button next to the entry in the table
-2. Confirm the removal
-3. The entry stays in the table (it is not deleted from view) but is marked
-   as removed: the **Date** column shows a red **"Deleted at &lt;date/time&gt;"**
-   line under the original add date, and the **Added By** column shows a red
-   **"Deleted by &lt;name&gt;"** line. The **Remove** button for that row is
-   then disabled, and the surgery bill total is updated to exclude the
-   removed service.
+| You want to… | Press | What happens |
+|---|---|---|
+| End a service that was really given | **Stop** | It stays on the bill, charged up to the End Time |
+| Undo a service entered by mistake | **Delete** | It and its charge leave the bill |
 
-Before removal, the row's **Date**/**Added By** columns show only the
+"Remove" could mean either one, and they have opposite effects on the bill, so
+the system no longer uses that word for timed services. Say **Stop** or
+**Delete** when reporting a problem or training staff.
+
+## Deleting a Timed Service
+
+To delete a service that was added in error:
+1. Click the **Delete** button next to the entry in the table
+2. Confirm in the **Delete Timed Service** dialog. Press **No** to keep it.
+3. On the Surgery Workbench's **Timed Services** tab, the entry stays visible
+   as a history record of the surgery: the **Date** column shows a red
+   **"Deleted at &lt;date/time&gt;"** line under the original add date, and the
+   **Added By** column shows a red **"Deleted by &lt;name&gt;"** line. The
+   **Delete** button for that row is then disabled, and the surgery bill
+   total no longer includes the deleted service. The deleted service is **not**
+   listed on the admission's interim bill, because it is no longer a charge.
+
+Before deletion, the row's **Date**/**Added By** columns show only the
 original add date and the user who added it:
 
-![Timed service before removal, with an active Remove button](images/23796-before-remove-timed-service.png)
+![Timed service before deletion, with an active Delete button](images/23940-surgery-timed-before-delete.png)
 
-*Before removal: the service is active and its Remove button is enabled.*
+*Before deletion: the service is active and its Delete button is enabled. Staff names are masked.*
 
-After clicking **Remove**, the same row now shows the red "Deleted at"/"Deleted by" history and the Remove button is disabled:
+After clicking **Delete** and confirming, the same row shows the red "Deleted at"/"Deleted by" history and the Delete button is disabled:
 
-![Timed service after removal, showing red Deleted at / Deleted by history](images/23796-after-remove-timed-service.png)
+![Timed service after deletion, showing red Deleted at / Deleted by history](images/23940-surgery-timed-after-delete.png)
 
-*After removal: the row records when and by whom the service was removed, and Remove is disabled.*
+*After deletion: the row records when and by whom the service was deleted, and Delete is disabled.*
 
-> **Note:** Removal is only possible while the admission is not finalised, and
+> **Note:** Deletion is only possible while the admission is not finalised, and
 > — from the Surgery Workbench specifically — only while the surgery itself
 > is still **Pending Validation**. Once a surgery is validated
-> (**Completed**), the **Remove** button on its Timed Services tab is
-> disabled and the removal is also rejected server-side. See
+> (**Completed**), the **Delete** button on its Timed Services tab is
+> disabled and the deletion is also rejected server-side. See
 > [Surgery Bill Summary / Validate](Theatre-Surgery-Bill-Validation#what-gets-locked).
 
 ## Understanding Messages

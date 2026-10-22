@@ -21,18 +21,48 @@ patient (patient details redacted).*
 
 **5. Stop the service when it ends**
 
-Enter a **Stopped Time** on the service's row and press **Update**. A timed
-service with no Stopped Time is still running and keeps accruing charge; the
-discharge closes any that are still running and prices them to the discharge
-time.
+Press **Stop** on the service's row. The current time becomes its **Stopped
+Time**, the charge is worked out up to that moment, and the service stays on
+the bill. The **Stop** button only shows on a service that is still running.
 
-**Note — a checked service is locked.** Once a cashier has checked the timed
+To record an earlier end time, enter the **Stopped Time** yourself and press
+**Update** instead.
+
+A timed service with no Stopped Time is still running and keeps adding to the
+charge. When the patient is discharged, any service still running is stopped
+at the discharge time and charged up to then.
+
+![Running service with Stop and Delete buttons; stopped service with Delete only](images/23940-add-timed-services-stop-delete.png)
+
+*The running Nebulization service (no Stopped Time) has a **Stop** button. The Oxygen service has already been stopped, so it shows only **Update** and **Delete**. Staff names are masked.*
+
+**6. Delete only a service entered by mistake**
+
+Press **Delete** only when the service should never have been added, for
+example the wrong service or the wrong patient. A confirmation asks first.
+After you confirm, the service and its charge leave the bill and drop off the
+list. The system records who deleted it and when.
+
+![Delete confirmation for a timed service](images/23940-delete-timed-service-confirm.png)
+
+*Delete always asks for confirmation and reminds you to press Stop if the service has simply ended.*
+
+> **Stop or Delete? Do not say "Remove".**
+>
+> | You want to… | Press | What happens |
+> |---|---|---|
+> | End a service that was really given | **Stop** | It stays on the bill, charged up to the Stopped Time |
+> | Undo a service entered by mistake | **Delete** | It and its charge leave the bill and the list |
+>
+> "Remove" could mean either one, so the system no longer uses that word for
+> timed services. When you report a problem or train staff, say **Stop** or
+> **Delete**.
+
+**Note: a checked service is locked.** Once a cashier has checked the timed
 service's bill (see
 [Inpatient Interim Bills — Timed Service Charges: Checking](Finance-Inpatient-Interim-Bills#timed-service-charges--checking)),
-its times can no longer be edited and it cannot be removed. Uncheck it first if
+its times can no longer be edited and it cannot be deleted. Uncheck it first if
 a correction is needed.
-
-![screencapture-qa-carecode-org-coop-test-faces-inward-inward-timed-service-consume-xhtml-2025-03-20-07_44_00](https://github.com/user-attachments/assets/9dc35933-e20c-4812-b29a-7369f1af823b)
 
 
 [Back](https://github.com/hmislk/hmis/wiki/Inward)

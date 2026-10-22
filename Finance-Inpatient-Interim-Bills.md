@@ -102,6 +102,33 @@ page, not a nested box, to see the rest:
 
 *All 26 Pharmacy rows for this admission — 18 issues and 8 returns/cancellations — render in one list; the footer Total already reflects the net of issues minus returns.*
 
+## Timed Service Charges — Stop or Delete
+
+The **Timed Service Charges** tab lists every timed service on the admission
+that has not been deleted. Two buttons on each row do very different things:
+
+| Button | Use it when | What happens |
+|---|---|---|
+| **Stop** | The service has ended | The current time becomes its **Stopped Time**, the charge is worked out up to now, and the service **stays on the bill**. Shown only on a service that is still running. |
+| **Delete** | The service was entered by mistake (wrong service or wrong patient) | After you confirm, the service and its charge **leave the bill**, and the row drops off this list straight away. The system records who deleted it and when. |
+
+To record an earlier end time than now, enter the **Stopped Time** yourself
+and press **Update** instead of **Stop**.
+
+![Timed Service Charges tab: a stopped Oxygen row and a running Nebulization row with a Stop button](images/23940-interim-bill-timed-stop-delete.png)
+
+*The Oxygen service has been stopped, so it shows Update, Delete and Check. The Nebulization service is still running, so it also has **Stop**, and **Check** stays disabled until it is stopped. Staff names are masked.*
+
+![Delete confirmation for a timed service](images/23940-delete-timed-service-confirm.png)
+
+*Delete always asks first. Press **No** to leave the service as it is.*
+
+> **Do not say "Remove" for timed services.** "Remove" could mean ending a
+> service (that's **Stop**) or undoing a mistaken entry (that's **Delete**).
+> They have opposite effects on the bill. A deleted service does **not** appear
+> on the interim bill again, and that is correct: it was never part of the
+> patient's care. A stopped service always stays on the bill.
+
 ## Timed Service Charges — Checking
 
 Each timed service added to an admission is billed on its own inward service
@@ -112,16 +139,16 @@ times, each row shows the **Bill No** it was billed on, a **Status** badge, and
 
 ![Timed Service Charges tab showing a checked row and a pending row](images/23606-timed-service-checking.png)
 
-*Top row is checked — its times and the Update/Remove buttons are greyed out, and only Uncheck remains. Bottom row is still pending, so it can still be edited, removed or checked.*
+*Top row is checked: its times and the Update/Delete buttons are greyed out, and only Uncheck remains. Bottom row is still pending, so it can still be edited, deleted or checked. (This screenshot predates the rename; the button it shows as "Remove" is now labelled **Delete**.)*
 
 | Control | What it does |
 |---|---|
-| **Check** | Marks that timed service's bill as verified. Needs the *Inward Check* privilege. Disabled while the service is still running — enter a **Stopped Time** and press **Update** first, because a running service's charge is still growing. |
+| **Check** | Marks that timed service's bill as verified. Needs the *Inward Check* privilege. Disabled while the service is still running: press **Stop** (or enter a **Stopped Time** and press **Update**) first, because a running service's charge is still growing. |
 | **Uncheck** | Reverses the check, reopening the row for editing. Needs the *Inward Uncheck* privilege. |
 | **View Bill** | Opens the timed service's own bill, where it can also be checked, returned or cancelled. **Back To Interim** returns here. |
 
 **A checked timed service is frozen.** Its Start and Stopped Times become
-read-only and **Update** and **Remove** are disabled, so a charge somebody has
+read-only and **Update** and **Delete** are disabled, so a charge somebody has
 verified cannot then change underneath that verification. To correct a checked
 service, uncheck it first, make the change, and check it again.
 
