@@ -52,6 +52,8 @@ Each row has five action buttons:
 | **Cancel Room Discharge** | Reverse a room discharge (re-open the room stay) |
 | **Remove Room** | Remove this room assignment entirely |
 
+When you change the **Room** of the patient's current (active) room stay and press **Save Changes**, the new room is shown straight away in the BHT header of the Interim Bill and on the Final Bill created next. Previously both kept showing the old room until the patient was selected again (issue #24688).
+
 ---
 
 ## Expanded Row — Bundled Charge Details
