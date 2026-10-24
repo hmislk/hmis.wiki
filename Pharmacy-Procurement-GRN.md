@@ -43,6 +43,20 @@ The GRN costing step links the supplier's invoice to the receipt, enabling invoi
 
 Once finalized, the GRN is locked and supplier payment can be processed.
 
+### Printing the GRN
+
+After **Finalize** or **Approve**, the page shows a **GRN Preview** with a **Print** button. Users with the *ChangeReceiptPrintingPaperTypes* privilege can pick the paper format with the **Settings** button on the preview (A4 Paper Format One, A4 Paper Format Two, Custom Format 1–3).
+
+**A4 Paper Format Two** adds the **Last Purchase Rate** and **Profit %** columns. To print it without the Profit % column, set the application option **`Print Profit % in GRN Bill`** to `false` (Administration → Manage Institutions → Preferences → Application Options → filter by key → Edit Option). The default is `true`. This option affects only the printed GRN; the Profit % column on the GRN entry screen is controlled separately by `Show Profit Percentage in GRN`.
+
+![A4 Paper Format Two with the Profit % column (option on, the default)](images/24357-grn-print-a4-two-profit-shown.png)
+
+*`Print Profit % in GRN Bill` = true (default): Profit % is printed.*
+
+![A4 Paper Format Two without the Profit % column](images/24357-grn-print-a4-two-profit-hidden.png)
+
+*`Print Profit % in GRN Bill` = false: the Profit % column is left out.*
+
 ---
 
 ## GRN with Approval Workflow
