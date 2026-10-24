@@ -52,7 +52,7 @@ If a search (by name, or in the rare case of a patient with more than one matchi
 
 ## Guardian Details
 
-The **Guardian Details** panel shows the guardian recorded at admission. Every field can be corrected here, including the guardian's **Title** (Mr, Mrs, Rev, etc.). Choose the new value and click **Save**; the change appears wherever the guardian is printed, such as the admission slip.
+The **Guardian Details** panel shows the guardian recorded at admission. Every field can be corrected here, including the guardian's **Title** (Mr, Mrs, Rev, etc.). Choose the new value and click **Save**; the new title is used wherever the guardian is listed with a title, such as the Admission Book.
 
 ![Guardian Details panel with the Title drop-down](images/24687-guardian-title-editable.png)
 
