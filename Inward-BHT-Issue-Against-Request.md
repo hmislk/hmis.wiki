@@ -68,21 +68,21 @@ fields together, not just one or the other.*
 
 **If a requested item is out of stock** in the auto-selected batch, use
 **Select a Substitute** next to the requested item name instead — it opens
-a dialog listing other available batches to issue from, including
-**alternative brands** (other AMPs under the same generic/VMP, e.g. a
-different manufacturer's version of the same drug) when the requested item
-has any configured, not just other batches of the exact same item. This
-matches the substitute suggestions already shown to ward staff when they
+a dialog listing in-stock **alternative brands** (other AMPs under the same
+generic/VMP, e.g. a different manufacturer's version of the same drug).
+This matches the substitute suggestions already shown to ward staff when they
 create the request (see [Inward BHT Medicine Request](Inward-BHT-Medicine-Request))
 and to pharmacy staff on the [Direct Issue to BHT](Direct-Issue-to-BHTs-from-Pharmacy)
-screen (issue #23470 — previously this dialog only ever showed the
-originally requested item's own batches, never true alternative brands).
+screen (issue #23470).
 
-![Select a Substitute dialog listing alternative brands (Levo 500, Levocil 500mg Tablet) alongside other batches of the requested Leflox 500mg tablet](images/23470-fix-substitute-dialog-shows-alternatives.png)
+The requested item itself is not listed in this dialog (issue #23883). To
+issue from a different batch of the same item, use the **Issuing Bill Item**
+field in row-edit mode instead (see above).
 
-*Requesting "Leflox 500mg tablet" — the dialog now offers its alternative
-brands "Levo 500" and "Levocil 500mg Tablet" in addition to other batches
-of Leflox itself.*
+![Select a Substitute dialog listing only the alternative brands Forxiga 10mg and DAPAGLYN 10MG TAB for the requested DAPAZIN 10mg Tablet](images/23883-ward-substitute-dialog-excludes-requested-item.png)
+
+*Requesting "DAPAZIN 10mg Tablet": the dialog lists its alternative brands
+only. DAPAZIN's own batches are not repeated here.*
 
 ![Issuing Items row after Replace — Issuing Bill Item now shows the selected substitute brand](images/23470-fix-substitute-replaced-row.png)
 

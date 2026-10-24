@@ -30,9 +30,9 @@ Each bill line has a "Select a Substitute" button (🔄 icon) next to the item n
 
 ![Substitute button on a bill line](images/22482-01-substitute-button-visible.png)
 
-Pressing it opens an **Alternatives** dialog listing every in-stock, non-expired sibling brand of the same medicine (same generic/VMP), ordered by earliest expiry first, with rate, stock, and expiry shown for each. Press "Replace" on the alternative you want to issue instead.
+Pressing it opens an **Alternatives** dialog listing every in-stock, non-expired sibling brand of the same medicine (same generic/VMP), ordered by earliest expiry first, with rate, stock, and expiry shown for each. Press "Replace" on the alternative you want to issue instead. The selected medicine itself is not listed, only the other brands (issue #23883).
 
-![Alternatives dialog with FEFO-ordered sibling brands](images/22482-02-alternatives-dialog.png)
+![Alternatives dialog for DAPAZIN 10mg Tablet listing only the sibling brands Forxiga 10mg and DAPAGLYN 10MG TAB, FEFO-ordered](images/23883-direct-issue-alternatives-excludes-selected-item.png)
 
 The bill line updates immediately — item name, rate, service charge, and net value are all recalculated for the new item.
 
