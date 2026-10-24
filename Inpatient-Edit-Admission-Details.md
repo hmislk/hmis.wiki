@@ -46,6 +46,17 @@ If a search (by name, or in the rare case of a patient with more than one matchi
 | Claimable | Toggle claimable status (governed by config keys) |
 | Comments / Reference | Update reference number or free-text notes |
 | Mandatory demographic fields | NIC, address, emergency contact — if mandatory fields are enabled |
+| Guardian details | Title, name, NIC / passport, mobile, home phone, address and relationship to the patient |
+
+---
+
+## Guardian Details
+
+The **Guardian Details** panel shows the guardian recorded at admission. Every field can be corrected here, including the guardian's **Title** (Mr, Mrs, Rev, etc.). Choose the new value and click **Save**; the change appears wherever the guardian is printed, such as the admission slip.
+
+![Guardian Details panel with the Title drop-down](images/24687-guardian-title-editable.png)
+
+*Guardian Details on Edit Admission Details: the Title drop-down sits above the name and is saved with the rest of the admission.*
 
 ---
 
