@@ -7,7 +7,7 @@ There are two versions of the page:
 | Page | How to open it | Shows |
 |---|---|---|
 | Pharmacy Requests for one patient | Inward → Search → Admissions → *search the BHT* → **Inpatient Dashboard** → **Pharmacy Requests** | Every request raised for that admission |
-| Pharmacy Requests for a ward | Inward → **Nursing WorkBench** → **Pharmacy Requests** | Requests raised from the department you are logged in to, for all patients, with filters for status, pharmacy, patient/BHT and date. The **Not Issued** status filter also returns partially issued requests |
+| Pharmacy Requests for a ward | Inward → **Nursing WorkBench** → **Pharmacy Requests** | Requests raised from the department you are logged in to, for all patients, with filters for status (Issued, Partially Issued, Not Issued, Cancelled), pharmacy, patient/BHT and date |
 
 ## Columns
 
@@ -60,7 +60,7 @@ A return (refund) does **not** reopen a request.
 ## Buttons
 
 - **View Request** — open the request (reprint, edit or cancel it).
-- **Issue Medicines** — open the issue screen for a request that is not yet fully issued. Requires the `PharmacyBHTIssueAccept` privilege.
+- **Issue Medicines** — open the issue screen for a request that is not yet fully issued. Requires the `PharmacyBHTIssueAccept` privilege. A request that was force-completed with **Mark as Complete** stays completed even if one of its issues is later cancelled.
 - **Refresh**, **Download** (Excel) and **Print** at the top of the page.
 
 ## Related pages
