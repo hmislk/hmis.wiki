@@ -6,6 +6,8 @@
 
 Ranks pharmacy items by stock movement (quantity or cost value) over a selected period and institution/department scope:
 
+The Department list follows the Institution and Site you choose; see [Reports: Institution, Site and Department Filters](Reports-Institution-Site-Department-Filters).
+
 - **Fast Movement** — highest-moving items first
 - **Slow Movement** — lowest-moving items first
 - **Non Movement** — items with zero movement in the period

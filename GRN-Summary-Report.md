@@ -14,6 +14,8 @@ all three columns for the whole result, not just the page on screen.
 Set a date range, optionally narrow by **Institution**, **Site**,
 **Department/Store**, **Payment Mode**, or **Purchase Type**, and click
 **Process**.
+The Department list follows the Institution and Site you choose (see
+[Reports: Institution, Site and Department Filters](Reports-Institution-Site-Department-Filters)).
 
 > The report button is privilege-gated per department
 > (`ReportsGrnSummaryReport`), separately from which department's *data* you
