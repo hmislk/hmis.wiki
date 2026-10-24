@@ -1,6 +1,6 @@
 # Admin — Inpatient BHT Number Management
 
-BHT (Bed Head Ticket) and OPD Card numbers are generated from a per-admission-type sequence counter. Occasionally staff need to correct that counter — for example, after manually typing a custom number to keep a paper card register gap-free, or to recover from a historical mismatch. This page covers the three ways to view or reset the counter: the **admin UI**, the **AI Assistant**, and the **REST API**.
+BHT (Bed Head Ticket) and OPD Card numbers are generated from a per-admission-type sequence counter. Occasionally staff need to correct that counter — for example, after cancelling an admission so its number can be reused, after manually typing a custom number to keep a paper card register gap-free, or to recover from a historical mismatch. This page covers the three ways to view or reset the counter: the **admin UI**, the **AI Assistant**, and the **REST API**.
 
 **Page:** `Admin → Manage Inpatient Services → Admission Types → BHT Number Management`  
 **XHTML:** `/inward/inward_admission_number_management.xhtml`  
@@ -28,7 +28,23 @@ Every counter also always shows the same thing two ways:
 5. Enter the corrected **Last Used BHT Number** — the next admission of that type will receive this value **+ 1**.
 6. Click **Save**.
 
-This is the simplest option and needs no technical knowledge — just the `InwardAdministration` privilege. It directly overwrites the counter with no audit trail and no protection against someone else admitting a patient of that type at the same moment, so only use it when you're confident nobody is actively admitting under that admission type right now.
+![BHT counter saved](images/24672-bht-number-management-saved.png)
+
+*After saving, the table shows the new Last Used and Next BHT to Issue values.*
+
+This is the simplest option and needs no technical knowledge — just the `InwardAdministration` privilege. Every save is recorded in the audit log (who, when, old value, new value).
+
+If someone admits a patient of that type while you have the edit form open, the counter has moved since you clicked **Edit**. Your save is then refused instead of overwriting a number that has just been issued:
+
+![Save refused because a number was issued meanwhile](images/24672-bht-number-management-stale-rejected.png)
+
+*A BHT number was issued while the form was open, so the change was not saved. Check the current value and edit again.*
+
+### After cancelling an admission
+
+To reuse the number of a cancelled admission, set **Last Used BHT Number** to one less than that number, but only if no later number has been issued yet. If a later number has been issued, lowering the counter would give the next patient a number that is already in use.
+
+The hospital can also have this done automatically on cancellation; see [Inpatient — Cancel Admission](Inpatient-Cancel-Admission#giving-the-bht-number-back-to-the-sequence).
 
 ---
 
@@ -131,6 +147,7 @@ Full technical reference (for developers): `developer_docs/api/API_ADMISSION_NUM
 ## Related Articles
 
 - [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) — where BHT numbers are generated and can be overridden
+- [Inpatient — Cancel Admission](Inpatient-Cancel-Admission) — optionally returns the cancelled BHT number to the sequence
 - [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types) — configuring per-type numbering (separate sequence, starting count)
 - [Manage My API Keys](Manage-My-API-Keys) — issuing an API key for the `Finance` header
 - [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) — navigation overview
