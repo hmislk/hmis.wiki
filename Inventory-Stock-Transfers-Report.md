@@ -55,11 +55,27 @@ If you choose **Receive** and set only the **Issuing** department, the report co
 Every transfer bill in the range that matches the filters is listed, even when part of its data was never saved. For example:
 - A bill with no department recorded.
 - A cancelled issue with no link to the original bill.
-- An older bill saved before value details were recorded. Its purchase, cost and retail values show as **0**.
+- An older bill saved before value details were recorded. Its purchase, cost and retail values show as **0** until an administrator fills them in (see below).
 
 In the Summary, a bill with no department at all is grouped under **(No department)**.
 
 Before issue [#24702](https://github.com/hmislk/hmis/issues/24702) was fixed, the **Bill** and **Summary** views silently left such bills out. They could show fewer bills, and lower totals, than the **Detail** view for the same filters.
+
+### Older transfers that show zero values
+
+Transfer bills saved by older versions of the system have no value details, so every view shows **0** purchase, cost and retail value for them, even though the quantities are right.
+
+![Breakdown Summary for an older week: quantities shown but every value is 0.0](images/24721-before-transfer-breakdown.png)
+
+*Before: an older week of transfer issues. Quantities are listed, but all values are 0.0.*
+
+An administrator can fill in the missing values once, period by period, with the **Backfill Transfer Finance Details** API (`POST /api/pharmacy/backfill_transfer_bifd`, Finance API key). It works out the values from each item's saved purchase and retail rates and its batch. When the batch has no cost rate, the cost value uses the purchase rate. It only fills empty values, never changes saved ones, and can be run first with `dryRun` to preview the totals. After it runs, the report shows the values for those periods:
+
+![The same week after the backfill: purchase, cost and retail values filled in](images/24721-after-transfer-breakdown.png)
+
+*After: the same week, with purchase, cost and retail values.*
+
+Ask your system administrator to run it; the request format is in the developer API guide (`developer_docs/api/using-apis/API_PHARMACEUTICAL_MANAGEMENT.md`, section `POST /api/pharmacy/backfill_transfer_bifd`).
 
 ---
 
