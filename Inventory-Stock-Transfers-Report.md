@@ -1,0 +1,70 @@
+# Stock Transfers Report
+
+Lists the stock moved between departments in a date range: the goods a department **issued**, or the goods a department **received**. Use it to reconcile transfers between stores and pharmacies, or to see what a department sent or received in a month.
+
+**Page:** Reports → **Inventory Reports** tab → **3. Stock Transfers**
+**Privilege:** `ReportsStockTransferReport`
+**Favorite key:** `stockTransferReport` (star it to also pin it to the ⭐ Favorites tab)
+
+---
+
+## Filters
+
+![Stock Transfers report filters](images/24702-stock-transfer-report-filters.png)
+
+*The filter panel: dates, the issuing and receiving side, item filters, Transfer and Report Type.*
+
+| Filter | What it does |
+|---|---|
+| **From Date / To Date** | Transfer bills created in this range. |
+| **Issuing/Returning Institution, Site, Department** | Keeps transfers sent **from** this institution, site or department. |
+| **Receiving Institution, Site, Department** | Keeps transfers sent **to** this institution, site or department. |
+| **Category / Dosage Form / Item Name/Code** | Keeps bills that contain a matching item. |
+| **Transfer** | **Issue** lists the issue bills (with their returns and cancellations). **Receive** lists the receive bills (with their cancellations). |
+| **Report Type** | **Summary**, **Breakdown Summary**, **Detail** or **Bill** (see below). |
+| **Department Type** | For example, Pharmacy or Store. |
+
+The Department lists follow the Institution and Site you choose; see [Reports: Institution, Site and Department Filters](Reports-Institution-Site-Department-Filters).
+
+### Which department filter to use
+
+The report groups rows by **the issuing department for Issue** and **the receiving department for Receive**.
+
+- To see what one department **sent**: Transfer = **Issue**, set **Issuing/Returning Department**.
+- To see what one department **received**: Transfer = **Receive**, set **Receiving Department**.
+
+If you choose **Receive** and set only the **Issuing** department, the report correctly lists the goods received *from* that department. The rows are grouped by the departments that *received* them, so it can look as if the filter was ignored.
+
+---
+
+## Report types
+
+| Report Type | Shows |
+|---|---|
+| **Summary** | One row per store with purchase, cost and retail value, plus the Good In Transit amount. Expand a row to see the breakdown by the other department. |
+| **Breakdown Summary** | Totals per department pair, with quantity and values. |
+| **Detail** | One row per item: bill number, reference bill, item, quantity, rates and values. |
+| **Bill** | One row per transfer bill: department, bill number, date, reference bill, and cost, purchase, retail and net values. |
+
+**To Print**, **Download** (Excel) and **PDF** output the same results.
+
+---
+
+## Bills with incomplete data
+
+Every transfer bill in the range that matches the filters is listed, even when part of its data was never saved. For example:
+- A bill with no department recorded.
+- A cancelled issue with no link to the original bill.
+- An older bill saved before value details were recorded. Its purchase, cost and retail values show as **0**.
+
+In the Summary, a bill with no department at all is grouped under **(No department)**.
+
+Before issue [#24702](https://github.com/hmislk/hmis/issues/24702) was fixed, the **Bill** and **Summary** views silently left such bills out. They could show fewer bills, and lower totals, than the **Detail** view for the same filters.
+
+---
+
+## Related
+
+- [Pharmacy Stock Transfer: Request → Issue → Receive](Pharmacy-Stock-Transfer-Request-Issue-Receive)
+- [Reports: Institution, Site and Department Filters](Reports-Institution-Site-Department-Filters)
+- [Report Favorites](Report-Favorites)
