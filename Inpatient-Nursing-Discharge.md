@@ -30,7 +30,7 @@ Nursing discharge sits between room clearance and billing. It acts as the author
 
 Before nursing discharge can be confirmed, the system enforces:
 
-1. **Room discharge completed** — the patient must have no active room stay. If any room is still open, nursing discharge is blocked.
+1. **Room discharge completed** — the patient must have no active room stay, including a theatre stay. If any room is still open, nursing discharge is blocked. If the patient is still in theatre, the message says so (theatre name and since when): finish **Return to Ward** on the Theatre Dashboard first.
 2. **No pending pharmacy items** — any outstanding BHT pharmacy transaction must be resolved first. Four kinds block discharge:
    - a pharmacy request that has not been fully issued
    - **medicines issued by Pharmacy but not yet received by the Ward**

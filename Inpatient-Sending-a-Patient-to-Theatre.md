@@ -61,6 +61,10 @@ The patient's theatre status becomes **Sent to Theatre**, waiting for theatre st
 
 If the patient has never been sent to theatre, the page shows *"No active theatre transfer for this patient"* with a **Send to Theatre** shortcut. Use **Inpatient Dashboard** in the page header to go back to the patient.
 
+### Theatre charges run until the patient is returned
+
+When theatre accepts the patient, the theatre's charge starts running (by the hour, or as set for that theatre) and appears on the interim bill. It stops only when theatre clicks **Return to Ward**. A patient left *In Theatre* by mistake keeps being charged, so the ward room and nursing discharge are both blocked until the return is done. The Theatre Dashboard's **Currently in Theatre** list shows how long each patient has been there.
+
 ### Accept Return from Theatre
 
 **Privilege:** `WardAcceptTheatreReturn`

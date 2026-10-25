@@ -16,6 +16,11 @@ Before room discharge is allowed, the system may check (depending on configurati
 - Clinical discharge has been recorded by the doctor (Issue [#19307](https://github.com/hmislk/hmis/issues/19307))
 - No pending pharmacy requests are outstanding (Issue [#19308](https://github.com/hmislk/hmis/issues/19308))
 - No pending financial transactions
+- **The patient is not still in theatre.** The last ward room cannot be discharged while a theatre stay (from *Send to Theatre*) is still open, because theatre charges keep running by the hour until the patient is returned to the ward. The message names the theatre and the time the patient was accepted there. Finish the theatre journey first (**Proc. Done** → **Return to Ward** on the Theatre Dashboard), then discharge the room. See [Sending a Patient to Theatre](Inpatient-Sending-a-Patient-to-Theatre).
+
+![Room discharge blocked while the patient is still in theatre](images/24718-room-discharge-blocked-in-theatre.png)
+
+*Room discharge refused: the theatre stay is still open, so its charges are still running.*
 
 ---
 
