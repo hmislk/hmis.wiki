@@ -105,6 +105,10 @@ For **(Active)** rows, meaning patients still admitted, the final bill columns a
 
 The running charges for **(Active)** and **(Discharged - Bill Pending)** rows are the same *Net Total* the [Inpatient Invoice Journal](Finance-Inpatient-Invoice-Journal) shows for that admission: every charge type (rooms, services, timed services, professional fees and all medicine issues, including medicines issued against a ward request), less discounts. Room charges are the amounts saved when the interim bill was last opened, so open the interim bill first for an up-to-the-minute figure. The *Credit Company Debtor Report (Grouped)* uses the same figure.
 
+![Credit Company Debtor Report with an (Active) row](images/24693-debtor-active-running-charges.png)
+
+*An (Active) row: Company Commitment is the admission's running charges, the same Net Total as the Inpatient Invoice Journal (patient details blurred).*
+
 ### New filters
 
 - **Admission Status:**
