@@ -49,6 +49,8 @@ After **Finalize** or **Approve**, the page shows a **GRN Preview** with a **Pri
 
 **A4 Paper Format Two** adds the **Last Purchase Rate** and **Profit %** columns. To print it without the Profit % column, set the application option **`Print Profit % in GRN Bill`** to `false` (Administration → Manage Institutions → Preferences → Application Options → filter by key → Edit Option). The default is `true`. This option affects only the printed GRN; the Profit % column on the GRN entry screen is controlled separately by `Show Profit Percentage in GRN`.
 
+Every format prints the totals block (**Sum of Line Net Totals**, the **Expenses** lines, **Net Total** and **Total Bill Value**) as positive amounts. These figures are the same after **Finalize**, after **Approve**, and on a reprint. **Total Bill Value** is the Net Total plus the expenses not considered for costing. GRNs approved before this change may still print a blank Total Bill Value and 0.00 expenses on a reprint, because those figures were not saved for them.
+
 ![A4 Paper Format Two with the Profit % column (option on, the default)](images/24357-grn-print-a4-two-profit-shown.png)
 
 *`Print Profit % in GRN Bill` = true (default): Profit % is printed.*
