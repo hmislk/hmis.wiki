@@ -26,6 +26,12 @@ The filters sit in one row at the top of the screen:
 
 *Pharmacy Bill Search by Item: every GRN in the period that contains the selected item, shown in the same GRN table as the other bill searches (bill details blurred).*
 
+Inpatient medicine **request** bills can be listed by their own kind too: *Issue of Medicines for Request for Inpatients*, *Cancel Issue of Medicines for Request for Inpatients*, *Returning Medicines on Request for Inpatients*, and the ward receive / return-to-pharmacy kinds.
+
+![Pharmacy Bill Search by Bill Type Atomic listing cancelled request issues](images/24694-atomic-search-request-cancellations.png)
+
+*Bill type "Cancel Issue of Medicines for Request for Inpatients": each cancelled issue against a ward request is listed (bill details blurred).*
+
 ## The results table
 
 Each bill type has its own table with the columns that matter for it (for example GRN No, PO No, Invoice No and Dealer for GRNs). Bill types without a special table use a common table showing bill number, type, date, from / to department or institution, patient and BHT (for inpatient issues), billed by, net value and status.
