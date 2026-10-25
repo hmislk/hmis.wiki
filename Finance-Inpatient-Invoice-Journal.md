@@ -162,7 +162,19 @@ Before issue [#24548](https://github.com/hmislk/hmis/issues/24548), the journal 
 
 **Timed services that are still running**, such as oxygen that hasn't been stopped yet, are charged up to the moment you generate the report, the same way the Interim Bill charges them. Generating the report again later shows a higher amount until the service is stopped.
 
-**Room charges for admitted patients** grow each day the patient stays. The journal shows the room charges as last calculated by the system, and opening the patient's Interim Bill brings them up to date. To compare the journal with an interim bill, open the interim bill first and then generate the journal.
+**Room charges for admitted patients** grow each day the patient stays. For a patient who is still admitted, the journal calculates the room charges up to the moment you generate the report, the same way the Interim Bill does, including the room discount and any charges linked to the room (for example a theatre's fixed charge). You do not need to open the Interim Bill first. Generating the report does not change any saved figures.
+
+**Charges of a baby or a surgery are part of the mother's row.** A baby admission and a surgery's procedure record belong to the mother's admission, and the Interim Bill and Final Bill add their charges to hers. The journal does the same: it shows one row for the mother, including the baby's and the procedure's charges, and no separate row for the baby.
+
+For an admitted patient the journal's Net Total equals the **Total Charges** on the Interim Bill, less any discount, and for a finalized admission it equals the final bill's net total. Two cases can differ: an admission under an inpatient package, where the Interim Bill replaces the covered charges with the package price, and charges added to a baby admission after the mother's final bill was settled, which appear in the mother's row but were never on her final bill.
+
+![Inpatient Invoice Journal row for an admitted patient: Laboratory 14,330.00, Medicine 1,983.50, Operation Theatre Charges 13,000.00, Room Charges 222,600.00 and Net Total 253,989.90](images/24717-journal-admitted-row.png)
+
+*An admitted patient's row in the journal. Net Total 253,989.90. Patient name and BHT number redacted.*
+
+![Interim Bill summary for the same patient showing Total Charges 253,989.90](images/24717-interim-summary.png)
+
+*The Interim Bill for the same patient shows the same Total Charges: 253,989.90.*
 
 ## Use Cases
 

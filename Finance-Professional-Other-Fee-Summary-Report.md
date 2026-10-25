@@ -40,7 +40,7 @@ The table can be wider than your screen — scroll horizontally within the resul
 | Admission Type | e.g. BHT, OPD Card |
 | **Professional Fee Total** | Doctor's fees, net of any discount/service charge applied specifically to those charges. Whether assisting-staff fees are included depends on a hospital setting — see [What Counts as "Professional Fee"?](#what-counts-as-professional-fee) |
 | **Other Fee Total** | Everything else on the bill (admission fee, room charges, nursing, medicine, lab, etc.), net of any discount/service charge applied to those charges |
-| **Net Total** | Professional Fee Total + Other Fee Total — always equal to the admission's total net bill amount |
+| **Net Total** | Professional Fee Total + Other Fee Total — always equal to the admission's total net bill amount, and to the Net Total of the same admission in the [Inpatient Invoice Journal](Finance-Inpatient-Invoice-Journal). A baby's or surgery's charges are included in the mother's row, and a still-admitted patient's room charges are calculated up to the moment you generate the report |
 
 A footer row totals every column, and a summary line below the table repeats the three grand totals.
 
