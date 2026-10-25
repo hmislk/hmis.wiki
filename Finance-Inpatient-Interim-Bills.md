@@ -41,6 +41,20 @@ only the last two show up-to-date payment totals immediately:
 | Surgery Charges | OT charges, anaesthesia |
 | Other Services | Physiotherapy, dietary supplements |
 
+### Theatre time: Room Charges or Operation Theatre Charges
+
+Time spent in theatre (from *Send to Theatre* until *Return to Ward*) is charged at the theatre's rate. By default it is added to **Room Charges**, together with the ward stays. If the administrator turns on **Inward Bill - Bill Theatre Room Time Under Operation Theatre Charges** (Administration → Manage Institutions → Preferences → Application Options), theatre time is billed under **Operation Theatre Charges** instead, on both the interim and the final bill:
+
+- The **Room Charges** tab shows two tables: **Room Stays** (whose total is the Room Charges line) and **Theatre Stays (billed under Operation Theatre Charges)**.
+- The bill's total does not change; only the line the theatre time appears on.
+- Discounts for theatre time are worked out exactly as before (by the theatre's room category) and shown on the Operation Theatre Charges line.
+- A package covers theatre time only if the package includes Operation Theatre Charges.
+- If the hospital groups charge types into bill categories for printing, check where Operation Theatre Charges is grouped before turning the option on.
+
+![Room Charges tab with Room Stays and Theatre Stays tables](images/24723-interim-room-and-theatre-stays.png)
+
+*With the option on: the ward stay is under Room Stays, and the one-hour theatre stay is listed under Theatre Stays and billed under Operation Theatre Charges.*
+
 All charges already included on a previously printed interim bill may appear again if not yet settled — verify with the billing team before collecting payment.
 
 ## Charge Breakdown (Gross, Discount, Service Charge, VAT)
