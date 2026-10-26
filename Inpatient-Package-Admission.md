@@ -45,6 +45,10 @@ left to do, since the patient is already known.
 
 ---
 
+## How a Package Admission Is Billed and Reported
+
+On the Interim Bill and Final Bill, each charge type the package covers is charged at the package's amount, and usage above the package's total price is added as **Package Excess Charges**. The [Inpatient Invoice Journal](Finance-Inpatient-Invoice-Journal), the [Professional & Other Fee Summary](Finance-Professional-Other-Fee-Summary-Report) and the Credit Company Debtor reports show the same package-priced figures.
+
 ## Related Articles
 
 - [Admin — Inpatient Packages](Admin-Inpatient-Packages) — configuring packages and their pricing
