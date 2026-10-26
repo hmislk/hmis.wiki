@@ -114,6 +114,24 @@ A baby admitted with no room of their own (the common case above) can still have
 
 *The baby's bill settles normally, billed to the RADIOLOGY department resolved from the encounter rather than a room.*
 
+## Discharging the Mother While a Baby Admission Is Open
+
+The baby's charges are billed on the mother's interim and final bill. The mother's administrative discharge (the **Discharge** button on her [Interim Bill](Finance-Inpatient-Interim-Bills)) is therefore blocked until every baby admission under her has been **nursing discharged**:
+
+> *Cannot discharge the mother: baby admission BHT/... has not been nursing discharged. Complete the baby's nursing discharge first.*
+
+![Discharge on the mother's interim bill blocked because her baby admission has not been nursing discharged](images/24743-mother-discharge-blocked-by-baby.png)
+
+*The mother's discharge is refused and the baby's BHT is named. Baby BHT number redacted.*
+
+To proceed:
+
+1. Open the baby's dashboard from the mother's **Baby Admissions** panel (or **Inward → Admissions → Edit Admission Details** → baby → **Inpatient Dashboard**).
+2. Click **Nursing Discharge** and confirm it. A room-less baby needs no room discharge.
+3. Return to the mother's interim bill and click **Discharge** again.
+
+The baby's physical discharge still follows the mother's administrative discharge, as before.
+
 ## Related Articles
 
 - [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient) — standard adult/paediatric admission flow

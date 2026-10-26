@@ -243,6 +243,7 @@ When the **Discharge** button is used on the interim bill to settle and close th
 
 - If nursing discharge has not been confirmed, clicking **Discharge** shows: *"Nursing discharge must be completed before the bill can be settled."*
 - If nursing discharge is confirmed but the selected discharge time is earlier than the nursing discharge time, the error is: *"Discharge time must be on or after the nursing discharge time."*
+- If the patient is a mother with a baby admission that has not been nursing discharged, the error is: *"Cannot discharge the mother: baby admission BHT/... has not been nursing discharged. Complete the baby's nursing discharge first."* The baby's charges belong on the mother's bill, so the baby must leave the ward first. See [Inpatient — Baby Admission](Inpatient-Baby-Admission#discharging-the-mother-while-a-baby-admission-is-open). This check applies whatever the nursing-discharge setting for the mother.
 
 This means billing staff cannot close the bill until nursing staff have completed the nursing discharge step. See [Inpatient — Nursing Discharge](Inpatient-Nursing-Discharge) for the full workflow.
 
