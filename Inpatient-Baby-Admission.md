@@ -77,6 +77,13 @@ The baby has its own **Admission Profile Dashboard**, reached the same way as an
 - **From the mother** — the "Baby Admissions" panel on her Admission Profile lists every baby linked
   to her BHT; click one to open it. The baby's dashboard carries a **Baby Admission — Mother: …**
   tag at the top and a **Mother's Inpatient Profile** button to go back.
+  The panel appears however the mother's dashboard is opened, including from her Interim Bill's
+  **Inpatient Dashboard** button.
+
+  ![Baby Admissions panel on the mother's Inpatient Dashboard](images/24749-mother-dashboard-baby-admissions.png)
+
+  *The mother's dashboard lists her baby admission; click it to open the baby's dashboard. Baby BHT
+  number redacted.*
 - **From Admissions Search** — *Inpatient → Search → Admissions*, search the baby's BHT number, then
   click the bed icon in the **Actions** column.
 
