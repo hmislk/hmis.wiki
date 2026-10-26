@@ -166,7 +166,17 @@ Before issue [#24548](https://github.com/hmislk/hmis/issues/24548), the journal 
 
 **Charges of a baby or a surgery are part of the mother's row.** A baby admission and a surgery's procedure record belong to the mother's admission, and the Interim Bill and Final Bill add their charges to hers. The journal does the same: it shows one row for the mother, including the baby's and the procedure's charges, and no separate row for the baby.
 
-For an admitted patient the journal's Net Total equals the **Total Charges** on the Interim Bill, less any discount, and for a finalized admission it equals the final bill's net total. Two cases can differ: an admission under an inpatient package, where the Interim Bill replaces the covered charges with the package price, and charges added to a baby admission after the mother's final bill was settled, which appear in the mother's row but were never on her final bill.
+For an admitted patient the journal's Net Total equals the **Total Charges** on the Interim Bill, less any discount, and for a finalized admission it equals the final bill's net total. One case can differ: charges added to a baby admission after the mother's final bill was settled, which appear in the mother's row but were never on her final bill.
+
+**Package admissions** are shown at the package price, exactly as on the Interim Bill. Each charge type the package covers shows the package's amount for it, whatever the actual usage, and a **Package Excess Charges** column carries any usage above the package's total price. Charge types the package does not cover show their actual charges.
+
+![Inpatient Invoice Journal row for a package admission: Nursing Care 1,000.00 and Room Charges 60,000.00 from the package, Net Total 63,250.00](images/24744-journal-package-admission.png)
+
+*A package admission whose package covers Room Charges (60,000) and Nursing Care (1,000). The covered columns show the package amounts. Patient name and BHT number redacted.*
+
+![Interim Bill summary for the same package admission showing Total Charges 63,250.00](images/24744-interim-package-admission.png)
+
+*The Interim Bill for the same admission: Total Charges 63,250.00.*
 
 ![Inpatient Invoice Journal row for an admitted patient: Laboratory 14,330.00, Medicine 1,983.50, Operation Theatre Charges 13,000.00, Room Charges 222,600.00 and Net Total 253,989.90](images/24717-journal-admitted-row.png)
 
