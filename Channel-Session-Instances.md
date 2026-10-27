@@ -93,6 +93,8 @@ To cancel a single occurrence (e.g., the doctor is unavailable on one specific d
 
 The instance is marked as **Cancelled** (shown with a red Cancelled badge). Existing bookings in the cancelled instance are not automatically moved — staff must reschedule or transfer them manually.
 
+A cancelled session cannot be started. On **Manage Booking** the **Start Session** button is disabled for it. If another user cancels the session while you have the page open, clicking **Start Session** shows *"This session has been cancelled and cannot be started."* and the session stays not started. Likewise, a session that has already started cannot be cancelled.
+
 > To cancel multiple instances at once, use the **Multiple Session Cancellation** option available from the Channel Booking View's Management gear menu (requires **ChannelSessionMultipleDeletion** privilege and the configuration option to be enabled).
 
 ## Generating Session Instances
