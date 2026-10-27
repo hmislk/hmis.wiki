@@ -65,3 +65,10 @@ Clicking into **Drug Return IP** shows both returns side by side — the direct-
 ## Other Rows on This Report
 
 The remaining rows follow the same "movement type in, movement type out" pattern for non-inpatient stock activity — GRN receipts, transfers, retail sales, stock adjustments, purchase returns, and outpatient drug returns (**Drug Return Op**). Each is independently drillable the same way: click the row link, then **Process** on the drill-down page.
+
+### Sale drill-down: PDF and Excel downloads
+
+On the **Sale** drill-down (and **Add to Stock Bills**), after **Process**:
+
+- **PDF** downloads a landscape report. Its header says when it was generated (date and time) and lists the filters used. Each bill shows its date *and time*, with one line per item and the payment breakdown underneath. A **Total** row at the end gives the Cost Value, Purchase Value, Net Total and MRP Value totals.
+- **Download** saves the same rows to Excel: one row per bill item, the bill date and time on the bill's first row, and a **Total** row at the end.
