@@ -38,6 +38,8 @@ This guide explains how to perform a pharmacy stock take using snapshot bills, E
 1. Open `Pharmacy Stock Take`.
 2. Select the `Institution` and `Department`.
 3. Generate snapshot preview and review listed items and quantities.
+   - Each column of the **Review Stock Count Bill** table has a filter box. Text columns (Category, Dosage Form, Item, Batch No.) match any part of the text.
+   - Number columns (Quantity, Purchase/Retail/Cost Rate and Purchase/Cost/Retail Value) match the exact amount. Type it as it is shown, with or without commas or trailing zeros: `504`, `504.00`, `1947.83` and `1,947.83` all work.
 4. Click `Settle` to save the snapshot bill.
 5. Use `Print` if you need a hard copy reference.
 
