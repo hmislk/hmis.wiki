@@ -54,6 +54,22 @@ From either the Snapshot print page or the Upload page:
 
 Excel columns include identifying fields such as Item Code, Batch, and the unique `BillItem ID`. Use that `BillItem ID` whenever possible.
 
+### Choose the row order before downloading
+
+On the Pharmacy Stock Count Bill page, pick an order from **Sort by** above the items table:
+
+- Category, Item, Expiry (default)
+- Item, Expiry
+- Dosage Form, Item, Expiry
+- Expiry Date (soonest first), Item
+- Bill Item ID
+
+The same order is used for the table on screen, `Print Report`, `Export PDF` and every Guided or Blind sheet download, including the downloads filtered by Category or Dosage Form. Pick the order that matches how the shelves are laid out, so counters can work down the sheet in the same order they walk the store. The order does not affect uploading, because rows are matched by `BillItem ID`.
+
+![Sort by selector above the stock count table](images/24824-stock-count-sort-by.png)
+
+*The Sort by selector sets one row order for the table, Print, Export PDF and all sheet downloads.*
+
 ---
 
 ## Step 3 — Perform the Physical Count
@@ -72,7 +88,11 @@ Important behavior:
 
 ## Step 4 — Upload the Excel and Review
 
-1. Open `Manage Stock Takings`, list your snapshot and click `Upload` on its row.
+1. Open `Manage Stock Takings`, list your snapshot and click `Upload` on its row. The Snapshot Bill Information card shows the Institution, Department and **Department Type** (Pharmacy, Store, Lab, …) of the stock count. Check them before uploading, so the sheet goes to the right count.
+
+   ![Upload page showing the Department Type of the stock count](images/24824-upload-department-type.png)
+
+   *The upload page shows the Department Type the stock count was started for.*
 2. Select your completed Excel file and click `Process Upload & Review`.
 3. The **Review Physical Count** page opens. A message shows how many rows were:
    - **matched** to a line of the snapshot,
