@@ -1,14 +1,14 @@
 # Channelling Booking Count Adjustment
 
-The Booking Count Adjustment tool allows administrators to manually correct the appointment count for a session instance. This is used to resolve data inconsistencies where the stored count does not match the actual number of bookings.
+The **Editing Appointment Count** screen (titled *Change Starting Time, Starting No, Max Row No In Channel Schedule*) lets administrators change, for one dated session of a consultant, its start time, its starting appointment number and its maximum number of appointments.
 
 ## When to Use This
 
-- A session shows an incorrect booked patient count due to a system issue
-- Booking counts need to be adjusted after a bulk import or data correction
-- An instance was partially populated and the count needs to reflect the actual bookings
+- A doctor will start a particular day's session at a different time
+- Numbering for a day's session must start from a number other than 1
+- The maximum number of patients for a particular day's session must be raised or lowered
 
-This is an **administrative correction tool**, not a routine operation. For managing the number of allowed bookings, update the **Max No** field on the session instance instead. See [Channel Session Instances](Channel-Session-Instances).
+The change applies to that one dated session only. To change the doctor's regular weekly schedule, edit the schedule itself. See [Channel Session Instances](Channel-Session-Instances).
 
 ## Navigation
 
@@ -20,17 +20,19 @@ Path: `/channel/channel_booking_editing_appoinment_count`
 
 ## How to Use
 
-1. Select the speciality and consultant.
-2. Select the session instance whose count needs adjustment.
-3. The current stored count is displayed.
-4. Enter the corrected appointment count.
-5. Click **Save / Update**.
+1. In **Specialities**, select the speciality. Type in the box above the list to filter it.
+2. In **Consultants**, select the consultant. This list can be filtered the same way.
+3. Set **Date From** to the first day you want to see, and click **Search**. The sessions from that date onwards are listed (the doctor's advance-booking window, 30 days by default).
+   - If **Date From** is in the past, only past sessions that already exist are shown; no new sessions are created for past days.
+4. Click the pencil icon on the session's row.
+5. Change **Time**, **Starting No** or **Max** as needed.
+6. Click the tick to save, or the cross to cancel. Cancel leaves the session unchanged.
 
-The session instance's booked count is updated to the entered value.
+When **Max** is changed, the user and time of the change are recorded and shown in **Last Editor**.
 
 ## Caution
 
-Manually adjusting booking counts bypasses the normal booking workflow. Use this tool only when directed by a system administrator or after confirming the correct count from actual booking records (e.g., via Channel Bill Search).
+Lowering **Max** below the number of patients already booked does not cancel any bookings. Check the booked count (shown in the session row) before reducing it.
 
 ## Related Articles
 
