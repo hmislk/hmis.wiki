@@ -19,12 +19,13 @@ Main Menu → Financial Transaction Manager → **Float Management** tab
 
 ## Settling an IOU
 
-When payment for an IOU is received:
+When the money for an IOU comes back:
 
-1. Navigate to `cashier/settle_iou.xhtml`.
-2. Search for the open IOU bill.
-3. Enter the **payment amount** and **payment method**.
-4. Click **Save**. The IOU is marked as settled.
+1. Go to **Payment Management** and click **Settle IOUs**. **Available IOUs** lists your open IOUs.
+2. Tick the IOU(s) being settled.
+3. Under **Add Funds**, choose the **Payment Method**, enter the amount and click **Add**. The fund appears in the **Funds List**. Repeat for a split payment.
+   - The funds cannot add up to more than the selected IOUs. If they would, Add shows *"Entered amount cannot exceed the IOU amount. Selected IOUs total …"* and the amount is not added.
+4. Click **Settle**. The funds must equal the selected IOUs' total, or Settle refuses with *"Settling Total and Payment Totals do not match"*. On success, *"IOU Settled Successfully"* is shown and the IOUs leave the open list.
 
 ## Converting IOU to Cash
 
