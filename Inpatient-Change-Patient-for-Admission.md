@@ -35,6 +35,17 @@ The change is recorded in the audit log with the user's identity, timestamp, ori
 
 ---
 
+## Troubleshooting
+
+| Message | What to do |
+|---|---|
+| *Please select an admission* / *No admission selected* | Open the page from the patient's **Admission Profile**, so the admission is pre-selected. |
+| *Please select a new patient* | Search for the correct patient and select them before clicking **Prepare to Change Patient**. |
+| *The selected patient is the same as the current patient* | Select a different patient. To correct the current patient's details, use [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details). |
+| **Change Patient** is not shown | You need the `InwardAdmissionsEditAdmission` privilege. Ask your system administrator. |
+
+---
+
 ## Related Articles
 
 - [Inpatient — Edit Admission Details](Inpatient-Edit-Admission-Details) — correct admission fields without changing the patient

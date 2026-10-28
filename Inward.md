@@ -1,28 +1,28 @@
 Inpatient Module
 
-* [Introduction](https://github.com/hmislk/hmis/wiki/Inpatient-Module-Introduction)
+* [Introduction](Inpatient-Module-Overview)
 
-* [Configuration](https://github.com/hmislk/hmis/wiki/Inpatient-Configuration)
+* [Configuration](Admin-Inpatient-Module-Configuration-Overview)
 
 * [Patient Admission](https://github.com/hmislk/hmis/wiki/Admit-a-Patient)
 
 * [Patient Lookup and Registration](https://github.com/hmislk/hmis/wiki/Patient-Lookup-&-Registration)
 
-* [Admission Details](https://github.com/hmislk/hmis/wiki/Edit-Admission-Details)
+* [Admission Details](Inpatient-Edit-Admission-Details)
 
 * [Inward Appointments](https://github.com/hmislk/hmis/wiki/Inward-Appointments)
 
 * [Manage Appointments](https://github.com/hmislk/hmis/wiki/Inward-Manage-Appointments)
 
-* [Room Reservations](https://github.com/hmislk/hmis/wiki/Room-Reservations)
+* [Room Reservations](Inpatient-Room-Reservations)
 
-* [Room Occupancy](https://github.com/hmislk/hmis/wiki/Room-Occupancy)
+* [Room Occupancy](Inpatient-Room-Occupancy-and-Vacancy)
 
-* [Room Vacancy](https://github.com/hmislk/hmis/wiki/Room-Vacancy)
+* [Room Vacancy](Inpatient-Room-Occupancy-and-Vacancy)
 
-* [Room Change](https://github.com/hmislk/hmis/wiki/Room-Change)
+* [Room Change](Inpatient-Room-Change-and-Guardian-Room-Change)
 
-* [Guardian Room Change](https://github.com/hmislk/hmis/wiki/Guardian-Room-Change)
+* [Guardian Room Change](Inpatient-Room-Change-and-Guardian-Room-Change)
 
 * [Sending a Patient to Theatre](https://github.com/hmislk/hmis/wiki/Inpatient-Sending-a-Patient-to-Theatre)
 
@@ -44,7 +44,7 @@ Inpatient Module
 
 * [Interim Bill Search](https://github.com/hmislk/hmis/wiki/Intrim-Bill-Search)
 
-* [Admissions Search](https://github.com/hmislk/hmis/wiki/Admissions-Search)
+* [Admissions Search](Inpatient-Admissions-Search)
 
 * [Admission Search API (for external systems)](https://github.com/hmislk/hmis/wiki/Inward-Admission-Search-API)
 

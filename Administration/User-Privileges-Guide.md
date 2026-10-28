@@ -76,9 +76,9 @@ Privileges are specific permissions that grant users access to particular system
 | `PharmacyGoodReceive` | Goods receipt and inventory management | Pharmacy Staff, Store Keepers |
 | `PharmacyGoodReceiveWh` | Wholesale goods receipt | Wholesale Staff |
 | `PharmacyReports` | Pharmacy analytics and reports | Pharmacy Managers, Supervisors |
-| `PharmacyTransferRequest` | Stock transfer requests between departments | Pharmacy Staff, Ward Staff |
-| `PharmacyTransferIssue` | Processing outgoing stock transfers | Pharmacy Staff |
-| `PharmacyTransferRecive` | Receiving incoming stock transfers | Department Staff |
+| `PharmacyDisbursementRequest` | Stock transfer requests between departments (Pharmacy → Disbursement) | Pharmacy Staff, Ward Staff |
+| `PharmacyDisbursementIssurForRequest` | Issuing stock against transfer requests | Pharmacy Staff |
+| `PharmacyDisbursementRecieve` | Receiving incoming stock transfers | Department Staff |
 | `PurchaseOrdersApprovel` | Purchase order approval workflow | Pharmacy Managers, Procurement Officers |
 
 #### Inpatient Services
@@ -204,8 +204,8 @@ Privileges are specific permissions that grant users access to particular system
 ```
 Pharmacy
 PharmacySale
-PharmacyTransferRequest
-PharmacyTransferRecive
+PharmacyDisbursementRequest
+PharmacyDisbursementRecieve
 PharmacyGoodReceive (if handling receiving)
 ```
 

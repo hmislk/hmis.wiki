@@ -132,4 +132,4 @@ Cashiers do not typically run this report; they use the Shift End Summary Report
 
 ---
 
-[Back](https://github.com/hmislk/hmis/wiki/Finance-Module)
+[Back](Finance-Module-Overview)

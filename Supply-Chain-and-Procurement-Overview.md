@@ -83,4 +83,4 @@ The following features are planned or partially implemented:
 
 ---
 
-*See also: [Pharmacy Module Overview](Pharmacy-Module-Overview) | [Stores Module Overview](Stores-Module-Overview) | [Inventory Management Overview](Inventory-and-Stock-Management-Overview)*
+*See also: [Pharmacy Module Overview](Pharmacy) | [Stores Module Overview](Stores-Module-Overview) | [Inventory Management Overview](Inventory-and-Stock-Management-Overview)*

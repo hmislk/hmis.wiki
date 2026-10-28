@@ -123,5 +123,5 @@ Access to the document upload page requires the **Inpatient Document Upload** pr
 ## Related Features
 
 - [Inpatient Admission Profile Dashboard](Inpatient-Admission-Profile-Dashboard)
-- [Edit Admission Details](Edit-Admission-Details)
+- [Edit Admission Details](Inpatient-Edit-Admission-Details)
 - [Inward](Inward)

@@ -216,7 +216,7 @@ scripts/sync-wiki.bat  # Windows
 ---
 
 **Related Documentation:**
-- [HMIS Development Workflow](Developer-Workflow.md)
+- [HMIS Development Workflow](Development)
 - [Pharmacy Issue Documentation](Pharmacy-Issue.md)
 - [System Administration Guide](System-Administration.md)
 

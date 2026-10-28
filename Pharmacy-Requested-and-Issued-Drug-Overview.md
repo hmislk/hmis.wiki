@@ -30,6 +30,17 @@ The page then shows:
 
 *The first issue was cancelled, so its line shows "-2 cancelled" and a net of 0; the re-issue on the next line carries the 2 units.*
 
+How special cases appear:
+
+- **Issued in more than one line** — when a requested item was issued in parts (several batches, or several issues), the extra issued lines appear directly under the requested item with the requested columns left blank.
+- **(Substitute)** — the pharmacy issued a different medicine for that requested line.
+- **Not issued** — nothing has been issued yet for that requested line.
+- **Not linked to a request line** — an issued line that is not linked to any current line of the request (for example, an item added on the issue screen). These lines are listed at the end.
+
+## Who Can Use This
+
+The menu item needs the **PharmacySummaryViews** privilege.
+
 ## Related pages
 
 - [Inpatient Pharmacy Requests](Inpatient-Pharmacy-Requests)

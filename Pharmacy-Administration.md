@@ -3,9 +3,9 @@
 * [Medicine Component Management](https://github.com/hmislk/hmis/wiki/Medicines)
 * [Medicines Management - Multiple](https://github.com/hmislk/hmis/wiki/Medicines-Management-%E2%80%90-Multiple)
 * [Pharmacy Configuration and Privileges](https://github.com/hmislk/hmis/wiki/Pharmacy-Configuration-and-Privileges)
-* [Institutions](https://github.com/hmislk/hmis/wiki/Institutions)
+* [Suppliers, Manufacturers and Importers](Suppliers)
 * [Check Entered Data](https://github.com/hmislk/hmis/wiki/Check-Entered-Data)
-* [Major Stock Adjustment](https://github.com/hmislk/hmis/wiki/Major-Stock-Adjusstment)
+* [Major Stock Adjustment](Pharmacy-Stock-Taking-and-Adjustment-Process)
 * [Set up](https://github.com/hmislk/hmis/wiki/Set-up)
 * [StockHistory Archival](https://github.com/hmislk/hmis/wiki/Pharmacy-StockHistory-Archival)
 

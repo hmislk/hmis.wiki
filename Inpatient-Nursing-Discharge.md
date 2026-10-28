@@ -111,6 +111,23 @@ This applies to admission types where room charges are enabled. Day-case admissi
 
 ---
 
+## Required Privilege
+
+Access to the Nursing Discharge page requires the `InwardNursingDischarge` privilege. Users without this privilege will see an access-denied message. Contact your system administrator to have the privilege assigned.
+
+---
+
+## Troubleshooting
+
+**Confirm button is greyed out even after resolving all pharmacy items**
+- Click **Refresh Pending Items** to re-query the database — the UI does not auto-poll.
+- If still blocked, ask pharmacy to double-check that all issues have an acceptance record and all returns are fully processed.
+
+**Cannot cancel nursing discharge**
+- Physical discharge must be cancelled first. Go to the Physical Discharge page for the patient and cancel it, then return to Nursing Discharge to cancel.
+
+---
+
 ## Related Articles
 
 - [Inpatient EHR — Clinical Discharge](Inpatient-EHR-Clinical-Discharge) — stage 1, precedes room discharge

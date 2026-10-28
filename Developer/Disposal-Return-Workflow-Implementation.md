@@ -575,9 +575,9 @@ public boolean hasPendingDisposalReturnForSpecificBill(Bill disposalIssueBill) {
 
 The system supports multiple print formats configured via `ConfigOptionController`:
 
-1. **A4 Paper** - `diposal_issue_return` composite component
-2. **Custom Format 1** - `diposal_issue_return_custom_1` composite component
-3. **Custom Format 2** - `diposal_issue_return_custom_2` composite component
+1. **A4 Paper** - `disposal_issue_return` composite component
+2. **Custom Format 1** - `disposal_issue_return_custom_1` composite component
+3. **Custom Format 2** - `disposal_issue_return_custom_2` composite component
 
 Print format selection via Settings dialog (privilege: `ChangeReceiptPrintingPaperTypes`).
 
@@ -595,9 +595,9 @@ Print format selection via Settings dialog (privilege: `ChangeReceiptPrintingPap
 - `com.divudi.bean.pharmacy.DisposalReturnWorkflowController`
 
 ### Composite Components
-- `/resources/pharmacy/diposal_issue_return.xhtml`
-- `/resources/pharmacy/diposal_issue_return_custom_1.xhtml`
-- `/resources/pharmacy/diposal_issue_return_custom_2.xhtml`
+- `/resources/pharmacy/disposal_issue_return.xhtml`
+- `/resources/pharmacy/disposal_issue_return_custom_1.xhtml`
+- `/resources/pharmacy/disposal_issue_return_custom_2.xhtml`
 
 ## Workflow Diagram
 
@@ -714,9 +714,8 @@ Print format selection via Settings dialog (privilege: `ChangeReceiptPrintingPap
 
 ## Related Documentation
 
-- [GRN Return Workflow](GRN-Return-Workflow-Implementation.md) - Similar pattern
-- [Bill Service](../../developer_docs/services/bill-service.md)
-- [Privilege System](../../developer_docs/security/privilege-system.md)
+- [GRN Return Workflow](Pharmacy-Procurement-GRN-Returns) - Similar pattern
+- [Privilege System](https://github.com/hmislk/hmis/blob/development/developer_docs/security/privilege-system.md)
 
 ## Change Log
 

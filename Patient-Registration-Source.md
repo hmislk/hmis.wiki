@@ -74,6 +74,6 @@ The Registration Source is set **automatically** by the system at the point of p
 - [Kiosk Patient Self-Registration](https://github.com/hmislk/hmis/wiki/Kiosk-Patient-Self-Registration)
 - [Admit a Patient](https://github.com/hmislk/hmis/wiki/Admit-a-Patient)
 - [On Admission Death](https://github.com/hmislk/hmis/wiki/On-Admission-Death)
-- [Rapid Temporary A&E Admission](https://github.com/hmislk/hmis/wiki/Rapid-Temporary-AE-Admission)
+- [Rapid Temporary A&E Admission](Provisional-Emergency-Admission)
 - [Preventing Duplicate Patient Records](https://github.com/hmislk/hmis/wiki/Preventing-Duplicate-Patient-Records)
 - [Patient Chip Card (NFC/RFID)](https://github.com/hmislk/hmis/wiki/Patient-Chip-Card-NFC) — how Registration Source is exposed to external chip-card readers

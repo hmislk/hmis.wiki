@@ -194,7 +194,7 @@ A: Different reports may include different components (gross vs. net values, mar
 - [Pharmacy Disposal Issue Search](Disposal-Issue-Search) - Search specific disposal bills and items
 - [Pharmacy Issue Bills](Pharmacy-Issue) - Creating disposal issue bills
 - [Pharmacy Analytics](Pharmacy-Analytics) - Other pharmacy reporting features
-- [Inventory Management](Inventory-Management) - Overall inventory tracking
+- [Inventory Management](Inventory-and-Stock-Management-Overview) - Overall inventory tracking
 
 ## Technical Notes
 This feature uses optimized DTO-based queries for improved performance and uses proper disposal bill type filtering (BillTypeAtomic.PHARMACY_DISPOSAL_ISSUE) for accurate reporting.

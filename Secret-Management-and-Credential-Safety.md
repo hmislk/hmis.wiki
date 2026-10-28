@@ -175,4 +175,4 @@ Always prefer fixing the allowlist over bypassing gitleaks with `--no-verify`. I
 - `.gitleaks.toml` — project-specific gitleaks rules
 - `.pre-commit-config.yaml` — pre-commit hook configuration
 - `scripts/install-dev-hooks.sh` — one-command developer setup
-- [Persistence Configuration Guide](developer_docs/deployment/persistence-verification.md)
+- [Persistence Configuration Guide](https://github.com/hmislk/hmis/blob/development/developer_docs/deployment/persistence-verification.md)

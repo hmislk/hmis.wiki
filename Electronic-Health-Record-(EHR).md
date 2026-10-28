@@ -6,7 +6,7 @@
 * [Queue](https://github.com/hmislk/hmis/wiki/Clinical-Queue)
 * [EHR Analytics](https://github.com/hmislk/hmis/wiki/EMR-Analytics)
 * [Settings](https://github.com/hmislk/hmis/wiki/EHR-Settings)
-* [Administration](https://github.com/hmislk/hmis/wiki/Manage-EMR)
+* [Administration](Electronic-Health-Record-(EHR))
 
 
 

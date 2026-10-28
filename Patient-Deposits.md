@@ -280,6 +280,6 @@ A: No, deposits are linked to specific patients and cannot be transferred. If a 
 
 ## Related Features
 
-- [Cashier Dashboard Configuration](Cashier-Dashboard-Configuration)
-- [Fund Transfer Bills](Fund-Transfer-Bill-Configuration)
-- [Shift End Handover](Shift-End-For-Handover-Configuration)
+- [Cashier Dashboard Configuration](Finance-Transaction-Manager-Dashboard)
+- [Fund Transfer Bills](Finance-Float-Transfer-Requests)
+- [Shift End Handover](Finance-Shift-Handover)

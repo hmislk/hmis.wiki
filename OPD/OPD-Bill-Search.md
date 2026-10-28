@@ -219,7 +219,7 @@ If you have questions or issues with bill search:
 1. Contact your immediate supervisor or senior cashier
 2. Contact your System Administrator
 3. Contact the HMIS Support Team
-4. Check the [HMIS User Guide](../index.md)
+4. Check the [HMIS User Guide](User-Manual)
 
 ---
 

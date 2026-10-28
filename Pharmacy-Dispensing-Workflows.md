@@ -91,4 +91,4 @@ Returns reverse the stock movement and generate a credit bill. Original batch an
 | ETU/direct issue controller | `InpatientDirectIssueNativeSqlController` |
 | Prescription entity | `com.divudi.core.entity.clinical.Prescription` |
 | Bill types | `PharmacySale`, `PharmacyBhtPre`, `PharmacyIssue` |
-| Related | [Pharmacy Batch Management](Pharmacy-Batch-Management.md), [Pharmacy Billing](Pharmacy-Billing-and-Prior-Authorization.md) |
+| Related | [Pharmacy Batch Management](Pharmacy-Batch-Management-and-Expiry-Tracking), [Pharmacy Billing](Pharmacy-Billing-and-Prior-Authorization.md) |

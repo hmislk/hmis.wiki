@@ -87,4 +87,4 @@ Patient deactivation is performed from the individual patient profile page, not 
 - [Patient Data Management](https://github.com/hmislk/hmis/wiki/Patient-Data-Management) — hub for all patient record administration tools
 - [Patient Merge and De-merge](https://github.com/hmislk/hmis/wiki/Patient-Merge-and-Demerge) — merging duplicate records and reversing merges
 - [Data Administration](https://github.com/hmislk/hmis/wiki/Admin-Data-Administration) — full data administration hub
-- [User Roles and Privileges](https://github.com/hmislk/hmis/wiki/User-Roles-and-Privileges)
+- [User Roles and Privileges](Admin-Roles-and-Privileges-Overview)

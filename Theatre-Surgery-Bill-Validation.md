@@ -159,4 +159,3 @@ older store-issue bills recorded under a surgery before this change.
 
 - [Theatre — Surgery Workbench](Theatre-Surgery-Workbench) — where a surgery's charges are added and where this screen is also reachable from
 - [Theatre — Surgery Bill Search](Theatre-Surgery-Search)
-- [Pharmacy Issues for Theatre](inward_bill_surgery_issue)

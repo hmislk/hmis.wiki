@@ -26,7 +26,6 @@ When a sample arrives at the laboratory, the receiving technician scans the barc
 
 The investigation now appears on the analyst's worklist for testing.
 
-![Sample reception screen with accept and reject buttons](images/lims-sample-reception.png)
 
 ---
 

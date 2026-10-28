@@ -146,7 +146,7 @@ A: No, the system prevents conflicts. If another user is working with the same s
 
 - [Pharmacy Issue Configuration](../Pharmacy-Issue-Configuration.md)
 - [Pharmacy Issue](../Pharmacy-Issue.md) 
-- [Ward Pharmacy Management](Ward-Pharmacy-Management.md)
+- [Ward Pharmacy Management](Inward-BHT-Medicine-Request)
 - [Ward Medicine Request, Issue, and Return Workflow](Ward-Medicine-Request-Issue-and-Return-Workflow.md) - full request-to-return cycle, including the generic-level substitute available at request time
 - [Retail Sale Alternatives (Substitute Medicines)](Retail-Sale-Alternatives-(Substitute-Medicines).md) - the equivalent alternatives feature on the OPD retail sale pages
 

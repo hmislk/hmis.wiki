@@ -147,9 +147,8 @@ If the Config button doesn't appear:
 - No impact on historical data or existing exported reports
 
 ## Related Documentation
-- [Pharmacy Inventory Management](../Pharmacy/Inventory-Management.md)
-- [Report Configuration System](../Admin/Report-Configuration.md)
-- [User Privilege Management](../Admin/User-Privileges.md)
+- [Pharmacy Inventory Management](Inventory-and-Stock-Management-Overview)
+- [User Privilege Management](Admin-Roles-and-Privileges-Overview)
 
 ## Technical Information
 

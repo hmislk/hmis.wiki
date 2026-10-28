@@ -15,4 +15,4 @@ To add any of the above-mentioned metadata, first select it from the menu on the
 
 
 
-[Back](https://github.com/hmislk/hmis/wiki/Manage-EMR)
+[Back](Electronic-Health-Record-(EHR))

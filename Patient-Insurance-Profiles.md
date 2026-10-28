@@ -149,5 +149,5 @@ The system allows multiple profiles for the same institution (for example, two d
 
 - [Admit a Patient](Admit-a-Patient)
 - [Inward Admission – Claimable Field Configuration](Inward-Admission-Claimable-Configuration)
-- [Inpatient Configuration](Inpatient-Configuration)
+- [Inpatient Configuration](Admin-Inpatient-Module-Configuration-Overview)
 - [Add New Institution](Add-New-Institution)

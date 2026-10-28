@@ -3,7 +3,7 @@
 
 > * [End Shift](https://github.com/hmislk/hmis/wiki/End-Shift)
 
-> * [My Drawer](https://github.com/hmislk/hmis/wiki/My-Drawer)
+> * [My Drawer](Finance-My-Drawer)
 
 > * [My Drawer History](https://github.com/hmislk/hmis/wiki/My-Drawer-History)
 

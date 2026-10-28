@@ -27,7 +27,6 @@ Additional scope options:
 
 3. Click **Search**. Matching investigations are displayed in a list.
 
-![Report management search screen with filters and results list](images/lims-report-management-search.png)
 
 ---
 

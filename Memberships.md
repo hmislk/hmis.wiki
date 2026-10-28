@@ -10,4 +10,4 @@ Here, all the available membership schemes will be listed. To add a new membersh
 
 Then select "save" to add a new membership scheme. To remove a membership scheme, select it and then select "Delete."
 
-[Back](https://github.com/hmislk/hmis/wiki/Membership-Administration)
+[Back](Admin-Membership-Administration)

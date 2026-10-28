@@ -7,7 +7,7 @@ This module can manage a chain of Wholesale or Retail Pharmacies
 * [Sale](https://github.com/hmislk/hmis/wiki/Pharmacy-Sale)
 * [Staff Sale](https://github.com/hmislk/hmis/wiki/Pharmacy-Staff-Sale)
 * [Token Management](https://github.com/hmislk/hmis/wiki/Pharmacy-Token-Management)
-* [Wholesale Transactions](url)
+* [Wholesale Transactions](Wholesale-Transactions)
 
 ## Procurement
 * [Ordering](https://github.com/hmislk/hmis/wiki/Pharmacy-Ordering)
@@ -16,9 +16,9 @@ This module can manage a chain of Wholesale or Retail Pharmacies
 * [Transactions between different units](https://github.com/hmislk/hmis/wiki/Pharmacy-Transactions-between-different-units)
 
 ## Disbursement
-* [Transfer Requests](https://github.com/hmislk/hmis/wiki/Pharmacy-Transfer-Request)
-* [Direct Issue](https://github.com/hmislk/hmis/wiki/Pharmacy-Transfer-Direct-Issue)
-* [Receive](https://github.com/hmislk/hmis/wiki/Pharmacy-Transfer-Receive)
+* [Transfer Requests](Pharmacy-Stock-Transfer-Request-Issue-Receive)
+* [Direct Issue](Pharmacy-Stock-Transfer-Request-Issue-Receive)
+* [Receive](Pharmacy-Stock-Transfer-Request-Issue-Receive)
 
 ## Consumption
 * [Issue (Disposal)](https://github.com/hmislk/hmis/wiki/Pharmacy-Issue)

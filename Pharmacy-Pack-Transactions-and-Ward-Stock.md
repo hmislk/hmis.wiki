@@ -135,4 +135,4 @@ Ward stock managed through the BHT issue workflow supports medication administra
 | Adjustment controller | `PharmacyAdjustmentController` |
 | User stock entity | `UserStock`, `UserStockContainer` |
 | Compound ingredient | `VirtualProductIngredient` |
-| Related | [Pharmacy Dispensing Workflows](Pharmacy-Dispensing-Workflows.md), [Pharmacy Batch Management](Pharmacy-Batch-Management.md) |
+| Related | [Pharmacy Dispensing Workflows](Pharmacy-Dispensing-Workflows.md), [Pharmacy Batch Management](Pharmacy-Batch-Management-and-Expiry-Tracking) |

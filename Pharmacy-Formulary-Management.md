@@ -104,4 +104,4 @@ For compounded preparations, the `VirtualProductIngredient` entity captures the 
 | Dosage forms controller | `DosageFormController` |
 | Compound ingredient entity | `VirtualProductIngredient` |
 | Item master entity | `com.divudi.core.entity.Item` (DTYPE = PharmacyItem) |
-| Related | [Pharmacy Dispensing Workflows](Pharmacy-Dispensing-Workflows.md), [Pharmacy Batch Management](Pharmacy-Batch-Management.md) |
+| Related | [Pharmacy Dispensing Workflows](Pharmacy-Dispensing-Workflows.md), [Pharmacy Batch Management](Pharmacy-Batch-Management-and-Expiry-Tracking) |

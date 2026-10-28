@@ -221,10 +221,10 @@ All discount changes are automatically logged in the system audit trail. To view
 
 ## Related Topics
 
-- [OPD Billing Process](OPD-Billing-Process.md)
-- [Discount Schemes Management](Discount-Schemes-Management.md)
-- [Audit Trail Review](../Admin/Audit-Trail-Review.md)
-- [Bill Cancellation and Refund](Bill-Cancellation-and-Refund.md)
+- [OPD Billing Process](Step-by-step-guide-to-OPD-billing)
+- [Discount Schemes Management](Discount-Scheme)
+- [Audit Trail Review](Admin-Audit-Events-Overview)
+- [Bill Cancellation and Refund](Finance-OPD-Bill-Cancellation-and-Refunds)
 
 ## Support
 
@@ -232,7 +232,7 @@ If you have questions or issues with this feature:
 
 1. Contact your System Administrator
 2. Contact the HMIS Support Team
-3. Check the [HMIS User Guide](../index.md)
+3. Check the [HMIS User Guide](User-Manual)
 
 ---
 

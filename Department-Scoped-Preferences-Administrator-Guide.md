@@ -115,7 +115,7 @@ This confirms you are managing preferences for your own department only. You **c
 - [Department Preferences Overview](Department-Scoped-Preferences.md)
 - [Pharmacy Disposal Issue — Same Department](Pharmacy-Disposal-Issue-Same-Department.md)
 - [System Administration](System-Administration.md)
-- [Privileges and Access Control](Privileges-and-Access-Control.md)
+- [Privileges and Access Control](Admin-Roles-and-Privileges-Overview)
 
 ---
 

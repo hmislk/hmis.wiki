@@ -109,7 +109,7 @@ Access to the Inpatient Analytics page requires the **InwardPharmacyMenu** privi
 ## Related Features
 
 - [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashboard) — the central dashboard with Reports panel
-- [Admissions Search](Admissions-Search) — searching for admissions
+- [Admissions Search](Inpatient-Admissions-Search) — searching for admissions
 - [Inward Report — Timed Service](Inward-Report-Timed-Service) — timed service specific report
 - [Itemized Service Summary Report](Itemized-Service-Summary-Report) — per-billing-instance OPD + Inward service report
 - [Inpatient — Final Bill Payment](Inpatient-Final-Bill-Payment) — bill payment workflow

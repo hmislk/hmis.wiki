@@ -111,4 +111,4 @@ To configure an external system to use the HMIS QB API:
 | Authentication | `Finance` header → `ApiKeyController.findApiKey()` — checks expiry, retired, activated |
 | Date format | `yyyy-MM-dd HH:mm:ss` in Gson serialisation |
 | Registration | Must be listed in `ApplicationConfig.addRestResourceClasses()` |
-| Related | [QB Integration Overview](Finance-QB-Integration-Overview.md), [REST API Development Guide](https://github.com/hmislk/hmis/wiki/Rest-API-Development-Guide) |
+| Related | [QB Integration Overview](Finance-QB-Integration-Overview.md), [REST API Development Guide](API) |

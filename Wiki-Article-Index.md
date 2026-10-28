@@ -6,12 +6,17 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 
 ---
 
-# Get Started
+# User Guide
+
+*Step-by-step guides for every hospital area, from registration to discharge.*
+<!-- icon: material/book-open-page-variant-outline -->
+
+## Getting Started
 
 *New to CareCode HMIS? Log in, find your way around and learn how the system is organised.*
 <!-- icon: material/rocket-launch-outline -->
 
-## First Steps
+### First Steps
 
 - [User Manual Index](User-Manual)
 - [Login](Login)
@@ -24,7 +29,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Reports: Institution, Site and Department Filters](Reports-Institution-Site-Department-Filters)
 - [Report Immutability — Why Cancellations and Returns Are Not Removed From Past Reports](Report-Immutability-and-Cancellations-Returns)
 
-## About CareCode HMIS
+### About CareCode HMIS
 
 - [About Open HMIS](About-Open-HMIS)
 - [High Level Capabilities](High-Level-Capabilities)
@@ -32,13 +37,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Road Map](Road-map)
 - [Change Log](Change-Log)
 - [Getting Commercial Support](Getting-Commercial-Support)
-
----
-
-# User Guide
-
-*Step-by-step guides for every hospital area, from registration to discharge.*
-<!-- icon: material/book-open-page-variant-outline -->
 
 ## Patients & Registration
 
@@ -108,7 +106,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [OPD Billing - Pricing in OPD Departments](Price-in-OPD)
 - [OPD Discount by Department](OPD-Discount-by-Department)
 - [OPD Discount Rules](Finance-OPD-Discount-Rules)
-- [OPD Issue](OPD-Issue)
 - [OPD Package Bills](Finance-OPD-Package-Bills)
 - [OPD search](OPD-search)
 - [Pharmacy and Channelling Discount Rules](Finance-Pharmacy-Channelling-Discount-Rules)
@@ -239,9 +236,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 
 - [Manage Membership Discounts](Manage-Membership-Discounts)
 - [Manage Memberships](Manage-Memberships)
-- [Manage Preferences for Memberships](Manage-Preferences-for-Memberships)
 - [Membership Administration](Admin-Membership-Administration)
-- [Membership Administration (older page)](Membership-Administration)
 - [Membership Scheme Payment Methods](Finance-Membership-Scheme-Payment-Methods)
 - [Membership Schemes](Membership-Schemes)
 
@@ -266,7 +261,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Cancel Admission](Inpatient-Cancel-Admission)
 - [Change Package](Inpatient-Change-Package)
 - [Change Patient for Admission](Inpatient-Change-Patient-for-Admission)
-- [Change Patient for Admission (older page)](Change-Patient-for-Admission)
 - [Discharge Summary and Diagnosis Card](Inpatient-Discharge-Summary-and-Diagnosis-Card)
 - [Edit Admission Details](Inpatient-Edit-Admission-Details)
 - [Inward Admission – Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details)
@@ -275,7 +269,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [On Admission Death](On-Admission-Death)
 - [Package Admission](Inpatient-Package-Admission)
 - [Provisional Emergency Admission](Provisional-Emergency-Admission)
-- [Rapid / Temporary A&E Admission](Rapid-Temporary-AE-Admission)
 - [Special Admission Types](Admit-a-Patient)
 
 ### Rooms & Beds
@@ -298,7 +291,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Inpatient Forms](Inpatient-Forms)
 - [Inpatient GOP Document Upload](Inpatient-GOP-Document-Upload)
 - [Nursing Discharge](Inpatient-Nursing-Discharge)
-- [Nursing Discharge (older page)](Nursing-Discharge)
 - [Nursing Handover / Takeover](Inpatient-Nursing-Handover-Takeover)
 - [Nursing Workbench](Inpatient-Nursing-Workbench)
 - [Send Email](Inpatient-Send-Email)
@@ -412,6 +404,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Inward Payments and Reports: September 2026 Update](Inward-Payments-and-Reports-Update-September-2026)
 - [Patient Deposits (Reports)](Inpatient-Patient-Deposits)
 - [Professional Payments Report](Inpatient-Professional-Payments-Report)
+- [Inpatient Time Service Report](Inward-Report-Timed-Service)
 
 ## Theatre & Surgery
 
@@ -499,8 +492,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Search Sale Bill Items - Pharmacy](Search-Sale-Bill-Items-‐-Pharmacy)
 - [Wholesale Rate Adjustments](Wholesale-Rate-Adjustments)
 - [Wholesale Rate Adjustments Print](Wholesale-Rate-Adjustments-Print)
-- [Wholesale Sale](Wholesale-Sale)
-- [Wholesale Sale for cashier](Wholesale-Sale-for-cashier)
 - [Wholesale Transactions](Wholesale-Transactions)
 
 ### Ward & Inpatient Issue
@@ -561,7 +552,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Cost Rate Adjustment](Cost-Rate-Adjustment)
 - [Create New Batch](Create-New-Batch)
 - [Expiry date adjustment](Expiary-date-adjustment)
-- [Major Stock Adjustment](Major-Stock-Adjusstment)
+- [Pharmacy Stock Taking and Adjustment Process](Pharmacy-Stock-Taking-and-Adjustment-Process)
 - [Medicines Management - Multiple](Medicines-Management-‐-Multiple)
 - [Pharmaceutical Item Management](Pharmaceutical-Item-Management)
 - [Pharmacy Adjustment Approval Workflow](Pharmacy-Adjustment-Approval-Workflow)
@@ -570,7 +561,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Pharmacy Formulary Management](Pharmacy-Formulary-Management)
 - [Pharmacy Large Scale Stock Verification](Pharmacy-Large-Scale-Stock-Verification)
 - [Pharmacy Stock Take Workflow (End-User Guide)](Pharmacy-Stock-Take-Workflow)
-- [Pharmacy Stock Taking and Adjustment Process](Pharmacy-Stock-Taking-and-Adjustment-Process)
 - [Pharmacy — Staff Stock Adjustment](Pharmacy-Staff-Stock-Adjustment)
 - [Price Adjustment](Price-Adjustment)
 - [Print price adjustment](Print-price-adjustment)
@@ -594,8 +584,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Discard Categories](Discard-Categories)
 - [Discount by Pharmaceutical Category](Discount-by-Pharmaceutical-Category)
 - [Format for Pharmaceutical Item Data Upload in CareCode HIMS](Format-for-Pharmaceutical-Item-Data-Upload-in-CareCode-HIMS)
-- [Importers](Importers)
-- [Item Suppliers](Item-Suppliers)
+- [Suppliers, Manufacturers and Importers](Suppliers)
 - [Manage Adjustment Category](Manage-Adjustment-Category)
 - [Manage ATC](Manage-ATC)
 - [Manage Dosage Forms](Manage-Dosage-Forms)
@@ -604,8 +593,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Managing Expiring Items in Pharmacy Inventory](Managing-Expiring-Items-in-Pharmacy-Inventory)
 - [Managing Issue Categories (Pharmacy Metadata)](Manage-Discard-Category)
 - [Managing Virtual Therapeutic Moieties (VTM)](Managing-Virtual-Therapeutic-Moieties-(VTM))
-- [Manufacturers](Manufacturers)
-- [Manufacturers, Importers and Suppliers](Institutions)
 - [Pharmacy Administration](Pharmacy-Administration)
 - [Pharmacy Bill Number Configuration](Pharmacy-Bill-Number-Configuration)
 - [Pharmacy Bill Number Configuration Guide](Bill-Number-Configuration-Guide)
@@ -614,7 +601,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Pharmacy Quantities Allow Fractions](Pharmacy-Quantities-Allow-Fractions)
 - [Pharmacy Sale Mandatory Fields Configuration](Pharmacy-Sale-Mandatory-Fields-Configuration)
 - [Pharmacy Transactions Between Units](Pharmacy-Transactions-between-different-units)
-- [Suppliers](Suppliers)
 - [Upload Supplier](Upload-Supplier)
 
 ### Reports
@@ -661,11 +647,9 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Barcode Generation & Sticker Printing](LIMS-Barcode-Generation)
 - [Collecting Samples (Courier)](LIMS-Courier-Collecting-Samples)
 - [Handing Over Samples to the Lab](LIMS-Courier-Handover-to-Lab)
-- [Printing Worksheets](Printing-Worksheets)
-- [Printing Worksheets (older page)](LIMS-Printing-Worksheets)
+- [Printing Worksheets](LIMS-Printing-Worksheets)
 - [Process for Generating Sample Sticker Labels](Process-for-Generating-Sample-Sticker-Labels)
-- [Receiving Samples at the Lab](Receiving-Samples-at-the-Lab)
-- [Receiving Samples at the Lab (older page)](LIMS-Receiving-Samples-at-the-Lab)
+- [Receiving Samples at the Lab](LIMS-Receiving-Samples-at-the-Lab)
 - [Sample Collection (Sampling)](LIMS-Sampling)
 - [Sample Management](Sample-Management)
 - [Sample Rejection & Recollection](LIMS-Sample-Rejection-and-Recollection)
@@ -758,7 +742,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Clinic Sessions Overview](Clinic-Sessions-Overview)
 - [Electronic Medical Record (EMR) System](EHR-‐-Introduction)
 - [Inpatient EHR Overview](Inpatient-EHR-Overview)
-- [Ophthalmology Module](Ophthalmology-Module)
 - [Radiology Information System (RIS) and Picture Archiving and Communication System (PACS)](RIS-&-PACS)
 
 ### Inpatient Clinical Records
@@ -793,6 +776,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Manage Symptoms](Manage-Symptoms)
 - [Managing Clinic Sessions](Managing-Clinic-Sessions)
 - [Upload - EMR Administration](Upload-‐-EMR-Administration)
+- [Document Templates](Document-Templates)
 
 ### Reports
 
@@ -842,7 +826,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Floats Management](Floats-Management)
 - [IOU Bills](Finance-IOU-Bills)
 - [My Drawer](Finance-My-Drawer)
-- [My Drawer (older page)](My-Drawer)
 - [Non-Cash Payment Settlement](Non-Cash-Settlement)
 
 ### Cashier Billing
@@ -859,9 +842,8 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 
 - [Credit Company Bill Settlement](Finance-Credit-Company-Bill-Settlement)
 - [Credit Company Payment Management](Finance-Credit-Company-Payment-Management)
-- [Patient Deposit Management](Finance-Patient-Deposit-Management)
-- [Patient Deposit Management (older page)](Patient-Deposit-Management)
 - [Patient Deposits](Patient-Deposits)
+- [Patient Deposit Management — Administrator Guide](Patient-Deposit-Management)
 
 ### Doctor Payments & Tax
 
@@ -903,10 +885,10 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [My Drawer History](My-Drawer-History)
 - [My Shift Summary](Finance-My-Shift-Summary)
 - [Professional & Other Fee Summary Report](Finance-Professional-Other-Fee-Summary-Report)
-- [Revenue Reports](Revenue-Reports)
 - [Service Department Revenue Report](Finance-Service-Department-Revenue-Report)
 - [Shift End Summary Report](Finance-Shift-End-Summary-Report)
 - [Withholding Tax (WHT) Report](Finance-WHT-Report)
+- [Revenue Reports](Revenue-Reports)
 
 ## Stores & Assets
 
@@ -1142,8 +1124,8 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Application Preferences](Application-Preferences)
 - [Application-Level Configuration](Admin-Application-Level-Configuration)
 - [Batch Bill vs Individual Bill Linking to Departments](Admin-Bill-Batch-vs-Individual-Linking)
-- [Department Preferences](Department-Scoped-Preferences)
-- [Department Preferences (older page)](Department-Preferences)
+- [Department-Scoped Preferences](Department-Scoped-Preferences)
+- [Department Preferences Screen](Department-Preferences)
 - [Department Preferences — Administrator Guide](Department-Scoped-Preferences-Administrator-Guide)
 - [Department-Level Configuration](Admin-Department-Level-Configuration)
 - [Institution-Level Configuration](Admin-Institution-Level-Configuration)
@@ -1283,7 +1265,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Developer Guidelines](Developer-Guidelines)
 - [Development](Development)
 - [DO not worry about mistakes](DO-not-worry-about-mistakes)
-- [Error Tracking Basics](Error-Tracking-Basics)
 - [HMIS Agent Usage Guide](HMIS-Agent-Usage-Guide)
 - [How to find the page to Edit](How-to-find-the-page-to-Edit)
 - [How to Install and Run a Cloned Repository](How-to-Install-and-Run-a-Cloned-Repository)
@@ -1315,7 +1296,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Increasing Heap Memory in Payara Server via Admin Console](Increasing-Heap-Memory-in-Payara-Server-via-Admin-Console)
 - [Install MariaDB in Ubuntu](Install-MariaDB-in-Ubuntu)
 - [Install MySQL in Ubuntu](Install-MySQL-in-Ubuntu)
-- [Install Netbeans](Install-Netbeans)
 - [Install VNC Server](Install-VNC-Server)
 - [Install VNC Server Gnome in Ubuntu](Install-VNC-Server-Gnome-in-Ubuntu)
 - [Installing MySQL](Installing-MySQL)
@@ -1388,10 +1368,8 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Maven](Mevan)
 - [Overview of Java Editions and Usage in CareCode](Overview-of-Java-Editions-and-Usage-in-CareCode)
 - [Overview of Java Specifications, Implementations, and Instances](Overview-of-Java-Specifications,-Implementations,-and-Instances)
-- [Scope](Scope)
 - [Scope in JSF Controllers](Scope-in-JSF-Controllers)
 - [Stateless Stateful](Stateless-Stateful)
-- [Using Bootstrap Classes](Using-Bootsrap-Classes)
 - [XML (Extensible Markup Language)](XML)
 
 ## APIs & Integration
@@ -1412,7 +1390,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Pharmaceutical Item Management API](Pharmaceutical-Item-Management-API)
 - [QuickBooks REST API](Finance-QB-REST-API)
 - [REST Security for CareCode Health Management Information System (HMIS)](REST-Security)
-- [TCP IP](TCP-IP)
 - [Testing Middleware](Testing-Middleware)
 
 ## Software Engineering Course
@@ -1441,7 +1418,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 ## Screen Reference
 
 - [dealerPayment_index](dealerPayment_index)
-- [inward_bill_surgery_issue](inward_bill_surgery_issue)
 - [pharmacy_adjustment_index](pharmacy_adjustment_index)
 - [pharmacy_analytics](pharmacy_analytics)
 - [pharmacy_bill_issue_bht](pharmacy_bill_issue_bht)
@@ -1463,19 +1439,10 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [pharmacy_sale_without_stock](pharmacy_sale_without_stock)
 - [pharmacy_search](pharmacy_search)
 - [pharmacy_search_by_bill_type_atomic](pharmacy_search_by_bill_type_atomic)
-- [pharmacy_search_issue_bill](pharmacy_search_issue_bill)
-- [pharmacy_search_issue_bill_item](pharmacy_search_issue_bill_item)
-- [pharmacy_search_issue_bill_return](pharmacy_search_issue_bill_return)
-- [pharmacy_search_pre_bill_for_return_item_and_cash](pharmacy_search_pre_bill_for_return_item_and_cash)
-- [pharmacy_search_pre_bill_for_return_item_only](pharmacy_search_pre_bill_for_return_item_only)
 - [pharmacy_search_pre_bill_not_paid](pharmacy_search_pre_bill_not_paid)
 - [pharmacy_search_return_bill_bht](pharmacy_search_return_bill_bht)
-- [pharmacy_search_return_bill_pre](pharmacy_search_return_bill_pre)
-- [pharmacy_search_sale_bill](pharmacy_search_sale_bill)
 - [pharmacy_search_sale_bill_bht](pharmacy_search_sale_bill_bht)
-- [pharmacy_search_sale_bill_item](pharmacy_search_sale_bill_item)
 - [pharmacy_search_sale_bill_item_bht](pharmacy_search_sale_bill_item_bht)
-- [pharmacy_search_sale_pre_bill](pharmacy_search_sale_pre_bill)
 - [pharmacy_transfer_issue_direct_department](pharmacy_transfer_issue_direct_department)
 - [pharmacy_transfer_issued_list](pharmacy_transfer_issued_list)
 - [pharmacy_transfer_request](pharmacy_transfer_request)
@@ -1483,13 +1450,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [pharmacy_transfer_request_list_search_for_approval](pharmacy_transfer_request_list_search_for_approval)
 - [pharmacy_transfer_request_list_to_finalize](pharmacy_transfer_request_list_to_finalize)
 - [pharmacy_wholesale_pharmacy_bill_retail_sale_for_cashier](pharmacy_wholesale_pharmacy_bill_retail_sale_for_cashier)
-- [pharmacy_wholesale_pharmacy_search_pre_bill_for_return_item_and_cash](pharmacy_wholesale_pharmacy_search_pre_bill_for_return_item_and_cash)
-- [pharmacy_wholesale_pharmacy_search_pre_bill_for_return_item_only](pharmacy_wholesale_pharmacy_search_pre_bill_for_return_item_only)
-- [pharmacy_wholesale_pharmacy_search_sale_bill](pharmacy_wholesale_pharmacy_search_sale_bill)
-- [pharmacy_wholesale_pharmacy_search_sale_bill_item](pharmacy_wholesale_pharmacy_search_sale_bill_item)
-- [pharmacy_wholesale_pharmacy_search_sale_pre_bill](pharmacy_wholesale_pharmacy_search_sale_pre_bill)
-- [test2](test2)
-- [test_runner](test_runner)
 - [ward_pharmacy_bht_issue_request_list_for_issue](ward_pharmacy_bht_issue_request_list_for_issue)
 
 ---
@@ -1531,7 +1491,6 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [ප්රවර්ගය එකතු කරන්න](ප්රවර්ගය-එකතු-කරන්න)
 - [පාරදත්ත කළමනාකරණය කරන්න](පාරදත්ත-කළමනාකරණය-කරන්න)
 - [පිවිසුම් ක්රියාවලිය](පිවිසුම්-ක්රියාවලිය)
-- [බාහිර රෝගී අංශය](බාහිර-රෝගී-අංශය)
 - [බාහිර රෝගී අංශය (OPD) මුදල් අයකැමි බිල්පත් සුළු මුදල් මොඩියුලය](බාහිර-රෝගී-අංශය-(OPD)---මුදල්-අයකැමි--බිල්පත්--සුළු-මුදල්-මොඩියුලය)
 - [භාණ්ඩ ලබා ගැනීම](භාණ්ඩ-ලබා-ගැනීම)
 - [මනාප](මනාප)

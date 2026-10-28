@@ -41,7 +41,7 @@ BHT, CT Card, or OPD card (Then BHT number will be generated automatically)
 In addition to the standard **Admit** button, the admission form provides two secondary options for special situations:
 
 - **On Admission Death** — use this when the patient arrives deceased or dies before registration is completed. See [On Admission Death](https://github.com/hmislk/hmis/wiki/On-Admission-Death).
-- **Rapid / Temp Admit (A&E)** — use this in emergencies when there is no time to collect full demographics. The admission is flagged as incomplete for follow-up. See [Rapid Temporary A&E Admission](https://github.com/hmislk/hmis/wiki/Rapid-Temporary-AE-Admission).
+- **Rapid / Temp Admit (A&E)** — use this in emergencies when there is no time to collect full demographics. The admission is flagged as incomplete for follow-up. See [Rapid Temporary A&E Admission](Provisional-Emergency-Admission).
 
 ## Registration Source
 

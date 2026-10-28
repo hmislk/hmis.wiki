@@ -131,8 +131,8 @@ Where `<DEPT_ID>` is the department's ID in the `DEPARTMENT` table.
 
 - [Department Preferences Overview](Department-Scoped-Preferences.md)
 - [Department Preferences — Administrator Guide](Department-Scoped-Preferences-Administrator-Guide.md)
-- [Pharmacy Disposal Issue](Pharmacy-Disposal-Issue.md) — Main disposal issue documentation
-- [Privileges and Access Control](Privileges-and-Access-Control.md)
+- [Pharmacy Disposal Issue](Disposal) — Main disposal issue documentation
+- [Privileges and Access Control](Admin-Roles-and-Privileges-Overview)
 
 ---
 

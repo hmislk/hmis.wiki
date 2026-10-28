@@ -1,3 +1,11 @@
+# Department Preferences Screen
+
+The Department Preferences screen holds bill papers, bill templates and other settings for one department.
+
+**Path:** Administration → Manage Institutions → **Department Preferences** (left-hand panel)
+
+For department-level configuration options (one department behaves differently from the rest), see [Department-Scoped Preferences](Department-Scoped-Preferences).
+
 ### Pharmacy
 Here you can add the pharmacy bill footer and select the pharmacy bill paper type.
 Other options available are,
@@ -82,7 +90,6 @@ Header for Inpatient Final Bill 
 Template for Inward Deposit Bill
 Template for Inward Deposit Cancel Bill
 Template for Inward Deposit Cancel Bill
-Payment method Allowed in Inward Matrix
 Inward Add Service Bill Time With Out Check
 Inward Add Bht Number With Year
 Inward Add Bht Number Without Admission Type

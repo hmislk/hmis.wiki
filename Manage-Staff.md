@@ -1,14 +1,14 @@
 ### Metadata
-* [Doctor Specialities](https://github.com/hmislk/hmis/wiki/Add-Doctor-Specialities)
+* [Doctor Specialities](Admin-Doctor-Specialities-Catalog)
 * All Specialties
 
 ### Staff
 
 * Add New Staff
 * Staff List
-* [Doctors (Excluding Consultants)](https://github.com/hmislk/hmis/wiki/Add-a-Doctor)
-* [Doctors (Including Consultants)](https://github.com/hmislk/hmis/wiki/Add-a-Doctor)
-* [Consultant](https://github.com/hmislk/hmis/wiki/Add-a-Consultant)
+* [Doctors (Excluding Consultants)](Practitioner-Register-Doctor)
+* [Doctors (Including Consultants)](Practitioner-Register-Doctor)
+* [Consultant](Practitioner-Register-Consultant)
 * Other Staff
 * Doctors & Staff
 * View Staff Signatures

@@ -115,7 +115,7 @@ The patient's record in HMIS is unchanged. The old card becomes inactive once th
 
 Authentication: `FHIR` request header with a valid API key.
 
-See [REST API](https://github.com/hmislk/hmis/wiki/REST-API) for full API key setup instructions.
+See [REST API](API) for full API key setup instructions.
 
 ---
 
@@ -123,5 +123,5 @@ See [REST API](https://github.com/hmislk/hmis/wiki/REST-API) for full API key se
 
 - [Patient Registration Source](https://github.com/hmislk/hmis/wiki/Patient-Registration-Source)
 - [Add New Patient](https://github.com/hmislk/hmis/wiki/Add-new-patient)
-- [Kiosk Self-Registration](https://github.com/hmislk/hmis/wiki/Kiosk-Self-Registration)
-- [REST API](https://github.com/hmislk/hmis/wiki/REST-API)
+- [Kiosk Self-Registration](Kiosk-Patient-Self-Registration)
+- [REST API](API)

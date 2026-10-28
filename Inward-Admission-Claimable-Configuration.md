@@ -166,6 +166,6 @@ All pages share the same configuration keys, so changing a setting affects every
 
 ## See Also
 
-- [Inward Admission](Inward-Admission) — main admission workflow
+- [Inward Admission](Inpatient-Admit-a-Patient) — main admission workflow
 - [Inward Admission Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details)
 - [Application Options](Application-Options) — general guide to managing application-level configuration

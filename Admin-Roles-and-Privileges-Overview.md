@@ -8,7 +8,7 @@ HMIS uses a two-layer access control model: **Roles** and **Privileges**. Every 
 
 ### Layer 1: User Roles (Broad Access)
 
-A **User Role** is a template for access. When you create a role called "OPD Cashier" and grant it the privileges `OpdBilling`, `CashierFloat`, and `CashierHandover`, then every user assigned that role gets those three privileges automatically.
+A **User Role** is a template for access. When you create a role called "OPD Cashier" and grant it the privileges `OpdBilling`, `Cashier`, and `ShiftHandoverAcceptAsCashier`, then every user assigned that role gets those three privileges automatically.
 
 Roles are best for:
 - Standard job positions where everyone needs the same access

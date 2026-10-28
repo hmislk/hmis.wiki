@@ -348,7 +348,7 @@ If you have questions or issues with batch bill cancellation:
 2. Contact your System Administrator
 3. Contact the Finance Department for complex refund issues
 4. Contact the HMIS Support Team
-5. Check the [HMIS User Guide](../index.md)
+5. Check the [HMIS User Guide](User-Manual)
 
 ---
 

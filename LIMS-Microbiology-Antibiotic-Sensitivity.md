@@ -41,7 +41,6 @@ When more than one organism is isolated from the same sample, each organism must
 3. Repeat the **Add Group** process for any additional organisms.
 4. Save the report after all organisms are entered.
 
-![Microbiology report showing two organism groups with independent antibiotic panels](images/lims-microbiology-groups.png)
 
 ---
 

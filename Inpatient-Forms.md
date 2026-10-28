@@ -114,6 +114,6 @@ Access to the Forms page requires the **Inpatient Form Fill** privilege. If the 
 
 ## Related Features
 
-- [Inpatient Dashboard](Inpatient-Dashboard)
+- [Inpatient Dashboard](Inpatient-Admission-Profile-Dashboard)
 - [Admin — Managing Inpatient Form Templates](Admin-Inpatient-Form-Templates)
 - [Inpatient Document Upload](Inpatient-Document-Upload)

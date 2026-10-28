@@ -9,4 +9,4 @@ Here, all the available relationships will be listed. To add a new relationship,
 
 Then select "save" to add a new relationship. To remove a relationship, select it and then select "Delete."
 
-[Back](https://github.com/hmislk/hmis/wiki/Membership-Administration)
+[Back](Admin-Membership-Administration)

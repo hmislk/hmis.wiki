@@ -18,7 +18,6 @@ The Database Migration System is built directly into the HMIS application, elimi
 2. **Navigate** to: **Admin → Database Migration**
 3. **URL**: `http://your-domain/context/faces/admin/database_migration.xhtml`
 
-![Migration Dashboard](images/migration-dashboard.png)
 
 ## Migration Dashboard
 

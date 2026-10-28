@@ -66,7 +66,7 @@ Goal: Manage expectations, reduce resistance, increase support, and ensure requi
 **Tip**: Revisit and update the map every 3–6 months — stakeholders' interest and attitude change during the project.
 
 **Related pages:**  
-← [Stakeholders in Business Analysis](./Stakeholders-in-Business-Analysis)
+← [Stakeholders in Business Analysis](What-is-a-Stakeholder)
 
 ---
 Last updated: 2026

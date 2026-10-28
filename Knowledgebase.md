@@ -8,7 +8,7 @@
 * [Medicines & Devices](https://github.com/hmislk/hmis/wiki/Medicines-&-Devices)
 * [Anatomical Therapeutic Chemical (ACT) Classification ](https://github.com/hmislk/hmis/wiki/Anatomical-Theraputic-Chemical-(ACT)-Classification)
 * [Pharmaceutical Logistics](https://github.com/hmislk/hmis/wiki/Pharmaceutical-Logistics)
-* [Inpatient Management](https://github.com/hmislk/hmis/wiki/Inpatient-Management)
+* [Inpatient Management](Inpatient-Module-Overview)
 * [LIMS Knowledgebase](https://github.com/hmislk/hmis/wiki/LIMS-Knowledgebase)
 * [Organisational Structure](https://github.com/hmislk/hmis/wiki/Organisational-Structure)
 * [ASTM protocol](https://github.com/hmislk/hmis/wiki/ASTM-Protocol-(ASTM-E1394-ASTM-E1381))

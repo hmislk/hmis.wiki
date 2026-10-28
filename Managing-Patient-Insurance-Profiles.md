@@ -87,7 +87,7 @@ Profiles with a **Valid To** date in the past are highlighted in red in the tabl
 
 This gives registration staff a quick visual cue to renew or replace the policy before the next admission.
 
-If the configuration option **Patient Insurance – Show Expiry Alert on Admission** is enabled (see [Inpatient Configuration](Inpatient-Configuration)), an additional warning message is shown on the admission form when an expired profile is auto-populated.
+If the configuration option **Patient Insurance – Show Expiry Alert on Admission** is enabled (see [Inpatient Configuration](Admin-Inpatient-Module-Configuration-Overview)), an additional warning message is shown on the admission form when an expired profile is auto-populated.
 
 ---
 
@@ -107,4 +107,4 @@ See [Inward Admission – Insurance and Credit Company Details](Inward-Admission
 - [Inward Admission – Insurance and Credit Company Details](Inward-Admission-Insurance-and-Credit-Company-Details) — how profiles are used at admission and on the final bill
 - [Inward Admission – Claimable Field Configuration](Inward-Admission-Claimable-Configuration)
 - [Admit a Patient](Admit-a-Patient)
-- [Inpatient Configuration](Inpatient-Configuration)
+- [Inpatient Configuration](Admin-Inpatient-Module-Configuration-Overview)

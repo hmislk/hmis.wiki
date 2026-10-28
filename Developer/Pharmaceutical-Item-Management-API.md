@@ -140,6 +140,6 @@ When searching pharmaceutical items, you can filter by department type. Common v
 
 ## Related Documentation
 
-- [Pharmacy Module Overview](../Pharmacy-Module)
-- [Virtual Therapeutic Moieties (VTMs)](../Virtual-Therapeutic-Moieties-(VTMs))
-- [Actual Medicinal Products (AMPs)](../Actual-Medicinal-Products-(AMPs))
+- [Pharmacy Module Overview](Pharmacy)
+- [Virtual Therapeutic Moieties (VTMs)](Virtual-Therapeutic-Moieties-(VTMs))
+- [Actual Medicinal Products (AMPs)](Actual-Medicinal-Products-(AMPs))

@@ -43,7 +43,6 @@ For fully automated tests with direct analyzer interfacing, worksheets are optio
 5. Click **Print Worksheet**. The worksheet opens as a printable document.
 6. Send to the printer. Each page is formatted with the lab name, date, and a table of samples.
 
-![Worksheet print screen showing filters and sample list](images/lims-worksheet-print.png)
 
 ---
 

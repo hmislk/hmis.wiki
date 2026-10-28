@@ -27,7 +27,6 @@ If all tests can be run from a single container without splitting, separation is
 7. Pour or pipette the sample into the sub-sample containers and attach the correct sticker to each.
 8. Each sub-sample can now be sent to a different department or placed on a different analyzer rack.
 
-![Sample separation screen showing original sample and new sub-sample records](images/lims-sample-separation.png)
 
 ---
 

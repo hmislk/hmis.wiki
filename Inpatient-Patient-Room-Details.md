@@ -4,7 +4,7 @@ The **Patient Room Details** page shows the complete room stay history for a sin
 
 **Page:** `Inpatient → Admission Profile → Room Management → Room Details`  
 **XHTML:** `/inward/inward_patient_room_details.xhtml`  
-**Privilege:** `InwardRoomDetails`
+**Privileges:** editing a room stay needs `InwardRoomRoomChange`; room discharge needs `InwardRoomDischarge`
 
 ---
 

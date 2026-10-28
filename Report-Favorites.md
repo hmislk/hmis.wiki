@@ -83,7 +83,6 @@ Click the star again — either from the Favorites tab or from the report's orig
 ## Related Reading
 
 - [Reports](Reports)
-- [Report Templates](Report-Templates)
 
 ---
 

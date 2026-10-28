@@ -425,9 +425,9 @@ Using the right agent for each task ensures:
 
 ## Additional Resources
 
-- [CLAUDE.md](../CLAUDE.md) - Project-wide Claude Code configuration
-- [Developer Documentation](../developer_docs/) - Technical implementation guides
-- [Wiki Publishing Guide](../developer_docs/github/wiki-publishing.md) - How to publish this as a wiki article
+- [CLAUDE.md](https://github.com/hmislk/hmis/blob/development/CLAUDE.md) - Project-wide Claude Code configuration
+- [Developer Documentation](https://github.com/hmislk/hmis/blob/development/developer_docs) - Technical implementation guides
+- [Wiki Publishing Guide](https://github.com/hmislk/hmis/blob/development/developer_docs/github/wiki-publishing.md) - How to publish this as a wiki article
 
 ---
 

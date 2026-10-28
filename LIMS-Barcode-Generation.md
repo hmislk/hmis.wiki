@@ -23,7 +23,6 @@ Generate barcodes **after the lab bill is saved** and **before the phlebotomist 
 6. The system generates one sticker per sample container required. If a single blood draw is used for multiple tests in the same tube type, those tests share one sticker.
 7. Confirm the print dialog on your label printer. The stickers print immediately.
 
-![Barcode generation screen showing bill search and print button](images/lims-barcode-generation.png)
 
 ---
 

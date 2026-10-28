@@ -1,4 +1,4 @@
-# Department Preferences
+# Department-Scoped Preferences
 
 ## Overview
 
@@ -71,6 +71,6 @@ Submit requests to your system administrator for new preferences.
 ---
 
 **See Also:**
-- [Application Configuration](Application-Configuration.md)
+- [Application Configuration](Configuration/System-Configuration-Guide)
 - [System Administration](System-Administration.md)
-- [Privileges and Access Control](Privileges-and-Access-Control.md)
+- [Privileges and Access Control](Admin-Roles-and-Privileges-Overview)

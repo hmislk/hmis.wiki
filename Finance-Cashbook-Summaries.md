@@ -141,4 +141,4 @@ Prior to PR #20757, bank deposits and safe deposits did **not** automatically cr
 
 ---
 
-[Back](https://github.com/hmislk/hmis/wiki/Finance-Module)
+[Back](Finance-Module-Overview)

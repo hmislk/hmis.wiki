@@ -138,4 +138,4 @@ When Report Type is **Site**, additional balance-tracking columns are shown:
 
 ---
 
-[Back](https://github.com/hmislk/hmis/wiki/Finance-Module)
+[Back](Finance-Module-Overview)

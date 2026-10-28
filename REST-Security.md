@@ -34,4 +34,4 @@ When designing and implementing RESTful services for CareCode HMIS, ensuring rob
 - **Privileges Check**: Ensure that the server verifies the privileges associated with the token for each request, enforcing the principle of least privilege.
 
 
-[Back](https://github.com/hmislk/hmis/wiki/Technologies-Used)
+[Back](Tech-Stack)

@@ -18,7 +18,6 @@ This article walks through the step-by-step process of entering culture and orga
 2. Search for the patient's investigation using the filters (patient name, order number, date range, or investigation name).
 3. Click **New Report** next to the microbiology investigation. The microbiology result entry screen opens.
 
-![Microbiology report entry screen](images/lims-microbiology-entry.png)
 
 The screen is divided into two main sections:
 - **Memo / text fields** — for preliminary findings and organism identification.

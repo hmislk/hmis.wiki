@@ -11,4 +11,4 @@ Using this you can upload data to the EMR. Data that can be uploaded include:
 
 To upload first download the provided template or create a template using the fields mentioned. Select the file after filling in the information and then select upload. Then it will be uploaded.
 
-[Back](https://github.com/hmislk/hmis/wiki/Manage-EMR)
+[Back](Electronic-Health-Record-(EHR))

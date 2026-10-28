@@ -81,5 +81,5 @@ If the patient was newly registered as an OAD case, the Patient Registration Sou
 
 - [Admit a Patient](https://github.com/hmislk/hmis/wiki/Admit-a-Patient)
 - [Patient Registration Source](https://github.com/hmislk/hmis/wiki/Patient-Registration-Source)
-- [Rapid Temporary A&E Admission](https://github.com/hmislk/hmis/wiki/Rapid-Temporary-AE-Admission)
+- [Rapid Temporary A&E Admission](Provisional-Emergency-Admission)
 - [Inpatient Admission Profile Dashboard](https://github.com/hmislk/hmis/wiki/Inpatient-Admission-Profile-Dashboard)
