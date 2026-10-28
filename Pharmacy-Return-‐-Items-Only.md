@@ -6,6 +6,10 @@ Then select the return button under actions
 
 2. Enter the returning quantity
 
+   When you leave the **Return Qty** box, that row updates straight away: **Return Value** shows the amount being returned (rate × return quantity), **Status** changes to *To Return* (or back to *Not Selected* for 0), and **Return Total** at the top changes to match. Rows you have not selected show a Return Value of 0.00.
+
+   ![Return Value and Status follow the return quantity](images/24850-return-items-only-value-follows-qty.png)
+
 3. Enter a comment 
 
 4. then select "Return" to return the items and the payment
