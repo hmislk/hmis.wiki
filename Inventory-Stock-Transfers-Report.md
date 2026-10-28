@@ -48,6 +48,24 @@ If you choose **Receive** and set only the **Issuing** department, the report co
 
 **To Print**, **Download** (Excel) and **PDF** output the same results.
 
+### Summary in Excel and PDF
+
+The **Download** (Excel) and **PDF** files of the **Summary** include the same breakdown you see when you expand a row on screen. Each store row is followed by its breakdown rows, with three extra columns:
+
+| Column | Shows |
+|---|---|
+| **Category** | The other department of the transfer, as on screen (for example *To: Inward* for an issue, *From: Main Pharmacy* for a receive). |
+| **From Department** | The department that sent the goods. |
+| **To Department** | The department that received them. |
+
+The store row and the total row leave these three columns blank.
+
+![Stock Transfers Summary PDF with Category, From Department and To Department columns (values hidden)](images/19246-stock-transfer-summary-pdf-breakdown.png)
+
+*Summary PDF for Transfer = Receive. Each store row is followed by its breakdown rows. Values are hidden in this picture.*
+
+Before issue [#19246](https://github.com/hmislk/hmis/issues/19246) was fixed, the breakdown rows in these files showed only the category and the values, without the From and To departments.
+
 ---
 
 ## Bills with incomplete data
