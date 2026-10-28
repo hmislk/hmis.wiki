@@ -21,6 +21,19 @@ The assessment form is tabbed. Tabs visible depending on what has been entered:
 - **Diagnoses** — structured diagnosis items (linked to the item master)
 - **Procedures** — procedures performed during this encounter
 
+### Diagnoses and Procedures Tabs
+- Choose a diagnosis or procedure, type any details, and click **+**. A message confirms it was added and it appears in the table below.
+- You can add them while creating a new assessment. The first one you add saves the assessment, so there is no need to click Save first.
+- Click **(X)** next to an entry to remove it. Removed entries no longer appear when the assessment is viewed or edited again.
+
+![Diagnosis added to a new clinical assessment before it is saved](images/24761-clinical-assessment-diagnosis-added-before-save.png)
+
+*A diagnosis added to a new assessment before clicking Save.*
+
+![Two procedures added to a clinical assessment](images/24769-clinical-assessment-procedures-added.png)
+
+*Procedures tab after adding two procedures. The "Procedure added" message confirms each one.*
+
 ### Medicines Tab (Ward Medications)
 Available after saving the assessment. Add ward medications linked to this specific encounter. See also [Inpatient EHR — Ward Medications](Inpatient-EHR-Ward-Medications) for admission-wide ward medications.
 
