@@ -12,7 +12,7 @@ One report for the hospital's billed income in a period: services (OPD, Laborato
 
 | Filter | What it does |
 |---|---|
-| **From / To** | The period. Bills are counted by their bill date; ward patients by their discharge date. |
+| **From / To** | The period. Bills are counted by the date and time they were raised; ward patients by their discharge date. |
 | **Institution, Site, Department** | The department where the bill was raised. For Wards, the patient's admitting department. Leave them empty for the whole hospital. |
 
 Click **Process**. **Download Excel** puts each section on its own sheet in one file; **Print** prints the report.
