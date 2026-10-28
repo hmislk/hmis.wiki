@@ -132,7 +132,7 @@ Source: `/pharmacy/pharmacy_analytics.xhtml`
 - `Pharmacy Analytics - Show Unit Issue by Item` - controls `pharmacy analytics - show unit issue by item` behaviour.
 - `Pharmacy Analytics - Show Unit Issue by Item (Batch)` - controls `pharmacy analytics - show unit issue by item (batch)` behaviour.
 - `Pharmacy Analytics - Show Unit Issue by bill` - controls `pharmacy analytics - show unit issue by bill` behaviour.
-- `Pharmacy Analytics - Show Zero Stock Item Report` - controls `pharmacy analytics - show zero stock item report` behaviour.
+- `Pharmacy Analytics - Show Zero Stock Item Report` - controls `pharmacy analytics - show zero stock item report` behaviour. See [Zero Stock Item Report](Pharmacy-Zero-Stock-Item-Report).
 ## Privileges
 - `Developers` - requires `Developers` permission.
 - `PharmacyDonation` - requires `PharmacyDonation` permission.
