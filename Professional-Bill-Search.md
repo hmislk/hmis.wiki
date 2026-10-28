@@ -9,13 +9,17 @@ You can search for Professional bills using,
 * BHT No
 * Patient Name
 * Patient Phone
-* Net Total
+* Net Total (the exact amount as a number, for example 2500; a value that is not a number shows "Invalid Net Total value. Please enter a valid number.")
 
 ![screencapture-qa-carecode-org-coop-test-faces-inward-inward-search-professional-xhtml-2025-03-21-07_57_56](https://github.com/user-attachments/assets/99ffbcbb-3043-4f67-a021-37d52aed72d3)
 
 ![Search Professional Bills filtered by Bill No, returning only that bill (bill, BHT and patient details masked)](images/24598-professional-bill-search-by-bill-no.png)
 
 *Typing a bill's number into **Bill No** and pressing **Search** returns just that bill.*
+
+![Search Professional Bills filtered by Net Total 2500, returning only bills of that amount (bill, BHT and patient details masked)](images/24857-professional-bill-search-net-total.png)
+
+*Entering **2500** in **Net Total** returns only the bills whose value is 2,500.00.*
 
 
 ## Cancelling a Professional Bill
