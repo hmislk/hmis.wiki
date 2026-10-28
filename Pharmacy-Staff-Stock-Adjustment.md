@@ -31,7 +31,9 @@ When it is saved, the **Staff Stock Adjustment Note** shows the item, the staff 
 ### Error Messages
 - **"Add Quantity.."**: enter the **New Quantity**.
 - **"Add the Comment.."**: enter a reason in **Comment**.
-- **"Select a staff stock.."**: the selected row is not a staff member's stock. List the staff member's stock again and select a batch from it.
+- **"Select a staff stock.."**: the selected row is not a staff member's stock. Nothing is saved. List the staff member's stock again and select a batch from it.
+
+![Staff Stock Adjustment refused with "Select a staff stock.." (staff name and code masked)](images/24791-staff-stock-adjustment-not-staff-stock.png)
 
 ## Related Features
 
