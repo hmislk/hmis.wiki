@@ -9,7 +9,7 @@ You can search for Professional bills using,
 * BHT No
 * Patient Name
 * Patient Phone
-* Net Total (the exact amount as a number, for example 2500; a value that is not a number shows "Invalid Net Total value. Please enter a valid number.")
+* Net Total (the amount, for example 2500 or 2,500; a value that is not a number shows "Invalid Net Total value. Please enter a valid number.")
 
 ![screencapture-qa-carecode-org-coop-test-faces-inward-inward-search-professional-xhtml-2025-03-21-07_57_56](https://github.com/user-attachments/assets/99ffbcbb-3043-4f67-a021-37d52aed72d3)
 
