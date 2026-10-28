@@ -4,7 +4,7 @@ Inward > Search > Estimated Professional bill
 
 You can search for Estimated Professional bills using,
 Date Range
-* Bill No
+* Bill No (the number shown in the **Bill No** column, or the bill's institution number; either one finds the bill)
 * BHT No
 * Patient Name
 * Patient Phone

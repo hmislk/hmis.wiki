@@ -1,6 +1,7 @@
 ## Adjustments
 
 * [Stock Adjustment](https://github.com/hmislk/hmis/wiki/Stock-Adjustment)
+* [Staff Stock Adjustment](https://github.com/hmislk/hmis/wiki/Pharmacy-Staff-Stock-Adjustment) - Correcting the quantity of stock held by a staff member
 * [Print stock adjustment](https://github.com/hmislk/hmis/wiki/Print-stock-adjustment)
 * [Reprint stock adjustment](https://github.com/hmislk/hmis/wiki/Reprint-stock-adjustment)
 * [Price Adjustment](https://github.com/hmislk/hmis/wiki/Price-Adjustment)

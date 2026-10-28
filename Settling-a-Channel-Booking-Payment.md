@@ -25,6 +25,8 @@ For a booking from an **earlier date**, use Past Bookings:
 5. Choose the session for that doctor and date from the sessions list.
 6. Click **Manage Booking** for the session, then select the specific patient's booking row.
 
+A booking can also be settled from **Menu → Channelling → Channel Booking - By Month**: set the date range, select the session, open the booking and click **Manage Booking**. The same safeguards apply there, including when the same booking is open in By Dates and By Month at the same time.
+
 ### Settling the Payment
 
 1. On the booking's **Settle** tab, review the **Patient Details** and **Bill Details** panels (patient name, bill number, total).
@@ -45,6 +47,8 @@ For a booking from an **earlier date**, use Past Bookings:
   - You clicked **Settle** more than once on the same booking.
 
   If you believe this is wrong (the patient says they haven't paid), check **Channel Bill Search** or **Past Bookings** for the booking's payment history before re-attempting anything, and confirm with the cashier who processed it.
+
+  ![Manage Booking: a second Settle on a booking already settled in another tab is refused with "Payment Already Settled." (patient, doctor and bill details masked)](images/24724-by-month-payment-already-settled.png)
 
 ### Error Messages
 - **"Settlement using 'On Call' is not allowed. Please select a different payment method."**: You must pick an actual payment method (Cash, Card, Credit, etc.) — OnCall itself is not a valid settlement method.

@@ -129,6 +129,15 @@ that has not been deleted. Two buttons on each row do very different things:
 To record an earlier end time than now, enter the **Stopped Time** yourself
 and press **Update** instead of **Stop**.
 
+**What the Total column shows.** For a **stopped** service, the Total is the
+charge saved on that service's own bill, so it always matches **View Bill**.
+For a service that is **still running**, the Total is worked out as of the
+moment the page opened, using the same rates as **Stop** (including the
+foreigner rate and any time-band rates set up for the service). Opening the
+tab does not save anything.
+
+![Timed Service Charges tab for a foreign patient: the stopped service's Total equals the charge on its bill (patient details masked)](images/24655-interim-timed-tab-matches-bill.png)
+
 ![Timed Service Charges tab: a stopped Oxygen row and a running Nebulization row with a Stop button](images/23940-interim-bill-timed-stop-delete.png)
 
 *The Oxygen service has been stopped, so it shows Update, Delete and Check. The Nebulization service is still running, so it also has **Stop**, and **Check** stays disabled until it is stopped. Staff names are masked.*

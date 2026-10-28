@@ -133,6 +133,8 @@ After clicking **Delete** and confirming, the same row shows the red "Deleted at
 - **"Please select a timed service"** — A timed item must be chosen before clicking Add
 - **"Please select a surgery"** — A surgery must be loaded first
 - **"Enter the Start Time"** — A timed service cannot be added without a Start Time; set it to when the resource began to be used
+
+![Add Timed Service with Start Time left empty, showing the "Enter the Start Time" error and no row added (patient details masked)](images/24654-theatre-timed-start-time-required.png)
 - **"End time cannot be before start time"** — Correct the end time before saving
 - **"End time cannot be the same as start time"** — A minimum duration is required
 - **"Admission has been finalised"** — No new timed services can be added
