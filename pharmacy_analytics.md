@@ -22,7 +22,7 @@ Source: `/pharmacy/pharmacy_analytics.xhtml`
 - `Pharmacy Analytics - Show Cashier Summary` - controls `pharmacy analytics - show cashier summary` behaviour.
 - `Pharmacy Analytics - Show Category Stock Report` - controls `pharmacy analytics - show category stock report` behaviour.
 - `Pharmacy Analytics - Show Category Stock Summary` - controls `pharmacy analytics - show category stock summary` behaviour.
-- `Pharmacy Analytics - Show Daily Stock Values` - controls `pharmacy analytics - show daily stock values` behaviour.
+- `Pharmacy Analytics - Show Daily Stock Values` - controls `pharmacy analytics - show daily stock values` behaviour. See [Daily Stock Values (F-15)](Pharmacy-Daily-Stock-Values-F15).
 - `Pharmacy Analytics - Show Department Stock By Batch` - controls `pharmacy analytics - show department stock by batch` behaviour.
 - `Pharmacy Analytics - Show Department Stock By Batch to Upload` - controls `pharmacy analytics - show department stock by batch to upload` behaviour.
 - `Pharmacy Analytics - Show Donation Bills` - controls `pharmacy analytics - show donation bills` behaviour.
