@@ -35,7 +35,7 @@ Fee types are configured per session by authorised administrators. During bookin
 
 ## Configuring Fees for a Session
 
-1. Open **Menu → Channelling → Channel Scheduling → Channel Schedule Management**.
+1. Open **Channelling → Channel Scheduling → Channel Schedule Management**.
 2. Select the speciality, consultant, and session.
 3. In the session detail panel, locate the **Fees** section.
 4. Enter the Hospital Fee and Doctor Fee. The Total is calculated automatically.

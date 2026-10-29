@@ -4,7 +4,7 @@ The Token Management admin screen allows authorised users to manage the OPD toke
 
 ## Navigation
 
-**Menu → OPD → Token Management**
+**OPD → Token Management**
 
 Action method: `#{tokenController.navigateToTokenIndex()}`
 
@@ -12,7 +12,7 @@ Action method: `#{tokenController.navigateToTokenIndex()}`
 
 Also accessible from some configurations via:
 
-**Menu → OPD → Billing section → Token Management**
+**OPD → Billing section → Token Management**
 
 ## Functions
 

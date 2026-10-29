@@ -9,7 +9,7 @@ An **interim bill** is a mid-stay summary of charges generated while the patient
 There are three ways to reach the Interim Bill, and which one you use matters —
 only the last two show up-to-date payment totals immediately:
 
-- **Main Menu → Inward (bed icon) → Billing → Interim Bill** — lands on a blank
+- **Inward (bed icon) → Billing → Interim Bill** — lands on a blank
   "Find Inpatient" search box. Search the BHT and click **Continue** to
   (re)generate the bill; this always recalculates fresh, including any
   payments made since the bill was last opened.

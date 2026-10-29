@@ -8,7 +8,7 @@ The [Inpatient Invoice Journal](Finance-Inpatient-Invoice-Journal) already conta
 
 ## Navigation
 
-Main Menu → Inward → **Inpatient Analytics** → **BHT Summary Reports** tab → **Professional & Other Fee Summary**
+Inward → **Inpatient Analytics** → **BHT Summary Reports** tab → **Professional & Other Fee Summary**
 
 (See [Inpatient Analytics](Inpatient-Analytics) for the full report index this lives in.)
 

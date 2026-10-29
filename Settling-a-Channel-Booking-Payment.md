@@ -18,14 +18,14 @@ For a booking made **today**, use **Channel Booking — By Dates** and select th
 
 For a booking from an **earlier date**, use Past Bookings:
 
-1. **Menu → Channelling → Past Bookings**
+1. **Channelling → Past Bookings**
 2. Select the appointment date using the **Select the Past Date** calendar.
 3. Choose the doctor's **Speciality** (or leave on **All**).
 4. Choose the **Consultant** (doctor) from the staff list.
 5. Choose the session for that doctor and date from the sessions list.
 6. Click **Manage Booking** for the session, then select the specific patient's booking row.
 
-A booking can also be settled from **Menu → Channelling → Channel Booking - By Month**: set the date range, select the session, open the booking and click **Manage Booking**. The same safeguards apply there, including when the same booking is open in By Dates and By Month at the same time.
+A booking can also be settled from **Channelling → Channel Booking - By Month**: set the date range, select the session, open the booking and click **Manage Booking**. The same safeguards apply there, including when the same booking is open in By Dates and By Month at the same time.
 
 ### Settling the Payment
 

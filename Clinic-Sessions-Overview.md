@@ -13,7 +13,7 @@ The Clinic module manages scheduled multi-discipline clinic appointments — sim
 
 ## Navigation
 
-**Menu → Channelling → Clinic Sessions**
+**Channelling → Clinic Sessions**
 
 Action method: `#{clinicController.navigateToClinicSessions()}`
 

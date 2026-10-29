@@ -1,6 +1,6 @@
 **Path:**
 
-Main Menu → Administration → Manage Items / Services → Metadata tab
+Administration → Manage Items / Services → Metadata tab
 
 ## Overview
 

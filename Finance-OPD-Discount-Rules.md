@@ -6,9 +6,9 @@
 
 ## Navigation
 
-Main Menu → Administration → **Discount Configuration** → OPD Discounts
+Administration → **Discount Configuration** → OPD Discounts
 OR
-Main Menu → Configuration → Finance → Discount Rules
+Administration → Manage Pricing → Manage Discount Schemes tab → **OPD Discount by Category** / **OPD Discount by Department** / **OPD Discount by Item**
 
 ## Types of OPD Discounts
 

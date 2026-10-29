@@ -6,7 +6,7 @@ During or at the end of a shift, cashiers deposit accumulated cash to the safe o
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Drawer** tab
+Payments → Financial Transaction Manager → **Drawer** tab
 
 ## Depositing Funds to Safe or Bank
 

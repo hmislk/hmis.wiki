@@ -13,7 +13,7 @@ For updating fees on a single session, edit the session directly in Channel Sche
 
 ## Navigation
 
-**Menu → Channelling → Channel Scheduling → Bulk Hospital Fee Editing**
+**Channelling → Channel Scheduling → Bulk Hospital Fee Editing**
 
 > Requires the **ChannelSheduleManagement** privilege.
 

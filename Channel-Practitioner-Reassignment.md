@@ -14,7 +14,7 @@ Practitioner reassignment covers the process of assigning a different consultant
 
 When a locum covers for a session:
 
-1. Go to **Menu → Channelling → Channel Scheduling → Channel Session Management**.
+1. Go to **Channelling → Channel Scheduling → Channel Session Management**.
 2. Select the speciality and the original consultant.
 3. Select the session template and then the specific session instance date.
 4. In the session instance details panel, change the **Consultant / Staff** field to the locum doctor.

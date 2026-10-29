@@ -16,7 +16,7 @@ The Disposal Issue Search feature allows pharmacy staff to quickly find and revi
 
 ### Searching Disposal Bills
 1. **Navigate to Search**
-   - Go to Menu → Pharmacy → Search → Search Issue Bills
+   - Go to Pharmacy → Search → Search Issue Bills
 
 2. **Set Search Criteria**
    - **From Date/To Date**: Select the date range for your search
@@ -38,7 +38,7 @@ The Disposal Issue Search feature allows pharmacy staff to quickly find and revi
 
 ### Searching Disposal Bill Items
 1. **Navigate to Item Search**
-   - Go to Menu → Pharmacy → Search → Search Issue Bill Items
+   - Go to Pharmacy → Search → Search Issue Bill Items
 
 2. **Set Search Criteria**
    - **From Date/To Date**: Select the date range

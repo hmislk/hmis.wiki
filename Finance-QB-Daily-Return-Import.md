@@ -2,45 +2,26 @@
 
 ## Introduction
 
-The **QuickBooks Daily Return Import** generates an IIF file containing the day's OPD billing and payment journal entries. When imported into QuickBooks Desktop, it creates the corresponding journal entries in the accounting system — one entry per bill or payment method, mapped to the configured QuickBooks accounts and classes.
+The **QuickBooks Daily Return Import** produces a report of the day's OPD billing and payment journal entries. When imported into QuickBooks Desktop, it creates the corresponding journal entries in the accounting system — one entry per bill or payment method, mapped to the configured QuickBooks accounts and classes.
 
 ## Navigation
 
-Main Menu → Financial Reports → **QuickBooks Export** → Daily Return
-OR
-Main Menu → Finance → ERP Export → **Daily Return IIF**
+**Reports → Reports → QB Import Reports** tab → **1. QB Import Reports**
 
-## Generating the Daily Return IIF
+## Producing the Daily Return
 
-1. Navigate to the QB Daily Return export page.
-2. Set the **date** (usually yesterday's date for day-end processing).
-3. Select the **export scope**:
-   - All departments
-   - Specific department or ward
-4. Click **Generate IIF**.
-5. The system produces a downloadable `.iif` file.
-6. Save the file to your computer.
+1. Set **From** and **To**.
+2. Choose the **Institution**, **Site** and **Department** if you need to narrow the report.
+3. Click **Process**.
+4. Click **Excel** to download the result, or **Print**.
 
-## IIF File Structure
-
-Each transaction in the IIF file has this structure:
-
-```
-!TRNS	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	QBCLASS	CUSTFLD1
-!SPL	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	QBCLASS	CUSTFLD1
-!ENDTRNS
-TRNS	INVOICE	15/05/2026	OPD Revenue	[Patient Name]	5000.00	B-12345	OPD	[Ref]
-SPL	INVOICE	15/05/2026	Cash	[Patient Name]	-5000.00	B-12345	OPD	[Ref]
-ENDTRNS
-```
-
-The **ACCNT** values map to QuickBooks accounts configured in HMIS. The **QBCLASS** values track by department or revenue category.
+The rows are laid out for import into QuickBooks. Convert or import the downloaded file as your QuickBooks setup requires.
 
 ## Importing into QuickBooks Desktop
 
 1. Open QuickBooks Desktop.
 2. Go to **File** → **Utilities** → **Import** → **IIF Files**.
-3. Browse to the saved `.iif` file.
+3. Browse to the file, converted to `.iif` format.
 4. Click **Open**. QuickBooks processes the file.
 5. Review the import summary for any errors.
 6. The journal entries appear in the QuickBooks transaction list.

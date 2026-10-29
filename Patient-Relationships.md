@@ -4,7 +4,7 @@ Patient relationships can be viewed and managed from the Patient Profile page.
 
 | Starting point | Steps |
 |---|---|
-| **OPD** | Main Menu → OPD → Patient Search → select patient → View Profile |
+| **OPD** | OPD → Patient Search → select patient → View Profile |
 | **Any module with patient search** | Search for patient → View Profile |
 
 ---

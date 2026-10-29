@@ -6,9 +6,9 @@ The **pre-bill workflow** separates bill creation from payment collection. A pre
 
 ## Navigation
 
-- **Scan Bills (Cashier):** Main Menu → OPD Cashier → **Scan Bills** (privilege: `ScanBillsFromCashier`)
-- **Accept Payments for OPD Batch Bills:** Main Menu → OPD Cashier → **Accept Payments for OPD Batch Bills** (privilege: `AcceptPaymentForOpdBatchBills`)
-- **Accept Payments for Pharmacy Bills:** Main Menu → OPD Cashier → **Accept Payments for Pharmacy Bills** (privilege: `AcceptPaymentForPharmacyBills`)
+- **Scan Bills (Cashier):** OPD Cashier → **Scan Bills** (privilege: `ScanBillsFromCashier`)
+- **Accept Payments for OPD Batch Bills:** OPD Cashier → **Accept Payments for OPD Batch Bills** (privilege: `AcceptPaymentForOpdBatchBills`)
+- **Accept Payments for Pharmacy Bills:** OPD Cashier → **Accept Payments for Pharmacy Bills** (privilege: `AcceptPaymentForPharmacyBills`)
 
 ## Scan Bills Workflow
 

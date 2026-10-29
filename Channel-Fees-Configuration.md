@@ -4,7 +4,7 @@ The Channel Fees page provides a dedicated interface for viewing and editing the
 
 ## Navigation
 
-**Menu → Channelling → Channel Scheduling → Channel Schedule Management**
+**Channelling → Channel Scheduling → Channel Schedule Management**
 
 The fee configuration fields are part of the session detail form. A separate Channel Fees page (`/channel/channel_fee`) may also be available (visibility depends on configuration).
 

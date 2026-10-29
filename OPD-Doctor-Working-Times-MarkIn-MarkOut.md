@@ -15,7 +15,7 @@ If your installation has the configuration option *"Pay Doctors only After Marki
 
 ### Navigation
 
-**Top menu → OPD → Doctors → Mark In.**
+**OPD → Doctors → Mark In.**
 
 Path: `/opd/markIn.xhtml`.
 
@@ -35,7 +35,7 @@ A new Working Time record is created with the chosen Start Time. The doctor now 
 
 ### Navigation
 
-**Top menu → OPD → Doctors → Mark Out.**
+**OPD → Doctors → Mark Out.**
 
 Path: `/opd/marked_ins_current.xhtml`.
 
@@ -66,7 +66,7 @@ The Working Times screen lists past shifts and lets you filter and inspect them.
 
 ### Navigation
 
-**Top menu → OPD → Doctors → Working Times.**
+**OPD → Doctors → Working Times.**
 
 Path: `/opd/workTimes.xhtml`.
 

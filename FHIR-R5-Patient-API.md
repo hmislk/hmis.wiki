@@ -20,7 +20,7 @@ All endpoints require a valid API key passed in the `FHIR` HTTP request header.
 FHIR: your-api-key-value
 ```
 
-To obtain an API key, navigate to **Main Menu → ⚙ (Cogwheel) → Manage My API Keys** and create a key with type **FHIR**. See [Managing API Keys](https://github.com/hmislk/hmis/wiki/Manage-My-API-Keys) for step-by-step instructions.
+To obtain an API key, navigate to **Settings → Manage My API Keys** and create a key with type **FHIR**. See [Managing API Keys](https://github.com/hmislk/hmis/wiki/Manage-My-API-Keys) for step-by-step instructions.
 
 If the key is missing, expired, or belongs to a retired/inactive user, the API returns:
 

@@ -4,7 +4,7 @@ The Channel Booking screen is the main working screen for front-office and call-
 
 ## Navigation
 
-**Menu → Channelling → Channel Booking View**
+**Channelling → Channel Booking View**
 
 There are three ways to reach the booking view depending on your configuration:
 
@@ -85,7 +85,7 @@ When a session instance is selected, an accordion panel above the bookings list 
 
 ## Channel Booking — By Dates
 
-**Menu → Channelling → Channel Booking — By Dates**
+**Channelling → Channel Booking — By Dates**
 
 This view displays all session instances within a chosen date range across all consultants.
 
@@ -110,7 +110,7 @@ Each session instance is displayed as a card showing the session name, date, sta
 
 ## Channel Booking — By Month
 
-**Menu → Channelling → Channel Booking — By Month**
+**Channelling → Channel Booking — By Month**
 
 Provides a month-at-a-glance view of session instances. Useful for checking availability across the month before booking.
 

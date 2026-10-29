@@ -11,7 +11,7 @@ Retiring a channel schedule template deactivates it — no new session instances
 
 ## Navigation
 
-**Menu → Channelling → Channel Scheduling → Retired Channel Schedules**
+**Channelling → Channel Scheduling → Retired Channel Schedules**
 
 > Requires the **ChannelSheduleManagement** privilege.
 

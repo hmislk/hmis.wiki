@@ -15,7 +15,7 @@ For fixed-duration clinics with specific appointment times per patient, see [Cha
 
 ## Creating a Token Session
 
-**Menu → Channelling → Channel Scheduling → Channel Schedule Management**
+**Channelling → Channel Scheduling → Channel Schedule Management**
 
 > Requires the **ChannelSheduleManagement** privilege.
 

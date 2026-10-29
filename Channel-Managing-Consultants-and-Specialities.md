@@ -4,7 +4,7 @@ This article covers the admin tasks of creating, editing, and organising the con
 
 ## Navigation
 
-**Menu → Channelling → Management**
+**Channelling → Management**
 
 From the Management index page, expand the **Staff** tab to access:
 - **Manage Specialities** → `/channel/maintanance/doctorSpeciality/List`

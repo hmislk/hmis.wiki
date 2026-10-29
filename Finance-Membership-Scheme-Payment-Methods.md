@@ -6,39 +6,32 @@ A **membership scheme** grants enrolled patients preferential treatment — redu
 
 ## Navigation
 
-Main Menu → Administration → **Membership** → Schemes
-OR
-Main Menu → Configuration → Finance → Membership Schemes
+Administration → Manage Pricing → Manage Discount Schemes tab → **Membership Schemes**
 
 ## What a Membership Scheme Configures
 
-| Setting | Description |
+On the **Manage Membership Schemes** page, click **Add** and fill in the **Details of the Membership Scheme**, then click **Save**:
+
+| Field | Description |
 |---|---|
-| Scheme Name | Name of the membership plan (e.g., "Gold Health Card") |
-| Duration | Membership validity period (months or years) |
-| Fee | Enrollment or renewal fee |
-| Allowed Payment Methods | Which payment methods members can use |
-| PatientPoints | Whether members earn and redeem points |
-| OPD Discount | Discount on OPD consultation and services |
-| Pharmacy Discount | Discount on pharmacy purchases |
-| Channelling Discount | Discount on channel appointment fees |
-| Inpatient Discount | Discount on inpatient charges (if applicable) |
+| **Name**, **Code** | The scheme's name and short code |
+| **Company (blank = personal scheme)** | The company for a corporate scheme. Leave it blank for a personal scheme |
+| **Discount Scheme** | The discount scheme members get |
+| **Pointes for 1000** | Patient points earned for every 1000 spent |
+
+The discounts themselves are set on the **Manage Membership Schemes** tab of **Administration → Manage Pricing** (OPD, channelling, inward and pharmacy-category discounts for members).
 
 ## Configuring Payment Methods for a Membership Scheme
 
-1. Open the membership scheme.
-2. Navigate to the **Payment Methods** tab.
-3. Enable or restrict payment methods as needed:
-   - Enable **PatientPoints** if members earn and redeem loyalty points.
-   - Enable **eWallet** if the scheme is linked to a mobile payment provider.
-   - Restrict or require specific methods to enforce scheme rules.
-4. Save.
+1. Go to **Administration → Manage Pricing → Manage Membership Schemes** tab → **Allowed Payment Methods**.
+2. Choose the **Discount Scheme** and the **Payment Method** and click **Add**.
+3. **Delete** removes an allowed method.
 
 ## PatientPoints Integration
 
 When the membership scheme enables PatientPoints:
 
-- Members earn points on eligible transactions (e.g., 1 point per Rs 100 spent).
+- Members earn points on eligible transactions, at the **Pointes for 1000** rate set on the scheme.
 - Points accumulate in the patient's account.
 - At billing, the cashier selects **PatientPoints** as the (full or partial) payment method.
 - The system deducts the equivalent value from the patient's point balance.
@@ -51,28 +44,12 @@ When a patient with an active membership visits:
 2. Applicable discount rules for the scheme are loaded automatically.
 3. Discounts are applied before the total is presented to the cashier.
 
-If the membership has expired or is not active, discounts are not applied.
+If the patient has no membership scheme, membership discounts are not applied.
 
 ## Enrolling a Patient in a Membership Scheme
 
-1. Go to the patient record.
-2. Click **Enroll in Membership**.
-3. Select the scheme and enter the enrollment date.
-4. Collect the enrollment fee (if applicable) using any allowed payment method.
-5. Print the membership card or certificate.
+1. Go to **Membership → Add Member** (or **Add Family** for a family membership).
+2. Choose the **Personal Membership Scheme** and enter the **Membership Card No** and any **Comments**.
+3. Click **Save Member & Manage**, or **Save & Clear for a new Membership** to add the next one.
 
-## Renewing a Membership
-
-1. Locate the patient's membership record.
-2. Click **Renew**.
-3. Collect the renewal fee.
-4. The new expiry date is calculated from the scheme's duration.
-
-## Technical Reference
-
-| Item | Detail |
-|---|---|
-| Entity | `MembershipScheme`, `PatientMembership` |
-| Points | `PatientPoints` payment method in `PaymentMethod` enum |
-| Discount integration | Membership lookup during billing → discount rules applied |
-| Related | [OPD Discount Rules](Finance-OPD-Discount-Rules.md), [Pharmacy Channelling Discount Rules](Finance-Pharmacy-Channelling-Discount-Rules.md) |
+Memberships have no expiry or renewal date in HMIS.

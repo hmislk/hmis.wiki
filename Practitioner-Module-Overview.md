@@ -18,7 +18,7 @@ Because all three record types share the same underlying `Staff` table, a person
 
 ## How you reach the module
 
-**Top menu → Administration → Manage Staff.**
+**Administration → Manage Staff.**
 
 Path: `/admin/staff/admin_manage_staff_index.xhtml`.
 

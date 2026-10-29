@@ -4,7 +4,7 @@ The Pay Doctor function processes payment of the consultant's share of channelli
 
 ## Navigation
 
-**Menu → Channelling → Payment → Pay Doctor**
+**Channelling → Payment → Pay Doctor**
 
 Path: `/channel/channel_payment_staff_bill`
 
@@ -59,13 +59,13 @@ Click **Pay** or **Create Payment Bill**. The system:
 
 ## Payment Due Search
 
-**Menu → Channelling → Payment → Payment Due Search**
+**Channelling → Payment → Payment Due Search**
 
 Lists all sessions where the doctor's fee has not yet been paid. Use this to identify which sessions are ready for settlement before opening the Pay Doctor screen.
 
 ## Payment Done Search
 
-**Menu → Channelling → Payment → Payment Done Search**
+**Channelling → Payment → Payment Done Search**
 
 Lists all completed doctor payment bills. Use this to verify that a doctor has been paid for a specific period, or to reprint a payment summary.
 

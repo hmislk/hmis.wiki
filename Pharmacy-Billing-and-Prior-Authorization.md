@@ -8,13 +8,13 @@ HMIS integrates pharmacy dispensing and billing into a single workflow. Every di
 
 | Function | Menu Path |
 |---|---|
-| Retail Sale Billing | Main Menu → Pharmacy → Dispensing → Retail Sale |
-| Ward / BHT Billing | Main Menu → Pharmacy → Dispensing → Ward Issue |
-| Wholesale Billing | Main Menu → Pharmacy → Dispensing → Wholesale |
-| Pre-Settlement (Prior Auth) | Main Menu → Pharmacy → Billing → Pre-Settlement |
-| Sale Returns / Refunds | Main Menu → Pharmacy → Returns → Sale Return |
-| Pharmacy Bill Search | Main Menu → Pharmacy → Pharmacy Bill Search by Bill Type / by Bill Type Atomic; Pharmacy Analytics → Procurement Reports → Pharmacy Bill Search by Item |
-| Supplier Payment | Main Menu → Pharmacy → Procurement → Supplier Payment |
+| Retail Sale Billing | Pharmacy → Dispensing → Retail Sale |
+| Ward / BHT Billing | Pharmacy → Dispensing → Ward Issue |
+| Wholesale Billing | Pharmacy → Dispensing → Wholesale |
+| Pre-Settlement (Prior Auth) | Pharmacy → Billing → Pre-Settlement |
+| Sale Returns / Refunds | Pharmacy → Returns → Sale Return |
+| Pharmacy Bill Search | Pharmacy → Pharmacy Bill Search by Bill Type / by Bill Type Atomic; Pharmacy Analytics → Procurement Reports → Pharmacy Bill Search by Item |
+| Supplier Payment | Pharmacy → Procurement → Supplier Payment |
 
 ## Pharmacy Bill Types
 
@@ -96,7 +96,7 @@ For returned medication (unused, wrong item, patient refusal):
 
 Purchases from suppliers (via GRN) generate payable amounts. Supplier payments are processed through:
 
-**Main Menu → Pharmacy → Procurement → Supplier Payment** (`SupplierPaymentController`)
+**Pharmacy → Procurement → Supplier Payment** (`SupplierPaymentController`)
 
 - Outstanding GRN payables are listed per supplier.
 - Payment amount is entered and confirmed.

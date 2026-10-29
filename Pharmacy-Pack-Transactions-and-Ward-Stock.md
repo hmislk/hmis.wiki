@@ -8,15 +8,15 @@ HMIS manages all pharmacy stock movements — compounding, unit-dose dispensing,
 
 | Function | Menu Path |
 |---|---|
-| Ward Issue (BHT) | Main Menu → Pharmacy → Dispensing → Ward Issue |
-| Transfer Request | Main Menu → Pharmacy → Transfers → Transfer Request |
-| Transfer Issue | Main Menu → Pharmacy → Transfers → Transfer Issue |
-| Transfer Receive | Main Menu → Pharmacy → Transfers → Transfer Receive |
-| Purchase Order | Main Menu → Pharmacy → Procurement → Purchase Order |
-| Goods Receive Note (GRN) | Main Menu → Pharmacy → Procurement → GRN |
-| GRN Return | Main Menu → Pharmacy → Procurement → GRN Return |
-| Stock Adjustment | Main Menu → Pharmacy → Stock → Adjustment |
-| Physical Stock Take | Main Menu → Pharmacy → Stock → Stock Take |
+| Ward Issue (BHT) | Pharmacy → Dispensing → Ward Issue |
+| Transfer Request | Pharmacy → Transfers → Transfer Request |
+| Transfer Issue | Pharmacy → Transfers → Transfer Issue |
+| Transfer Receive | Pharmacy → Transfers → Transfer Receive |
+| Purchase Order | Pharmacy → Procurement → Purchase Order |
+| Goods Receive Note (GRN) | Pharmacy → Procurement → GRN |
+| GRN Return | Pharmacy → Procurement → GRN Return |
+| Stock Adjustment | Pharmacy → Stock → Adjustment |
+| Physical Stock Take | Pharmacy → Stock → Stock Take |
 
 ## Pack-Based Transactions
 
@@ -105,7 +105,7 @@ Adjustment categories (`AdjustmentCategory`) classify the reason (e.g., data ent
 
 ## Physical Stock Take
 
-1. Navigate to **Stock Take** (Main Menu → Pharmacy → Stock → Stock Take).
+1. Navigate to **Stock Take** (Pharmacy → Stock → Stock Take).
 2. Generate a stock count sheet (pre-stock-take snapshot of expected quantities).
 3. Staff physically count and enter actual quantities.
 4. The system generates an **adjustment bill** for variances.

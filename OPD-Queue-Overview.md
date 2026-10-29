@@ -36,9 +36,9 @@ The queue screen shows the current state of all tokens — which is waiting, whi
 
 | Function | Menu Path |
 |---|---|
-| Create a new token | Menu → OPD → OPD Token |
-| View / manage the queue | Menu → OPD → OPD Queue |
-| Manage tokens (admin) | Menu → OPD → Token Management |
+| Create a new token | OPD → OPD Token |
+| View / manage the queue | OPD → OPD Queue |
+| Manage tokens (admin) | OPD → Token Management |
 
 ## Required Privileges
 

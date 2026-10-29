@@ -12,7 +12,7 @@ Both actions are performed from the Manage Booking screen.
 
 ## Navigation
 
-**Menu → Channelling → Channel Booking View**
+**Channelling → Channel Booking View**
 
 1. Select the speciality and consultant.
 2. Select the session instance containing the booking.

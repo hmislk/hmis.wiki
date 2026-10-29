@@ -16,8 +16,8 @@ There are two equivalent entry points.
 
 | From… | Open… |
 |---|---|
-| The new OPD doctor payments hub | **Top menu → OPD → Doctor Payments**, then **Actions → Initiate Professional Payments**. |
-| The classic Pay Doctor screen | **Top menu → OPD → Pay Doctor**, then **Process All Due Payments**. |
+| The new OPD doctor payments hub | **OPD → Doctor Payments**, then **Actions → Initiate Professional Payments**. |
+| The classic Pay Doctor screen | **OPD → Pay Doctor**, then **Process All Due Payments**. |
 
 Both take you to `/opd/professional_payments/payment_staff_bill.xhtml`.
 

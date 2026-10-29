@@ -59,7 +59,7 @@ Integration uses standard protocols: HL7 FHIR CDS Hooks, REST API, or the engine
 
 CDS integration is configured by the system administrator under:
 
-**Main Menu → Administration → Integration → Clinical Decision Support**
+**Administration → Integration → Clinical Decision Support**
 
 Settings include:
 

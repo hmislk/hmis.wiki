@@ -6,7 +6,7 @@ A **float transfer** is the formal movement of cash from one cashier's drawer to
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Float Management** tab
+Payments → Financial Transaction Manager → **Float Management** tab
 
 ## Issuing a Float Transfer
 
@@ -15,7 +15,7 @@ Main Menu → Financial Transaction Manager → **Float Management** tab
 1. In the **Float Management** tab, click **Float Transfer**.
 2. In **Transfer To**, search for and select the **recipient cashier**.
 3. In **Add Cash to Transfer**, enter the **Cash Amount** (and optionally fill the denomination breakdown). Negative denomination quantities are not allowed.
-4. Click **+ Add** — the amount appears in the **Cash to Transfer** list and the running **Total** updates.
+4. Click **Add** — the amount appears in the **Cash to Transfer** list and the running **Total** updates.
 5. Enter a **Comment** (required) describing the transfer. The comment appears in the recipient's view and on the handover.
 6. Click **Transfer Float Out**. A float transfer is created and the **Float Transfer Note** print opens.
 

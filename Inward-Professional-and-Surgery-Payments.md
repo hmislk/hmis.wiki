@@ -10,7 +10,7 @@ This is the catch-all settlement for inpatient consultant fees that are not clas
 
 ### Navigation
 
-**Top menu → Inward → Professional Payment.** (Exact wording depends on your installation; the underlying page is the inward professional payment screen.)
+**Inward → Professional Payment.** (Exact wording depends on your installation; the underlying page is the inward professional payment screen.)
 
 Path: `/inward/inward_bill_professional_payment.xhtml`.
 
@@ -93,7 +93,7 @@ This screen is specialised for surgery-related payments — surgeon's fee, anaes
 
 ### Navigation
 
-**Top menu → Inward → Surgery Payment.**
+**Inward → Surgery Payment.**
 
 Path: `/inward/inward_bill_surgery_payment.xhtml`.
 

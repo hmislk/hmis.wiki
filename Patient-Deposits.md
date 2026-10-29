@@ -25,14 +25,10 @@ Use Patient Deposits when you need to:
 
 ### Processing a Deposit
 
-1. Search for the patient by name, phone number, or patient ID
-2. Select the patient from the search results
-3. Enter the deposit amount in the **Amount** field
-4. Select the payment method:
-   - **Cash** - For cash payments
-   - **Credit Card** - For card payments
-   - **Cheque** - For cheque payments
-5. Click **Accept Deposit** to process the transaction
+1. Find the patient with **Patient Lookup** and click **Select**. The current **Patient Deposit Balance** is shown.
+2. Enter the amount in **Value** and choose the **Payment Method** (for example Cash, Card or Cheque), filling in its details.
+3. Add **Comments** if needed.
+4. Click **Receive Patient Deposit**, then **Print** the receipt. **Clear for New Deposit** starts the next one.
 6. Print the deposit receipt for the patient
 
 > **Note:** Each deposit is recorded with the date, time, amount, payment method, and the staff member who processed it.
@@ -84,14 +80,10 @@ Process a refund when:
 
 ### Processing a Refund
 
-1. Navigate to **Payment** > **Patient Deposit Management** > **Return Patient Deposits**
-2. Search for the patient
-3. View the patient's current deposit balance
-4. Enter the refund amount (cannot exceed available balance)
-5. Select the refund method:
-   - **Cash** - Return cash to patient
-   - **Cheque** - Issue refund cheque
-6. Click **Process Refund**
+1. Go to **Payments → Patient Deposit Management → Manage** tab → **Return Patient Deposits**.
+2. Find the patient with **Patient Lookup**. The **Patient Deposit Balance** is shown.
+3. Enter the amount to return (it cannot be more than the balance) and the payment method.
+4. Click **Settle**, then **Print Bill**.
 7. Print the refund receipt for the patient's records
 8. Have the patient acknowledge receipt of the refund
 
@@ -109,10 +101,10 @@ Cancel a deposit only when:
 
 ### Processing a Cancellation
 
-1. Navigate to **Payment** > **Patient Deposit Management** > **Search Patient Deposits**
-2. Search for the deposit transaction to cancel
-3. Select the deposit record from the search results
-4. Click **Cancel Deposit**
+1. Go to **Payments → Patient Deposit Management → Manage** tab → **Search Patient Deposits**.
+2. Set the dates and click **Search**.
+3. Click **View Bill** on the deposit.
+4. Click **To Cancel**, check the details and click **Cancel This Deposit**.
 5. Enter the reason for cancellation (required for audit trail)
 6. Confirm the cancellation
 7. The deposit is marked as cancelled and balance is adjusted
@@ -123,7 +115,7 @@ Cancel a deposit only when:
 
 ### Accessing Deposit History
 
-1. Navigate to **Payment** > **Patient Deposit Management** > **Search Patient Deposits**
+1. Navigate to **Payments → Patient Deposit Management → Manage** tab → **Search Patient Deposits**
 2. Search by patient name, date range, or deposit number
 3. View the list of all deposit transactions
 

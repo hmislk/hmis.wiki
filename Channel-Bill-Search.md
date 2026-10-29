@@ -4,7 +4,7 @@ The Channel Bill Search allows staff to locate any channel bill by patient name,
 
 ## Navigation
 
-**Menu → Channelling → Channel Bill Search**
+**Channelling → Channel Bill Search**
 
 Path: `/channel/channel_bill_search`
 

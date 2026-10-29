@@ -6,7 +6,7 @@
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Income and Expense** tab
+Payments → Financial Transaction Manager → **Income & Expense** tab
 
 ## Adding Supplementary Income
 

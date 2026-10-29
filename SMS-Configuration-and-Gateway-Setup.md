@@ -6,7 +6,7 @@ This article covers the configuration of the SMS gateway and message templates u
 
 SMS configuration is found in the system administration settings:
 
-**Menu → Administration → SMS Configuration** (or equivalent path in your installation)
+**Administration → SMS Configuration** (or equivalent path in your installation)
 
 Contact your system administrator if this option is not visible in your menu.
 
@@ -16,26 +16,32 @@ Contact your system administrator if this option is not visible in your menu.
 
 HMIS supports integration with external SMS gateway providers. The gateway receives the message and phone number from HMIS and delivers the SMS to the patient's mobile network.
 
-### Supported Gateway Types
+### Choosing the gateway type
 
-The system can connect to any SMS gateway that exposes an HTTP/HTTPS API (REST or GET-parameter based). Common gateway providers used with HMIS include local telecom-affiliated SMS APIs and third-party bulk SMS platforms.
+HMIS supports three kinds of gateway. Turn on the one your provider uses in **Administration → Manage Institutions → Preferences → Application Options**:
 
-### Gateway Configuration Parameters
+- **SMS Sent Using E -SMS Supported SMS Gateway**
+- **SMS Sent Using Basic Authentication Supported SMS Gateway**
+- A gateway that takes a simple JSON request (options starting **SMS Gateway with Simple JSON**)
 
-| Parameter | Description |
+### Gateway settings
+
+Each gateway type has its own options on the same page. Search for the type's name, for example **SMS Gateway with Basic Authentication**, and fill in:
+
+| Option | What to enter |
 |---|---|
-| Gateway URL | The API endpoint of the SMS gateway provider |
-| Username / API Key | Authentication credentials for the gateway |
-| Password / Secret | Password or API secret |
-| Sender ID | The name or number displayed as the SMS sender (e.g., "HospitalName") |
-| Message Encoding | Default: GSM7 (standard). Use Unicode for non-Latin character sets (Sinhala, Tamil, etc.) |
-| Delivery Report URL | Callback URL for delivery status updates (if supported by the gateway) |
+| **... - URL** | The provider's API address |
+| **... - Username**, **... - Password** | The account the provider gave you |
+| **... - User Alias** | The sender name or number shown to patients |
+| **... parameter** options (Basic Authentication only) | The names the provider uses for the username, password, alias, phone number and message fields |
 
-Enter these values in the gateway configuration screen and click **Save / Test Connection** to verify the setup.
+Click **List Application Options**, find each option, enter its **Value** and click **Save**. Then click **Reload Config** so the new values are used.
 
 ### Testing the Gateway
 
-After saving, use the **Send Test SMS** feature to send a test message to a known phone number and verify delivery.
+1. Go to **Administration → Manage Lab Services → SMS Messaging** tab → **Check SMS**.
+2. Enter the gateway **Username**, **Password**, **Alias** and their parameter names, a **Number** and a **Message**.
+3. Click **Send Message** and check that the phone receives it.
 
 ---
 
@@ -92,7 +98,7 @@ Set the **Reminder Lead Time** (e.g., 24 hours, 48 hours) to control when remind
 
 View the log of all sent messages and their delivery status:
 
-**Menu → Administration → SMS Reports** (or the SMS reports section in your configuration)
+**Administration → SMS Reports** (or the SMS reports section in your configuration)
 
 ### SMS Report Data
 

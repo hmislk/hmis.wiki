@@ -6,14 +6,14 @@ This article explains how to book a patient into a channelling session. The proc
 
 Start from the Channel Booking View:
 
-**Menu → Channelling → Channel Booking View**
+**Channelling → Channel Booking View**
 
 1. In the **Speciality** column, select the patient's required speciality (or "All").
 2. In the **Consultant** column, select the consultant.
 3. In the **Sessions** column, select the desired session instance (check the date, time, fee, and status).
 4. Click **To Add Booking** in the header bar.
 
-Alternatively, from the By-Dates view (**Menu → Channelling → Channel Booking — By Dates**), use the **View** button on a session card, then proceed to add a booking from there.
+Alternatively, from the By-Dates view (**Channelling → Channel Booking — By Dates**), use the **View** button on a session card, then proceed to add a booking from there.
 
 ## Add Booking Screen
 

@@ -26,7 +26,7 @@ Use this screen to see every SMS the system has sent (or tried to send).
 
 ### Navigation
 
-**Top menu → Analytics → SMS Reports → All SMS** (the exact menu wording depends on your installation).
+**Reports → Analytics → SMS** tab → **SMS List**.
 
 **Path:** Reports → **Analytics** → **SMS** tab → **SMS List**
 
@@ -63,7 +63,7 @@ The Failed list shows only the messages where the gateway refused or returned an
 
 ### Navigation
 
-**Top menu → Analytics → SMS Reports → Failed SMS**.
+**Reports → Analytics → SMS** tab → **SMS Failed List**.
 
 Path: `/analytics/sms_faild.xhtml`.
 

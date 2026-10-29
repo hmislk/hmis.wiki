@@ -6,63 +6,36 @@
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Credit Company** tab
-OR
-Main Menu → Finance → **Credit Company Management**
+**Payments → Credit Company Payments**. The page has these tabs:
+
+| Tab | Buttons |
+|---|---|
+| **Outpatient Credit Management** | OPD Due Search, OPD Due Age, OPD Done Search, Outpatient Credit Collection, Settle Credit for OPD Batch Bills, Settle Credit for OPD Package Bills |
+| **Inpatient Credit Management** | Inward CC Due Search, Inward CC Due Age, Inward Payment by BHT, Inward Payment by Company, Inward Outstanding Summary, Inward Patient Due Search, Inward Patient Due Age, Inward Patient Co-payment |
+| **Pharmacy Credit** | Pharmacy Due Search, Pharmacy Due Age, Pharmacy Payment by Bill, Pharmacy Payment by Company |
+| **Payment Vouchers** | Credit Company Payment Voucher, Credit Company Payment Voucher Search, Credit Company Payment by Voucher |
+| **Reports & Audits** | Credit Reports, Payment Done Search |
 
 ## Credit Company Billing Workflow
 
 ```
-Patient billed (Credit method) → Credit bill created → Sent to CC for claim
-       → CC reviews and settles → Payment received → Bill settlement recorded
-       → Outstanding balance updated
+Patient billed (Credit method) → Credit bill created → Claim sent to the company
+       → Company pays → Payment recorded against the bills → Due amount updated
 ```
 
 ## Viewing Outstanding Credit Bills
 
-1. Navigate to the Credit Company tab.
-2. Select the **credit company** from the list.
-3. The outstanding bills list shows all unpaid credit bills:
-   - Bill date, bill number, patient name
-   - Gross amount, co-payment collected, balance due from CC
-   - Days outstanding, status
+1. Go to **Payments → Credit Company Payments → Outpatient Credit Management** tab → **OPD Due Search**.
+2. Choose the **Credit Company**, **Bill Type**, **From Date** and **To Date**.
+3. Click **Process Due**. The list shows each bill's number, date, client, policy and reference numbers, billed, paid and due amounts.
+4. Click **Download Excel**, **PDF** or **To Print** to send the list to the company as a claim.
 
-## Managing a Credit Bill
+For inpatient and pharmacy credit, use the due search buttons on the **Inpatient Credit Management** and **Pharmacy Credit** tabs.
 
-| Action | Description |
-|---|---|
-| View Detail | Open the full bill with all charge line items |
-| Print Claim | Print the bill in claim format for submission to CC |
-| Add Remark | Add a note (e.g., "Claim submitted on 15 May") |
-| Mark as Submitted | Flag the claim as submitted to the CC |
-| Settle | Record payment received from CC |
-| Cancel | Cancel the credit bill (authorised users) |
+## Settling from the due list
 
-## Submitting a Claim to the Credit Company
+Tick the bills (or **Select All**) and click **Settle Selected Bills**. See [Credit Company Bill Settlement](Finance-Credit-Company-Bill-Settlement).
 
-1. From the outstanding bills list, select the bill(s) to submit.
-2. Click **Print Claim** to produce the claim document.
-3. Submit to the insurance company through your facility's process (email, portal, postal).
-4. Click **Mark as Submitted** and enter the submission date.
+## Ageing
 
-## Grouping Bills for Batch Submission
-
-1. Filter the outstanding bills list by date range or patient.
-2. Select multiple bills using the checkboxes.
-3. Click **Batch Claim Print** to produce a combined claim statement.
-4. Submit as a batch.
-
-## Credit Company Statement
-
-1. Navigate to the CC tab → **Statement** sub-tab.
-2. Select the credit company and date range.
-3. The statement shows all billed amounts, settlements received, and current balance.
-4. Export to Excel for formal statement submission to the CC.
-
-## Technical Reference
-
-| Item | Detail |
-|---|---|
-| BillType | `OpdBill`, `InwardFinalBill` with PaymentMethod = `Credit` |
-| Settlement | See [Credit Company Bill Settlement](Finance-Credit-Company-Bill-Settlement.md) |
-| Cancellation | See [CC Bill Cancellation Approval](Finance-CC-Bill-Cancellation-Approval.md) |
+**OPD Due Age**, **Inward CC Due Age** and **Pharmacy Due Age** show how long the amounts have been due.

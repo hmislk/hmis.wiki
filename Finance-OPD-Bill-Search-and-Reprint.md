@@ -6,9 +6,9 @@ OPD bills can be searched, viewed, and reprinted at any time after creation. Thi
 
 ## Navigation
 
-- **Bill View/Search:** Main Menu → OPD → **Bill Search** (privilege: `OpdBillSearch`) → `opd/bill_view.xhtml`
-- **Reprint:** Main Menu → OPD → **Reprint** → `opd/bill_reprint.xhtml`
-- **Cashier Bill Search:** Main Menu → Financial Transaction Manager → Reports tab → **Cashier Bill List**
+- **Bill View/Search:** OPD → **Bill Search** (privilege: `OpdBillSearch`) → `opd/bill_view.xhtml`
+- **Reprint:** OPD → **Reprint** → `opd/bill_reprint.xhtml`
+- **Cashier Bill Search:** Payments → Financial Transaction Manager → Reports tab → **Cashier Bill List**
 
 ## Bill Search
 
@@ -59,9 +59,9 @@ All three keys resolve **department first, then hospital-wide, then the default*
 
 `cashier/cashier_shift_bill_search.xhtml` — searches shortage, excess, IOU, and other shift management bills within a date range. Navigate via:
 
-Main Menu → Financial Transaction Manager → Reports tab → **Cashier Bill List**
+Payments → Financial Transaction Manager → Reports tab → **Cashier Bill List**
 or
-Main Menu → Financial Transaction Manager → Shift tab → **Shift Shortage Bill Search**
+Payments → Financial Transaction Manager → Shift tab → **Shift Shortage Bill Search**
 
 ## Scan Bill by Barcode
 

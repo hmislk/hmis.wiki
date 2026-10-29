@@ -12,7 +12,7 @@ This guide explains three administrative utilities that help ensure Staff and We
 
 ## How to Navigate
 1) Open the application.
-2) Menu → Administration → Manage Metadata → Manage Metadata Page.
+2) Administration → Manage Metadata → Manage Metadata Page.
 3) In the left panel, open “System Administrator Functions”.
 4) Click “Admin Functions” to open the Admin Functions page.
 5) Select the “Staff” tab.

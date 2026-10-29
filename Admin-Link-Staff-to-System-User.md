@@ -10,7 +10,7 @@ This article covers how to make, change, and audit the link.
 
 ## Navigation
 
-**Top menu → Administration → Manage Staff → (Setup tab) → Connect staff to user.**
+**Administration → Manage Staff → (Setup tab) → Connect staff to user.**
 
 Path: `/admin/staff/admin_user_staff.xhtml`.
 

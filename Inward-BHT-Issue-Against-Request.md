@@ -166,7 +166,7 @@ deploy.
    suggestions (Item, Code, Generic, Rate, Stocks, Expiry are shown per
    option)
 2. Enter **Quantity**
-3. Click **+ Add**
+3. Click **Add**
 
 A manually added row has no **Requested Item** text and, unlike a
 requested row, does **not** show the **Select a Substitute** icon — there's
@@ -174,7 +174,7 @@ nothing requested to substitute against.
 
 **The same batch cannot be added to the bill twice.** If the picked batch
 is already on the bill — whether as the auto-selected batch for a
-requested item, or from an earlier manual add — **+ Add** is blocked with
+requested item, or from an earlier manual add — **Add** is blocked with
 *"This batch is already in the bill. Edit the existing row's quantity
 instead."* Edit the existing row's Qty (via the pencil icon) rather than
 adding a second line for the same batch.
@@ -270,7 +270,7 @@ same reduced view regardless of the option's value.)*
   scaled for that strength difference (see above) — it is not necessarily
   the same number of units that was originally requested
 - **"This batch is already in the bill. Edit the existing row's quantity
-  instead."** — appears when **+ Add** is used to pick a batch that's
+  instead."** — appears when **Add** is used to pick a batch that's
   already on the bill (auto-assigned or previously added manually); edit
   the existing row's Qty instead of adding a duplicate line
 - **"Failed to settle bill. Please try again. Error: One or more items

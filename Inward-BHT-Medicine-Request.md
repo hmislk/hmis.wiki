@@ -20,7 +20,7 @@ Use this feature when:
 3. Select the patient — the admission details will load
 4. In the **Drug Order** section, type the first few letters of the medicine name in the search box and select the correct item from the suggestions
 5. Enter the **Quantity** required
-6. Click **+Add** to add the line to the request
+6. Click **Add** to add the line to the request
 7. Repeat steps 4–6 for each medicine needed
 8. Click **Submit Request** to send it to the pharmacy
 

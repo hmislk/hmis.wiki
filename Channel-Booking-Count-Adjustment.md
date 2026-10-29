@@ -12,7 +12,7 @@ The change applies to that one dated session only. To change the doctor's regula
 
 ## Navigation
 
-**Menu → Channelling → Management → Channeling → Editing Appointment Count**
+**Channelling → Management → Channeling → Editing Appointment Count**
 
 Path: `/channel/channel_booking_editing_appoinment_count`
 

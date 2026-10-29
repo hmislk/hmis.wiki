@@ -4,7 +4,7 @@ The Channel Analytics Dashboard provides high-level performance indicators and t
 
 ## Navigation
 
-**Menu → Channelling → Channel Analytics**
+**Channelling → Channel Analytics**
 
 Path: `/analytics/opd/index`
 

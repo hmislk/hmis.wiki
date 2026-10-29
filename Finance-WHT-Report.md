@@ -6,7 +6,7 @@
 
 ## Navigation
 
-Main Menu → Financial Reports → **WHT Report**
+Reports → Reports → Financial Reports tab → **17. WHT**
 OR
 Reports → Reports → Financial Reports → `reports/financialReports/wht.xhtml`
 

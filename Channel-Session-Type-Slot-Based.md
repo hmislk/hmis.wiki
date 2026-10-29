@@ -15,7 +15,7 @@ For open-ended clinics where patients are seen in arrival order, see [Channel Se
 
 ## Creating a Slot-Based Session
 
-**Menu → Channelling → Channel Scheduling → Channel Schedule Management**
+**Channelling → Channel Scheduling → Channel Schedule Management**
 
 > Requires the **ChannelSheduleManagement** privilege.
 

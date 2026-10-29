@@ -6,9 +6,9 @@ The **professional payment search** lets finance staff and department managers l
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Doctor Payments** tab → Professional Payment Search
+Payments → Financial Transaction Manager → **Reports** tab → **My Professional Payments**
 OR
-Main Menu → Financial Reports → **Professional Payments**
+Reports → Reports → Financial Reports tab → **5. Professional Fees Payment**
 
 ## Search Criteria
 

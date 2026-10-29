@@ -8,14 +8,14 @@ HMIS implements a structured pharmaceutical formulary based on the SNOMED dm+d (
 
 | Function | Menu Path |
 |---|---|
-| Virtual Therapeutic Moiety (VTM) | Main Menu → Pharmacy → Admin → VTM |
-| Virtual Medicinal Product (VMP) | Main Menu → Pharmacy → Admin → VMP |
-| Actual Medicinal Product (AMP) | Main Menu → Pharmacy → Admin → AMP |
-| Item Master (Dispensable Items) | Main Menu → Pharmacy → Admin → Items |
-| Dosage Forms | Main Menu → Pharmacy → Admin → Dosage Forms |
-| Routes of Administration | Main Menu → Pharmacy → Admin → Routes |
-| Measurement Units | Main Menu → Pharmacy → Admin → Measurement Units |
-| Frequency Units | Main Menu → Pharmacy → Admin → Frequency Units |
+| Virtual Therapeutic Moiety (VTM) | Pharmacy → Admin → VTM |
+| Virtual Medicinal Product (VMP) | Pharmacy → Admin → VMP |
+| Actual Medicinal Product (AMP) | Pharmacy → Admin → AMP |
+| Item Master (Dispensable Items) | Pharmacy → Admin → Items |
+| Dosage Forms | Pharmacy → Admin → Dosage Forms |
+| Routes of Administration | Pharmacy → Admin → Routes |
+| Measurement Units | Pharmacy → Admin → Measurement Units |
+| Frequency Units | Pharmacy → Admin → Frequency Units |
 
 ## Formulary Hierarchy
 
@@ -73,7 +73,7 @@ AMPs classified as controlled substances (scheduled drugs, narcotics, psychotrop
 
 ### Adding a New Drug
 
-1. Navigate to **AMP** (Main Menu → Pharmacy → Admin → AMP).
+1. Navigate to **AMP** (Pharmacy → Admin → AMP).
 2. Click **New AMP**.
 3. Select or create the parent **VMP** (which in turn links to the **VTM**).
 4. Enter: Name, manufacturer, dosage form, strength, route, barcode, purchase price, retail price, formulary status.

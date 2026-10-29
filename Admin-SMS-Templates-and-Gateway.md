@@ -42,10 +42,9 @@ Edit templates via Application Options — find the key, click to edit, update t
 
 A test utility is available from the Lab Administration module:
 
-1. Click **Administration** → **Manage Lab Services**
-2. Navigate to **Check SMS** (in the lab admin index)
-3. Enter a test phone number and a test message
-4. Click **Send Test SMS**
+1. Go to **Administration → Manage Lab Services → SMS Messaging** tab → **Check SMS**.
+2. Enter the gateway details, a test **Number** and a **Message**.
+3. Click **Send Message**.
 5. Verify the message is received on the test device
 
 If the test fails, check:

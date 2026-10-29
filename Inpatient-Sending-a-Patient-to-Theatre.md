@@ -7,7 +7,7 @@ There are **two ways** to run this workflow, and they work on the same records:
 | | **One patient at a time** | **All theatre patients at once** |
 |---|---|---|
 | **Where** | The patient's own Inpatient Dashboard (or Nursing WorkBench) → **Operation Theatre** panel | **Theatre Dashboard** — a hospital-wide worklist |
-| **How to get there** | Open the patient (Inpatient → Search → Admissions, or the ward bed board) | Main menu → **Inpatient** → **Theatre Dashboard** |
+| **How to get there** | Open the patient (Inpatient → Search → Admissions, or the ward bed board) | **Inpatient** → **Theatre Dashboard** |
 | **Who normally uses it** | Ward nurses working with the patient in front of them | Theatre reception / theatre nursing staff handling many patients from several wards |
 | **Scope** | Only the selected patient | Every patient currently in the theatre workflow, across all wards |
 
@@ -79,7 +79,7 @@ When theatre marks the patient as returning, ward staff complete the loop from t
 
 ### Getting there
 
-**Main menu → Inpatient (bed icon) → Theatre Dashboard**
+**Inpatient (bed icon) → Theatre Dashboard**
 
 The Theatre Dashboard sits in the **Inpatient** menu, at the same level as *Nursing WorkBench* and *Inpatient Analytics* — not under the Theatre (surgery) menu, which holds surgery billing and clinical pages. **Theatre Schedule** sits right below it in the same menu.
 

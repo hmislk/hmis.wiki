@@ -4,7 +4,7 @@ The Doctor Card displays a consultant's profile in a compact, printable format. 
 
 ## Navigation
 
-**Menu → Channelling → Doctor Card**
+**Channelling → Doctor Card**
 
 > Requires the **ChannelDoctorCard** privilege.
 
@@ -36,7 +36,7 @@ Click **Print** to send the card to the printer. The card is formatted for a sta
 
 The details shown on the Doctor Card are drawn from the consultant's profile in the system. To update qualifications, session days, or other details, use:
 
-**Menu → Channelling → Management → Staff → Manage Consultants**
+**Channelling → Management → Staff → Manage Consultants**
 
 See [Managing Consultants and Specialities](Channel-Managing-Consultants-and-Specialities).
 

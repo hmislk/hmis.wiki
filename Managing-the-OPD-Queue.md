@@ -4,7 +4,7 @@ The OPD Queue screen shows the live token queue for each doctor or department, a
 
 ## Navigation
 
-**Menu → OPD → OPD Queue**
+**OPD → OPD Queue**
 
 Action method: `#{opdTokenController.navigateToOpdQueue()}`
 

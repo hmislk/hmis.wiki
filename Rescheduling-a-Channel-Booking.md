@@ -4,7 +4,7 @@ Rescheduling moves a patient's existing booking from one session instance to ano
 
 ## Navigation
 
-**Menu → Channelling → Channel Booking View**
+**Channelling → Channel Booking View**
 
 1. Select the speciality and consultant.
 2. Select the session instance that contains the existing booking.
@@ -49,7 +49,7 @@ In the original session's bookings list, rescheduled entries show a **Reschedule
 
 To search for a rescheduled booking across sessions, use:
 
-**Menu → Channelling → Channel Bill Search**
+**Channelling → Channel Bill Search**
 
 Search by patient name or bill number.
 

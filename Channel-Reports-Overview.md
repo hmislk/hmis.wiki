@@ -4,7 +4,7 @@ The Channelling module includes a comprehensive set of reports covering session 
 
 ## Navigation
 
-**Menu → Channelling → Reports**
+**Channelling → Reports**
 
 Path: `/channel/channel_reports`
 
@@ -60,7 +60,7 @@ Path: `/channel/channel_reports`
 
 ## Running a Report
 
-1. Navigate to **Menu → Channelling → Reports**.
+1. Navigate to **Channelling → Reports**.
 2. Select the report from the left-side list or navigation panel.
 3. Set the filter parameters:
    - Date range (From / To)
@@ -76,7 +76,7 @@ Path: `/channel/channel_reports`
 
 For high-level KPIs and trend graphs, see the [Channel Analytics Dashboard](Channel-Analytics-Dashboard).
 
-**Menu → Channelling → Channel Analytics**
+**Channelling → Channel Analytics**
 
 ---
 

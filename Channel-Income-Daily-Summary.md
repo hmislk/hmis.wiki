@@ -4,7 +4,7 @@ The Channel Income Daily Summary report totals channelling income for a date ran
 
 ## Navigation
 
-**Menu → Channelling → Reports → Income Reports → Channel Income Daily Summery**
+**Channelling → Reports → Income Reports → Channel Income Daily Summery**
 
 > Requires the **ChannelReports** privilege.
 

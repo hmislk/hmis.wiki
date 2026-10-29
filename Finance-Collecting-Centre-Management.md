@@ -6,73 +6,46 @@ A **collecting centre** is an external partner — typically a private clinic, p
 
 ## Navigation
 
-Main Menu → Administration → **Collecting Centres**
-OR
-Main Menu → Finance → **Collecting Centre Payments**
+- **Administration → Manage Institutions → Manage** tab → **Collecting Centres** (set up centres)
+- **Administration → Manage Pricing → Manage Multiple Fees** tab → **Collecting Centres Fees** (fees)
+- **Payments → Collecting Centre Management** (deposits, credit limits, books, payments, reports)
+- **Collecting Centre** (the city buildings icon) for billing, payments and reports at the centre
 
 ## Setting Up a Collecting Centre
 
-1. Navigate to Administration → Collecting Centres.
-2. Click **New Collecting Centre**.
-3. Fill in:
-   - **Name** — centre name
-   - **Code** — short code for identification
-   - **Contact** — address, phone, email
-   - **Default Commission Rate** — percentage or fixed fee per referral/test
-4. Save.
+1. Go to **Administration → Manage Institutions → Manage** tab → **Collecting Centres**. The **Manage Collecting Centres** page opens.
+2. Click **Add New**.
+3. Fill in the **Details of the Collecting Centre**, including:
+   - **Name**, **Printing Name**, **Code** and **Institution Code**
+   - **Owner Name**, **Address**, **Contact Number**, **Email Address**, **Web**
+   - **Route**, **Lab Institution** and **Lab Department**
+   - **Standard Credit Limit**, **Allowed Credit Limit** and **Max Credit Limit**
+   - **Percentage** (the centre's share) and **Select Fee List**
+4. Click **Save**. **Create New Department for this Centre** adds a department for it.
 
 ## Configuring Collection Fees
 
-Each test or service can have a specific collection fee for each collecting centre:
-
-1. Open the collecting centre record.
-2. Navigate to the **Fee Configuration** tab.
-3. For each service/test:
-   - Set the **collecting fee** (fixed amount or %)
-   - Set whether the fee applies to all tests or specific items
-4. Save.
-
-The `FeeType.CollectingCentre` value in the `FeeType` enum designates these fees in the system.
+Go to **Administration → Manage Pricing → Manage Multiple Fees** tab. Use **Collecting Centres Fees** to set fees for one centre, **Assign Fee Lists to Collecting Centres** to give a centre a fee list, and **Collecting Centre Item Fees List** to review them.
 
 ## Recording Collecting Centre Bills
 
-When a patient is referred from a collecting centre:
+Bills for a centre's patients are made in **Collecting Centre → Collecting Centre Billing**. The bill records the centre, and the centre's balance and credit limit are updated.
 
-1. At reception or billing, the referring collecting centre is selected on the patient registration or bill.
-2. The system records the collecting centre reference on the bill.
-3. The collection fee is calculated based on the configured rates.
+## Deposits, Credit and Payments
 
-## Paying Collecting Centres
+Go to **Payments → Collecting Centre Management**.
 
-1. Navigate to Finance → Collecting Centre Payments.
-2. Select the collecting centre.
-3. Set the date range for payments due.
-4. The system lists all bills with collection fees outstanding.
-5. Review and verify the amounts.
-6. Click **Generate Payment** to create a payment voucher.
-7. Record the actual payment method (cheque, bank transfer).
-8. Print the payment voucher.
+| Tab | Buttons |
+|---|---|
+| **Manage** | Accept Collecting Centre Deposits, Search Collecting Centre Deposits, Update Collecting Centre Credit Limit, Issue Collecting Centre Books, Search Collecting Centre Book Issues, Pay Collecting Centres, Collecting Centre Bill Search |
+| **Collecting Centre Payment** | CC Payment, Search CC Payments |
+| **Credit/Debit Note** | Credit Note, Credit Note Search, Debit Note, Debit Note Search |
+| **Collecting Centre Reports** | Collecting Centre Statement, Collecting Centre Current Balance, Collecting Centre Deposits, Collecting Centre History, Collecting Centre Book Issuance Report |
 
 ## Collecting Centre Statement
 
-1. Open the collecting centre record.
-2. Navigate to the **Statement** tab.
-3. Set the date range.
-4. The statement shows: referral date, test/service, bill amount, collection fee, status (paid/unpaid).
-5. Export to Excel.
+Go to **Payments → Collecting Centre Management → Collecting Centre Reports** tab → **Collecting Centre Statement**, choose the centre and dates, and process the report. Use it to check the centre's own invoices against the hospital's records.
 
-## Reconciling with Collecting Centre Invoices
+## Related
 
-Collecting centres typically submit their own fee invoices. To reconcile:
-
-1. Generate the HMIS collecting centre statement for the same period.
-2. Compare line by line with the CC's invoice.
-3. Resolve discrepancies by checking individual bill details.
-
-## Technical Reference
-
-| Item | Detail |
-|---|---|
-| FeeType | `CollectingCentre` in `FeeType` enum |
-| Entity | `CollectingCentre`, `CollectingCentreFee` |
-| Bill linkage | Collecting centre reference stored on `Bill` |
+- [Collecting Centre Bill Cancellation and Approval](Finance-CC-Bill-Cancellation-Approval)

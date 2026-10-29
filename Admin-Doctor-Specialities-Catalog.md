@@ -15,7 +15,7 @@ A typical installation duplicates the names across both catalogs so users see id
 
 ## Navigation
 
-**Top menu → Administration → Manage Staff → (Metadata tab) → Doctor Specialities.**
+**Administration → Manage Staff → (Metadata tab) → Doctor Specialities.**
 
 Path: `/admin/staff/admin_doctor_speciality.xhtml`.
 

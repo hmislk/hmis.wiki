@@ -4,7 +4,7 @@ The Channel Scheduling hub is the starting point for all administrator and sched
 
 ## Navigation
 
-**Menu → Channelling → Channel Scheduling**
+**Channelling → Channel Scheduling**
 
 > Requires the **ChannelSessionManagement** or **ChannelSheduleManagement** privilege.
 

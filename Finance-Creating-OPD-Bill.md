@@ -6,7 +6,7 @@ An OPD bill is created at the billing counter when a patient receives outpatient
 
 ## Navigation
 
-Main Menu → OPD → **OPD Billing** (privilege: `OpdBilling`) → `opd/opd_bill.xhtml`
+OPD → **OPD Billing** (privilege: `OpdBilling`) → `opd/opd_bill.xhtml`
 
 ## Step-by-Step
 

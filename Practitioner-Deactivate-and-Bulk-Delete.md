@@ -39,7 +39,7 @@ For retiring multiple records in one operation, use the dedicated bulk screen.
 
 ### Navigation
 
-**Top menu → Administration → Manage Staff → (Setup tab) → Bulk Delete Staff.**
+**Administration → Manage Staff → (Setup tab) → Bulk Delete Staff.**
 
 Path: `/admin/staff/staff_bulk_delete.xhtml`.
 

@@ -4,7 +4,7 @@ Session Activity Management provides tools to review, track, and manage the acti
 
 ## Navigation
 
-**Menu → Channelling → Channel Scheduling → Channel Activity Management**
+**Channelling → Channel Scheduling → Channel Activity Management**
 
 > Requires the **ChannelSessionManagement** or **ChannelSheduleManagement** privilege.
 

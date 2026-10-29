@@ -6,11 +6,11 @@ The OPD Token Print page generates a printable token slip for the patient. It is
 
 Token printing is normally triggered automatically after creating a token:
 
-**Menu → OPD → OPD Token** → create token → print preview appears
+**OPD → OPD Token** → create token → print preview appears
 
 To reprint a previously issued token:
 
-**Menu → OPD → OPD Queue** → locate the token → **Reprint**
+**OPD → OPD Queue** → locate the token → **Reprint**
 
 Path: `/opd/token/opd_token_print.xhtml`
 
@@ -38,7 +38,7 @@ For POS thermal printer setup, contact your administrator.
 
 If a patient loses their slip, use the queue management screen to locate their token and reprint:
 
-1. **Menu → OPD → OPD Queue**
+1. **OPD → OPD Queue**
 2. Locate the patient's token in the Waiting or Called list.
 3. Click **Reprint** or the print icon.
 

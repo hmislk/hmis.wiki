@@ -6,7 +6,7 @@ The **Financial Transaction Manager** is the central hub for all cashier and fin
 
 ## Navigation
 
-Main Menu → **Financial Transaction Manager**
+**Payments → Financial Transaction Manager** (also under **OPD**, and **Settings → My Financial Transaction Manager**)
 
 ## Dashboard Overview
 

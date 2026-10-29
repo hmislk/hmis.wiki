@@ -6,7 +6,7 @@ The **drawer** represents a cashier's current in-hand financial position — the
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Drawer** tab → **My Drawer**
+Payments → Financial Transaction Manager → **Drawer** tab → **My Drawer**
 
 ## My Drawer Page
 

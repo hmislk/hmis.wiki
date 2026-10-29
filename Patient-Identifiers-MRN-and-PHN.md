@@ -28,17 +28,15 @@ You have two options depending on whether the patient already has a PHN:
 
 #### The patient does NOT have a PHN yet
 
-Click **Generate PHN**. The system will create a valid PHN automatically according to the national standard (NDHGS Version 2) and save it to the patient record.
+Click **Generate** next to **PHN Number**. The system creates a PHN with a valid check digit, using your hospital's PHN settings, and saves it to the patient record.
 
 #### The patient already has a PHN (issued at another facility or on a health card)
 
-1. Ask the patient for their PHN — it is a 15-character code printed on their national health card or previous discharge summary.
-2. Type it into the **PHN** field exactly as shown, including any letters.
-3. Click **Validate**. The system will:
-   - Check that the format and check digit are correct.
-   - Search for any existing patient record carrying the same PHN.
-4. If a match is found, the system will show you the existing patient record. **Do not create a new registration** — use the existing record to avoid duplicates in the national registry.
-5. If no match is found, the PHN is saved to the new patient record.
+1. Ask the patient for their PHN. It is a 15-character code printed on their health card or a previous discharge summary.
+2. Type it into the **PHN Number** field exactly as shown, including any letters. The field can be edited only by users with the `EditData` privilege.
+3. Save the patient.
+
+Before registering, search for the patient first (by name, phone or NIC) so you do not create a second record. On the edit page, HMIS lists possible duplicates that share the same NIC.
 
 ### What the PHN looks like
 

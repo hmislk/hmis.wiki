@@ -25,7 +25,7 @@ Do **not** use this as a routine shortcut to skip entering known patient details
 
 ## How to Create a Provisional Emergency Admission
 
-**Path:** Main Menu → Inward → Admit a Patient
+**Path:** Inward → Admit a Patient
 
 1. Open the admission form as normal.
 2. Enter whatever patient details are available (even a partial name is fine; leave the rest blank).

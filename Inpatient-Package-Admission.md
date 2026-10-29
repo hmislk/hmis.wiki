@@ -3,7 +3,7 @@
 Starts a new inpatient admission with an [Inpatient Package](Admin-Inpatient-Packages) already attached, so
 the package's admission type and pricing carry straight into the normal admission form.
 
-**Page:** Main Menu → Inpatient Management icon → Admit → **Package Admission**
+**Page:** Inpatient Management icon → Admit → **Package Admission**
 **XHTML:** `/inward/package_admit.xhtml`
 **Controller:** `InpatientPackageAdmissionController`
 **Privilege:** `InwardPackageAdmission`
@@ -17,7 +17,7 @@ the package's admission type and pricing carry straight into the normal admissio
 
 ## Getting to the page
 
-Main Menu → the **Inpatient Management** icon → **Admit** → **Package Admission**.
+**Inpatient → Admissions → Package Admission**.
 
 ![Package Admission page showing only the Select Inpatient Package field and a Select button](images/24193-package-admit-no-patient-field.png)
 

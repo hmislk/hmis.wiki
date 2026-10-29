@@ -6,9 +6,9 @@ The **cashier breakdown by payment method** report provides a detailed view of a
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Reports** → Payment Method Breakdown
+Payments → Financial Transaction Manager → **Reports** tab → **Cashier Summary Breakdown**
 OR
-Main Menu → Financial Reports → **Cashier Payment Method Summary**
+Reports → Reports → Cashier Reports tab → **2. Cashier Summary**
 
 ## Generating the Report
 

@@ -16,7 +16,7 @@ If your installation has the configuration option *"Pay Doctors only After Marki
 
 ## Navigation
 
-**Top menu → OPD → Pay Doctor.**
+**OPD → Pay Doctor.**
 
 Path: `/opd/pay_doctor.xhtml`.
 

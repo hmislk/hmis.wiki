@@ -4,7 +4,7 @@ An OPD token is issued to a walk-in patient to give them a place in the outpatie
 
 ## Navigation
 
-**Menu → OPD → OPD Token**
+**OPD → OPD Token**
 
 Action method: `#{opdTokenController.navigateToCreateNewOpdToken()}`
 

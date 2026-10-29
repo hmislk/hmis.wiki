@@ -8,13 +8,13 @@ Ask an administrator to set the config option **"Pharmacy Stock & Price Adjustme
 
 ## How it works when enabled
 
-**1. Submit for approval.** On any of the adjustment pages (Menu → Pharmacy → Adjustments → Quantity/Staff Stock/Purchase Rate/Cost Rate/Sale Rate/Wholesale Rate/Expiry Date Adjustment), the usual "Adjust" button is replaced by **"Send for Approval"**. Fill in the change and comment as normal and click it — nothing is applied to stock or price yet.
+**1. Submit for approval.** On any of the adjustment pages (Pharmacy → Adjustments → Quantity/Staff Stock/Purchase Rate/Cost Rate/Sale Rate/Wholesale Rate/Expiry Date Adjustment), the usual "Adjust" button is replaced by **"Send for Approval"**. Fill in the change and comment as normal and click it — nothing is applied to stock or price yet.
 
 ![Send for Approval button on the Quantity Adjustment page](images/23800-01-send-for-approval-button.png)
 
 *The "Send for Approval" button replaces "Adjust" once the config option is enabled — the requested new quantity and comment are captured, but stock is not changed yet.*
 
-**2. Review the request.** The request shows up in the normal request queue (Menu → **Request Manager**), badged by kind (e.g. "Pharmacy Stock Quantity Adjustment"), same as bill cancellations or drawer adjustments.
+**2. Review the request.** The request shows up in the normal request queue (the **Request Manager** envelope icon in the menu bar), badged by kind (e.g. "Pharmacy Stock Quantity Adjustment"), same as bill cancellations or drawer adjustments.
 
 ![The pending request in the Request Manager queue](images/23800-02-view-request-queue.png)
 
@@ -26,7 +26,7 @@ A user holding the matching approval privilege (`Pharmacy Stock Adjustment Appro
 
 *Approving only marks the request approved — it still does not touch stock or price. Rejecting (shown here) permanently discards the request; nothing was ever applied.*
 
-**3. Apply the approved change.** Once approved, it appears on a new **Approved Requests** tab (Menu → Pharmacy → Adjustments → Reports tab → Approved Requests) for anyone holding the original submit privilege in that department — not necessarily the original submitter.
+**3. Apply the approved change.** Once approved, it appears on a new **Approved Requests** tab (Pharmacy → Adjustments → Reports tab → Approved Requests) for anyone holding the original submit privilege in that department — not necessarily the original submitter.
 
 ![Approved Requests list with a Process action](images/23800-04-approved-requests-list.png)
 

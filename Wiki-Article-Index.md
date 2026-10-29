@@ -832,7 +832,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 
 - [Bill Search and Cashier Bill List](Finance-Bill-Search-and-Cashier-Bill-List)
 - [Cashier Breakdown by Payment Method](Finance-Cashier-Breakdown-by-Payment-Method)
-- [Credit Company Bill Cancellation and Approval](Finance-CC-Bill-Cancellation-Approval)
+- [Collecting Centre Bill Cancellation and Approval](Finance-CC-Bill-Cancellation-Approval)
 - [Pharmacy Bills for Cashier](Finance-Pharmacy-Bills-for-Cashier)
 - [Sale for Cashier](Sale-for-Cashier)
 - [Search Sale for Cashier Bills](Search-Sale-for-Cashier-Bills)

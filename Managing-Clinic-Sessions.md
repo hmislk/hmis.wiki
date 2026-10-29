@@ -4,7 +4,7 @@ This article explains how to create, edit, and manage clinic session instances �
 
 ## Navigation
 
-**Menu → Channelling → Clinic Sessions**
+**Channelling → Clinic Sessions**
 
 Path: `/clinic/sessions.xhtml`
 

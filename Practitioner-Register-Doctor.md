@@ -4,7 +4,7 @@ This article describes how to register, edit, and delete a **doctor who is not a
 
 ## Navigation
 
-**Top menu → Administration → Manage Staff → Doctors (Excluding Consultants).**
+**Administration → Manage Staff → Doctors (Excluding Consultants).**
 
 Path: `/admin/staff/doctors_excluding_consultants.xhtml`.
 

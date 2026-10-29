@@ -6,9 +6,9 @@ The **service department revenue report** shows revenue broken down by the depar
 
 ## Navigation
 
-Main Menu → Financial Reports → **Department Income**
+Reports → Reports → Financial Reports tab → **27. Department Revenue**
 OR
-Main Menu → Reports → Finance → Service Department Revenue
+Reports → Finance → Service Department Revenue
 
 ## Generating the Report
 

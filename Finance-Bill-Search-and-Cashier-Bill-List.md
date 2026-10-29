@@ -7,14 +7,14 @@ The **bill search** and **cashier bill list** are general-purpose tools for loca
 ## Navigation
 
 ### Bill Search
-Main Menu → Financial Transaction Manager → **Reports** → Bill Search
+Payments → Financial Transaction Manager → **Reports** tab → **Cashier Bill List**
 OR
-Main Menu → Financial Reports → **Bill Search**
+OPD → Search → **OPD Bill Search**
 
 ### Cashier Bill List
-Main Menu → Financial Transaction Manager → **Reports** → My Bill List
+Payments → Financial Transaction Manager → **Reports** tab → **Cashier Bill List**
 OR
-Main Menu → Financial Reports → **Cashier Bill List**
+Reports → Reports → Cashier Reports tab → **3. Cashier Details**
 
 ## Bill Search
 

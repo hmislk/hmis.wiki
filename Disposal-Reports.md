@@ -16,18 +16,18 @@ The Disposal Reports feature provides comprehensive analytics and reporting capa
 
 ### Search Reports
 For searching specific disposal bills and items:
-- **Menu → Pharmacy → Consumption → Search Disposal Bills**
-- **Menu → Pharmacy → Consumption → Search Disposal Items**
+- **Pharmacy → Consumption → Search Disposal Bills**
+- **Pharmacy → Consumption → Search Disposal Items**
 
 ### Analytics Reports
 For comprehensive disposal analytics:
-- **Menu → Pharmacy → Analytics → Consumption Reports**
+- **Pharmacy → Analytics → Consumption Reports**
 
 ## Available Reports
 
 ### 1. Unit Issue by Bill
 **Purpose**: View disposal bills with summary information
-**Navigation**: Menu → Pharmacy → Analytics → Consumption Reports → Unit Issue by bill
+**Navigation**: Pharmacy → Analytics → Consumption Reports → Unit Issue by bill
 
 **How to Use**:
 1. Set date range (From/To dates)
@@ -44,7 +44,7 @@ For comprehensive disposal analytics:
 
 ### 2. Unit Issue by Department
 **Purpose**: Analyze disposal patterns by department
-**Navigation**: Menu → Pharmacy → Analytics → Consumption Reports → Unit Issue by Department
+**Navigation**: Pharmacy → Analytics → Consumption Reports → Unit Issue by Department
 
 **How to Use**:
 1. Set date range (From/To dates)
@@ -58,7 +58,7 @@ For comprehensive disposal analytics:
 
 ### 3. Unit Issue by Item (Batch)
 **Purpose**: Detailed item analysis with batch information
-**Navigation**: Menu → Pharmacy → Analytics → Consumption Reports → Unit Issue by Item (Batch)
+**Navigation**: Pharmacy → Analytics → Consumption Reports → Unit Issue by Item (Batch)
 
 **How to Use**:
 1. Set date range (From/To dates)
@@ -75,7 +75,7 @@ For comprehensive disposal analytics:
 
 ### 4. Unit Issue by Item
 **Purpose**: Item-level analysis without batch details
-**Navigation**: Menu → Pharmacy → Analytics → Consumption Reports → Unit Issue by Item
+**Navigation**: Pharmacy → Analytics → Consumption Reports → Unit Issue by Item
 
 **How to Use**:
 1. Set date range (From/To dates)
@@ -90,7 +90,7 @@ For comprehensive disposal analytics:
 
 ### 5. Consumption (Reports page)
 **Purpose**: One report for consumption in four layouts: Summary, By Bill, By Bill Item and By Category
-**Navigation**: Menu → Reports → Inventory Reports → 2. Consumption
+**Navigation**: Reports → Inventory Reports → 2. Consumption
 **Privilege**: Reports Page - 2. Consumption
 
 **How to Use**:

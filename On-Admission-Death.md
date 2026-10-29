@@ -22,7 +22,7 @@ Do **not** use this for patients who die after a normal admission has already be
 
 ## How to Record an On Admission Death
 
-**Path:** Main Menu → Inward → Admit a Patient
+**Path:** Inward → Admit a Patient
 
 1. Open the admission form as normal
 2. Search for the patient or enter new patient details

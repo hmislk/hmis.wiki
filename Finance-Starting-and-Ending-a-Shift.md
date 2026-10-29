@@ -6,15 +6,15 @@ A **shift** is the unit of work for a cashier. Every payment transaction belongs
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Shift** tab
+Payments → Financial Transaction Manager → **Shift** tab
 
 ## Starting a Shift
 
 1. In the **Shift** tab, click **Start Shift**. The Start Shift page opens.
 2. Under **Add Funds**, choose the **Payment Method** (usually **Cash**).
 3. Enter the **opening float** amount handed to you at the start of your shift. You may also enter the denomination breakdown (see [Denomination Management](Finance-Denomination-Management)).
-4. Click **+ Add** — the amount appears in the **Funds List** and **Total Funds** updates.
-   - Only funds in the **Funds List** are part of the shift. If you entered an amount (or clicked **Update** in the denomination table) but did not click **+ Add**, **Start Shift** stops with *"The entered fund has not been added to the Funds List. Click Add to include it, or clear the amount, before starting the shift."*
+4. Click **Add** — the amount appears in the **Funds List** and **Total Funds** updates.
+   - Only funds in the **Funds List** are part of the shift. If you entered an amount (or clicked **Update** in the denomination table) but did not click **Add**, **Start Shift** stops with *"The entered fund has not been added to the Funds List. Click Add to include it, or clear the amount, before starting the shift."*
 5. Click **Start Shift**. Your shift is now open, the drawer balance is set, and the initial fund receipt prints.
 
 ![Initial fund bill receipt printed after starting a shift with an opening cash float](images/finance-shift-start-initial-fund.png)

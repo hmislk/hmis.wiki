@@ -14,10 +14,10 @@ Each AMP (Actual Medicinal Product) in the formulary can be assigned one or more
 - **Batch barcode**: identifies a specific batch/lot (e.g., GS1-128 encoding batch number, expiry date, serial number).
 
 Barcodes are imported in bulk via:
-**Main Menu → Pharmacy → Admin → Import Barcodes** (`pharmacy/pharmacy_item_import_barcode.xhtml`, `pharmacy/pharmacy_item_import_by_barcode.xhtml`)
+**Pharmacy → Admin → Import Barcodes** (`pharmacy/pharmacy_item_import_barcode.xhtml`, `pharmacy/pharmacy_item_import_by_barcode.xhtml`)
 
 Or set individually on the AMP record:
-**Main Menu → Pharmacy → Admin → AMP → [Edit Item] → Barcode**
+**Pharmacy → Admin → AMP → [Edit Item] → Barcode**
 
 ### Scan-to-Confirm at Dispense
 
@@ -92,7 +92,7 @@ The ADC hardware requires the nurse to scan the medication pack barcode before w
 
 ### ADC Configuration
 
-**Main Menu → Administration → Integration → ADC Cabinets**
+**Administration → Integration → ADC Cabinets**
 
 | Setting | Description |
 |---|---|
@@ -104,7 +104,7 @@ The ADC hardware requires the nurse to scan the medication pack barcode before w
 
 ### Discrepancy Report
 
-**Main Menu → Pharmacy → Reports → ADC Discrepancy Report**
+**Pharmacy → Reports → ADC Discrepancy Report**
 
 Shows, per shift or date range:
 - ADC withdrawals with no matching HMIS order (unordered removals).

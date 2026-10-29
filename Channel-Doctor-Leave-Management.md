@@ -6,8 +6,8 @@ Doctor Leave Management allows administrators to record when a consultant is una
 
 The Doctor Leave menu has two options:
 
-**Menu → Channelling → Doctor Leave → By Date**
-**Menu → Channelling → Doctor Leave → By Service Session**
+**Channelling → Doctor Leave → By Date**
+**Channelling → Doctor Leave → By Service Session**
 
 > Requires the **ChannellingDoctorLeave** privilege. Individual sub-options require **ChannellingDoctorLeaveByDate** and **ChannellingDoctorLeaveByServiceSession** respectively.
 

@@ -4,7 +4,7 @@ Credit and debit notes are financial adjustment documents used to correct or off
 
 ## Navigation
 
-**Menu → Channelling → Credit/Debit Note**
+**Channelling → Credit/Debit Note**
 
 > Requires **ChannelCrdeitNote** or **ChannelDebitNote** privilege.
 
@@ -26,7 +26,7 @@ A **credit note** reduces the amount an agency owes to the hospital. Issue a cre
 
 ### Creating a Credit Note
 
-1. **Menu → Channelling → Credit/Debit Note → Credit Note**
+1. **Channelling → Credit/Debit Note → Credit Note**
 2. Select the agency (credit company).
 3. Select the booking bill(s) being credited (if applicable) or enter the amount.
 4. Enter the reason.
@@ -37,7 +37,7 @@ A credit note bill is created and can be printed. The agency's outstanding balan
 
 ### Searching Credit Notes
 
-**Menu → Channelling → Credit/Debit Note → Credit Note Search**
+**Channelling → Credit/Debit Note → Credit Note Search**
 
 Search by date range, agency, or bill number.
 
@@ -52,7 +52,7 @@ A **debit note** increases the amount an agency owes. Issue a debit note when:
 
 ### Creating a Debit Note
 
-1. **Menu → Channelling → Credit/Debit Note → Debit Note**
+1. **Channelling → Credit/Debit Note → Debit Note**
 2. Select the agency.
 3. Enter the amount and reason.
 4. Save.
@@ -65,7 +65,7 @@ The agency's outstanding balance is increased by the debit note amount.
 
 A similar credit/debit note workflow exists for collecting centres under:
 
-**Menu → Collecting Centre → Credit/Debit Note**
+**Collecting Centre → Credit/Debit Note**
 
 This follows the same pattern but applies to collecting centre accounts rather than channelling agencies.
 

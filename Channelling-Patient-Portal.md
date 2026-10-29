@@ -4,7 +4,7 @@ The Patient Portal allows patients to view their own upcoming and past channel b
 
 ## Navigation
 
-**Menu → Channelling → Patient Portal**
+**Channelling → Patient Portal**
 
 > Requires the **ChannelPatientPortal** privilege.
 

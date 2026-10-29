@@ -20,6 +20,7 @@ You see only the icons for the modules you have privileges for, so your menu bar
 | Doctor | **OPD** | OPD billing, cashier, bill search, doctor mark-in/out |
 | ID card | **Membership** | Members and families |
 | Bed | **Inpatient** (also called **Inward**) | Admissions, appointments, rooms, services, interim bills, inpatient search |
+| Person in front of a hospital | **Collecting Centre Self Billing** | The home page for collecting centre staff who bill their own patients |
 | City buildings | **Collecting Centre** | Collecting centre billing, payments, credit and debit notes, reports |
 | Flask | **Lab** | Lab billing, samples, results and reports |
 | Delivery person | **Courier** | Picking up samples from collecting centres and delivering reports (see [Courier Overview](LIMS-Courier-Overview)) |
@@ -31,6 +32,8 @@ You see only the icons for the modules you have privileges for, so your menu bar
 | Clinic | **Clinics** | Clinic sessions, calendar, queue and scheduling |
 | Eye | **Optician** | Optician patients, sales, repairs and stock (only when the Optician module is turned on) |
 | Banknote | **Payments** | Financial transactions, cashier, doctor and staff payments, deposits, supplier and credit company payments |
+| Envelope | **Request Manager** | Approval requests, such as bill cancellations, drawer adjustments and stock adjustments |
+| ID card with clip | **Patient Portal** | The patient portal login (only when the patient portal is turned on) |
 | People | **HR** | Working time, rosters, attendance, leave and salary |
 | Stethoscope | **EMR** | Patient records, clinical queue, settings and templates |
 | Bar chart | **Reports** | **Analytics** and **Reports** |

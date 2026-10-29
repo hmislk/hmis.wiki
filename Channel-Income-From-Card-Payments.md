@@ -4,7 +4,7 @@ The Income From Card Payments report lists every channelling bill paid by card i
 
 ## Navigation
 
-**Menu → Channelling → Reports → Income Reports → Income From Card Payments**
+**Channelling → Reports → Income Reports → Income From Card Payments**
 
 > Requires the **ChannelReports** privilege.
 

@@ -4,7 +4,7 @@ API keys allow external systems and integrations to authenticate with the HMIS R
 
 ## Navigation
 
-**Main Menu → ⚙ (Cogwheel icon, top right) → Manage My API Keys**
+**Settings → Manage My API Keys**
 
 ## The Page
 

@@ -6,7 +6,7 @@
 
 ## Navigation
 
-Main Menu → Administration → **Payment Schemes** → select scheme → **Payment Methods** tab
+Administration → **Payment Schemes** → select scheme → **Payment Methods** tab
 
 ## Configuring Method Restrictions
 

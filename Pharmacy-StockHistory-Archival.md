@@ -18,10 +18,8 @@ Assign these privileges in **User Management → Privileges** before the first r
 ## How to Navigate to the Archive Page
 
 1. Log in as a system administrator.
-2. Go to **Data Administration** (top menu).
-3. In the left sidebar, under the **Data** tab, click **Archival**.
-4. On the Admin Functions page, find the **Archival** tab.
-5. Click **Archive StockHistory** to open the archive settings page.
+2. Go to **Administration → Manage Metadata**.
+3. Open the **Data** tab and click **Archive StockHistory**. The archive settings page opens.
 
 ---
 

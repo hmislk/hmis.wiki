@@ -4,7 +4,7 @@ Channelling agencies are external organisations (travel agents, corporate compan
 
 ## Navigation
 
-**Menu → Channelling → Management → Agency tab**
+**Channelling → Management → Agency tab**
 
 From the Management index, the Agency accordion tab provides:
 
@@ -82,7 +82,7 @@ Path: `/channel/channel_agent_referece_book`
 
 To see what each agency owes:
 
-**Menu → Channelling → Payment → Payment Due Search**
+**Channelling → Payment → Payment Due Search**
 
 Filter by the agency name to see all outstanding (unpaid) agent bookings.
 

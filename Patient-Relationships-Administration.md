@@ -17,7 +17,7 @@ All three links open the same reference page listing the 9 available types.
 Users must have the **Manage Patient Relationships** (`AdminPatientRelationships`) privilege to access this page.
 
 To grant the privilege:
-> Main Menu → Administration → Manage Users → select user → assign `Manage Patient Relationships`
+> Administration → Manage Users → select user → assign `Manage Patient Relationships`
 
 ### Relationship Types Reference
 

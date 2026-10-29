@@ -6,7 +6,7 @@ A `Consultant` is technically a more specialised version of `Doctor`, which is i
 
 ## Navigation
 
-**Top menu → Administration → Manage Staff → Consultant.**
+**Administration → Manage Staff → Consultant.**
 
 Path: `/admin/staff/admin_doctor_consultant.xhtml`.
 

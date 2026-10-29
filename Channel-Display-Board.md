@@ -4,7 +4,7 @@ The Channel Display Board is a screen designed to be shown on a television or la
 
 ## Navigation
 
-**Menu → Channelling → Channel Display**
+**Channelling → Channel Display**
 
 > Requires the **ChannellingChannelBooking** privilege.
 

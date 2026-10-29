@@ -2,22 +2,17 @@
 
 ## Introduction
 
-The **Pharmacy GRN (Goods Received Note) Export** generates an IIF file containing pharmacy stock purchase journal entries. When imported into QuickBooks, it records the inventory purchases from suppliers as accounting entries — debiting the inventory/stock account and crediting the accounts payable or cash account. This keeps the accounting system's stock valuation in sync with the HMIS pharmacy records.
+The **Pharmacy GRN (Goods Received Note) Export** produces a report of pharmacy stock purchase journal entries. When imported into QuickBooks, it records the inventory purchases from suppliers as accounting entries — debiting the inventory/stock account and crediting the accounts payable or cash account. This keeps the accounting system's stock valuation in sync with the HMIS pharmacy records.
 
 ## Navigation
 
-Main Menu → Financial Reports → **QuickBooks Export** → Pharmacy GRN
-OR
-Main Menu → Finance → ERP Export → **Pharmacy GRN IIF**
+**Pharmacy → Pharmacy Analytics → Procurement Reports** tab → **GRN Registry**
 
-## Generating the GRN IIF
+## Producing the GRN Export
 
-1. Navigate to the Pharmacy GRN export page.
-2. Set the **date range** (From Date, To Date).
-3. Select the **pharmacy store** (if multiple stores exist).
-4. Optionally filter by **supplier**.
-5. Click **Generate IIF**.
-6. Download the `.iif` file.
+1. Set **From** and **To**.
+2. Click **Process**.
+3. Click **Excel** to download the result, or **Print**.
 
 ## What Is Included
 
@@ -35,9 +30,9 @@ Each row in the export represents a pharmacy GRN (purchase order receipt):
 | QB Account | Inventory asset account |
 | QB Class | Pharmacy department class |
 
-## IIF Journal Entry Logic
+## Journal Entry Logic
 
-For each GRN line, the IIF file creates:
+For each GRN line, the import creates:
 
 - **TRNS** (transaction header) → Debit Inventory/Stock account
 - **SPL** (split) → Credit Accounts Payable (if on credit) or Cash (if paid on receipt)
@@ -47,7 +42,7 @@ This records the stock increase as an asset and the corresponding liability or c
 ## Importing into QuickBooks Desktop
 
 1. In QuickBooks Desktop, go to **File** → **Utilities** → **Import** → **IIF Files**.
-2. Browse to the GRN `.iif` file.
+2. Browse to the GRN file, converted to `.iif` format.
 3. Import.
 4. Verify the inventory account and AP account are updated correctly.
 

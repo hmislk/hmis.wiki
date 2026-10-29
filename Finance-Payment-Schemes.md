@@ -6,9 +6,9 @@ A **payment scheme** is a named configuration that defines which payment methods
 
 ## Navigation
 
-Main Menu → Administration → **Payment Schemes**
+Administration → **Payment Schemes**
 OR
-Main Menu → Configuration → Finance → Payment Schemes
+Administration → Manage Pricing → Manage Discount Schemes tab → **Discount Schemes**
 
 ## Creating a Payment Scheme
 

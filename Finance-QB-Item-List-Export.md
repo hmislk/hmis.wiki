@@ -2,28 +2,22 @@
 
 ## Introduction
 
-The **QuickBooks Item List Export** generates an IIF file containing all services, drugs, and items from the HMIS item master, formatted for import into QuickBooks as an **Items List**. This synchronises the product/service catalogue between HMIS and QuickBooks so that billing entries use consistent item names and account codes in both systems.
+The **QuickBooks Item List Export** produces a report of all services, drugs, and items from the HMIS item master, formatted for import into QuickBooks as an **Items List**. This synchronises the product/service catalogue between HMIS and QuickBooks so that billing entries use consistent item names and account codes in both systems.
 
 ## Navigation
 
-Main Menu → Financial Reports → **QuickBooks Export** → Item List
-OR
-Main Menu → Finance → ERP Export → **Item List IIF**
+**Reports → Reports → QB Import Reports** tab → **2. Item Import Report**
 
-## Generating the Item List IIF
+## Producing the Item List
 
-1. Navigate to the Item List export page.
-2. Select the **item scope**:
-   - All items (OPD services + pharmacy + inpatient)
-   - OPD services only
-   - Pharmacy drugs only
-   - Inpatient services only
-3. Click **Generate IIF**.
-4. Download the `.iif` file.
+1. Set **From** and **To**.
+2. Choose the **Institution**, **Site** and **Department** if you need to narrow the report.
+3. Click **Process**.
+4. Click **Excel** to download the result, or **Print**.
 
-## IIF Item List Format
+## Item List Layout
 
-The item list IIF uses QuickBooks' `!INVITEM` header type:
+The item list uses QuickBooks' `!INVITEM` header type:
 
 ```
 !INVITEM	NAME	INVITEMTYPE	DESC	PURCHASEDESC	ACCNT	ASSETACCNT	COGSACCNT	PRICE	QBCLASS
@@ -46,7 +40,7 @@ INVITEM	Amoxicillin 250mg	INVENTORY	...	...	4300·Pharmacy	1300·Pharmacy Inv	50
 ## Importing the Item List into QuickBooks
 
 1. In QuickBooks Desktop, go to **File** → **Utilities** → **Import** → **IIF Files**.
-2. Select the item list `.iif` file.
+2. Select the item list file, converted to `.iif` format.
 3. Import.
 4. Navigate to **Lists** → **Item List** in QuickBooks to verify the imported items.
 

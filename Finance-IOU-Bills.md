@@ -6,7 +6,7 @@ An **IOU (I Owe You) bill** is used when a service is rendered but the payment i
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Float Management** tab
+Payments → Financial Transaction Manager → **Float Management** tab
 
 ## Issuing an IOU
 

@@ -10,7 +10,7 @@ For one-off sessions on a single specific date, see [Channel Specific-Date Sessi
 
 ## Setting Up a Weekday-Based Session
 
-**Menu → Channelling → Channel Scheduling → Channel Schedule Management**
+**Channelling → Channel Scheduling → Channel Schedule Management**
 
 > Requires the **ChannelSheduleManagement** privilege.
 

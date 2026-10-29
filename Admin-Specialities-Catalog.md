@@ -13,7 +13,7 @@ The two catalogs exist for historical reasons. They are independent — adding *
 
 ## Navigation
 
-**Top menu → Administration → Manage Staff → (Metadata tab) → All Specialities.**
+**Administration → Manage Staff → (Metadata tab) → All Specialities.**
 
 Path: `/admin/staff/admin_speciality.xhtml`.
 

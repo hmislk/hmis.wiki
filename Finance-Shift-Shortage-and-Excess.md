@@ -6,7 +6,7 @@ A **shift shortage** occurs when the cash in a cashier's drawer is less than the
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Shift** tab
+Payments → Financial Transaction Manager → **Shift** tab
 
 ## Recording a Shift Shortage
 

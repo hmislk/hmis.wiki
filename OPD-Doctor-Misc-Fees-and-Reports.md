@@ -10,7 +10,7 @@ There are two entry points:
 
 | From… | Open… |
 |---|---|
-| The OPD Doctor Payments hub | **Top menu → OPD → Doctor Payments**, then **Actions → Add Miscellaneous Staff Fee**. |
+| The OPD Doctor Payments hub | **OPD → Doctor Payments**, then **Actions → Add Miscellaneous Staff Fee**. |
 | The Find Due Payments screen | The **Add Miscellaneous Fee** blue button on the toolbar. |
 
 Path: `/opd/professional_payments/miscellaneous_staff_fee.xhtml`.

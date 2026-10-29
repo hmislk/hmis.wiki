@@ -6,70 +6,30 @@
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Credit Company** tab → **Settle Bills**
+Payments → Credit Company Payments → Outpatient Credit Management tab → **Settle Credit for OPD Batch Bills**
 OR
-Main Menu → Finance → Credit Company Management → **Record Settlement**
+Payments → Credit Company Payments → Payment Vouchers tab → **Credit Company Payment by Voucher**
 
-## Settlement Workflow
+## Recording a Settlement for OPD Batch Bills
 
-1. The credit company sends a payment (cheque, bank transfer, or remittance advice).
-2. Finance staff navigates to the CC settlement screen.
-3. Outstanding bills are matched to the payment received.
-4. Settlement is recorded; the receivable is reduced.
-5. Any shortfall (CC paid less than billed) is handled as a partial settlement.
+1. Go to **Payments → Credit Company Payments → Outpatient Credit Management** tab → **Settle Credit for OPD Batch Bills** (or tick bills in **OPD Due Search** and click **Settle Selected Bills**).
+2. Choose the **Credit Company**.
+3. In **Select OPD Credit Batch Bill**, type the bill number and pick the bill. Its net total, amounts paid before and due amount are shown.
+4. Enter the amount in **Paying this time** (or use the **Full Amount**) and click **Add**. Repeat for each bill the payment covers. **Remove** takes a bill off the list.
+5. Choose the **Payment Method** and fill in its details (for example the cheque number), and add a **Description** if needed.
+6. Click **Settle**, then **Print** the receipt. **New Bill** starts another settlement.
 
-## Recording a Settlement
+For inpatient bills use **Inward Payment by BHT** or **Inward Payment by Company**, and for pharmacy bills **Pharmacy Payment by Bill** or **Pharmacy Payment by Company**.
 
-1. Navigate to the settlement page.
-2. Select the **credit company**.
-3. Enter the **payment details**:
-   - Payment date
-   - Payment method (Cheque, Bank Transfer, etc.)
-   - Amount received
-   - Reference number (cheque number, bank reference)
-4. The system lists outstanding bills for this CC.
-5. Select the bills covered by this payment:
-   - Click individual bills to select
-   - Or click **Auto-Allocate** to let the system allocate by oldest-first
-6. Verify the total selected matches the payment received.
-7. Click **Save Settlement**.
+## Partial Payments
 
-## Settlement Fields
+You can pay less than the due amount on a bill. The rest stays due and the bill appears again in **OPD Due Search** with the new due amount.
 
-| Field | Description |
-|---|---|
-| Credit Company | Insurance or corporate client |
-| Payment Date | Date the payment was received |
-| Payment Method | Cheque, Bank Transfer, NEFT, etc. |
-| Amount Received | Total amount from the CC payment |
-| Reference | Cheque number or bank transaction reference |
-| Bills Selected | Which outstanding bills are covered |
+## Finding Past Settlements and Excess Payments
 
-## Partial Settlement
+- **OPD Done Search** (Outpatient Credit Management tab) and **Payment Done Search** (Reports & Audits tab) list settlements already made.
+- **Reports → Reports → Financial Reports** tab → **34. Excess Search (Credit Company)** and **35. Excess Age (Credit Company)** show amounts paid above the bill.
 
-If the credit company pays less than the full outstanding:
+## Related
 
-1. Allocate the payment to the oldest bills first (or as agreed with the CC).
-2. Bills fully covered are marked **Settled**.
-3. Bills partially covered are marked **Partially Settled** with the outstanding balance noted.
-4. Remaining bills stay on the outstanding list.
-
-## Over-Settlement (CC Paid More Than Billed)
-
-If the CC payment exceeds the selected bills:
-
-1. Record the settlement as normal.
-2. The excess is shown as a **credit balance** against the CC account.
-3. Apply the credit to the next batch of outstanding bills.
-
-## Viewing Settled Bills
-
-In the CC tab, switch to the **Settled** view to see all previously settled bills with settlement date, amount, and reference.
-
-## Technical Reference
-
-| Item | Detail |
-|---|---|
-| Entity | `CreditCompanySettlement` or payment recorded against CC bill |
-| Outstanding | `PaymentMethod = Credit` bills with no settlement |
-| Related | [Credit Company Payment Management](Finance-Credit-Company-Payment-Management.md), [CC Bill Cancellation Approval](Finance-CC-Bill-Cancellation-Approval.md) |
+- [Credit Company Payment Management](Finance-Credit-Company-Payment-Management)

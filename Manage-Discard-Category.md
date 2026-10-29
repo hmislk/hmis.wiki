@@ -24,7 +24,7 @@ The Issue Category list and editor load in the right-hand panel:
 
 ## Adding a New Issue Category
 
-1. Click the green **+ Add** button (top-left of the list). This clears the **Name** field on the right for a new entry.
+1. Click the green **Add** button (top-left of the list). This clears the **Name** field on the right for a new entry.
 2. Type the category name into the **Name** field.
 3. Click **Save**.
 

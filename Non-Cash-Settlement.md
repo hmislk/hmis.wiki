@@ -30,7 +30,7 @@ Until that confirmation is recorded **and approved**, the document keeps appeari
 
 ## Where to Find It
 
-**Menu → Financial Transaction Manager → Drawer**:
+**Payments → Financial Transaction Manager → Drawer tab**:
 
 - **Settle Non-Cash Payments** — submit a settlement request (privilege: *Settle Non-Cash Payments*)
 - **Non-Cash Settlement Approvals (n)** — approve or reject requests; *n* is the number waiting (privilege: *Approve Non-Cash Settlement*)

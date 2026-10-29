@@ -12,7 +12,7 @@ For sessions that repeat every week on the same day, see [Channel Recurring Sess
 
 ## Creating a Specific-Date Session
 
-**Menu → Channelling → Channel Scheduling → Channel Schedule Management**
+**Channelling → Channel Scheduling → Channel Schedule Management**
 
 > Requires the **ChannelSheduleManagement** privilege.
 

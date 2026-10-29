@@ -6,9 +6,9 @@ The **My Shift Summary** report shows a cashier's complete financial activity fo
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Shift** tab → **My Shift Summary**
+Payments → Financial Transaction Manager → **Reports** tab → **My Shift Summary**
 OR
-Main Menu → Financial Transaction Manager → **Reports** → My Shift Summary
+Reports → Reports → Cashier Reports tab → **12. Shift End Summary**
 
 ## Viewing Your Shift Summary
 

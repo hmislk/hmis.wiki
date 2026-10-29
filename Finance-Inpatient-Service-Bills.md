@@ -12,7 +12,7 @@ This page covers the **finance side** of service bills: how they are classified,
 
 All inpatient service bills are entered on one screen, **Add Services and Investigations**. Reachable from:
 
-- **Main Menu → Inward → Services & Items → Add Services & Investigations** — the normal route; starts with a blank patient search
+- **Inward → Services & Items → Add Services & Investigations** — the normal route; starts with a blank patient search
 - **Inpatient Dashboard (Admission Profile) → Services panel → Add Services & Investigations** — opens with the current admission already selected
 - **Nursing WorkBench → Service panel → Add Services & Investigations** — same, from the ward
 - **Theatre → patient surgery screen → Add Services & Investigations** — for services billed around a surgery
@@ -62,7 +62,7 @@ See [Inpatient Admission Profile (Dashboard)](Inpatient-Admission-Profile-Dashbo
 
 ### Finding the bill
 
-- **Main Menu → Inward → Search → Service Bill** — the **Service Bills** search screen; filter by date range, bill number, BHT number, patient name, MRN/PHN, phone or item name. Requires the `InwardSearchServiceBill` privilege.
+- **Inward → Search → Service Bill** — the **Service Bills** search screen; filter by date range, bill number, BHT number, patient name, MRN/PHN, phone or item name. Requires the `InwardSearchServiceBill` privilege.
 - **Inpatient Dashboard → All Inward Service Bills** — the same bills, scoped to one admission.
 - Immediately after settling, the bill list on the print-preview screen has a **Manage Bill** action that opens the same bill.
 

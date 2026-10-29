@@ -8,13 +8,13 @@ HMIS tracks every pharmacy stock unit at the **batch level** from the moment of 
 
 | Function | Menu Path |
 |---|---|
-| GRN (batch entry) | Main Menu → Pharmacy → Procurement → GRN |
-| Bin Card (batch-wise) | Main Menu → Pharmacy → Reports → Bin Card (Batch) |
-| Stock by Batch | Main Menu → Pharmacy → Reports → Department Stock by Batch |
-| Expiry Report | Main Menu → Pharmacy → Reports → Expiry Tracking |
-| Adjustment (expiry correction) | Main Menu → Pharmacy → Stock → Adjustment |
-| Wastage / Disposal | Main Menu → Pharmacy → Stock → Disposal |
-| Physical Stock Take | Main Menu → Pharmacy → Stock → Stock Take |
+| GRN (batch entry) | Pharmacy → Procurement → GRN |
+| Bin Card (batch-wise) | Pharmacy → Reports → Bin Card (Batch) |
+| Stock by Batch | Pharmacy → Reports → Department Stock by Batch |
+| Expiry Report | Pharmacy → Reports → Expiry Tracking |
+| Adjustment (expiry correction) | Pharmacy → Stock → Adjustment |
+| Wastage / Disposal | Pharmacy → Stock → Disposal |
+| Physical Stock Take | Pharmacy → Stock → Stock Take |
 
 ## Batch Record
 

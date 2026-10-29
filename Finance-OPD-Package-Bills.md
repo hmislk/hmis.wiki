@@ -6,7 +6,7 @@ An **OPD package bill** bundles a predefined set of services at a fixed price. P
 
 ## Navigation
 
-Main Menu → OPD → **OPD Package Billing** → `opd/opd_bill_package.xhtml`
+OPD → **OPD Package Billing** → `opd/opd_bill_package.xhtml`
 
 ## Creating a Package Bill
 

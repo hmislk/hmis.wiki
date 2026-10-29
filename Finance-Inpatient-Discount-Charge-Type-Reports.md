@@ -9,14 +9,14 @@ Both reports are used for financial control, audit, and management review.
 ## Navigation
 
 ### Inpatient Discount Report
-Main Menu → Financial Reports → **Inpatient Discounts**
+Inpatient → Inpatient Analytics → BHT Summary Reports tab → **Discount Report**
 OR
-Main Menu → Inward → Reports → **Discount Report**
+Inward → Reports → **Discount Report**
 
 ### Inpatient Charge Type Discount Report
-Main Menu → Financial Reports → **Inpatient Discount by Charge Type**
+Inpatient → Inpatient Analytics → BHT Summary Reports tab → **Discount Report**
 OR
-Main Menu → Inward → Reports → **Charge Type Discount**
+Inward → Reports → **Charge Type Discount**
 
 ## Inpatient Discount Report
 

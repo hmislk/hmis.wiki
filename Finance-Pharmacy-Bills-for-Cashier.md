@@ -6,9 +6,9 @@ Pharmacy billing from the cashier's perspective involves two workflows: acceptin
 
 ## Navigation
 
-- **Sale for Cashier:** Main Menu → **Pharmacy Sale for Cashier** → Sale for Cashier (privilege: `PharmacySaleForCashier`)
-- **Accept Pharmacy Bill Payments:** Main Menu → OPD Cashier → **Accept Payments for Pharmacy Bills** (privilege: `AcceptPaymentForPharmacyBills`)
-- **Pharmacy Refunds:** Main Menu → OPD Cashier → **Refunds for Pharmacy Bills** (privilege: `RefundPharmacyBillsFromCashier`)
+- **Sale for Cashier:** **Pharmacy → Sale → Sale for cashier** (privilege: `PharmacySaleForCashier`)
+- **Accept Pharmacy Bill Payments:** OPD Cashier → **Accept Payments for Pharmacy Bills** (privilege: `AcceptPaymentForPharmacyBills`)
+- **Pharmacy Refunds:** OPD Cashier → **Refunds for Pharmacy Bills** (privilege: `RefundPharmacyBillsFromCashier`)
 
 ## Sale for Cashier — Direct Retail
 
@@ -26,7 +26,7 @@ A **Quick Sale** variant (`PharmacySaleForCashierQuick`) is available for faster
 
 ## Searching Cashier Sale Pre-Bills
 
-Navigate to: Main Menu → Pharmacy Sale for Cashier → **Search Sale for Cashier Bills** (privilege: `PharmacySearchSalePreBill`) → `pharmacy/pharmacy_search_sale_pre_bill`.
+Navigate to: Pharmacy Sale for Cashier → **Search Sale for Cashier Bills** (privilege: `PharmacySearchSalePreBill`) → `pharmacy/pharmacy_search_sale_pre_bill`.
 
 This lists all pharmacy pre-bills that have been created and are pending payment at the cashier.
 

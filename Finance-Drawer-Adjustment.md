@@ -6,7 +6,7 @@ A **drawer adjustment** corrects the cashier's drawer balance when there is a di
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Drawer** tab
+Payments → Financial Transaction Manager → **Drawer** tab
 
 ## Requesting a Drawer Adjustment (Cashier)
 

@@ -12,7 +12,7 @@ This page covers the **finance side**: how outside charges are classified, how t
 
 All outside charges are entered on the **Add Outside Charges** screen. Reachable from:
 
-- **Main Menu → Inward → Services & Items → Add Outside Charges** — the normal route; starts with a blank patient search
+- **Inward → Services & Items → Add Outside Charges** — the normal route; starts with a blank patient search
 - **Inpatient Dashboard (Admission Profile) → Services panel → Add Outside Charges** — opens with the current admission already selected
 - **Nursing WorkBench → Service panel → Add Outside Charges** — same, from the ward
 - **Add Services and Investigations → Go To Add Outside** — switches to this screen for the patient already selected there

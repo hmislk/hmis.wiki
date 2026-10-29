@@ -6,9 +6,9 @@ A **credit company scheme** is a payment scheme linked to a specific insurance c
 
 ## Navigation
 
-Main Menu → Administration → **Credit Company** → Schemes
+Administration → **Credit Company** → Schemes
 OR
-Main Menu → Configuration → Finance → Credit Company Schemes
+Administration → Manage Pricing → Manage Discount Schemes tab → **Discount for Credit Company (Category)** / **Discount for Credit Company (Item)**
 
 ## Credit Company vs Payment Scheme
 

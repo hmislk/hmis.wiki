@@ -1,5 +1,7 @@
 ## Overview
 
+> **Not yet available in the screens.** The *Clinical Patient Pseudonymise* privilege and the pseudonymise action exist in the code, but no **Pseudonymise** button is on the Edit Patient page yet. The steps below describe how it is meant to work.
+
 **Pseudonymisation** replaces a patient's identifying information — name, NIC, address, contact details — with non-identifying placeholder values, while keeping the clinical record intact. The patient's PHN (Personal Health Number) and all linked bills, investigation results, and clinical notes remain fully accessible and queryable; only the demographic identifiers are obscured.
 
 This is different from anonymisation:
@@ -52,7 +54,7 @@ The following fields are **not** changed:
 ## How to Pseudonymise a Patient Record
 
 1. Search for the patient and open their **Edit Patient** page.
-   **Main Menu → OPD → Patient Lookup & Registration → (search) → Edit**
+   **OPD → Patient Lookup & Registration → (search) → Edit**
 2. Click the **Pseudonymise** button (visible only to users with the *Clinical Patient Pseudonymise* privilege).
 3. Read the warning dialog carefully. Confirm that you have the required authorisation.
 4. Click **Yes, Pseudonymise** to proceed.
@@ -85,7 +87,7 @@ To grant the privilege, a super user must go to:
 
 Every pseudonymisation is logged. To view the history:
 
-**Main Menu → Administration → Audit Events**
+**Administration → Audit Events**
 
 Look for events named **"Pseudonymise Patient"**. Each entry shows the user who performed the action and the timestamp.
 

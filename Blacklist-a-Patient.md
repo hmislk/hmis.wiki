@@ -10,7 +10,7 @@ All blacklist and revert actions are recorded in the system audit log.
 
 ## How to Access
 
-**Main Menu → OPD → Patient Lookup & Registration → (search for patient) → Profile**
+**OPD → Patient Lookup & Registration → (search for patient) → Profile**
 
 ---
 
@@ -74,7 +74,7 @@ When a blacklisted patient is selected, the following modules will block the tra
 
 Every blacklist and revert action is logged. To view the history:
 
-**Main Menu → Administration → Audit Events**
+**Administration → Audit Events**
 
 Look for events named **"Blacklist Patient"** or **"Revert Patient Blacklist"**. Each entry shows the user who performed the action, the timestamp, and the reason entered.
 

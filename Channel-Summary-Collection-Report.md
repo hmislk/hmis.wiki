@@ -4,7 +4,7 @@ The Summary Collection Report lists every channelling bill a cashier settled dur
 
 ## Navigation
 
-**Menu → Channelling → Reports → Income Reports → Service Category User Shift Wise**
+**Channelling → Reports → Income Reports → Service Category User Shift Wise**
 
 1. Enter the **From** and **To** dates and select the **User** (the cashier).
 2. Click **Process**. The cashier's shifts are listed with their start and end times.

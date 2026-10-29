@@ -6,7 +6,7 @@ A **shift handover** is the formal process by which a cashier transfers their sh
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Handover** tab
+Payments → Financial Transaction Manager → **Handover** tab
 
 ## Creating a Handover
 

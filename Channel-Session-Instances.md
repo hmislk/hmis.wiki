@@ -6,7 +6,7 @@ This article covers managing session instances — changing their details, cance
 
 ## Navigation
 
-**Menu → Channelling → Channel Scheduling → Channel Session Management**
+**Channelling → Channel Scheduling → Channel Session Management**
 
 > Requires the **ChannelSessionManagement** privilege.
 
@@ -51,7 +51,7 @@ The **Channel Session Management** screen above does not expose an online-bookin
 
 ### Navigation
 
-**Menu → Channelling → Channel Booking View**
+**Channelling → Channel Booking View**
 
 1. Select the doctor's speciality, then the doctor.
 2. In the Sessions column, click the row for the specific date you want to change.
@@ -87,34 +87,24 @@ If the changed instance already has bookings, saving triggers an automatic SMS t
 
 To cancel a single occurrence (e.g., the doctor is unavailable on one specific date):
 
-1. Select the session instance.
-2. Click **Cancel Instance** (or the equivalent cancel button).
-3. Confirm the cancellation.
+1. Go to **Channelling → Channel Booking View**, select the doctor and the session.
+2. Click **View Session**.
+3. Click **Cancel Session** and confirm.
 
 The instance is marked as **Cancelled** (shown with a red Cancelled badge). Existing bookings in the cancelled instance are not automatically moved — staff must reschedule or transfer them manually.
 
 A cancelled session cannot be started. On **Manage Booking** the **Start Session** button is disabled for it. If another user cancels the session while you have the page open, clicking **Start Session** shows *"This session has been cancelled and cannot be started."* and the session stays not started. Likewise, a session that has already started cannot be cancelled.
 
-> To cancel multiple instances at once, use the **Multiple Session Cancellation** option available from the Channel Booking View's Management gear menu (requires **ChannelSessionMultipleDeletion** privilege and the configuration option to be enabled).
+> To cancel multiple instances at once, use the **Multiple Session Cancellation** option available from the Channel Booking View (requires **ChannelSessionMultipleDeletion** privilege and the configuration option to be enabled).
 
 ## Generating Session Instances
 
-Session instances are normally generated automatically when a recurring session template is saved for a given date range. If instances need to be generated for a new date range:
-
-1. Select the session template.
-2. Use the **Generate Instances** or **Add Session Instance** control.
-3. Specify the date range or the specific date.
-4. Click **Generate / Save**.
-
-New instances are created for each occurrence within the range according to the session's recurrence rule (weekday-based or specific date).
+Session instances are created automatically from the session template for the dates it covers. There is no separate button to generate them. To change which dates have instances, change the template in **Channel Session Management**.
 
 ## Reopening a Cancelled Instance
 
-If a cancelled instance needs to be reinstated:
-
-1. Select the cancelled instance.
-2. Click **Re-Open** (or the equivalent reactivation button).
-3. Confirm. The instance status reverts to Scheduled.
+1. Open the cancelled session in **Channel Booking View** and click **View Session**.
+2. Click **Reopen Session**.
 
 ## Session Instance Status Flow
 
@@ -129,7 +119,7 @@ Status transitions are triggered from the Channel Booking View (Arrived/Not Arri
 
 For cancelling several instances of one doctor's sessions at once (e.g., during a doctor's leave period), use:
 
-**Channel Booking View → Management menu (gear icon) → Multiple Session Cancellation**
+**Channelling → Channel Booking View → Multiple Session Cancellation**
 
 A dialog lists all session instances for the selected consultant. Select the instances to cancel and click **Cancel**. This is faster than cancelling instances one by one in Session Management.
 

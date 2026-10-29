@@ -4,7 +4,7 @@ The Cashier Transactions section allows channelling cashiers to record miscellan
 
 ## Navigation
 
-**Menu → Channelling → Cashier Transaction**
+**Channelling → Cashier Transaction**
 
 > Requires the **ChannelCashierTransaction** privilege.
 
@@ -28,7 +28,7 @@ Use the **Income** screen to record any cash or payment received at the channell
 
 ### Steps
 
-1. **Menu → Channelling → Cashier Transaction → Income**
+1. **Channelling → Cashier Transaction → Income**
 2. Select the income type / category.
 3. Enter the amount.
 4. Select the payment method.
@@ -39,7 +39,7 @@ A bill is created for the income entry and can be printed.
 
 ### Searching Income Bills
 
-**Menu → Channelling → Cashier Transaction → Income Bill Search**
+**Channelling → Cashier Transaction → Income Bill Search**
 
 Search for past income bills by date range, amount, or type.
 
@@ -54,7 +54,7 @@ Use the **Expenses** screen to record cash paid out at the channelling counter �
 
 ### Steps
 
-1. **Menu → Channelling → Cashier Transaction → Expenses**
+1. **Channelling → Cashier Transaction → Expenses**
 2. Select the expense type / category.
 3. Enter the amount.
 4. Select the payment method (Cash is most common for expenses).
@@ -63,7 +63,7 @@ Use the **Expenses** screen to record cash paid out at the channelling counter �
 
 ### Searching Expense Bills
 
-**Menu → Channelling → Cashier Transaction → Expenses Bill Search**
+**Channelling → Cashier Transaction → Expenses Bill Search**
 
 Search for past expense bills by date range or type.
 

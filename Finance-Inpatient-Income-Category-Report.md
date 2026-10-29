@@ -6,9 +6,9 @@ The **inpatient income category report** shows inward (inpatient) revenue broken
 
 ## Navigation
 
-Main Menu → Financial Reports → **Inpatient Income by Category**
+Reports → Reports → Financial Reports tab → **3. IP Income Category Wise**
 OR
-Main Menu → Inward → Reports → **Income Category Report**
+Inward → Reports → **Income Category Report**
 
 ## Generating the Report
 

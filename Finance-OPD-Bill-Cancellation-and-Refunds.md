@@ -6,9 +6,9 @@ OPD bills can be cancelled (voided) or refunded (cash returned to the patient). 
 
 ## Navigation
 
-- **Bill Cancellation:** Main Menu → OPD → Bill Search → select bill → Cancel
-- **OPD Refunds (Cashier):** Main Menu → OPD Cashier → **Refunds for OPD Bills** (privilege: `RefundOpdBillsFromCashier`)
-- **Pharmacy Refunds (Cashier):** Main Menu → OPD Cashier → **Refunds for Pharmacy Bills** (privilege: `RefundPharmacyBillsFromCashier`)
+- **Bill Cancellation:** OPD → Bill Search → select bill → Cancel
+- **OPD Refunds (Cashier):** OPD Cashier → **Refunds for OPD Bills** (privilege: `RefundOpdBillsFromCashier`)
+- **Pharmacy Refunds (Cashier):** OPD Cashier → **Refunds for Pharmacy Bills** (privilege: `RefundPharmacyBillsFromCashier`)
 
 ## Bill Cancellation
 

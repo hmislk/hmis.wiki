@@ -13,7 +13,7 @@ Use [Reschedule](Rescheduling-a-Channel-Booking) instead when a patient calls in
 
 ## Navigation
 
-**Menu → Channelling → Channel Booking View** (or Channel Booking — By Dates)
+**Channelling → Channel Booking View** (or Channel Booking — By Dates)
 
 1. Select the session containing the booking to be transferred.
 2. Locate the patient in the bookings list.
@@ -22,7 +22,7 @@ Use [Reschedule](Rescheduling-a-Channel-Booking) instead when a patient calls in
 
 Alternatively, for bulk transfers, use:
 
-**Menu → Channelling** — look for **Channel Bill Session Transfer** if visible in your configuration.
+**Channelling** — look for **Channel Bill Session Transfer** if visible in your configuration.
 
 ## Transfer Process
 

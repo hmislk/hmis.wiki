@@ -63,7 +63,7 @@ At any point before the session starts, a booking can be:
 
 Channelling is accessed from the main menu:
 
-**Menu → Channelling**
+**Channelling**
 
 The Channelling menu contains:
 

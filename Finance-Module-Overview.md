@@ -27,8 +27,8 @@ Every cashier works within a **shift**. The shift defines the period over which 
 
 The main hub is the **Financial Transaction Manager**, accessed from:
 
-- Main Menu → (user menu, top right) → **My Financial Transaction Manager**
-- Main Menu → **Payment** → Financial Transaction Manager
+- Settings → **My Financial Transaction Manager**
+- **Payments → Financial Transaction Manager**
 
 This opens `cashier/index.xhtml`, an accordion-panel dashboard with nine tabs: Shift, Drawer, Float Management, Handover, Income and Expense, Cash Book, Reports, Legacy, and Admin.
 

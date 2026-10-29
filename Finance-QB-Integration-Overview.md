@@ -50,9 +50,9 @@ The REST API uses the `Finance` header with an API key issued via the HMIS API k
 ## Navigation to Integration Functions
 
 ### IIF Exports
-Main Menu → Financial Reports → **QuickBooks Export**
+Reports → Reports → **QB Import Reports** tab
 OR
-Main Menu → Finance → **ERP Export**
+Pharmacy → Pharmacy Analytics → Procurement Reports tab → **GRN Registry** (GRN export)
 
 ### REST API
 Endpoint base: `/api/qb`

@@ -8,10 +8,10 @@ HMIS supports end-to-end medication dispensing across all care settings — outp
 
 | Care Setting | Menu Path |
 |---|---|
-| OPD Retail Dispensing | Main Menu → Pharmacy → Dispensing → Retail Sale |
-| Inpatient Ward Issue | Main Menu → Pharmacy → Dispensing → Ward Issue (BHT) |
-| ETU / Direct Inpatient Issue | Main Menu → Pharmacy → Dispensing → Inpatient Direct Issue |
-| Prescription List | Main Menu → Pharmacy → Prescriptions → Prescription List |
+| OPD Retail Dispensing | Pharmacy → Dispensing → Retail Sale |
+| Inpatient Ward Issue | Pharmacy → Dispensing → Ward Issue (BHT) |
+| ETU / Direct Inpatient Issue | Pharmacy → Dispensing → Inpatient Direct Issue |
+| Prescription List | Pharmacy → Prescriptions → Prescription List |
 
 ## OPD Dispensing
 
@@ -77,8 +77,8 @@ Prescriptions link to the patient's `PatientEncounter`, ensuring the correct epi
 
 If a dispensed item must be returned (unused medication, wrong item):
 
-- **OPD sale return**: Main Menu → Pharmacy → Returns → Sale Return (`SaleReturnController`)
-- **Ward issue return**: Main Menu → Pharmacy → Returns → Issue Return (`BhtIssueReturnController`)
+- **OPD sale return**: Pharmacy → Returns → Sale Return (`SaleReturnController`)
+- **Ward issue return**: Pharmacy → Returns → Issue Return (`BhtIssueReturnController`)
 
 Returns reverse the stock movement and generate a credit bill. Original batch and pricing are preserved for accounting accuracy.
 

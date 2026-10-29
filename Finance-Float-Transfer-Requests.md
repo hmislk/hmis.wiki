@@ -6,7 +6,7 @@ When a cashier needs additional float but cannot initiate a direct transfer them
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Float Management** tab
+Payments → Financial Transaction Manager → **Float Management** tab
 
 ## Requesting a Float Transfer
 

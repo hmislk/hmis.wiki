@@ -4,7 +4,7 @@ A consultant is only bookable through the channelling module at institutions whe
 
 ## Navigation
 
-**Top menu → Administration → Manage Staff → (Setup tab) → Add Channelling Consultants to Institutions.**
+**Administration → Manage Staff → (Setup tab) → Add Channelling Consultants to Institutions.**
 
 Path: `/admin/staff/person_institution.xhtml`.
 

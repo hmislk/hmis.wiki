@@ -4,7 +4,7 @@ Channelling agencies (also called agents) book patients on behalf of the hospita
 
 ## Navigation
 
-**Menu → Channelling → Payment → Pay Agent**
+**Channelling → Payment → Pay Agent**
 
 Path: `/channel/channel_payment_agent_bill`
 
@@ -55,14 +55,14 @@ Click **Pay / Settle** to create the payment bill.
 
 ## Payment Due Search (Agent)
 
-**Menu → Channelling → Payment → Payment Due Search**
+**Channelling → Payment → Payment Due Search**
 
 Lists unsettled agent bills. Filter by agent name or date range to see what is outstanding.
 
 ## Payment Done Search (Agent)
 
-**Menu → Channelling → Payment → Payment Done Search**
-**Menu → Channelling → Payment → Payment Done Search (Agency)**
+**Channelling → Payment → Payment Done Search**
+**Channelling → Payment → Payment Done Search (Agency)**
 
 Path for agency-specific search: `/channel/channel_payment_agency_bill_search`
 

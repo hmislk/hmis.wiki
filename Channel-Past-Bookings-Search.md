@@ -4,7 +4,7 @@ The Past Bookings screen lets you search for channel bookings from previous date
 
 ## Navigation
 
-**Menu → Channelling → Past Bookings**
+**Channelling → Past Bookings**
 
 > Requires the **ChannellingPastBooking** privilege.
 

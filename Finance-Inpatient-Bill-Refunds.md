@@ -14,7 +14,7 @@ Two different things are both called "refund" in the inpatient module, and they 
 
 ## Where to Find It
 
-**Main Menu → Payments → Cash → Cash For Receive**, then **Refund**. The same screen also hosts **Payment**, **Payment Search** and **Refund Search** for inpatients.
+**Payments → Cash → Cash For Receive**, then **Refund**. The same screen also hosts **Payment**, **Payment Search** and **Refund Search** for inpatients.
 
 The menu item needs the `Payment` privilege; the **Refund** button itself needs `InwardBilling`, and the search buttons need `InwardBillSearch`.
 

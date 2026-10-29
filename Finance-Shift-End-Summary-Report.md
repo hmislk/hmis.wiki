@@ -6,7 +6,7 @@ The **Shift End Summary Report** is generated automatically when a cashier ends 
 
 ## Navigation
 
-Main Menu → Financial Transaction Manager → **Shift** tab → **End Shift**
+Payments → Financial Transaction Manager → **Shift** tab → **End Shift**
 
 Or access directly from Reports tab → **My Shift Summary** / **My Shift Details**.
 

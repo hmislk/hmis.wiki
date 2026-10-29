@@ -4,7 +4,7 @@ The Channel Queue screen shows the live list of patients booked into a session, 
 
 ## Navigation
 
-**Menu → Channelling → Channel Queue**
+**Channelling → Channel Queue**
 
 > Requires the **ChannellingChannelBooking** privilege.
 
@@ -62,7 +62,7 @@ The session itself progresses through these states during the queue:
 
 ## Today's Session View (Doctor-Facing)
 
-When a doctor or room assistant navigates to the doctor's session view (accessible from **Menu → Channelling → Channel Schedule** or "Today's Session"), they see a card-based view of all today's sessions for the logged-in user's doctor profile.
+When a doctor or room assistant navigates to the doctor's session view (accessible from **Channelling → Channel Schedule** or "Today's Session"), they see a card-based view of all today's sessions for the logged-in user's doctor profile.
 
 Each card shows:
 - Session name, date, start time
