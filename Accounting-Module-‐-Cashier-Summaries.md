@@ -1,6 +1,6 @@
 # Accounting Module - Cashier Summaries
 ### Menu Path:
-Menu > Reports > Cashier Reports > All Cashier Summary
+Reports → Reports → Cashier Reports tab → 1. All Cashier Summary
 ### Steps:
 1. Select Dates: Choose the "From" and "To" dates.
 2. Select Additional Filters: Select Institution, Sight, and Department.

@@ -33,7 +33,7 @@ Each message type can be independently switched on or off. For example, you migh
 
 ## How Flags Appear During Result Entry
 
-1. Open the result entry screen for an investigation (**Menu > Lab > Report Management > New Report**).
+1. Open the result entry screen for an investigation (**Lab → Report Management**).
 2. Enter a value in a parameter field.
 3. If the value triggers a flag, a **coloured indicator** and the configured message appear immediately next to the value field.
    - Typically displayed in **red** for high/critical values and **blue or orange** for low values, depending on the report format.

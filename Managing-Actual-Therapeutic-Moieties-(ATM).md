@@ -17,7 +17,7 @@ VTM Link: Atorvastatin
 ## Navigating to ATM Management
 
 To manage ATMs, follow the same navigation as for VTMs, except select the 'ATM' tab or button:
-Menu > Administration > Pharmaceutical Management > ATM
+Administration → Pharmaceutical Management → Pharmacy Item Management tab → ATMs
 Managing ATM Details
 
 ## Viewing and Editing ATMs

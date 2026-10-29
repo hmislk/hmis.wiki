@@ -103,7 +103,7 @@ Click **Saved Letters** on the Covering Letters page.
 ## Troubleshooting
 
 ### The Covering Letters menu item is missing
-Your user needs the **Covering Letters (multi-record)** privilege for the department you logged in to. Ask an administrator to add it under **Administration → Manage Users → Manage Privileges**, then log out and in again.
+Your user needs the **Covering Letters (multi-record)** privilege for the department you logged in to. Ask an administrator to add it under **Administration → Manage Users → View Staff Users** → **Manage Privileges** for the user (or **User Roles** → **Manage Privileges** for a role), then log out and in again.
 
 ### No templates in the Template list
 No template of type *CoveringLetter* exists yet. See [Before you start](#before-you-start-create-a-covering-letter-template).

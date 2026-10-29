@@ -74,10 +74,10 @@ This guide helps channelling staff navigate the HMIS Channelling module for mana
 
 ### Cashier Operations
 **How to Access:**
-- Channelling → Financial Transaction Manager → Start Shift
-- Channelling → Financial Transaction Manager → End Shift
-- Channelling → Financial Transaction Manager → My Drawer
-- Channelling → Financial Transaction Manager → My Shifts
+- Channelling → Financial Transaction Manager → **Shift** tab → Start Shift
+- Channelling → Financial Transaction Manager → **Shift** tab → End Shift
+- Channelling → Financial Transaction Manager → **Drawer** tab → My Drawer
+- Channelling → Financial Transaction Manager → **Shift** tab → My Shifts
 
 **When to Use:**
 - Beginning and ending cashier shifts
@@ -86,10 +86,10 @@ This guide helps channelling staff navigate the HMIS Channelling module for mana
 
 ### Cash Management
 **How to Access:**
-- Channelling → Financial Transaction Manager → Float Transfer
-- Channelling → Financial Transaction Manager → Float Transfers for me to Receive
-- Channelling → Financial Transaction Manager → Withdrawals
-- Channelling → Financial Transaction Manager → Deposit to Safe/Bank
+- Channelling → Financial Transaction Manager → **Float Management** tab → Float Transfer
+- Channelling → Financial Transaction Manager → **Float Management** tab → Float Transfers to Receive
+- Channelling → Financial Transaction Manager → **Drawer** tab → Withdrawals
+- Channelling → Financial Transaction Manager → **Drawer** tab → Deposit to Safe/Bank
 
 **When to Use:**
 - Transferring funds between cashiers or departments
@@ -98,9 +98,9 @@ This guide helps channelling staff navigate the HMIS Channelling module for mana
 
 ### Income and Expenses
 **How to Access:**
-- Channelling → Financial Transaction Manager → Add Supplementary Income
-- Channelling → Financial Transaction Manager → Add Expenses
-- Channelling → Financial Transaction Manager → Trace Income & Expense
+- Channelling → Financial Transaction Manager → **Income & Expense** tab → Add Supplementary Income
+- Channelling → Financial Transaction Manager → **Income & Expense** tab → Add Expenses
+- Channelling → Financial Transaction Manager → **Income & Expense** tab → Trace Income & Expense
 
 **When to Use:**
 - Recording additional income sources
@@ -109,9 +109,9 @@ This guide helps channelling staff navigate the HMIS Channelling module for mana
 
 ### Shift Reconciliation
 **How to Access:**
-- Channelling → Financial Transaction Manager → Record Shift End Cash in Hand
-- Channelling → Financial Transaction Manager → Record Shift Shortage
-- Channelling → Financial Transaction Manager → Record Shift Excess
+- Channelling → Financial Transaction Manager → **Shift** tab → Record Shift End Cash in Hand
+- Channelling → Financial Transaction Manager → **Shift** tab → Record Shift Shortage
+- Channelling → Financial Transaction Manager → **Shift** tab → Record Shift Excess
 
 **When to Use:**
 - Recording actual cash count at shift end
@@ -122,10 +122,10 @@ This guide helps channelling staff navigate the HMIS Channelling module for mana
 
 ### Handover Management
 **How to Access:**
-- Channelling → Financial Transaction Manager → Handover Current Shift
-- Channelling → Financial Transaction Manager → Handover By Period
-- Channelling → Financial Transaction Manager → Shift Handovers to Accept
-- Channelling → Financial Transaction Manager → My Handovers
+- Channelling → Financial Transaction Manager → **Shift** tab → Handover Current Shift
+- Channelling → Financial Transaction Manager → **Legacy** tab → Handover By Period
+- Channelling → Financial Transaction Manager → **Handover** tab → Shift Handovers to Accept
+- Channelling → Financial Transaction Manager → **Handover** tab → My Handovers
 
 **When to Use:**
 - Transferring cash responsibility between shifts
@@ -160,10 +160,10 @@ This guide helps channelling staff navigate the HMIS Channelling module for mana
 
 ### Schedule Management
 **How to Access:**
-- Channelling → Scheduling → Channel Schedule Management
-- Channelling → Scheduling → Channel Session Management
-- Channelling → Scheduling → Channel Activity Management
-- Channelling → Scheduling → Retired Channel Schedules
+- Channelling → Channel Scheduling → Channel Schedule Management
+- Channelling → Channel Scheduling → Channel Session Management
+- Channelling → Channel Scheduling → Channel Activity Management
+- Channelling → Channel Scheduling → Retired Channel Schedules
 
 **When to Use:**
 - Creating and managing consultant schedules
@@ -172,17 +172,17 @@ This guide helps channelling staff navigate the HMIS Channelling module for mana
 - Reviewing and managing inactive schedules
 
 ### Fee Management
-**How to Access:** Channelling → Management → Channel Fee Update  
+**How to Access:** Channelling → Management → **Schedule** tab → Channel Fee Update  
 **When to Use:** Updating consultation fees and pricing structures
 
 ## Agency and Partner Management
 
 ### Agency Operations
 **How to Access:**
-- Channelling → Management → Agencies
-- Channelling → Management → Agency Credit Limit Update
-- Channelling → Management → Agency Credit Limit Update (Bulk)
-- Channelling → Management → Add Channel Book to Agency
+- Channelling → Management → **Agency** tab → Agencies
+- Channelling → Management → **Agency** tab → Agenciey Credit Limit Update
+- Channelling → Management → **Agency** tab → Agenciey Credit Limit Update(Bulk)
+- Channelling → Management → **Agency** tab → Add Channel Book to Agency
 
 **When to Use:**
 - Managing partnering channelling agencies
@@ -192,10 +192,10 @@ This guide helps channelling staff navigate the HMIS Channelling module for mana
 
 ### Consultant Management
 **How to Access:**
-- Channelling → Management → Manage Specialities
-- Channelling → Management → Manage Consultants
-- Channelling → Management → Add Consultants to Institutions
-- Channelling → Management → Editing Appointment Count
+- Channelling → Management → **Staff** tab → Manage Specialities
+- Channelling → Management → **Staff** tab → Manage Consultants
+- Channelling → Management → **Consultants** tab → Add Channelling Consultants to Institutions
+- Channelling → Management → **Channeling** tab → Editing Appoinment Count
 
 **When to Use:**
 - Defining medical specialties offered

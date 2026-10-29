@@ -1,6 +1,6 @@
 # Slow / Fast / Non Movement Report
 
-**Path:** Pharmacy → Reports → Disbursement/Stock Reports → Slow/Fast/None Movement Report
+**Path:** Reports → Reports → **Inventory Reports** tab → **8. Slow/Fast/None Movement Report**
 
 ## Overview
 

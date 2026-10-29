@@ -4,7 +4,7 @@
 
 The Add to Stock Bills Report provides a comprehensive view of pharmacy bills that add stock to the system, displaying detailed cost information including cost rates, purchase values, and financial totals. This report is essential for inventory management and financial reconciliation.
 
-**Location**: Reports → Inventory Reports → Add to Stock Bills
+**Location**: Reports → Reports → **Inventory Reports** tab → **4. Cost Of Good Sold** → click the **Add to Stock Bills** row
 
 ## Report Features
 
@@ -37,7 +37,7 @@ carry the same columns without the scrolling.
 ## Page Configuration Management
 
 ### Accessing Configuration
-1. Navigate to **Reports → Inventory Reports → Add to Stock Bills**
+1. Navigate to **Reports → Reports → Inventory Reports** tab → **4. Cost Of Good Sold**, then click the **Add to Stock Bills** row
 2. Look for the **Config** button in the page header (visible only to administrators)
 3. Click **Config** to open the Page Configuration Management interface
 4. Modify configuration options as needed

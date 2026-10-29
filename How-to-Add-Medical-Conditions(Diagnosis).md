@@ -1,5 +1,5 @@
 ### Navigate to:
-`EMR (🩺 Icon) → Administration → Clinical Metadata → Diagnosis`
+`EMR (🩺 Icon) → Administration → Clinical Metadata tab → Diagnosis`
 
 ### Steps:
 - Navigate to Diagnosis section

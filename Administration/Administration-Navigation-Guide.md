@@ -31,7 +31,7 @@ This guide helps system administrators and authorized staff navigate the HMIS Ad
 ### User Activity Monitoring
 **How to Access:**
 - Administration → Manage Users → View User Logins
-- Administration → Manage Users → Remove Multiple Users
+- Administration → Manage Users → To Remove Multiple Users
 
 **When to Use:**
 - Monitoring user login activity
@@ -102,7 +102,7 @@ This guide helps system administrators and authorized staff navigate the HMIS Ad
 - Planning service delivery routes
 
 ### Financial Setup
-**How to Access:** Administration → Manage Institutions → Manage Bank Account  
+**How to Access:** Administration → Manage Institutions → Banking tab → Bank Accounts  
 **When to Use:** Configuring institutional banking relationships and payment processing
 
 ## Staff Management

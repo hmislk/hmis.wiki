@@ -18,7 +18,7 @@ Use **Add Free Item (not in PO)** when:
 
 ### Accessing the Feature
 
-1. Navigate to **Pharmacy** → **Purchase Orders** → approved POs ready for GRN
+1. Navigate to **Pharmacy** → **Procurement** → **GRN** tab → **Create GRN from PO** (approved POs ready for GRN)
 2. Find the purchase order for the delivery and click **Create GRN**
 3. The Goods Receive with Save/Approve screen opens, listing the ordered items
 

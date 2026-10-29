@@ -6,7 +6,7 @@ A **machine** (or analyzer) record in the LIMS represents a physical laboratory 
 
 ## Accessing Machine Management
 
-Go to **Menu > Admin > LIMS > Machines** (or **Menu > Admin > LIMS > Analyzers**).
+Go to **Administration → Manage Lab Services → Manage Analyzers tab → Analyzers** (or **Administration → Manage Lab Services → Manage Analyzers tab → Analyzers**).
 
 The screen lists all machines currently registered in the system.
 

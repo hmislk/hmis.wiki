@@ -88,7 +88,7 @@ This applies to the 5.5", 5.5" Custom 3 and POS paper receipt formats, both when
 
 ## 5. Credit Company Debtor Report improvements
 
-**Where:** *Inward → Admissions → Inpatient Analytics → Payment Reports → Credit Company Debtor Report*
+**Where:** *Inpatient → Inpatient Analytics → Payment Reports → Credit Company Debtor Report*
 
 This report lists what each credit company owes for inpatient admissions.
 
@@ -142,7 +142,7 @@ The download always matches the rows on screen as of the last **Process**. If yo
 
 ## 6. New Credit Company Commitment Report
 
-**Where:** *Inward → Admissions → Inpatient Analytics → Payment Reports → Credit Company Commitment Report*. It can also be pinned to your ⭐ **Favorites** tab.
+**Where:** *Inpatient → Inpatient Analytics → Payment Reports → Credit Company Commitment Report*. It can also be pinned to your ⭐ **Favorites** tab.
 
 A simple list of what each credit company committed to pay on **finalized** inpatient bills.
 
@@ -157,7 +157,7 @@ A simple list of what each credit company committed to pay on **finalized** inpa
 
 ## 7. New Combined Inward Payments Report
 
-**Where:** *Inward → Admissions → Inpatient Analytics → Payment Reports → Combined Inward Payments*
+**Where:** *Inpatient → Inpatient Analytics → Payment Reports → Combined Inward Payments*
 
 One report for all inpatient deposits, payments and post-final-bill payments, together with their refunds. Refunds show as negative amounts, so the totals give the net amount for the period. See [Combined Inward Payments Report](Inward-Combined-Payments-Report) for full details.
 

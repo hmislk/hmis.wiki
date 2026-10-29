@@ -1,6 +1,6 @@
 # Add an Operating Theatre
 
-This page explains how to set up a new **Operating Theatre** so it can be used on the **Send Patient to Theatre** screen (`Inward → Admissions → Send to Theatre`).
+This page explains how to set up a new **Operating Theatre** so it can be used on the **Send Patient to Theatre** screen (Inpatient Dashboard → **Send to Theatre**).
 
 ## How Theatres Work in HMIS
 
@@ -15,10 +15,10 @@ So creating a theatre is a two-step process: **create the Theatre department**, 
 
 ## Step 1 — Create the Theatre Department
 
-**Menu:** `Administration → Manage Institutions → Manage Departments (Own)` (or **Manage Departments (All)** if you need to add a theatre for another institution)
+**Menu:** `Administration → Manage Institutions → Manage tab → Manage Departments (Own)` (or **Manage Departments (All)** if you need to add a theatre for another institution)
 
 1. Log in and go to **Administration** (top menu) → **Manage Institutions**.
-2. On the Manage Institutions page, click **Manage Departments (Own)**.
+2. On the Manage Institutions page, open the **Manage** tab and click **Manage Departments (Own)**.
 3. Click **Add New**.
 4. Fill in the Basic Details tab:
    - **Name** — e.g. `Main Operating Theatre`
@@ -63,7 +63,7 @@ Repeat Step 2 to add as many theatre rooms as you need (e.g. `Operating Theatre 
 
 | Step | Menu Path | Page |
 |---|---|---|
-| Create Theatre Department | Administration → Manage Institutions → Manage Departments (Own) | `/admin/institutions/department_management.xhtml` |
+| Create Theatre Department | Administration → Manage Institutions → Manage tab → Manage Departments (Own) | `/admin/institutions/department_management.xhtml` |
 | Add Theatre Room (Room Fee) | Administration → Manage Inpatient Services → Rooms → Room Fees | `/inward/inward_room_facility.xhtml` |
 | Use the Theatre | Inward → Admissions → (select patient) → Send to Theatre | `/inward/inward_send_to_theatre.xhtml` |
 

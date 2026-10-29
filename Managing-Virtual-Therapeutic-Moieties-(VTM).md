@@ -25,7 +25,7 @@ These examples illustrate the diversity of VTMs in the medical field and undersc
 
 ## Navigation to VTM Management
 To begin managing VTMs, navigate through the EMR system by selecting:
-**Menu > Administration > Pharmaceutical Management**
+**Administration → Pharmaceutical Management**
 This will direct you to the "Pharmaceutical Management" page.
 
 Medicine Component Management

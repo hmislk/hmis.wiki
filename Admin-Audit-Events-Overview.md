@@ -30,10 +30,10 @@ Similar event types exist for institutions, sites, and other audited entities.
 ## Navigating to Audit Events
 
 **All audit events (system-wide):**
-Navigate to **Administration** → **Manage Metadata** → Data Administration → All Audit Events
+Navigate to **Administration** → **Manage Metadata** → **Audit** tab → **All Audit Events**
 
 **Department-specific:**
-1. Click **Administration** → **Manage Institutions** → **Departments**
+1. Click **Administration** → **Manage Institutions** → **Manage** tab → **Manage Departments (Own)**
 2. Select a department
 3. Click **History** from the action buttons
 

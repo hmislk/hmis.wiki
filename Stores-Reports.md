@@ -4,7 +4,7 @@
 
 The Stores module provides a comprehensive set of reports covering stock levels, transactions, supplier activity, and financial summaries.
 
-**Navigation:** Stores → Reports
+**Navigation:** Store → **Store Analytics**
 
 ---
 
@@ -80,7 +80,7 @@ Summary dashboard showing key store metrics:
 - Items below reorder level
 - Recent transaction summary
 
-**Navigation:** Stores → Store Analytics
+**Navigation:** Store → **Store Analytics**
 
 ---
 

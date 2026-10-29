@@ -225,12 +225,12 @@ The system uses smart logic to apply validations:
 These validation rules are enforced at two points in the pharmacy sale process:
 
 ### 1. Direct Sale (Pharmacy Counter)
-- **Page:** Pharmacy → Retail Sale
+- **Page:** Pharmacy → Sale → Retail Sale
 - **Button:** "Settle" button
 - User completes the sale directly at the pharmacy counter
 
 ### 2. Sale for Cashier
-- **Page:** Pharmacy → Sale for Cashier
+- **Page:** Pharmacy → Sale → Sale for Cashier
 - **Button:** "Settle Bill at Cashier" button
 - Sale is created at pharmacy and settled at cashier counter
 

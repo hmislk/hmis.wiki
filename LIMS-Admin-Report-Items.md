@@ -6,7 +6,7 @@ A **report item** is a single visual element within a report format — a column
 
 ## Accessing Report Item Configuration
 
-1. Go to **Menu > Admin > LIMS > Report Templates**.
+1. Go to **Administration → Manage Lab Services → Report Templates tab**.
 2. Open the report format you want to configure.
 3. Click **Add Report Item** or open an existing item to edit it.
 

@@ -1,4 +1,4 @@
-Path: Menu > Financial Transaction Manager > Shift Management > End Shift
+Path: Payments → Financial Transaction Manager → Shift tab → End Shift
 
 <img width="1932" height="1023" alt="screencapture-qa-carecode-org-qa2-faces-cashier-shift-end-for-handover-xhtml-2025-08-22-08_48_01" src="https://github.com/user-attachments/assets/fbc2cb8e-3b2c-4ab2-8ce4-e051508c6a1a" />
 

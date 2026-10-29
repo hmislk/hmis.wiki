@@ -22,6 +22,7 @@ You see only the icons for the modules you have privileges for, so your menu bar
 | Bed | **Inpatient** (also called **Inward**) | Admissions, appointments, rooms, services, interim bills, inpatient search |
 | City buildings | **Collecting Centre** | Collecting centre billing, payments, credit and debit notes, reports |
 | Flask | **Lab** | Lab billing, samples, results and reports |
+| Delivery person | **Courier** | Picking up samples from collecting centres and delivering reports (see [Courier Overview](LIMS-Courier-Overview)) |
 | Microscope | **Lab Doctor Dashboard** | The pathologist's dashboard |
 | Medicine bottle | **Pharmacy** | Sales, issues, purchasing, transfers, adjustments |
 | Scissors | **Theatre** | Theatre services, issues and reports |

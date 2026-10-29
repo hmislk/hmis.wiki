@@ -16,7 +16,7 @@ Stock issuance is the process of transferring items from a store to a requesting
 
 A unit issue records stock transferred to a department (e.g., ward, theatre, ICU) for general use — not linked to a specific patient.
 
-**Navigation:** Stores → Transactions → Unit Issue
+**Navigation:** Store → **Unit Issue** → **Issue**
 
 **Steps:**
 1. Select the issuing store and the receiving department.
@@ -31,7 +31,7 @@ The receiving department's stock increases; the issuing store's stock decreases.
 
 A BHT issue links consumed items directly to a patient via their BHT number. This supports patient-level cost tracking for consumables.
 
-**Navigation:** Stores → Transactions → BHT Issue
+**Navigation:** Store → **BHT Issue** → **Inward Billing**
 
 **Steps:**
 1. Enter the patient BHT number.
@@ -47,7 +47,7 @@ BHT issues feed into inpatient billing for consumable charges.
 
 If items issued to a patient are not used, they can be returned to the store.
 
-**Navigation:** Stores → Transactions → BHT Issue Return
+**Navigation:** Store → **BHT Issue** → **Search Issue Bill** → click the bill number → **Return Item**
 
 1. Search for the original BHT issue bill.
 2. Select items to return and enter quantities.
@@ -59,7 +59,7 @@ If items issued to a patient are not used, they can be returned to the store.
 
 All issue transactions can be searched and reviewed.
 
-**Navigation:** Stores → Search → Search Issue Bills
+**Navigation:** Store → **Unit Issue** → **Search Issue Bill** (or **BHT Issue** → **Search Issue Bill**)
 
 Filters include:
 - Date range
@@ -74,7 +74,7 @@ Filters include:
 
 ## Viewing Issue Details
 
-**Navigation:** Stores → Search → Search Issue Bill Items
+**Navigation:** Store → **Unit Issue** → **Search Issue Bill Items**
 
 Shows individual line items across all issue bills for detailed stock movement analysis.
 

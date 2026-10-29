@@ -37,7 +37,7 @@ Each collecting centre can be assigned a different **fee list** (price category)
 
 ### Creating a Centre-Specific Fee List
 
-1. Go to **Menu > Admin > LIMS > Investigation Fees**.
+1. Go to **Administration → Manage Lab Services → Manage Investigations tab → Investigation Fees**.
 2. For each investigation that should have a different price at this centre, add a fee entry with the **Fee Type** set to the category assigned to the centre.
 3. Enter the price for this fee category.
 4. Save.
@@ -50,7 +50,7 @@ The centre's fee list type is set in the collecting centre's institution configu
 
 Additional services (home visit fee, urgency fee, etc.) are configured as separate service items in the LIMS.
 
-1. Go to **Menu > Admin > LIMS > Manage Services** (or **Bill Expenses**).
+1. Go to **Administration → Manage Lab Services → Manage Investigations tab → Manage Investigations** (or **Bill Expenses**).
 2. Click **Add Service**.
 3. Enter:
    - **Name** — e.g., "Home Visit Fee", "Urgent Processing Surcharge"
@@ -76,7 +76,7 @@ Credit limits are set per collecting centre in the institution configuration:
 
 ### Monitoring Outstanding Credit
 
-1. Go to **Menu > Lab > Summaries > Credit Tracking Report**.
+1. Go to **Collecting Centre → Collecting Centre Reports**.
 2. Filter by collecting centre.
 3. The report shows the current outstanding balance against the configured limits.
 
@@ -84,7 +84,7 @@ Credit limits are set per collecting centre in the institution configuration:
 
 When a collecting centre pays its outstanding balance:
 
-1. Go to **Menu > Finance > Credit Settlement** (or the equivalent payment module).
+1. Go to **Collecting Centre → Payments → Collecting Centre Payment** (or the equivalent payment module).
 2. Select the collecting centre account.
 3. Enter the payment amount and method.
 4. Save. The outstanding balance reduces accordingly.
@@ -99,7 +99,7 @@ At the end of each working day, the collecting centre supervisor should reconcil
 2. Total credit bills posted against the credit account balance.
 3. Any discrepancy should be investigated before the day-end is closed.
 
-Run the **Collecting Centre Report** from **Menu > Lab > Summaries** for a centre-level breakdown.
+Run the **Collecting Centre Report** from **Lab → Lab Analytics** for a centre-level breakdown.
 
 ---
 

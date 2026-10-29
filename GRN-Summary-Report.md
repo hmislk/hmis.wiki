@@ -10,7 +10,7 @@ all three columns for the whole result, not just the page on screen.
 
 ## Where to Find It
 
-**Analytics/Reports → Inventory Reports → 15. GRN Summary Report**.
+**Reports → Reports → Inventory Reports → 15. GRN Summary Report**.
 Set a date range, optionally narrow by **Institution**, **Site**,
 **Department/Store**, **Payment Mode**, or **Purchase Type**, and click
 **Process**.
@@ -137,7 +137,7 @@ totals (10,879.98 and 3,791.84) are the sum of the four rows above them.*
 
 ## Sibling Report: "GRN and Direct Purchase" (`grn.xhtml`)
 
-**Analytics/Reports → Inventory Reports → 9. GRN** opens a second, older
+**Reports → Reports → Inventory Reports → 9. GRN** opens a second, older
 report — "GRN and Direct Purchase" — that queries the exact same underlying
 bills and shows its own **PO Sub Total**/**GRN Sub Total** columns, in both
 a **Summary** table and a per-item **Detail** table (toggle via the

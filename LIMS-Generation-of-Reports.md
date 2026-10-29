@@ -6,7 +6,7 @@ After a sample is accepted at the lab, the next step is entering results and gen
 
 ## Opening the Report Management Screen
 
-1. Go to **Menu > Lab > Report Management**.
+1. Go to **Lab → Report Management**.
 2. Use the search filters to find the orders ready for result entry:
 
 | Filter | Description |
@@ -34,9 +34,9 @@ Additional scope options:
 
 1. Find the investigation in the list.
 2. If sample collection or reception have not been marked yet, you can do so here:
-   - Click **Mark Collected** to record that the sample was taken.
-   - Click **Mark Received** to record that the sample arrived at the lab.
-3. To print a worksheet before data entry, click **Print Worksheet**.
+   - Click **Collect Sample** to record that the sample was taken.
+   - Click **Receive Sample** to record that the sample arrived at the lab.
+3. To print a worksheet before data entry, click **Print worksheet**.
 4. Click **New Report** to open the result entry form for that investigation.
 
 ---
@@ -73,7 +73,7 @@ Microbiology investigations (culture, sensitivity) use a separate entry layout. 
 
 ## Saving and Previewing
 
-1. After entering all values, click **Save Report**. The system saves the results but the report remains in **draft** — it has not been approved and cannot yet be printed for the patient.
+1. After entering all values, click **Save**. The system saves the results but the report remains in **draft** — it has not been approved and cannot yet be printed for the patient.
 2. A **print preview** is displayed showing how the report will look when printed. Review it for any formatting issues or missing values.
 
 ---

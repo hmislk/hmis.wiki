@@ -10,7 +10,7 @@ A **Purchase Order (PO)** is a formal request sent to a supplier to procure phar
 
 Before a full PO is created, a **Purchase Order Request** can be raised to indicate procurement needs.
 
-**Navigation:** Pharmacy → Procurement → Purchase Order Request
+**Navigation:** Pharmacy → Procurement → **Purchase Orders** tab → **Create PO**
 
 **Steps:**
 1. Select the requesting department.
@@ -24,7 +24,7 @@ Before a full PO is created, a **Purchase Order Request** can be raised to indic
 
 ## Creating a Purchase Order
 
-**Navigation:** Pharmacy → Procurement → Purchase Order
+**Navigation:** Pharmacy → Procurement → **Purchase Orders** tab → **Create PO**, then **Finalize POs**
 
 **Steps:**
 1. Select the supplier (Credit Company) from the autocomplete.
@@ -46,7 +46,7 @@ If approval is configured:
 3. Approved POs become available for GRN creation.
 4. Rejected POs are returned with comments.
 
-**Navigation:** Pharmacy → Procurement → PO List (to Approve)
+**Navigation:** Pharmacy → Procurement → **Purchase Orders** tab → **PO Approval**
 
 ---
 
@@ -54,13 +54,10 @@ If approval is configured:
 
 All purchase orders can be listed and reprinted.
 
-**Navigation:** Pharmacy → Procurement → PO List
+**Navigation:** Pharmacy → Procurement → **GRN** tab → **Create GRN from PO**
 
-- Filter by date range, supplier, or department.
-- Click **View** to see PO details.
-- Click **Reprint** to regenerate the PO document.
-
-**Reprint Navigation:** Pharmacy → Procurement → Reprint PO
+- Search by date range.
+- Click **View PO** (View and Print Purchase Order) on an approved PO to see and reprint it.
 
 ---
 

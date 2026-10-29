@@ -31,7 +31,7 @@ Stock levels update immediately upon GRN save.
 
 The GRN costing step links the supplier's invoice to the receipt, enabling invoice matching.
 
-**Navigation:** Pharmacy → Procurement → GRN with Costing
+**Navigation:** Pharmacy → Procurement → **GRN** tab → **Create GRN from PO** → **Create GRN** on the approved PO
 
 **Steps:**
 1. Complete the standard GRN fields.
@@ -39,7 +39,7 @@ The GRN costing step links the supplier's invoice to the receipt, enabling invoi
 3. Verify the invoice total against line-item totals.
 4. Click **Save & Approve** or save for separate approval.
 
-**Finalization:** Pharmacy → Procurement → GRN List to Finalize
+**Finalization:** Pharmacy → Procurement → **GRN** tab → **GRN Finalize**
 
 Once finalized, the GRN is locked and supplier payment can be processed.
 
@@ -70,8 +70,8 @@ Some deployments require GRNs to be approved before finalization.
 Create GRN → Submit for Approval → Approve → Finalize
 ```
 
-**Approve queue:** Pharmacy → Procurement → GRN List to Approve  
-**Finalize queue:** Pharmacy → Procurement → GRN List to Finalize
+**Approve queue:** Pharmacy → Procurement → **GRN** tab → **GRN Approval**  
+**Finalize queue:** Pharmacy → Procurement → **GRN** tab → **GRN Finalize**
 
 ---
 

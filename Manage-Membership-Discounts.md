@@ -17,7 +17,7 @@ Inpatient (inward) membership discounts require **two independent settings** to 
 
 ### 1. Configure the discount percentage
 
-Navigate to **Administration → Inward → Manage Discount Schemes** (the "Discounts for Payment Method" page under Manage Financial Activities).
+Navigate to **Administration → Manage Pricing → Discounts for Payment Method** tab.
 
 - Select the **Membership Scheme** (e.g. "Member", "VIP Member")
 - Select **Institution** (optional — leave blank to apply to all institutions)
@@ -31,7 +31,7 @@ Navigate to **Administration → Inward → Manage Discount Schemes** (the "Disc
 
 Even with a matrix percentage configured, an item will not discount unless **both** its own "Discount Allowed" flag and each individual fee line's "Discount Allowed" flag are switched on.
 
-Navigate to the item's **Manage Item Fees** page (for lab investigations: Administration → Lab Setup → Manage Investigations → select the item → Manage Fees), search for the item, and toggle **Discount Allowed** to "Allowed" for each fee line that should receive the membership discount — typically the **Hospital Fee**.
+Navigate to the item's **Manage Item Fees** page (for lab investigations: Administration → Manage Lab Services → Lab Setup → Manage Investigations → select the item → Manage Fees), search for the item, and toggle **Discount Allowed** to "Allowed" for each fee line that should receive the membership discount — typically the **Hospital Fee**.
 
 Cost-recovery fee lines (Reagent Fee, Other Fee, Staff Fee) are often deliberately left "NOT Allowed" so the discount doesn't erode below cost. Confirm the intended scope per item with the pricing/finance team before enabling discount broadly.
 

@@ -1,4 +1,4 @@
-Path: Menu > Financial Transaction Manager > Shift Management > My drawer history
+Path: Payments → Financial Transaction Manager → Drawer tab → My Drawer History
 
 <img width="1932" height="1070" alt="screencapture-qa-carecode-org-qa1-faces-cashier-my-drawer-entry-history-xhtml-2025-08-25-08_34_33" src="https://github.com/user-attachments/assets/aa020bba-aa50-4ceb-896a-bfe9d474d31c" />
 

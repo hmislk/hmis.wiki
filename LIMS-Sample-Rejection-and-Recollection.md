@@ -21,7 +21,7 @@ When a sample is unfit for analysis, the laboratory can reject it and — where 
 
 ## Rejecting a Sample
 
-1. Go to **Menu > Lab > Receive Samples** or the **Laboratory Dashboard > Samples** tab.
+1. Go to **Lab → Sample Management** or the **Laboratory Dashboard > Samples** tab.
 2. Locate the investigation by scanning the container barcode or searching by patient name or bill number.
 3. Click **Reject Sample**.
 4. In the rejection dialog, choose one of two options:
@@ -50,7 +50,7 @@ Select **Reject Without Recollection** when the test will not be repeated (patie
 Once recollection is requested, the following steps apply:
 
 ### At the Collection Point
-1. The phlebotomist or collector sees the recollection request in **Menu > Lab > Sample Collection** — investigations with status **Recollection Requested** are highlighted.
+1. The phlebotomist or collector sees the recollection request in **Lab → Sample Management** — investigations with status **Recollection Requested** are highlighted.
 2. The patient is called back or informed to return for a repeat sample.
 3. A **new barcode sticker** is printed for the replacement sample container.
 4. The new sample is collected and the sticker attached.
@@ -67,7 +67,7 @@ Once recollection is requested, the following steps apply:
 
 To view all pending recollection requests:
 
-1. Go to **Menu > Lab > Sample Management** or the **Laboratory Dashboard**.
+1. Go to **Lab → Sample Management** or the **Laboratory Dashboard**.
 2. Filter by status **Recollection Requested** or **Recollection Pending**.
 3. The list shows the patient name, investigation, original rejection reason, and rejection date/time.
 

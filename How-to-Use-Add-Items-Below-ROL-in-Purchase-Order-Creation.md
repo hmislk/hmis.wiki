@@ -8,14 +8,14 @@ This guide explains how to use the **Add Items Below ROL** feature when creating
 
 Before this feature can work, two setup steps must be completed:
 
-1. **Items must be linked to a supplier** (Item Distributors setup)
+1. **Items must be linked to a supplier** (Item Suppliers setup)
 2. **Reorder levels must be configured** for those items (ROL and ROQ Management)
 
 ---
 
 ## Step 1: Link Items to a Supplier
 
-**Path:** Menu > Admin > Pharmaceutical Management > Institution Section > Item Distributors
+**Path:** Administration → Pharmaceutical Management → Institutions tab → Item Suppliers
 
 Or navigate directly to:
 `/pharmacy/pharmacy_items_distributors.xhtml`
@@ -32,7 +32,7 @@ Or navigate directly to:
 
 ## Step 2: Configure Reorder Levels (ROL, ROQ, and Buffer Stock)
 
-**Path:** Menu > Pharmacy > Item Reports > ROL and ROQ Management
+**Path:** Pharmacy → Pharmacy Analytics → Item Reports tab → ROL and ROQ Management
 
 Or navigate directly to:
 `/pharmacy/reorder_management.xhtml`
@@ -52,7 +52,7 @@ Or navigate directly to:
 
 ## Step 3: Create a Purchase Order Using "Add Items Below ROL"
 
-**Path:** Menu > Pharmacy > Procurement > Create PO
+**Path:** Pharmacy → Procurement → Purchase Orders tab → Create PO
 
 Or navigate directly to:
 `/pharmacy/pharmacy_purhcase_order_request.xhtml`

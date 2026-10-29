@@ -6,7 +6,7 @@ The antibiotic master list defines which antibiotics are available for sensitivi
 
 ## Accessing Antibiotic Management
 
-Go to **Menu > Admin > LIMS > Metadata > Antibiotics** (or **Manage Metadata > Manage Antibiotics**).
+Go to **Administration → Manage Lab Services → Manage Metadata** tab → **Manage Antibiotics**.
 
 The screen lists all antibiotics currently in the system.
 
@@ -14,17 +14,11 @@ The screen lists all antibiotics currently in the system.
 
 ## Adding a New Antibiotic
 
-1. Click **Add Antibiotic**.
-2. Fill in the following fields:
-
-| Field | Description |
-|---|---|
-| **Name** | The full antibiotic name (e.g., "Amoxicillin", "Ciprofloxacin", "Trimethoprim/Sulfamethoxazole") |
-| **Short Name / Code** | Abbreviated label used on reports and panels (e.g., "AMX", "CIP", "SXT") |
-| **Antibiotic Class** | The class the antibiotic belongs to (e.g., Beta-lactam, Fluoroquinolone, Folate antagonist) — for reference and grouping purposes |
-| **Description** | Optional clinical notes (e.g., route of administration, spectrum, common uses) |
-
+1. Click **Add New**.
+2. Enter the **Name** (e.g. "Amoxicillin", "Ciprofloxacin") and the **Code** (e.g. "AMX", "CIP").
 3. Click **Save**.
+
+To change one, select it, edit the details and click **Save**. **Delete** removes it.
 
 ---
 
@@ -32,14 +26,13 @@ The screen lists all antibiotics currently in the system.
 
 After creating the antibiotic master records, link them to the relevant microbiology investigation:
 
-1. Go to **Menu > Admin > LIMS > Investigations**.
-2. Open the microbiology investigation (e.g., "Urine Culture & Sensitivity").
-3. Go to the **Items** tab.
-4. Add an item with type **Antibiotic List** — this is the container group for all antibiotics on this panel.
-5. Within the Antibiotic List item, add individual items with type **Antibiotic** — one for each antibiotic to be tested.
-6. Select the corresponding antibiotic from the master list for each item.
-7. Set the **Order Number** to control the display sequence on the report.
-8. Save.
+1. Go to **Administration → Manage Lab Services → Manage Investigations** tab → **Manage Investigations**.
+2. Select the microbiology investigation (e.g. "Urine Culture & Sensitivity") and click **Manage Format - Single Item**.
+3. Add an item and set its **Type** to **AntibioticList**. This holds the sensitivity results.
+4. Add an item for each antibiotic to test and set its **Type** to **Antibiotic**.
+5. Click **Save**.
+
+See [Investigation Items](LIMS-Admin-Investigation-Items) for the format editor.
 
 ---
 
@@ -58,12 +51,10 @@ Design the panel in consultation with the clinical microbiology team and the hos
 
 ---
 
-## Editing or Retiring an Antibiotic
+## Editing or Deleting an Antibiotic
 
-- To **edit**: open the antibiotic record and update the fields. Changes reflect in new reports; approved historical reports are not affected.
-- To **retire**: mark the antibiotic as inactive. It no longer appears in new investigation panels or result entry screens, but historical sensitivity results remain intact.
-
-> **Caution:** Retiring an antibiotic that is currently included in an active investigation panel will remove it from new reports for that investigation. Verify before retiring.
+- To **edit**: select the antibiotic, change the details and click **Save**.
+- To **delete**: select it and click **Delete**. Results already saved on reports stay as they are.
 
 ---
 

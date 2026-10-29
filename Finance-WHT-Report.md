@@ -8,7 +8,7 @@
 
 Main Menu → Financial Reports → **WHT Report**
 OR
-Reports → Financial Reports → `reports/financialReports/wht.xhtml`
+Reports → Reports → Financial Reports → `reports/financialReports/wht.xhtml`
 
 ## Generating the WHT Report
 

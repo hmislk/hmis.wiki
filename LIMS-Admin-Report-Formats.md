@@ -14,8 +14,8 @@ The report format is attached to an investigation. When a report is printed for 
 
 ## Accessing Report Format Management
 
-Go to **Menu > Administration > Manage Lab Services > Report Templates > Report Format Templates**
-(or **Menu > Admin > LIMS > Investigations > Report Format**).
+Go to **Administration → Manage Lab Services → Report Templates tab → Report Format Templates**
+(or **Administration → Manage Lab Services → Manage Investigations tab → Manage Investigations → Manage Format - Single Item**).
 
 ![Report Format Templates screen: format dropdown, item list, item details, positioning and font settings, with a live preview of the common template on the right](images/23529-report-format-templates.png)
 
@@ -36,7 +36,7 @@ After creating the format, add report items to define the layout. See [Report It
 
 ## Linking a Report Format to an Investigation
 
-1. Go to **Menu > Admin > LIMS > Investigations**.
+1. Go to **Administration → Manage Lab Services → Manage Investigations tab → Manage Investigations**.
 2. Open the investigation.
 3. In the **Report Format** field, select the format from the dropdown.
 4. Save the investigation.

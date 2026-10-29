@@ -10,7 +10,7 @@ rather than a change to the original.
 
 ## Where to Find It
 
-**Inward → Admissions → Inpatient Analytics → Payment Reports → BHT Deposit
+**Inpatient → Inpatient Analytics → Payment Reports → BHT Deposit
 Detail with Credit Companies**
 
 ## What's Different From BHT Deposit Detail
@@ -37,7 +37,7 @@ Janashakthi Insurance: Due 28,175.05 / Paid 0.00 / Balance 28,175.05
 - **Balance** — Due minus Paid.
 
 These figures match the same admission's row in the **Credit Company Debtor
-Report** (Inward → Admissions → Inpatient Analytics → Payment Reports →
+Report** (Inpatient → Inpatient Analytics → Payment Reports →
 Credit Company Debtor Report) — both reports compute Paid the same way
 (summing settlement transactions rather than relying on a stored running
 total), so cancelled or superseded settlements are always reflected
@@ -49,4 +49,4 @@ patient), the column shows `-`.
 ## Related Reports
 
 - **[BHT Deposit Detail](Inward-BHT-Deposit-Detail-Report)** — the original report this is a sibling of; used unchanged by hospitals that don't need the Credit Companies column.
-- **Credit Company Debtor Report** (Inward → Admissions → Inpatient Analytics → Payment Reports) — the per-company debtor view this report's Due/Paid/Balance figures are drawn from.
+- **Credit Company Debtor Report** (Inpatient → Inpatient Analytics → Payment Reports) — the per-company debtor view this report's Due/Paid/Balance figures are drawn from.

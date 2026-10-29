@@ -35,7 +35,7 @@ Investigations using the microbiology layout include (but are not limited to):
 ```
 Sample accepted at the lab
         ↓
-Open the report for data entry (Menu > Lab > Report Management)
+Open the report for data entry (**Lab → Report Management**, then open the report)
         ↓
 Enter preliminary culture findings (growth / no growth, incubation observations)
         ↓

@@ -230,7 +230,7 @@ DROP INDEX IF EXISTS idx_item_consumption_allowed;
 ### Through Admin Interface
 
 1. **Login as Administrator**
-2. **Navigate to Admin → Database Migration**
+2. **Navigate to Administration → Manage Metadata → System Administrator Functions tab → Database Migration**
 3. **Review pending migrations**
 4. **Click "Execute All Pending Migrations"**
 5. **Monitor progress in real-time**

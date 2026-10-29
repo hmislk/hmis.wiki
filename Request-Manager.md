@@ -73,7 +73,7 @@ Access to the approval action depends on the request type:
 | Drawer Adjustment | `DrawerAdjustmentRequestApproval` |
 | Petty Cash | `PettyCashCancellationApproval` |
 
-Privileges are managed under **Administration → Users → Manage User Privileges → Request Manage**.
+Privileges are managed under **Administration → Manage Users → View Staff Users → Manage Privileges**, in the privilege tree under **Request Manage**.
 
 ---
 

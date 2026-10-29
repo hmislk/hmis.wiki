@@ -62,7 +62,7 @@ The **Process Services/Investigations** button appears only while the request st
 
 3. Review the pre-loaded line(s). Add, remove, or adjust anything as you normally would on this page — it behaves exactly like adding services manually.
 4. Click **Settle** as usual. The patient's BHT is charged and a normal bill is created.
-5. Return to the queue (**Inward** → **Service/Item Requests**). The processed line(s) now show under "None remaining" for that column.
+5. Return to the queue (**Inpatient** → **Service/Item Requests**). The processed line(s) now show under "None remaining" for that column.
 
 ### Processing Inventory Item Lines
 

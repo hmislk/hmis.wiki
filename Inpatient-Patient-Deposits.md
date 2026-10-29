@@ -4,7 +4,7 @@
 
 Deposits are advance payments collected from the patient or their guarantor during the admission. They are held against the BHT and set off against the final bill; if the deposit exceeds the bill, the balance is refunded. This article covers the **reporting** side — how finance staff review what has been collected across admissions.
 
-**Where:** Inward → Reports → **Payment Reports**
+**Where:** Inpatient → **Inpatient Analytics** → **Payment Reports**
 **Controller:** `MdInwardReportController`
 **XHTML:** `/inward/bht_deposit_*.xhtml`
 

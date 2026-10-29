@@ -1,4 +1,4 @@
-Path: Menu > Financial Transaction Manager > Shift Management > Handover Current Shift 
+Path: Payments → Financial Transaction Manager → Shift tab → Handover Current Shift 
 
 <img width="1932" height="2038" alt="screencapture-qa-carecode-org-qa1-faces-cashier-handover-start-all-xhtml-2025-08-25-08_46_12" src="https://github.com/user-attachments/assets/7d9e8cd2-7d0b-4a38-a97e-23008391e2d0" />
 

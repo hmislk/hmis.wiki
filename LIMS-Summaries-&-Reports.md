@@ -6,7 +6,7 @@ The LIMS includes a range of management reports that give the laboratory supervi
 
 ## Accessing Lab Summaries
 
-Go to **Menu > Lab > Summaries** (or **Menu > Lab > Summeries** — the menu label may vary by version). From here, select the specific report you need.
+Go to **Lab → Lab Analytics** (or **Lab → Lab Analytics** — the menu label may vary by version). From here, select the specific report you need.
 
 ---
 

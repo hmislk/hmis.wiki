@@ -28,7 +28,7 @@ The accuracy of step 4 depends entirely on the test code configured in the LIMS 
 
 ## Setting the Data Entry Method to Automated
 
-1. Go to **Menu > Admin > LIMS > Investigations**.
+1. Go to **Administration → Manage Lab Services → Manage Investigations tab → Manage Investigations**.
 2. Open the investigation, then open the specific item (parameter) you want to automate.
 3. In the **Data Entry Method** field, select **Automated**.
 4. In the **Machine** field, select the analyzer that produces this result (e.g., "Sysmex XS-500i — Haematology").

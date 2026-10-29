@@ -32,7 +32,7 @@ For fully automated tests with direct analyzer interfacing, worksheets are optio
 
 ## How to Print a Worksheet
 
-1. Go to **Menu > Lab > Print Worksheets** or open the **Laboratory Dashboard** and select the **Worksheet** tab.
+1. Go to **Lab → Worksheets → Print Worksheets** or open the **Laboratory Dashboard** and select the **Worksheet** tab.
 2. Set the search filters:
    - **Date range** — select the date(s) for which you want to pull samples.
    - **Department** — filter by the lab section (e.g., Biochemistry, Haematology).

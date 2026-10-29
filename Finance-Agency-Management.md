@@ -2,25 +2,23 @@
 
 ## Introduction
 
-**Agencies** are intermediary partners that direct patients to the hospital — booking agents for channelling, corporate clients, travel health agencies, and similar referral bodies. Agency management covers setup, commission or fee configuration, and tracking payments owed to or received from agencies.
+**Agencies** are intermediary partners that direct patients to the hospital — booking agents for channelling, corporate clients, travel health agencies, and similar referral bodies. Agency management covers setup, credit limits, deposits, booking books, and payments to and from agencies.
 
 ## Navigation
 
-Main Menu → Administration → **Agencies**
-OR
-Main Menu → Finance → **Agency Payments**
+**Channelling → Management → Agency** tab → **Agencies** (set up agencies)
+
+**Payments → Agency Management** (deposits, books, credit limits, payments)
 
 ## Setting Up an Agency
 
-1. Navigate to Administration → Agencies.
-2. Click **New Agency**.
+1. Go to **Channelling → Management → Agency** tab → **Agencies**. The **Manage Channel Agents** page opens.
+2. Click **Add**.
 3. Fill in:
-   - **Agency Name** — trading name
-   - **Code** — short code for selection at billing
-   - **Contact Details** — address, phone, email, billing contact
-   - **Commission Type** — Fixed fee per referral, or percentage of bill
-   - **Default Commission Rate** — amount or percentage
-4. Save.
+   - **Name** and **Code** — the code is used to pick the agency at billing
+   - **Address**, **Phone**, **Mobile**, **Email**, and the **Contact Person** details
+   - **Standrd Credit Limit**, **Allowed Credit Limit** and **Allowed Maximum Credit Limit**
+4. Click **Save**.
 
 ## Agency Payment Methods
 
@@ -40,39 +38,23 @@ Channelling agents book appointments on behalf of patients and collect fees from
 
 See [Channelling Overview](Channelling-Overview.md) for appointment booking details.
 
-## Recording Agency Payments
+## Agency deposits, credit and payments
 
-When the agency settles its balance with the hospital:
+Go to **Payments → Agency Management**.
 
-1. Navigate to Finance → Agency Payments.
-2. Select the agency.
-3. Enter the settlement period and amount received.
-4. Match against outstanding bookings/bills.
-5. Click **Save**. The agency balance is updated.
+| Tab | Button | Use it to |
+|---|---|---|
+| **Manage** | **Accept Agency Deposits** | Record money the agency pays in. **Search Agency Deposits** finds past deposits |
+| **Manage** | **Update Agency Credit Limit** | Change how much the agency may book on credit |
+| **Manage** | **Issue Agency Books** | Issue booking books to an agency. **Search Agency Book Issues** lists them |
+| **Manage** | **Pay Agencies** | Pay money the hospital owes the agency |
+| **Agent** | **Agent Payment**, **Pay Agent** | Pay an agent. **Payment Done Search** and **Agent Payment Bill Search** find past payments |
+| **Credit/Debit Note** | **Credit Note**, **Debit Note** | Correct an agency's balance. Each has a search button |
 
-## Agency Commission Payments
+## Agency reports
 
-If the hospital pays the agency a commission:
+Agency statements and booking summaries are under **Channelling → Reports** → **Agent Reports** tab, for example **Agent Statement(27)**.
 
-1. Navigate to Agency → Commission Payment.
-2. Select the agency and period.
-3. Review the commission due (calculated from referred bills).
-4. Record the payment (cheque, bank transfer).
-5. Print the payment voucher.
+---
 
-## Agency Statement
-
-1. Open the agency record.
-2. Navigate to the **Statement** tab.
-3. Set the date range.
-4. The statement shows: referral date, patient/appointment, amount billed, commission due, settlement status.
-5. Export to Excel for reconciliation.
-
-## Technical Reference
-
-| Item | Detail |
-|---|---|
-| PaymentMethod | `Agent`, `OnlineBookingAgent` in `PaymentMethod` enum |
-| FeeType | `Referral` in `FeeType` enum for referral commissions |
-| Entity | `Agency` or institution-level partner entity |
-| Channel integration | Agent selected on channel appointment booking |
+[Back to Finance](Finance-Module-Overview)

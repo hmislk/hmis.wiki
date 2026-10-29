@@ -12,7 +12,7 @@ Generate barcodes **after the lab bill is saved** and **before the phlebotomist 
 
 ## How to Generate Barcodes (Web Interface)
 
-1. Go to **Menu > Lab > Sample Collection** or open the **Laboratory Dashboard**.
+1. Go to **Lab → Sample Management** or open the **Laboratory Dashboard**.
 2. Search for the patient's bill using:
    - The **bill barcode** (scan the barcode printed on the bill receipt), or
    - The **patient name**, registration number, or mobile number, or

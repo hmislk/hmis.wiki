@@ -18,7 +18,7 @@ A **collecting centre** is a remote sample collection point affiliated with the 
 
 ## Creating a Collecting Centre
 
-1. Go to **Menu > Admin > Institutions** (or **Menu > Admin > Managing Institutions**).
+1. Go to **Administration → Manage Institutions → Manage tab → Collecting Centres** (or **Administration → Manage Institutions → Manage tab → Collecting Centres**).
 2. Click **Add Institution**.
 3. Set **Institution Type** to **Collecting Centre**.
 4. Fill in the **Basic Details** tab:

@@ -10,7 +10,7 @@ The same Credit Company records are shared between the Pharmacy and Stores modul
 
 ## Adding a New Supplier / Dealer
 
-**Navigation:** Administration → Manage Credit Companies → Add New
+**Navigation:** Administration → Manage Institutions → **Manage** tab → **Credit Companies**
 
 Or via the Stores-specific shortcut:
 
@@ -49,7 +49,7 @@ This stores the supplier-item relationship for use during PO creation.
 
 Payments made to suppliers for store purchases are recorded as **Dealer Payments**.
 
-**Navigation:** Stores → Transactions → Dealer Payment
+**Navigation:** Store → **Dealer Payment** → **Dealer Payment**
 
 **Steps:**
 1. Select the dealer (supplier).
@@ -62,7 +62,7 @@ Payments made to suppliers for store purchases are recorded as **Dealer Payments
 
 ## Viewing Dealer Payments
 
-**Navigation:** Stores → Search → Search Dealer Payments
+**Navigation:** Store → **Dealer Payment** → **GRN Payment Done Search**
 
 Filter by supplier, date range, or payment reference.
 

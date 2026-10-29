@@ -4,7 +4,7 @@
 
 The Inpatient Analytics page is the central hub for all inpatient reports. It provides one-click access to admission reports, BHT summary reports, income reports, pharmacy reports, and professional payment reports — organised in collapsible accordion panels by report type.
 
-**Path:** Inpatient → Pharmacy → Inpatient Analytics (also accessible from the Admission Profile → Reports → Inpatient Analytics)
+**Path:** Inpatient → Inpatient Analytics (also from the Admission Profile → Reports → Inpatient Analytics)
 **XHTML:** `/inward/inward_reports.xhtml`
 **Controller:** `MdInwardReportController`
 
@@ -86,7 +86,7 @@ The reports are organised into tabbed accordion panels:
 
 ## How to Use
 
-1. From the main menu, go to **Inpatient** → **Pharmacy** → **Inpatient Analytics**, or click **Inpatient Analytics** from the Admission Profile's Reports panel
+1. From the main menu, go to **Inpatient** → **Inpatient Analytics**, or click **Inpatient Analytics** from the Admission Profile's Reports panel
 2. The page opens with accordion panels for each report category
 3. Click on a report category tab (e.g., "Admission Reports") to expand it and see the available reports
 4. Click the desired report button to navigate to that report's filter page

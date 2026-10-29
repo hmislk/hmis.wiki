@@ -18,7 +18,7 @@ Switching the option off again returns every report to a single page straight aw
 
 ## Adding a second page to a report format
 
-Go to **Menu > Administration > Manage Lab Services > Manage Investigations > List Investigation**, open the investigation with the cog button, open the **Manage** tab and click **Manage Format - Single Item**.
+Go to **Administration → Manage Lab Services → Manage Investigations tab → List Investigation**, open the investigation with the cog button, open the **Manage** tab and click **Manage Format - Single Item**.
 
 ![Report format designer showing Page 1 and Page 2 buttons and the settings for page 2](images/24561-designer-page2-settings.png)
 
@@ -58,7 +58,7 @@ The **Background hidden / shown** button above the preview only affects what the
 
 ## Giving page 2 its own background image
 
-1. Go to **Menu > Administration > Manage Lab Services > Report Templates > Report Template Image Upload**.
+1. Go to **Administration → Manage Lab Services → Report Templates tab → Report Template Image Upload**.
 2. Select the template (report format).
 3. Choose **Page 2** in the new **Page** list and upload the image.
 
@@ -68,7 +68,7 @@ Page 1 keeps its existing image. On the printed report, the **Show Background** 
 
 ## Common report items on selected pages only
 
-The common report (patient name, age, bill number and so on) is shared by every investigation that uses the same template, so changing it affects all of them. To show a common item on only some pages, go to **Menu > Administration > Manage Lab Services > Report Templates > Report Format Templates**, select the item and change **Show on** (All pages, Page 1 only, Page 2 only, and so on). **Apply to all** sets it for every item of the template at once. For a two-page report it is usually simpler to use the per-page switch above.
+The common report (patient name, age, bill number and so on) is shared by every investigation that uses the same template, so changing it affects all of them. To show a common item on only some pages, go to **Administration → Manage Lab Services → Report Templates tab → Report Format Templates**, select the item and change **Show on** (All pages, Page 1 only, Page 2 only, and so on). **Apply to all** sets it for every item of the template at once. For a two-page report it is usually simpler to use the per-page switch above.
 
 ---
 

@@ -15,7 +15,7 @@ The Database Migration System is built directly into the HMIS application, elimi
 ## Accessing the Migration System
 
 1. **Login** as an administrator to the HMIS system
-2. **Navigate** to: **Admin → Database Migration**
+2. **Navigate** to: **Administration → Manage Metadata → System Administrator Functions** tab → **Database Migration**
 3. **URL**: `http://your-domain/context/faces/admin/database_migration.xhtml`
 
 
@@ -112,7 +112,7 @@ The system uses **semantic versioning** for migrations:
 
 Administrators can configure migration behavior:
 
-1. **Navigate** to: **Admin → System Configuration**
+1. **Navigate** to: **Administration → Manage Institutions → Preferences → Application Options**
 2. **Find** migration-related options:
    - **Auto Execute Database Migrations**: Enable automatic execution
    - **Show Migration Management to Admins**: Control UI visibility

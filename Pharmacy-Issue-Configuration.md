@@ -40,7 +40,7 @@ These options control how disposal rates are determined:
 
 ### Navigation Path
 
-**Path:** Administration → Manage Institutions → Configuration Options
+**Path:** Administration → Manage Institutions → Preferences → Application Options
 
 ### Steps to Configure
 
@@ -48,7 +48,7 @@ These options control how disposal rates are determined:
    - Login as a system administrator
    - Go to "Administration" menu
    - Select "Manage Institutions"
-   - Click on "Configuration Options"
+   - Open the "Preferences" tab and click "Application Options"
 
 2. **Find Configuration Keys**
    - Use the search function to find "Pharmacy Dispotals" keys

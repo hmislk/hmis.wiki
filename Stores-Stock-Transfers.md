@@ -10,7 +10,7 @@ A **stock transfer** moves items from one store department to another within the
 
 A transfer request is raised by the receiving department to request stock from another store.
 
-**Navigation:** Stores → Transactions → Transfer Request
+**Navigation:** Store → **Transfer** → **Request**
 
 **Steps:**
 1. Select the requesting (receiving) department.
@@ -24,7 +24,7 @@ A transfer request is raised by the receiving department to request stock from a
 
 The issuing store processes the request and dispatches the items.
 
-**Navigation:** Stores → Transactions → Transfer Issue
+**Navigation:** Store → **Transfer** → **Issue**
 
 **Steps:**
 1. Locate the pending transfer request.
@@ -42,7 +42,7 @@ The issuing store's stock decreases immediately on issue.
 
 The receiving department confirms receipt of transferred items.
 
-**Navigation:** Stores → Transactions → Transfer Receive
+**Navigation:** Store → **Transfer** → **Receive**
 
 1. Locate the pending transfer issue.
 2. Verify received quantities.
@@ -56,7 +56,7 @@ The receiving department's stock increases on confirmation.
 
 Issued but not yet received transfers can be cancelled.
 
-**Navigation:** Stores → Transactions → Cancel Transfer Issue
+**Navigation:** Store → **Transfer** → **Issue** → **View Issued Note** → **Cancel**
 
 Stock is restored to the issuing store upon cancellation.
 
@@ -64,7 +64,7 @@ Stock is restored to the issuing store upon cancellation.
 
 ## Transfer Reports
 
-**Navigation:** Stores → Reports → Transfer Reports
+**Navigation:** Store → **Transfer** → **Reports**
 
 Available reports include:
 - Transfer summary by date

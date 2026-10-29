@@ -22,7 +22,7 @@ SMS and email are sent automatically on approval if configured. Printing and han
 
 ## Printing the Report
 
-1. Go to **Menu > Lab > Report Management** or the **Laboratory Dashboard > Reports** tab.
+1. Go to **Lab → Report Management** or the **Laboratory Dashboard > Reports** tab.
 2. Search for the approved investigation (filter by status **Report Approved** or **Report Printed**).
 3. Select the investigation and click **Print Report**.
 4. The report opens as a formatted PDF. Send it to the printer.
@@ -37,10 +37,7 @@ SMS and email are sent automatically on approval if configured. Printing and han
 When a patient had their sample collected at a remote collecting centre, the report can be distributed directly to that centre for local printing and handover.
 
 1. Once the report is approved at the main lab, the collecting centre's staff can log in and print the report from their own workstation. The authorising signature is embedded in the report automatically — no re-approval is needed at the centre.
-2. When the centre hands the report to the patient, staff can mark it as delivered:
-   - Open the investigation in the report management screen.
-   - Click **Mark as Reached Collecting Centre**. Status updates to **Report Reached Collecting Centre**.
-   - When physically handed to the patient, click **Mark as Handed Over**. Status updates to **Report Handed Over**.
+2. When the centre hands the report to the patient, staff click **Handover to Patient** on the report print screen. The courier screens can then filter reports by **Distributed**, **Report Reached Collecting Centre** or **Handed Over**.
 
 ---
 
@@ -48,10 +45,10 @@ When a patient had their sample collected at a remote collecting centre, the rep
 
 Tracking when a report is physically handed over creates a complete audit trail and helps resolve patient disputes ("I never received my report").
 
-1. Open **Menu > Lab > Report Management**.
+1. Open **Lab → Report Management**.
 2. Find the approved investigation.
-3. Click **Distribute Report** or **Mark as Handed Over** (the exact button label depends on your screen layout).
-4. The system records your identity and the timestamp. The investigation status moves to **Report Distributed** → **Report Handed Over**.
+3. Open the report for printing. Click **Handover to Patient**, or select the staff member and click **Handover to Ward Staff** for an inpatient.
+4. The system records who handed it over and when.
 
 ---
 
@@ -96,7 +93,7 @@ No action is required from lab staff to make the report available on the portal 
 If a report needs to be corrected after approval:
 
 1. Open the investigation.
-2. Click **Cancel Authorisation**.
+2. Click **Cancel Approval**.
 3. Enter the reason for cancellation.
 4. The report moves back to draft status. The authorising signature is removed.
 5. Correct the result values and re-approve.

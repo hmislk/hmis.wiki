@@ -38,7 +38,7 @@ Covering letters are commonly used for:
 4. The system substitutes all placeholders in the template with the patient's actual data and the letter appears in the right-hand viewer
 5. The generated letter is automatically saved and appears in the **Saved Letters** list on the left
 
-> **Note:** If the **Select Template** dropdown is empty, no document templates of type "Letter" have been configured. Contact your system administrator to create letter templates under **EMR → Settings → Document Templates**.
+> **Note:** If the **Select Template** dropdown is empty, no document templates of type "Letter" have been configured. Contact your system administrator to create letter templates under **EMR → Settings → Documents** tab.
 
 ### Generating a Letter with AI
 
@@ -152,7 +152,7 @@ Accountant
 
 If your hospital quotes the full bill rather than the insurer's commitment, use `{final_bill}` instead of `{company_amount}` in the "Enclosed please find our bill for Rs." line.
 
-**Before generating:** enter the contact person on the credit company (**Administration → Manage Institutions → Credit Companies → Contact Person Details**), and make sure the final bill has been processed so the bill number and amounts are available.
+**Before generating:** enter the contact person on the credit company (**Administration → Manage Institutions → Manage** tab → **Credit Companies**, then the company's contact person details), and make sure the final bill has been processed so the bill number and amounts are available.
 
 ## Multi-Credit-Company Support
 
@@ -191,7 +191,7 @@ Access to the Letters page requires the **InpatientLetter** privilege. If the **
 
 ### No templates appear in the Select Template dropdown
 **Cause:** No document templates of type "Letter" have been created, or the templates are retired.
-**Solution:** An administrator must create letter templates under **EMR → Settings → Document Templates**.
+**Solution:** An administrator must create letter templates under **EMR → Settings → Documents** tab.
 
 ### Generate from Template produces a letter with blank fields
 **Cause:** The patient record may be missing the data that the placeholder expects (e.g., no consultant assigned, no diagnosis recorded).

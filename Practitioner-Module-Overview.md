@@ -8,11 +8,11 @@ HMIS does not have a single screen called "practitioner". The same underlying re
 
 | If the person is… | Edit them under… | Underlying record type |
 |---|---|---|
-| A registered doctor who is **not** a channelling consultant | Administration → Manage Staff → **Doctors (Excluding Consultants)** | `Doctor` |
-| A channelling consultant (sees patients on scheduled sessions) | Administration → Manage Staff → **Consultant** | `Consultant` (which is itself a `Doctor`) |
-| Any salaried staff member (nurse, technician, cashier, allied health professional, etc.) | Administration → Manage Staff → **Add New Staff** / **Staff List** / **Other Staff** | `Staff` |
-| You want to see doctors and consultants together in one list | Administration → Manage Staff → **Doctors (Including Consultants)** | mixed |
-| You want to see absolutely everyone — doctors, consultants, and other staff | Administration → Manage Staff → **Doctors & Staff** | mixed |
+| A registered doctor who is **not** a channelling consultant | Administration → Manage Staff → Staff tab → **Doctors (Excluding Consultants)** | `Doctor` |
+| A channelling consultant (sees patients on scheduled sessions) | Administration → Manage Staff → Staff tab → **Consultant** | `Consultant` (which is itself a `Doctor`) |
+| Any salaried staff member (nurse, technician, cashier, allied health professional, etc.) | Administration → Manage Staff → Staff tab → **Add New Staff** / **Staff List** / **Other Staff** | `Staff` |
+| You want to see doctors and consultants together in one list | Administration → Manage Staff → Staff tab → **Doctors (Including Consultants)** | mixed |
+| You want to see absolutely everyone — doctors, consultants, and other staff | Administration → Manage Staff → Staff tab → **Doctors & Staff** | mixed |
 
 Because all three record types share the same underlying `Staff` table, a person you register as a doctor today can later be promoted to consultant, and any `Staff` record always has a single attached `Person` record holding name, title, NIC/passport, contact details, and date of birth.
 

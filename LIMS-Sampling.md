@@ -13,7 +13,7 @@ Sample collection is the step where the phlebotomist or collector draws the pati
 
 ## Collecting Samples Using the Web Interface
 
-1. Go to **Menu > Lab > Sample Collection**.
+1. Go to **Lab → Sample Management**.
 2. Search for the patient's bill by scanning the bill barcode, or by entering the patient name, registration number, or bill number.
 3. The system displays the list of investigations on the bill with their current status.
 4. Confirm that each investigation has a barcode sticker ready (status: **Barcode Generated**).
@@ -22,7 +22,7 @@ Sample collection is the step where the phlebotomist or collector draws the pati
 7. Back on screen, select the investigations that have been collected.
 8. Click **Mark as Collected**. The system records the collection time and the collector's identity. Each selected investigation status moves to **Sample Collected**.
 
-> **Tip:** You can also manage sample collection from the **Laboratory Dashboard** (Menu > Lab > Laboratory Dashboard, **Samples** tab) or from **Sample Management**. These screens offer the same actions with additional filtering options.
+> **Tip:** You can also manage sample collection from the **Laboratory Dashboard** (Lab → Laboratory Dashboard, **Samples** tab) or from **Sample Management**. These screens offer the same actions with additional filtering options.
 
 ---
 

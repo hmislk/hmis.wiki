@@ -10,7 +10,7 @@ The Stores module supports a standard procurement workflow: **Purchase Order Req
 
 A purchase order request is a formal internal request for procurement, submitted before the PO is raised.
 
-**Navigation:** Stores → Transactions → Purchase Order Request
+**Navigation:** Store → **Purchase** → **Purchase Orders**
 
 **Steps:**
 1. Select the requesting store department.
@@ -23,7 +23,7 @@ A purchase order request is a formal internal request for procurement, submitted
 
 ## Creating a Purchase Order
 
-**Navigation:** Stores → Transactions → Purchase Order
+**Navigation:** Store → **Purchase** → **PO Approve**
 
 **Steps:**
 1. Select the supplier (dealer/Credit Company).
@@ -41,7 +41,7 @@ The system assigns a PO number automatically.
 
 A GRN records the physical receipt of goods ordered via a purchase order.
 
-**Navigation:** Stores → Transactions → GRN
+**Navigation:** Store → **Purchase** → **GRN Receive**
 
 **Steps:**
 1. Select the supplier.
@@ -61,7 +61,7 @@ Stock levels update immediately.
 
 For emergency or small purchases without a prior PO:
 
-**Navigation:** Stores → Transactions → Direct Purchase (Store)
+**Navigation:** Store → **Purchase** → **Direct Purchase**
 
 1. Select the supplier.
 2. Add items with quantities, batch info, and unit costs.
@@ -73,7 +73,7 @@ For emergency or small purchases without a prior PO:
 
 ## Cancelling a GRN
 
-**Navigation:** Stores → Transactions → Cancel GRN
+**Navigation:** Store → **Purchase** → **GRN Receive** → **View Recive** on the GRN → **Cancel**
 
 A GRN can be cancelled if no stock has been issued from it. Cancellation reverses all stock increases from that receipt.
 
@@ -83,7 +83,7 @@ A GRN can be cancelled if no stock has been issued from it. Cancellation reverse
 
 Items received can be returned to the supplier.
 
-**Navigation:** Stores → Transactions → Purchase Return (Store)
+**Navigation:** Store → **Purchase** → **GRN Return** (or **Direct Purchase Return** for a direct purchase)
 
 1. Search for the original GRN.
 2. Select items to return and enter quantities.
@@ -99,7 +99,7 @@ Standard procurement reports include:
 - Supplier-wise GRN summary
 - Purchase order list
 
-**Navigation:** Stores → Reports → (select report type)
+**Navigation:** Store → **Store Analytics**
 
 ---
 

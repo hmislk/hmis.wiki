@@ -4,7 +4,7 @@
 
 The Investigation Trace page allows you to search for and review all investigations (lab tests, radiology, and other diagnostics) ordered for inpatients. This is useful for tracking which investigations have been performed, reviewing results, and auditing investigation orders linked to BHTs.
 
-**Path:** Inpatient → Pharmacy → Investigation Trace (also: Inward → Pharmacy → Trace Investigations)
+**Path:** Inpatient → Investigation Trace
 **XHTML:** `/inward/investigation_search_for_reporting_bht.xhtml`
 **Controller:** `InwardReportController`
 
@@ -23,7 +23,7 @@ Use this page when you need to:
 
 ## How to Search
 
-1. From the main menu, go to **Inpatient** → **Pharmacy** → **Investigation Trace** (or **Inward** → **Pharmacy** → **Trace Investigations**)
+1. From the main menu, go to **Inpatient** → **Investigation Trace**
 2. Apply one or more filters:
 
 | Filter | Description |

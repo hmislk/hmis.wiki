@@ -6,15 +6,12 @@ Pharmacy and channelling have their own distinct discount configurations separat
 
 ## Navigation
 
-### Pharmacy Discounts
-Main Menu → Administration → **Pharmacy Configuration** → Discount Rules
-OR
-Main Menu → Pharmacy → **Discount Settings**
+Both discount matrices are under **Administration → Manage Pricing → Manage Discount Schemes** tab:
 
-### Channelling Discounts
-Main Menu → Administration → **Channelling Configuration** → Discount Rules
-OR
-Main Menu → Channel → **Discount Settings**
+- **Pharmacy Discounts**: pharmacy discounts by discount scheme, payment method and category
+- **Discount for Channelling**: channelling discounts by discount scheme, payment method and category
+
+Membership-based discounts are also under **Administration → Membership Administration → Manage Discounts** tab.
 
 ## Pharmacy Discount Rules
 
@@ -29,14 +26,9 @@ Pharmacy discounts are applied on drug sales based on:
 
 ### Configuring Pharmacy Discounts
 
-1. Open Pharmacy → Discount Configuration.
-2. Click **New Rule**.
-3. Set:
-   - **Discount type** (Staff, Member, Scheme-based)
-   - **Percentage** or fixed amount
-   - **Item scope** — All items, or specific categories
-   - **Maximum discount** cap
-4. Save.
+1. Open **Administration → Manage Pricing → Manage Discount Schemes** tab → **Pharmacy Discounts** (the Pharmacy Membership Discount Matrix).
+2. Under **Add New Matrix**, choose the **Discount Scheme**, **Payment Method** and **Category/Subcategory**, and enter the **Discount** percentage.
+3. Click **Add**. The row appears in the **Price Matrix** below, where you can **Update** or **Delete** it.
 
 ### Pharmacy Discount at POS
 
@@ -60,13 +52,9 @@ Channelling discounts apply to appointment booking fees and session consultation
 
 ### Configuring Channelling Discounts
 
-1. Open Channel → Discount Configuration.
-2. Click **New Rule**.
-3. Set:
-   - **Discount type** (Member, Staff, Agent, Online)
-   - **Applies to** — session fee, booking fee, or both
-   - **Percentage or fixed amount**
-4. Save.
+1. Open **Administration → Manage Pricing → Manage Discount Schemes** tab → **Discount for Channelling** (the Channel Discount Matrix).
+2. Under **Add New Matrix**, choose the **Discount Scheme**, **Payment Method** and **Category**, and enter the **Discount** percentage.
+3. Click **Add**. Edit or remove rows in the **Price Matrix** with **Update** or **Delete**.
 
 ### Channel Session Billing and Discounts
 
@@ -75,14 +63,6 @@ When the channel cashier collects payment:
 1. The patient's membership or staff status is checked.
 2. Applicable discount rules are evaluated.
 3. The discount appears on the channel receipt.
-
-## Combined Discount Stacking
-
-Where both a scheme discount and a membership discount apply, the system follows the configured stacking rule:
-
-- **Highest discount wins** (default) — only the largest applicable discount is applied
-- **All discounts stacked** — discounts are combined (if configured)
-- Contact your administrator to check the stacking behaviour at your facility.
 
 ## Technical Reference
 

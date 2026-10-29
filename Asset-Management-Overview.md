@@ -28,19 +28,19 @@ Asset categories extend the standard store item category hierarchy, allowing ass
 
 A basic asset registry view is available to list assets registered in the system.
 
-**Navigation:** Stores → Reports → Asset Registry
+**Navigation:** Store → **Store Analytics** → **9) Asset Registry** tab → **Department Asset Registry**. A hospital-wide **1. Asset Register** is also under Reports → **Reports** → **Asset Reports** tab.
 
 ### Department Asset Report
 
 A report showing assets allocated to each department.
 
-**Navigation:** Stores → Reports → Department Assets
+**Navigation:** Store → **Store Analytics** → **3) Inventory Report** tab → **Department Assets** (or **Department Assets By Bill Item**)
 
 ### Fixed Asset Addition Form
 
 A print form for recording fixed asset additions (for accounting purposes).
 
-**Navigation:** Stores → Reports → Fixed Asset Addition Form
+**Navigation:** Store → **Store Analytics** → **9) Asset Registry** tab → **Department Asset Registry** → **Fixed Asset Addition Form**
 
 ---
 

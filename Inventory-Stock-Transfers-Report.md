@@ -2,7 +2,7 @@
 
 Lists the stock moved between departments in a date range: the goods a department **issued**, or the goods a department **received**. Use it to reconcile transfers between stores and pharmacies, or to see what a department sent or received in a month.
 
-**Page:** Reports → **Inventory Reports** tab → **3. Stock Transfers**
+**Page:** Reports → Reports → **Inventory Reports** tab → **3. Stock Transfers**
 **Privilege:** `ReportsStockTransferReport`
 **Favorite key:** `stockTransferReport` (star it to also pin it to the ⭐ Favorites tab)
 

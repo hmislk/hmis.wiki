@@ -37,7 +37,7 @@ Lists all POs with line items, quantities, and current status.
 
 ## Store Procurement Reports
 
-**Navigation:** Stores → Reports
+**Navigation:** Store → **Store Analytics**
 
 ### Store GRN Report
 Lists all store GRNs with receipt details.

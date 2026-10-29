@@ -33,7 +33,7 @@ If only a **single fee** is configured (the original behaviour), it repeats for 
 
 ### Step 1 — Create a Timed Item Category
 
-Navigate to **Inward → Manage Timed Services → Timed Service Categories**.
+Navigate to **Administration → Manage Inpatient Services → Services** tab → **Time-based Service Categories**.
 
 1. Click **New**.
 2. Enter a category name (e.g. "ICU Services", "Theatre Services").
@@ -42,7 +42,7 @@ Navigate to **Inward → Manage Timed Services → Timed Service Categories**.
 
 ### Step 2 — Create a Timed Item
 
-Navigate to **Inward → Manage Timed Services → Timed Services**.
+Navigate to **Administration → Manage Inpatient Services → Services** tab → **Time-based Services**.
 
 1. Click **New**.
 2. Fill in the service name (e.g. "ICU Hourly Charge").
@@ -73,7 +73,7 @@ Repeat for each tier. A single-slot configuration (one fee with no Slot Order) w
 
 ## Consuming a Timed Service
 
-1. Navigate to **Inward → Timed Services → Consume Timed Service**.
+1. Navigate to **Inpatient → Services & Items → Add Timed Services**.
 2. Search for the patient by BHT number or name.
 3. In the **Timed Service** panel, select the service from the autocomplete.
 4. Verify or adjust the **Start Time**.

@@ -1,4 +1,4 @@
-Path: Menu > Financial Transaction Manager > Shift Management > Start Shift
+Path: Payments → Financial Transaction Manager → Shift tab → Start Shift
 
 <img width="1932" height="1023" alt="screencapture-qa-carecode-org-qa2-faces-cashier-initial-fund-bill-xhtml-2025-08-22-08_30_20" src="https://github.com/user-attachments/assets/f7c461c8-7ce3-4e75-8640-a44184446e22" />
 

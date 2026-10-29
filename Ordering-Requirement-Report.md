@@ -1,6 +1,6 @@
 # Ordering Requirement Report
 
-**Path:** Pharmacy → Analytics → Ordering → Ordering Requirement Report
+**Path:** Pharmacy → Pharmacy Analytics → **Ordering** tab → **Ordering Requirement Report**
 
 ## Overview
 
@@ -107,7 +107,7 @@ Sort by any column, filter by Drug Name or Decision, and export the whole result
 
 ## Configuration
 
-Administrators can set the starting values for every user under Administration → Application Configuration:
+Administrators can set the starting values for every user under Administration → Manage Institutions → Preferences → Application Options:
 
 | Option | Default |
 |---|---|

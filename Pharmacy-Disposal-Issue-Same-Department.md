@@ -34,7 +34,7 @@ And must select a different department (e.g., "Waste Management" or "Disposal").
 
 When staff create a disposal issue, they can now select **their own department** as the destination:
 
-1. Go to **Pharmacy → Disposal Issue**
+1. Go to **Pharmacy → Consumption → Issue** tab → **New Consumption Issue**
 2. Click **"Select"** and choose your department from the autocomplete
 3. The system allows this selection (no error)
 4. Proceed to add items and finalize the disposal bill
@@ -48,7 +48,7 @@ The bill is created with:
 
 ### For Department Administrators
 
-1. Go to **Administration → Department Preferences**
+1. Go to **Administration → Manage Institutions → Department Preferences**
 2. Under **Pharmacy Settings**, check: "Allow Disposal Issue to Same Department"
 3. Click **Save**
 4. Inform your staff that the feature is now enabled

@@ -17,7 +17,7 @@ This page is the finance overview of that lifecycle. Each step has its own page,
 | **Cancel** | Deposit Reprint → **To Cancel** | [Inpatient — Bill Cancellations and Refunds (Overview)](Inpatient-Bill-Cancellations-and-Refunds-Overview) |
 | **Refund** | Deposit Reprint → **Refund** | [Inpatient Bill Refunds](Finance-Inpatient-Bill-Refunds) |
 | **Set off against the bill** | Automatic when the final bill is processed | [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) |
-| **Review across admissions** | Inward → Reports → Payment Reports | [Inpatient — Patient Deposits (Reports)](Inpatient-Patient-Deposits) |
+| **Review across admissions** | Inpatient → Inpatient Analytics → Payment Reports | [Inpatient — Patient Deposits (Reports)](Inpatient-Patient-Deposits) |
 
 > There is no *Inward → Billing → BHT Deposit* menu item and no **Collect Deposit** button. Deposits are taken with **Make a Deposit** on the Inpatient Dashboard, which requires the `InwardMakeDepositAccess` privilege.
 

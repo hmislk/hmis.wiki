@@ -1,5 +1,5 @@
 ### Navigate to:
-`EMR (🩺Icon) → Administration → Clinical Metadata → Procedures`
+`EMR (🩺Icon) → Administration → Clinical Metadata tab → Procedures`
 
 ### Steps:
 

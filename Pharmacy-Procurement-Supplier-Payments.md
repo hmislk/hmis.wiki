@@ -10,7 +10,7 @@ Supplier payments in HMIS are bill-based — each payment generates a payment bi
 
 ## Recording a Supplier Payment
 
-**Navigation:** Pharmacy → Procurement → Supplier Payment
+**Navigation:** Pharmacy → **Supplier Payments** → **Manage Supplier Payments** tab → **Settle Bills By Supplier** (or **Bills to Settle**)
 
 **Steps:**
 1. Select the supplier (Credit Company).
@@ -52,7 +52,7 @@ A supplier payment bill can be cancelled if not yet reconciled with accounts.
 
 Suppliers are managed as **Credit Companies** under the Administration module.
 
-**Navigation:** Administration → Credit Companies → Manage Credit Companies
+**Navigation:** Administration → Manage Institutions → Credit Companies → Manage Credit Companies
 
 Each supplier record includes:
 - Name and institution code

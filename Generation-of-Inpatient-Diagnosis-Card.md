@@ -221,7 +221,7 @@ _❗ Medications prescribed for the current admission are NOT included here._
 
 ## 🧾 Step 3: Create a Diagnosis Card Template
 
-`Navigate to: EMR (🩺Icon) → Settings → Documents → Add New Document Template`
+`Navigate to: EMR (🩺Icon) → Settings → Documents tab → Add new Document Template`
 
 <img width="1920" height="998" alt="image (15)" src="https://github.com/user-attachments/assets/4a7b3e24-5948-46e8-b922-5713eab89a26" />
 
@@ -329,7 +329,7 @@ FORMATTING:
 
 #### How to add this template
 
-1. Navigate to: **EMR (🩺 icon) → Settings → Documents → Add New Document Template**
+1. Navigate to: **EMR (🩺 icon) → Settings → Documents tab → Add new Document Template**
 2. Enter **Template Name:** `Surgery Diagnosis Card`
 3. Select **Template Type:** `InpatientDiagnosisCard`
 4. Paste the text above into the **Template Content** box

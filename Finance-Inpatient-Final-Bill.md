@@ -91,7 +91,7 @@ For a plain self-pay (non-credit) bill, or a credit bill with no registered
 companies, the original single "Due Amount" line is shown unchanged.
 
 Each company's due is computed the same way as the **Credit Company Debtor
-Report** (Inward → Admissions → Inpatient Analytics → Payment Reports) — the
+Report** (Inpatient → Inpatient Analytics → Payment Reports) — the
 company's committed amount (fixed at settlement) minus whatever has actually
 been settled against it since — so the two always agree. The patient's due
 is derived as whatever of the bill's net total was not committed to any

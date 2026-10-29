@@ -41,7 +41,7 @@ Leave it off (the default) if your hospital always creates and receives POs from
 Once the setting is enabled, no extra steps are needed for day-to-day receiving — the workflow is identical to a normal GRN:
 
 1. Log in and select the department that will physically receive the goods (e.g. **Store**).
-2. Navigate to **Pharmacy** → **Procurement** → **Purchase Orders for Receiving**.
+2. Navigate to **Pharmacy** → **Procurement** → **GRN** tab → **Create GRN from PO**.
 3. Search for the PO (by PO number, date range, distributor, etc.). POs created in *any* department of the hospital will now appear, alongside the ones created locally.
 4. Click **Create GRN** on the relevant PO and complete the GRN as normal (batch number, expiry date, sale rate, invoice details).
 5. The resulting GRN — and the stock it creates — belongs to the department you were logged into when receiving (e.g. Store), not the department that originally created the PO.

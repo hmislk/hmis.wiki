@@ -57,7 +57,7 @@ The LIMS courier interface is designed for use on a **mobile device or tablet** 
 - **View Reports** — view approved reports for patients whose samples were handled by the courier.
 - **View Statistics** — see a summary of the courier's activity.
 
-Access the courier interface via: **Menu > Collecting Centre > Courier** (or as directed by your administrator).
+Access the courier interface via: **Courier (the delivery icon in the menu bar)** (or as directed by your administrator).
 
 ---
 

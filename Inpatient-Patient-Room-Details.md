@@ -2,7 +2,7 @@
 
 The **Patient Room Details** page shows the complete room stay history for a single admission (BHT). It lists every room the patient has occupied, with charges broken down by charge type, and provides a visual timeline so staff can immediately spot any room overlaps or gaps.
 
-**Page:** `Inpatient → Admission Profile → Room Management → Room Details`  
+**Page:** Inpatient → Search → Admissions → **Inpatient Dashboard** → **Room Management** → **Room Details**  
 **XHTML:** `/inward/inward_patient_room_details.xhtml`  
 **Privileges:** editing a room stay needs `InwardRoomRoomChange`; room discharge needs `InwardRoomDischarge`
 

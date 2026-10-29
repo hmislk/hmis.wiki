@@ -6,7 +6,7 @@ An **investigation** is a single lab test or panel that can be ordered for a pat
 
 ## Accessing Investigation Management
 
-Go to **Menu > Admin > LIMS > Investigations** (or **Menu > Admin > LIMS > Manage Services**).
+Go to **Administration → Manage Lab Services → Manage Investigations tab → Manage Investigations** (or **Administration → Manage Lab Services → Manage Investigations tab → Manage Investigations**).
 
 The screen lists all existing investigations with options to edit, add, or retire them.
 
@@ -66,7 +66,7 @@ After creating the investigation:
 2. Add fee lines for each fee type (Laboratory Fee, Reagent Fee, Staff Fee, etc.).
 3. Save the fees.
 
-Fees can also be managed in bulk via **Menu > Admin > LIMS > Investigation Fees**.
+Fees can also be managed in bulk via **Administration → Manage Lab Services → Manage Investigations tab → Investigation Fees**.
 
 ---
 

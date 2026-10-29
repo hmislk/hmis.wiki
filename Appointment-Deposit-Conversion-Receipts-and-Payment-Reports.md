@@ -76,7 +76,7 @@ a negative amount, rather than reversing the bill outright). See
 
 ## Access Control
 
-The Nursing Dashboard's **Payments** panel is gated by the **Nursing Workbench - Payments Panel** privilege, assignable through **Administration → User Roles → Manage Privileges** under the **Nursing Work Bench → Nursing Workbench Panels** section, alongside the other Nursing Workbench panel privileges (Edit, Clinical Data, Room Management, Service, Operation Theatre, Pharmaceuticals, Reports).
+The Nursing Dashboard's **Payments** panel is gated by the **Nursing Workbench - Payments Panel** privilege, assignable through **Administration → Manage Users → User Roles → Manage Privileges** under the **Nursing Work Bench → Nursing Workbench Panels** section, alongside the other Nursing Workbench panel privileges (Edit, Clinical Data, Room Management, Service, Operation Theatre, Pharmaceuticals, Reports).
 
 ## Related Features
 

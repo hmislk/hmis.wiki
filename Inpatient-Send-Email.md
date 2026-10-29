@@ -72,7 +72,7 @@ Click **Sent Emails** in the Documents panel on the Inpatient Dashboard to see e
 
 ### Across All Admissions
 
-For a hospital-wide view, go to **Nursing Dashboard → Payment Reports → Sent Emails Report** (or **Reports → Email → Email List**). This lists every email sent within a date range, and can be narrowed down by:
+For a hospital-wide view, go to **Nursing Dashboard → Payment Reports → Sent Emails Report** (or **Reports → Analytics → Email → Email List**). This lists every email sent within a date range, and can be narrowed down by:
 
 - **Patient / BHT No** — matches either the patient's name or their BHT number
 - **Credit Company** — restrict to emails sent to/via a specific credit company

@@ -6,7 +6,7 @@ Individual departments and institutions have their own dedicated audit history p
 
 ## Viewing Department Audit History
 
-1. Click **Administration** → **Manage Institutions** → **Departments**
+1. Click **Administration** → **Manage Institutions** → **Manage** tab → **Manage Departments (Own)**
 2. Select the department from the list
 3. Click **History** in the action buttons
 4. The **Department Audit Events** page opens
@@ -26,7 +26,7 @@ Click **Refresh Events** to reload the latest events. Click **Back to Department
 
 ## Viewing Institution Audit History
 
-1. Click **Administration** → **Manage Institutions** → **Institutions**
+1. Click **Administration** → **Manage Institutions** → **Manage** tab → **Manage Institutions**
 2. Select the institution
 3. Click **History** from the institution management page
 4. The **Institution Audit Events** page opens with the same column structure as department audit events

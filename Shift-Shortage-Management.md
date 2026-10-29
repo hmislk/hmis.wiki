@@ -1,6 +1,6 @@
 # Shift Shortage Management
 
-**Path:** Menu > Financial Transaction Manager > Shift Management
+**Path:** Payments → Financial Transaction Manager → Shift tab
 
 ---
 

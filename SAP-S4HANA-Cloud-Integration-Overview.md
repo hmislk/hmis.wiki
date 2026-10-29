@@ -40,7 +40,7 @@ Before enabling the integration, you need the following from your SAP system adm
 
 All SAP configuration is managed in the HMIS **Application Configuration** section.
 
-1. Go to **Administration → Application Configuration**.
+1. Go to **Administration → Manage Institutions → Preferences → Application Options**.
 2. Search for `SAP Integration`.
 3. Set the following keys:
 

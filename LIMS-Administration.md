@@ -62,7 +62,7 @@ This section covers all configuration tasks performed by the lab administrator �
 - **Upload Investigations** — Import a set of new investigations from a spreadsheet.
 - **Upload Lab Items** — Bulk-import investigation parameters from a file.
 
-Access these from **Menu > Admin > LIMS > Bulk Operations**.
+Access these from **Administration → Manage Items → Bulk Transactions tab (delete and un-delete) and Administration → Manage Lab Services → Manage Investigations tab → Upload Investigations / Manage Stocks tab → Upload Lab Items**.
 
 ---
 

@@ -15,7 +15,7 @@ The Theatre module provides a suite of management reports for analysing surgical
 3. Select the specific report from the list
 
 Or from the main **Reports** menu:
-1. Click **Reports** → **Management Reports**
+1. Click **Reports** → **Reports** → **Management Reports**
 2. Find the theatre/surgery reports section
 
 ---
@@ -26,7 +26,7 @@ Or from the main **Reports** menu:
 
 **Purpose:** Shows how many surgeries each doctor performed over a selected period, broken down by month.
 
-**Navigation:** Theatre → Theatre Analytics → Surgery Count (Doctor Wise)
+**Navigation:** Reports → Reports → **Management Reports** tab → **10. Surgery Count(Doctor Wise)**
 
 **Filters:**
 - From Date / To Date
@@ -51,7 +51,7 @@ Or from the main **Reports** menu:
 
 **Purpose:** Shows surgery volumes grouped by surgery type (Major, Minor, Emergency, Cath Lab, etc.) across months.
 
-**Navigation:** Theatre → Theatre Analytics → Surgery Count (Type)
+**Navigation:** Reports → Reports → **Management Reports** tab → **11. Surgery Count(Type)**
 
 **Filters:**
 - From Date / To Date
@@ -72,7 +72,7 @@ Or from the main **Reports** menu:
 
 **Purpose:** Shows how many times each specific surgical procedure was performed.
 
-**Navigation:** Theatre → Theatre Analytics → Surgery Wise Count
+**Navigation:** Reports → Reports → **Management Reports** tab → **9. Surgery Count(Surgery Wise)**
 
 **Filters:**
 - From Date / To Date
@@ -94,7 +94,7 @@ Or from the main **Reports** menu:
 
 **Purpose:** Shows how many surgeries were performed in each operating theatre room.
 
-**Navigation:** Theatre → Theatre Analytics → OT Room Wise Surgery Count
+**Navigation:** Reports → Reports → **Management Reports** tab → **8. OT Room Wise Surgery Count**
 
 **Filters:**
 - From Date / To Date
@@ -114,7 +114,7 @@ Or from the main **Reports** menu:
 
 **Purpose:** A comprehensive clinical and demographic survey of all surgeries in a period — showing patient details, surgical details, and institutional data.
 
-**Navigation:** Reports → Management Reports → Surgery Survey
+**Navigation:** Reports → Reports → **Management Reports** tab → **2. Surgery Survey**
 
 **Filters:**
 - Discharge From / To dates
@@ -136,7 +136,7 @@ Or from the main **Reports** menu:
 
 **Purpose:** Shows the current status of surgeries with OT room assignment and scheduling information.
 
-**Navigation:** Reports → Management Reports → Surgery Status
+**Navigation:** Reports → Reports → **Management Reports** tab → **3. Surgery Status**
 
 **Filters:**
 - OT Room (dropdown)
@@ -155,7 +155,7 @@ Or from the main **Reports** menu:
 
 **Purpose:** A detailed financial analysis of surgery costs — broken down by room charges, drug charges, professional fees, hospital charges, and net amounts. Supports multiple summary dimensions.
 
-**Navigation:** Reports → Management Reports → Surgery Cost Estimation
+**Navigation:** Reports → Reports → **Management Reports** tab → **4. Surgery Cost Estimation**
 
 **Filters:**
 - Discharge date range (From / To)

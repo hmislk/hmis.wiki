@@ -7,63 +7,43 @@ When a sample arrives at the laboratory, the receiving technician scans the barc
 ## Before You Begin
 
 - The sample must have been collected and labelled with a barcode sticker. Status should be **Sample Collected** (or **Sample Sent**, if it was transported from another location).
-- You must have the appropriate **Lab Reception** or **Sample Acceptance** privilege. Ask your system administrator if you cannot access this screen.
+- You need the `LabSampleCollecting` or `LabSampleReceiving` privilege to see **Lab → Sample Management**. Ask your system administrator if you cannot open it.
 
 ---
 
-## Accepting a Sample
+## Receiving a Sample
 
-1. Go to **Menu > Lab > Receive Samples** or open the **Laboratory Dashboard** and select the **Samples** tab.
-2. Set the search filters as needed — by date, department, or sample status — and click **Search**.
-3. Scan the barcode on the sample container, or locate the investigation in the list manually.
-4. Review the sample details displayed:
-   - Patient name and ID
-   - Test name and sample type
-   - Container / tube type
-   - Collection time
-5. Visually inspect the sample. If it is acceptable (correct volume, no haemolysis, correct container, intact label), click **Accept Sample**.
-6. The system records the acceptance time and your identity. The investigation status moves to **Sample Accepted**.
+1. Go to **Lab → Sample Management**.
+2. Set the filters, such as the **From Date** and **To Date**, the sample type (**All Samples**, **Internal Samples Only** or **Outsource Samples Only**) and the patient type, then search.
+3. Find the samples in the **Samples** list. You can search by **Sample Id**, which is printed on the barcode.
+4. Inspect each sample. Tick the ones that are acceptable (correct volume, no haemolysis, correct container, intact label).
+5. Click **Received Samples**. The system records the time and your name, and the investigations become ready for testing.
 
-The investigation now appears on the analyst's worklist for testing.
-
+To collect and receive in one step, for example when the sample is taken in the lab itself, tick the samples and click **Collect & Received Samples**.
 
 ---
 
 ## Rejecting a Sample
 
-If the sample does not meet quality standards (haemolysed, insufficient volume, wrong tube, unlabelled, clotted, delayed transit), reject it rather than processing it.
+Reject a sample that does not meet quality standards, for example one that is haemolysed, clotted, unlabelled, in the wrong tube, too small or delayed in transit.
 
-1. Locate the investigation in the reception screen (same search as above).
-2. Click **Reject Sample**.
-3. A dialog appears with two options:
-   - **Request recollection** — The system sends a notification to the collection point and marks the investigation as **Recollection Requested**. The patient will need to provide a new sample.
-   - **Reject without recollection** — The sample is rejected and no further action is taken in the system. Use this for samples that are completely unsuitable and where the test will not be repeated.
-4. Optionally, enter a reason for rejection in the comments field.
-5. Click **Confirm**.
+1. In **Lab → Sample Management**, tick the samples.
+2. Enter the **Sample Reject Reason**. The system will not reject a sample without a reason.
+3. Click **Reject Samples**.
 
-See [Sample Rejection & Recollection](https://github.com/hmislk/hmis/wiki/LIMS-Sample-Rejection-and-Recollection) for the full recollection workflow.
+A sample cannot be rejected if its bill is cancelled, its investigation has been refunded, or it is already rejected or sent to another lab. To ask for a new sample, use **Request Re-Collect Sample**. See [Sample Rejection & Recollection](LIMS-Sample-Rejection-and-Recollection).
 
 ---
 
-## Reverting an Accepted Sample
+## Taking Back a Sample Sent to the Lab
 
-If a sample was accepted by mistake, an authorised user can revert it:
-
-1. Find the investigation in the reception screen.
-2. Click **Revert Sample**.
-3. The investigation status returns to **Sample Collected**, making it available for rejection or re-acceptance.
-
-> **Note:** Reverting a sample does not delete any data — it simply moves the status backwards so a correction can be made. A record of the revert is kept in the audit trail.
+If a sample was sent to the lab by mistake, tick it, enter the **Sample Retrieving Reason** and click **Retrieving the sent sample**.
 
 ---
 
-## Batch Reception
+## Receiving Many Samples at Once
 
-For high-volume labs, multiple samples can be accepted in one action:
-
-1. Search for all samples in the current batch (filter by time range, department, or courier batch).
-2. Use the **Select All** checkbox or individually tick the samples that are acceptable.
-3. Click **Accept Selected**. All ticked investigations move to **Sample Accepted** simultaneously.
+Tick every acceptable sample in the list, then click **Received Samples** once. All ticked samples are received together.
 
 ---
 

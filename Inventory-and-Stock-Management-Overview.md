@@ -107,8 +107,8 @@ Both Pharmacy and Stores provide a range of stock reports:
 | Bin Card | Both | Item-level ledger showing all in/out movements |
 | Stock Valuation | Both | Stock value by cost rate |
 
-**Navigation:** Pharmacy → Reports → Stock Reports  
-**Navigation:** Stores → Reports → (select report)
+**Navigation:** Pharmacy → Pharmacy Analytics → **Stock Reports** tab  
+**Navigation:** Store → **Store Analytics**
 
 ---
 

@@ -18,7 +18,7 @@ The split is configured by the lab administrator per collecting centre. Staff at
 ## Raising a Bill at a Collecting Centre
 
 1. Log in at the collecting centre workstation.
-2. Go to **Menu > Lab > Lab Bill** (or the equivalent billing screen configured for the centre).
+2. Go to **Lab → Billing → Lab Billing** (or the equivalent billing screen configured for the centre).
 3. Search for the patient and select the correct record. Register a new patient if this is their first visit.
 4. Add the required investigations using the investigation search field.
 5. If applicable, add any **additional charges** such as a home visit fee (see below).

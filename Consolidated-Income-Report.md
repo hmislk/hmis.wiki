@@ -2,7 +2,7 @@
 
 One report for the hospital's billed income in a period: services (OPD, Laboratory, ECG, X-Ray, Dressing and other departments), Channelling, Wards and Collecting Centres, with a grand total. For a financial year, enter the year's first and last day as the date range.
 
-**Page:** Reports → **Financial Reports** tab → **Consolidated Income Report**
+**Page:** Reports → Reports → **Financial Reports** tab → **Consolidated Income Report**
 **Privilege:** `ReportsIncomeBreakdownByCategory` (the same privilege as Income Breakdown by Category)
 **Favorite key:** `consolidatedIncomeReport` (star it to also pin it to the ⭐ Favorites tab)
 

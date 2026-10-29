@@ -20,7 +20,7 @@ If a professional fee bill was created with an incorrect amount, wrong doctor, o
 ## Navigating to Cancel a Professional Fee
 
 **From the Professional Fees List:**
-1. Go to **Theatre** → **Professional** → **Professional Fee List**
+1. Go to **Theatre** → **Professional** → **Search Bill**
 2. Search for the patient's surgery
 3. In the fee bills table, find the bill to cancel
 4. Click the **Cancel** button next to it

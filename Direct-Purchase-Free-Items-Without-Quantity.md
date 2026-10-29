@@ -2,7 +2,7 @@
 
 ## Overview
 
-Suppliers sometimes deliver an item that is **entirely free** — the invoice shows zero payable units and only a free quantity for that item (for example, a promotional item, or a top-up on an existing product line where every unit received this time is free). On the **Pharmacy → Direct Purchase** screen, adding such a line means entering a **Quantity of 0** together with a **Free Quantity greater than 0**.
+Suppliers sometimes deliver an item that is **entirely free** — the invoice shows zero payable units and only a free quantity for that item (for example, a promotional item, or a top-up on an existing product line where every unit received this time is free). On the **Pharmacy → Procurement → Direct Purchase** screen, adding such a line means entering a **Quantity of 0** together with a **Free Quantity greater than 0**.
 
 By default this is blocked — Direct Purchase requires **Quantity** to be greater than zero for every item line, regardless of Free Quantity. This page explains the application option that lifts that restriction, and when to use it.
 

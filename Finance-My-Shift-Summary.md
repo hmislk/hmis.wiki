@@ -63,7 +63,7 @@ Before ending your shift:
 
 Supervisors and finance managers can view shift summaries for any cashier:
 
-1. Navigate to Reports → Cashier Shift Summary.
+1. Navigate to Reports → **Reports** → **Cashier Reports** tab → **12. Shift End Summary**.
 2. Select the cashier and date range.
 3. All shifts in the period are listed with totals.
 

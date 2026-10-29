@@ -12,14 +12,14 @@ The antibiotic panel for a microbiology investigation is configured by the lab a
 
 ## Entering Sensitivity Results for a Single Organism
 
-1. Open the microbiology report entry screen (from **Menu > Lab > Report Management > New Report**).
+1. Open the microbiology report entry screen (search for it in **Lab → Report Management** and open it).
 2. Scroll to the **Sensitivity** or antibiotic panel section.
 3. For each antibiotic in the panel, select the result from the dropdown:
    - **SENSITIVE** — The organism is susceptible.
    - **RESISTANT** — The organism is not inhibited.
    - **Intermediate** — Intermediate susceptibility.
 4. If an antibiotic was not tested (not applicable for this organism), leave the field empty.
-5. Click **Save Report** to save the draft.
+5. Click **Save** to save the draft.
 
 ---
 

@@ -33,7 +33,7 @@ Supplier Payment
 
 ### Supplier / Vendor Management
 
-Suppliers and vendors are registered in the system as **Credit Companies** (a type of Institution). There is no separate vendor master — all supplier records are managed through **Administration → Manage Credit Companies**.
+Suppliers and vendors are registered in the system as **Credit Companies** (a type of Institution). There is no separate vendor master — all supplier records are managed through **Administration → Manage Institutions → Manage** tab → **Credit Companies**.
 
 Each supplier record holds:
 - Institution name and code

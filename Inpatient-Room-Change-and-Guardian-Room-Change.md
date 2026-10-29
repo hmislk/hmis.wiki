@@ -6,7 +6,7 @@ Room Change moves a currently admitted patient from one room to another. Guardia
 
 ## Room Change
 
-**Page:** `Inpatient → Room → Room Change`  
+**Page:** Inpatient → Room → **Room Change (Deprecated)**  
 **XHTML:** `/inward/inward_room_change.xhtml`  
 **Controller:** `RoomChangeController.recreate()`  
 **Privilege:** `InwardRoomRoomChange`
@@ -36,7 +36,7 @@ Room Change moves a currently admitted patient from one room to another. Guardia
 
 ## Guardian Room Change
 
-**Page:** `Inpatient → Room → Guardian Room Change`  
+**Page:** Inpatient → Room → **Guardian Room Change (Deprecated)**  
 **XHTML:** `/inward/inward_room_change_guardian.xhtml`  
 **Controller:** `RoomChangeController.recreate()`  
 **Privilege:** `InwardRoomGurdianRoomChange`

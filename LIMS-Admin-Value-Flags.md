@@ -15,73 +15,56 @@ Use flags when:
 
 ## Accessing Flag Configuration
 
-1. Go to **Menu > Admin > LIMS > Investigations**.
-2. Open the investigation and then open the specific item (parameter).
-3. Go to the **Flags** sub-tab (or click **Add Flag**).
+1. Go to **Administration → Manage Lab Services → Manage Investigations** tab → **Manage Investigations**.
+2. Select the investigation and click **Flags**. The **Manage Flag** page opens.
 
 ---
 
 ## Adding a Flag
 
-1. Click **Add Flag**.
-2. Fill in the following fields:
+1. **Select Flag** (the flag field) and **Select Value** (the result field it checks).
+2. Fill in the trigger conditions and messages below.
 
-### Trigger Conditions
+### Range and patient group
 
 | Field | Description |
 |---|---|
-| **From value** | The lower bound of the value range that triggers this flag |
-| **To value** | The upper bound of the value range that triggers this flag |
-| **Sex** | **Male**, **Female**, or **Any** — restricts the flag to a specific sex |
-| **From age** | Minimum patient age for this flag to apply |
-| **To age** | Maximum patient age for this flag to apply |
-
-**Example:** A flag for critically high serum potassium in adults:
-- From value: 6.0
-- To value: 99.9 (no practical upper limit)
-- Sex: Any
-- From age: 18
-- To age: 120
+| **Sex** | **Male** or **Female**. A rule applies only to patients of that sex, so add one rule for each sex |
+| **From Age** / **To Age** | The patient age range for this rule, **in days** (for example 6570 to 43800 for 18 to 120 years) |
+| **From Value** / **To Value** | The normal range. Below **From Value** shows the low message; above **To Value** shows the high message; in between shows the within-range message |
 
 ### Messages
 
-Configure up to four independent messages. Each message can be independently switched on or off using the corresponding display toggle:
+| Field | When it is shown |
+|---|---|
+| **Message if Low** | The value is below **From Value** |
+| **Message if High** | The value is above **To Value** |
+| **Message if Within the Range** | The value is between the two |
 
-| Message field | Toggle field | When displayed |
-|---|---|---|
-| **Flag message** | Display flag message | Whenever the flag condition is met |
-| **High message** | Display high message | When the value is above the high threshold |
-| **Low message** | Display low message | When the value is below the low threshold |
-| **Normal message** | Display normal message | When the value is within the normal range (optional — rarely used) |
+For a text result, the high message is shown when the text matches the rule's **Max Value**, and the low message when it matches its **Min Value**. Set these in the **Flag List** columns after saving the rule.
 
-**Example messages:**
-- Flag message: "CRITICAL VALUE — Notify the requesting physician immediately"
-- High message: "Critically high potassium — risk of cardiac arrhythmia"
-- Low message: "Critically low haemoglobin — consider urgent transfusion"
-
-3. Enable the display toggle for each message you want to appear.
-4. Click **Save Flag**.
+3. Click **Save**. The rule appears in the **Flag List**, where **Filter by Flag** shows only the rules for one flag and **Remove** deletes a rule.
 
 ---
 
-## Multiple Flags on One Parameter
+## Example: serum potassium, adults
 
-You can add multiple flags to the same parameter to cover different value ranges or age/sex groups. For example, a haemoglobin parameter might have:
+Add two rules (one **Male**, one **Female**) with From Age 6570, To Age 43800, From Value 3.5, To Value 5.1, and:
+- Message if Low: "L"
+- Message if High: "H"
+- Message if Within the Range: left empty
 
-| Flag | From value | To value | Sex | Message |
-|---|---|---|---|---|
-| Critical low (female) | 0 | 7.0 | Female | "Critically low — urgent review required" |
-| Critical low (male) | 0 | 8.0 | Male | "Critically low — urgent review required" |
-| Critical high | 20.0 | 99.9 | Any | "Critically high — consider polycythaemia" |
+## Several rules for one flag
+
+Add more rules for other age groups. The first rule whose sex and age match the patient is used, so make the age ranges not overlap.
 
 ---
 
 ## How Flags Appear During Result Entry
 
 When an MLT enters a value that meets a flag condition:
-- The flag message appears next to the value field on the result entry screen.
-- The message is highlighted (typically in red for critical high, or a contrasting colour for low).
-- The MLT can still save and approve the report — flags are informational by default unless a validation rule also blocks approval.
+- The matching message fills the flag field of the report.
+- The MLT can still save and approve the report. Flags are informational; they do not block approval.
 
 ---
 

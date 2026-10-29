@@ -18,7 +18,7 @@ Check the following before clicking **Approve**:
 
 ## Approving the Report
 
-1. Open the report in **Menu > Lab > Report Management**.
+1. Open the report in **Lab → Report Management**.
 2. Review all entered values on screen.
 3. Click **Approve**.
 4. If any required fields are empty (as configured by the lab administrator), the system will show a validation warning. Fill in the missing values and click **Approve** again.

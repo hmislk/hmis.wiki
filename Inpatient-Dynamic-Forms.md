@@ -16,7 +16,7 @@ This page covers the navigation for both, end to end.
 ## Before you start: privileges
 
 Two privileges control access. Grant them under
-**Administration → Users → (Role or User) → Privileges**, in the privilege tree at
+**Administration → Manage Users** → **User Roles** (for a role) or **View Staff Users** (for a user) → **Manage Privileges**, in the privilege tree at
 **Inward → Forms**:
 
 | Privilege | What it unlocks |

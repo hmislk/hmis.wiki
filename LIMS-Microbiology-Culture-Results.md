@@ -14,7 +14,7 @@ This article walks through the step-by-step process of entering culture and orga
 
 ## Opening the Microbiology Report
 
-1. Go to **Menu > Lab > Report Management**.
+1. Go to **Lab → Report Management**.
 2. Search for the patient's investigation using the filters (patient name, order number, date range, or investigation name).
 3. Click **New Report** next to the microbiology investigation. The microbiology result entry screen opens.
 
@@ -35,7 +35,7 @@ The top section of the microbiology report contains free-text (memo) fields wher
    - "Growth on blood agar — non-haemolytic colonies"
    - "Gram-positive cocci in clusters"
 3. These notes are saved with the report and appear on the printed output.
-4. Click **Save Report** to save the draft. You can return to add more findings as incubation continues.
+4. Click **Save** to save the draft. You can return to add more findings as incubation continues.
 
 ---
 
@@ -68,7 +68,7 @@ If no organism is isolated after the full incubation period:
 Microbiology cultures require incubation time — you may need to save partial results and return later to complete the report:
 
 1. Enter whatever findings are available (preliminary culture observations, partial identification).
-2. Click **Save Report**. The report is saved as a draft.
+2. Click **Save**. The report is saved as a draft.
 3. Return to the same investigation later (search by patient name or order number) and click the existing report to reopen and continue editing.
 4. Approve the report only when the culture is complete and all results are final.
 

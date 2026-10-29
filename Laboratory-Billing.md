@@ -6,7 +6,7 @@ Laboratory tests are ordered and billed through the HMIS billing module. A bill 
 
 ## Billing from OPD (Outpatient)
 
-1. Go to **Menu > Lab > Lab Bill** or open the patient's OPD encounter.
+1. Go to **Lab → Billing → Lab Billing** or open the patient's OPD encounter.
 2. Search for the patient by name, registration number, or mobile number and select the correct record.
 3. In the **Investigation** search field, type a few letters of the test name and select from the dropdown. Repeat for each test required.
 4. Review the fee breakdown: the system shows the laboratory fee, reagent fee, and total for each item.
@@ -21,7 +21,7 @@ The system generates a bill number and a barcode. The bill status moves to **Ord
 
 ## Billing from an Inpatient Ward
 
-1. Open the patient's **Bed Head Ticket (BHT)** or go to **Menu > Inward > Lab Orders**.
+1. Open the patient's **Bed Head Ticket (BHT)** or go to **Lab → Billing → Inpatient Billing**.
 2. Select the patient from the active inpatient list.
 3. Add investigations the same way as OPD billing.
 4. The bill is linked to the inpatient admission. Lab charges are consolidated into the final discharge bill.
@@ -32,7 +32,7 @@ The system generates a bill number and a barcode. The bill status moves to **Ord
 
 For walk-in patients, the cashier can create a lab bill directly:
 
-1. Go to **Menu > Lab > Cashier Billing**.
+1. Go to **Lab → Billing → Billing for Cashier**.
 2. Search for or register the patient.
 3. Add investigations, select payment method, and save.
 

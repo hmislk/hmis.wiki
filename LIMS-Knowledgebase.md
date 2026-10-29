@@ -27,7 +27,7 @@ You need the **Sample Collection** privilege. Ask your system administrator to a
 - If the printer still does not respond, check the printer driver on the workstation or contact your IT department.
 
 ### I approved a report by mistake. Can I undo it?
-Yes. Open the report and click **Cancel Authorisation**. You must provide a reason. The report reverts to draft status and can be edited and re-approved. The cancellation is logged, and the lab manager may be notified by email depending on your configuration.
+Yes. Open the report and click **Cancel Approval**. You must provide a reason. The report reverts to draft status and can be edited and re-approved. The cancellation is logged, and the lab manager may be notified by email depending on your configuration.
 
 ### The patient did not receive the SMS notification.
 - Check that the patient's mobile number is correctly registered.
@@ -64,7 +64,7 @@ Contact your lab administrator. They can create a new investigation with the req
 Enable the **Bypass Sample Workflow** option on the investigation. This allows results to be entered directly after billing without marking collection, transport, or reception. Go to the investigation configuration and tick **Bypass Sample Workflow**.
 
 ### The Laboratory Dashboard is not appearing as the default home screen.
-The configuration key **"The system uses the Laboratory Dashboard as its default interface"** must be enabled. Go to **Menu > Admin > Configuration** and set this key to true for the relevant institution or department.
+The configuration key **"The system uses the Laboratory Dashboard as its default interface"** must be enabled. Go to **Administration → Manage Institutions → Preferences → Application Options** and set this key to true.
 
 ### How do I prevent a report being approved when a field is empty?
 Configure the **Cannot approve if value is empty** validation rule on the relevant investigation item. See [Investigation Validation Rules](https://github.com/hmislk/hmis/wiki/LIMS-Admin-Investigation-Validation).

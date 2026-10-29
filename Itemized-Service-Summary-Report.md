@@ -7,7 +7,7 @@ The **Itemized Service Summary - OPD and Inward (Fast - DTO-Based)** report list
 Cancelled and refunded service bills appear as a **separate negative row** (same item, negative Count and negative fee/value columns) rather than a flag on the original row. The report's Grand Total nets a cancellation against its original billing automatically — a fully cancelled service nets to `0.00` across every total column.
 
 **Path:** Inpatient Analytics → **Service Reports** tab → **Itemized Service Summary - OPD and Inward (Fast - DTO-Based)**
-**Full click path:** Inward → Reports/Analytics icon → **Inpatient Analytics** → **Service Reports** tab → **Itemized Service Summary - OPD and Inward (Fast - DTO-Based)**
+**Full click path:** Inpatient → **Inpatient Analytics** → **Service Reports** tab → **Itemized Service Summary - OPD and Inward (Fast - DTO-Based)**
 **XHTML:** `/inward/inward_itemized_service_summary_dto.xhtml`
 **Controller:** `SearchController` — `createCombinedItemizedServiceSummaryDto()`
 **Service layer:** `BillService.fetchItemizedServiceInstanceDTOs(...)`

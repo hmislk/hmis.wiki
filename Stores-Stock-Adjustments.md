@@ -17,7 +17,7 @@ The Stores module supports several types of adjustments:
 
 ## Department Stock Adjustment
 
-**Navigation:** Stores → Transactions → Adjustment (Department)
+**Navigation:** Store → **Adjustments** → **Department Stock (QTY)**
 
 **Steps:**
 1. Select the store department.
@@ -36,7 +36,7 @@ The system creates an adjustment record showing the before/after quantities.
 
 Used when items are allocated to specific staff members and a discrepancy is found.
 
-**Navigation:** Stores → Transactions → Adjustment (Staff)
+**Navigation:** Store → **Adjustments** → **Staff Stock Adjustment**
 
 ---
 
@@ -44,7 +44,7 @@ Used when items are allocated to specific staff members and a discrepancy is fou
 
 Corrects the purchase cost of items already in stock when the original cost was entered incorrectly.
 
-**Navigation:** Stores → Transactions → Adjustment (Purchase Rate)
+**Navigation:** Store → **Adjustments** → **Purchase Rate**
 
 > **Caution:** Purchase rate adjustments affect stock valuation and financial reports. Ensure approval from the finance department before making changes.
 
@@ -54,7 +54,7 @@ Corrects the purchase cost of items already in stock when the original cost was 
 
 Corrects the selling price of store items.
 
-**Navigation:** Stores → Transactions → Adjustment (Retail Sale Rate)
+**Navigation:** Store → **Adjustments** → **Sale Rate**
 
 ---
 
@@ -74,7 +74,7 @@ While the system does not have a dedicated store-level stock count workflow (unl
 
 All adjustments are logged and can be reported.
 
-**Navigation:** Stores → Reports → Adjustment Reports
+**Navigation:** Store → **Adjustments** → **Search Adjustment Bills**
 
 ---
 

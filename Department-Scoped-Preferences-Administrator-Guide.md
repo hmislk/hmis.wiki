@@ -17,7 +17,7 @@ Log in to HMIS with your department admin credentials.
 
 ### Step 2: Navigate to Department Preferences
 
-**Menu Path:** Administration → Department Preferences
+**Menu Path:** Administration → Manage Institutions → Department Preferences
 
 Or go directly to: `http://localhost:9090/rh/faces/admin/department_preferences`
 

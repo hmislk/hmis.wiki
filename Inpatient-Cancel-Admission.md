@@ -2,7 +2,7 @@
 
 Cancelling an admission voids the BHT and removes the patient from the active admission list. This is used when an admission was created in error and no clinical or financial activity has occurred against it.
 
-**Entry point:** Inpatient → Edit Admission Details → (select the admission) → Inpatient Dashboard → Cancel Admission  
+**Entry point:** Inpatient → Admissions → Edit Admission Details → (select the admission) → Inpatient Dashboard → Cancel Admission  
 **Controller:** `BhtEditController.navigateToCancelAdmission()`  
 **Privilege:** `InwardAdmissionCancel`
 

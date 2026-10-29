@@ -21,7 +21,7 @@ In such cases, the money itself is **not missing** — the institution has alrea
 
 ### 1. During Handover — Marking Proof as Missing
 
-On the payment selection screen (`Menu > Financial Transaction Manager > Shift Management > Handover Current Shift`, then drill into a non-cash payment method):
+On the payment selection screen (`Payments → Financial Transaction Manager → Shift tab → Handover Current Shift`, then drill into a non-cash payment method):
 
 Each payment row has two checkboxes:
 
@@ -67,7 +67,7 @@ A **Handover Proof Missing Settlement** bill is created and the original bill is
 |-----------|---------|-------------|
 | `Settle Handover Proof Missing` | Finance | Supervisors, Finance Managers |
 
-This privilege must be assigned via `Menu > Administration > User Roles`.
+This privilege must be assigned via `Administration → Manage Users → Manage Users tab → User Roles`.
 
 ---
 

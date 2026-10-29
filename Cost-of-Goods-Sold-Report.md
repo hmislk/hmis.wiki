@@ -8,7 +8,7 @@ This page focuses on the two rows that cover inpatient (BHT) pharmacy movement �
 
 ## Where to Find It
 
-**Analytics/Reports → Inventory Reports → Cost Of Goods Sold**, or navigate directly to `reports/inventoryReports/cost_of_goods_sold.xhtml`. Set a date range, optionally narrow to one **Department** (e.g. a single pharmacy), and click **Process**.
+**Reports → Reports → Inventory Reports** tab → **4. Cost Of Good Sold**, or navigate directly to `reports/inventoryReports/cost_of_goods_sold.xhtml`. Set a date range, optionally narrow to one **Department** (e.g. a single pharmacy), and click **Process**.
 
 > Scoping to a single department matters here: the two legs of an inpatient movement (issuing pharmacy vs. receiving/returning ward) live in *different* departments. A whole-hospital run nets both legs to ~0, which can hide a miscategorized row that a single-department run would expose immediately.
 

@@ -22,7 +22,7 @@ TAT is the time elapsed between two defined events in the test lifecycle. The LI
 
 ## Accessing TAT Reports
 
-1. Go to **Menu > Lab > Summaries**.
+1. Go to **Lab → Lab Analytics**.
 2. Select the **TAT Report** or **Turnaround Time** option (the exact label may vary).
 3. Set the filters:
    - **Date range** — the period to analyse.

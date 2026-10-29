@@ -8,7 +8,7 @@ See [Add Services and Investigations](Add-services-and-Investigations) for the e
 
 ## Accessing the Page Configuration
 
-1. Open **Inward → Services and Items → Add Services and Investigations** and select a patient (or click through from the Nursing WorkBench)
+1. Open **Inpatient → Services & Items → Add Services & Investigations** and select a patient (or click through from the Nursing WorkBench)
 2. In the panel header, next to "Inward Add Services", click **Config** (only visible to users holding the **Admin** privilege)
 3. This opens **Page Configuration Management**, listing every configuration option and privilege used on this page, with each option's current value and scope
 
@@ -27,7 +27,7 @@ This mirrors OPD Billing's site-based fee option:
 
 Because the key is scoped **per department**, you can turn this on for one ward without affecting any other ward — unlike the underlying flag before this option was made discoverable, which was a single application-wide switch.
 
-**Where to set up the actual site fee amounts:** Administration → Manage Pricing → Fees for Sites (see [Site-Level Fees](Admin-Site-Level-Fees)). Turning this configuration option on only changes *which* fee is picked; it does not create fee data by itself — make sure the relevant items have site fees configured for the department's site before enabling it, or those items will keep falling back to their base fee.
+**Where to set up the actual site fee amounts:** Administration → Manage Pricing → Individual Fee Management tab → Sites Fees (see [Site-Level Fees](Admin-Site-Level-Fees)). Turning this configuration option on only changes *which* fee is picked; it does not create fee data by itself — make sure the relevant items have site fees configured for the department's site before enabling it, or those items will keep falling back to their base fee.
 
 See [Pricing in OPD](Price-in-OPD) for a side-by-side comparison with how OPD Billing resolves fees (OPD additionally supports a department-specific fee option, which this page does not yet have).
 

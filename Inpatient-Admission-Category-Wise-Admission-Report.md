@@ -2,7 +2,7 @@
 
 Lists the inpatient admissions in a date range, grouped by admission category. Each row shows the admission's advance, professional fees, hospital, sponsor and patient amounts, discount, invoice amount and balances. Use it to compare categories, or to check what is still owed on the admissions of one department or sponsor.
 
-**Page:** Reports → **Inpatient Reports** tab → **4. Admission Category Wise Admission**
+**Page:** Reports → Reports → **Inpatient Reports** tab → **4. Admission Category Wise Admission**
 **Privilege:** *Reports Page - 4. Admission Category Wise Admission*
 **Favorite key:** `admissionCategoryWiseAdmission` (star it to also pin it to the ⭐ Favorites tab)
 

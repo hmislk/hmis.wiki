@@ -8,7 +8,7 @@ The report shows **only stock that is actually on hand** — a batch only appear
 
 ## How to Open the Report
 
-1. Go to **Reports** → **Inventory Reports**.
+1. Go to **Reports** → **Reports** → **Inventory Reports**.
 2. Click **13. Expiry Item Report**.
 
 You need the **ReportsExpiryItem** privilege to see this button.

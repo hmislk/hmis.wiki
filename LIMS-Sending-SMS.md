@@ -39,7 +39,7 @@ An SMS is **not** sent in the following cases:
 
 Lab staff can check whether an SMS was sent for a specific investigation:
 
-1. Open the investigation from **Menu > Lab > Report Management**.
+1. Open the investigation from **Lab → Report Management**.
 2. Look for the **Notifications** section in the investigation detail view.
 3. The system displays whether an SMS was sent and the delivery timestamp.
 

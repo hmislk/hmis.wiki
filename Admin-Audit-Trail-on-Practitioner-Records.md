@@ -108,7 +108,7 @@ Selecting a different person in the list snapshots the current values so the "be
 ### Where to read these events
 
 Person edit events appear in the **All Audit Events** viewer:
-**Administration → Manage Metadata → Audit → Audit Event History**. Set the date range and click **Search**. Look for events with the action **`updatePerson`** (edits) or **`createPerson`** (new records) and entity type **Person**. The *Differences* column shows each changed field as `Before: … , After: …`.
+**Administration → Manage Metadata → Audit** tab → **All Audit Events** (the Audit Event History page). Set the date range and click **Search**. Look for events with the action **`updatePerson`** (edits) or **`createPerson`** (new records) and entity type **Person**. The *Differences* column shows each changed field as `Before: … , After: …`.
 
 ![Person update audit event in the Audit Event History viewer](Admin-Audit-Trail-on-Practitioner-Records-updatePerson.png)
 

@@ -23,7 +23,7 @@ Corporate membership reuses the existing membership infrastructure:
 
 ### Step 1 — Create a Corporate Membership Scheme
 
-1. Go to **Admin → Pricing → Membership Schemes** (or via the Membership menu → scheme admin page)
+1. Go to **Administration → Manage Pricing → Manage Discount Schemes** tab → **Membership Schemes** (or **Administration → Membership Administration → Manage Discounts** tab → **Membership Schemes**)
 2. Click **Add**
 3. Enter the scheme **Name** (e.g. "Hemas Staff 2025")
 4. Enter the scheme **Code**

@@ -28,7 +28,7 @@ Use the Goods in Transit report when:
 
 ### Accessing the Report
 
-1. From the main menu, go to **Reports** → **Inventory Reports**
+1. From the main menu, go to **Reports** → **Reports** → **Inventory Reports**
 2. Click **Goods in Transit**
 3. The report page loads with filter options
 

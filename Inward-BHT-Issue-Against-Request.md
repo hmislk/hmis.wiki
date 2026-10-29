@@ -24,7 +24,7 @@ Use this screen when:
 
 ### Opening a Request for Issue
 
-1. Navigate to **Inward** → **Pharmacy** → **BHT Issue Request List**
+1. Navigate to **Inpatient** → **Pharmacy** → **BHT Issue Requests**
    (`ward_pharmacy_bht_issue_request_list_for_issue.xhtml`)
 2. Search by date range, **Request No**, or **BHT No**, using **Search
    All** / **Search Not Issued** / **Search Issued Only** as needed

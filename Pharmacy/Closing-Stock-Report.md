@@ -55,7 +55,7 @@ Shows individual batches with detailed information.
 
 ### Step 1: Access the Report
 
-1. Navigate to **Reports** → **Inventory Reports** → **Closing Stock Report**
+1. Navigate to **Reports** → **Reports** → **Inventory Reports** → **Closing Stock Report**
 2. Select either **Opening Stock** or **Closing Stock** template
 
 ### Step 2: Select Date

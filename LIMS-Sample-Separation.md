@@ -18,7 +18,7 @@ If all tests can be run from a single container without splitting, separation is
 
 ## How to Separate a Sample
 
-1. Go to **Menu > Lab > Sample Management** or the **Laboratory Dashboard > Samples** tab.
+1. Go to **Lab → Sample Management** or the **Laboratory Dashboard > Samples** tab.
 2. Search for the investigation or sample by bill barcode, patient name, or sample status.
 3. Select the investigation you want to separate.
 4. Click **Separate Sample** (or **Divide Sample**).

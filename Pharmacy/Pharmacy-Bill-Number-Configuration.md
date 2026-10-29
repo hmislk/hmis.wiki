@@ -22,7 +22,7 @@ Configure bill numbers when you need:
 
 ### Step 1: Access System Configuration
 1. Log in as a system administrator
-2. Navigate to **Admin** → **Manage Institutions** → **Preferances**  → **Configuration Options**
+2. Navigate to **Administration** → **Manage Institutions** → **Preferences** → **Application Options**
 3. Look for configuration options starting with "Bill Number Generation Strategy"
 
 ### Step 2: Find Bill Number Options
@@ -96,21 +96,21 @@ The configuration options are organized by:
 
 ### Example 1: Enable Department + Institution Format for Purchase Orders
 
-1. **Access Configuration**: Admin → System Configuration → Application Configuration
+1. **Access Configuration**: Administration → Manage Institutions → Preferences → Application Options
 2. **Find Option**: `Bill Number Generation Strategy for Pharmacy Purchase Order Request - Prefix + Department Code + Institution Code + Year + Yearly Number`
 3. **Set Value**: `true`
 4. **Result**: Purchase order numbers will be formatted as `POR/ICU/MPH/25/000001`
 
 ### Example 2: Enable Institution-Wide Format for GRN
 
-1. **Access Configuration**: Admin → System Configuration → Application Configuration
+1. **Access Configuration**: Administration → Manage Institutions → Preferences → Application Options
 2. **Find Option**: `Bill Number Generation Strategy for Pharmacy GRN - Prefix + Institution Code + Year + Yearly Number`
 3. **Set Value**: `true`
 4. **Result**: GRN numbers will be formatted as `GRN/MPH/25/000001`
 
 ### Example 3: Change Bill Number Prefix
 
-1. **Access Configuration**: Admin → System Configuration → Application Configuration
+1. **Access Configuration**: Administration → Manage Institutions → Preferences → Application Options
 2. **Find Option**: `Bill Number Suffix for Purchase Order Request`
 3. **Change Value**: From `POR` to `PUR`
 4. **Result**: Purchase order numbers will use `PUR` instead of `POR`
@@ -191,19 +191,19 @@ The configuration options are organized by:
 
 ### Custom Institution Codes
 Institution codes are derived from your institution setup in the system. To change them:
-1. Navigate to **Admin** → **Institution Management**
+1. Go to **Administration** → **Manage Institutions** → **Manage** tab → **Manage Institutions**
 2. Edit your institution
 3. Update the institution code field
 
 ### Custom Department Codes
 Department codes are derived from your department setup:
-1. Navigate to **Admin** → **Department Management**
+1. Go to **Administration** → **Manage Institutions** → **Manage** tab → **Manage Departments (Own)**
 2. Edit the department
 3. Update the department code field
 
 ### Monitoring Bill Number Usage
 To monitor bill number patterns:
-1. Use **Reports** → **Bill Analysis**
+1. Use **Pharmacy** → **Pharmacy Bill Search by Bill Type**
 2. Filter by date range and bill type
 3. Review bill number sequences for gaps or issues
 

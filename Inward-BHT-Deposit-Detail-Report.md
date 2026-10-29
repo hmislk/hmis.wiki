@@ -28,7 +28,7 @@ report doesn't show directly.
 
 ## Where to Find It
 
-**Inward → Admissions → Inpatient Analytics → Payment Reports → BHT Deposit
+**Inpatient → Inpatient Analytics → Payment Reports → BHT Deposit
 Detail**
 
 ## Filters

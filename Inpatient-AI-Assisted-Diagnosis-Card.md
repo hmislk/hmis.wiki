@@ -121,7 +121,7 @@ Multiple cards can be saved for the same BHT — for example, a general discharg
 
 ## Configuration
 
-Three application-level settings control the AI connection. Set via **Admin → Application Configuration**:
+Three application-level settings control the AI connection. Set via **Administration → Manage Institutions → Preferences → Application Options**:
 
 | Config Key | Purpose | Default |
 |---|---|---|

@@ -39,7 +39,7 @@ The institution is immediately restored to active status and will reappear in dr
 ## Deactivating an Institution
 
 To deactivate (retire) an institution without deleting it, do so from the institution list or edit form:
-1. Open **Administration** → **Manage Institutions** → **Institutions**
+1. Open **Administration** → **Manage Institutions** → **Manage** tab → **Activate Institutions**
 2. Select the institution
 3. Edit the record and use the deactivation/retire option
 

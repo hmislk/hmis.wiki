@@ -34,7 +34,7 @@ Users must hold the **Merge Patients** (`MergePatients`) privilege. Grant it via
 
 Use when you have already identified two specific duplicate patients.
 
-1. Open **Administration → Manage Metadata → Patient Data Management → Manual Merge**
+1. Open **Administration → Manage Metadata → Patient Data Management** tab → **Patient Data Management** → **Manual Merge** tab
 2. Search for and select the **Primary Patient** (the record to keep)
 3. Search for and select the **Secondary Patient** (the duplicate to deactivate)
 4. Review the side-by-side demographics preview
@@ -135,7 +135,7 @@ Unmerging the B→A merge only undoes that specific merge. The C→B merge remai
 
 ## Merge History
 
-**Administration → Manage Metadata → Patient Data Management → Merge History** shows all past merge events.
+**Administration → Manage Metadata → Patient Data Management** tab → **Patient Data Management** → **Merge History** tab shows all past merge events.
 
 ### Filters
 

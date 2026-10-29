@@ -29,7 +29,7 @@ This guide provides hospital administrators with information about patient depos
 ## 🏥 Patient Deposit Management Pages
 
 ### **1. Patient Deposit Management Dashboard**
-**Navigation**: Menu > Payment > Patient Deposit Management
+**Navigation**: Payments → Patient Deposit Management
 
 **Function**: Main navigation hub for all patient deposit operations
 **Department Compliance**: ✅ **COMPLIANT** - Navigation only, no data filtering required
@@ -38,7 +38,7 @@ This guide provides hospital administrators with information about patient depos
 ---
 
 ### **2. Accept Patient Deposits**
-**Navigation**: Menu > Payment > Patient Deposit Management > Accept Patient Deposits
+**Navigation**: Payments → Patient Deposit Management → Manage tab → Accept Patient Deposits
 
 **Function**: Staff can accept and process patient deposits
 **Department Compliance**: ✅ **FULLY COMPLIANT**
@@ -50,7 +50,7 @@ This guide provides hospital administrators with information about patient depos
 ---
 
 ### **3. Search Patient Deposits**
-**Navigation**: Menu > Payment > Patient Deposit Management > Search Patient Deposits
+**Navigation**: Payments → Patient Deposit Management → Manage tab → Search Patient Deposits
 
 **Function**: Search and view existing patient deposits
 **Department Compliance**: ✅ **FULLY COMPLIANT**
@@ -62,7 +62,7 @@ This guide provides hospital administrators with information about patient depos
 ---
 
 ### **4. Return Patient Deposits**
-**Navigation**: Menu > Payment > Patient Deposit Management > Return Patient Deposits
+**Navigation**: Payments → Patient Deposit Management → Manage tab → Return Patient Deposits
 
 **Function**: Process patient deposit returns/refunds
 **Department Compliance**: ✅ **FULLY COMPLIANT**
@@ -88,7 +88,7 @@ This guide provides hospital administrators with information about patient depos
 ## 💊 Patient Deposit Utilization in Billing
 
 ### **6. Pharmacy Retail Sale**
-**Navigation**: Menu > Pharmacy > Retail Sale
+**Navigation**: Pharmacy → Sale → Retail Sale
 
 **Function**: Use patient deposits to pay for pharmacy retail sales
 **Department Compliance**: ✅ **FULLY COMPLIANT**
@@ -100,7 +100,7 @@ This guide provides hospital administrators with information about patient depos
 ---
 
 ### **7. Pharmacy Pre-Settlement**
-**Navigation**: Menu > Pharmacy > Pre-Settlement
+**Navigation**: OPD → Cashier → Accept Payments for Pharmacy Bills
 
 **Function**: Use patient deposits for pharmacy bill pre-settlement
 **Department Compliance**: ✅ **FULLY COMPLIANT**
@@ -112,7 +112,7 @@ This guide provides hospital administrators with information about patient depos
 ---
 
 ### **8. OPD Billing**
-**Navigation**: Menu > OPD > Billing > OPD Billing
+**Navigation**: OPD → Billing → OPD Billing
 
 **Function**: Use patient deposits to pay for OPD services
 **Department Compliance**: ✅ **FULLY COMPLIANT**
@@ -125,7 +125,7 @@ This guide provides hospital administrators with information about patient depos
 ## 📊 Financial Reporting
 
 ### **9. Daily Return Financial Report**
-**Navigation**: Menu > Reports > Financial Reports > Daily Return
+**Navigation**: Reports → Reports → Financial Reports tab → Daily return
 
 **Function**: Generate comprehensive daily financial reports including patient deposit data
 **Department Compliance**: ✅ **FULLY COMPLIANT**

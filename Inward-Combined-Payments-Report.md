@@ -9,7 +9,7 @@ period can be reconciled in one view.
 
 ## Where to Find It
 
-**Inward → Admissions → Inpatient Analytics → Payment Reports → Combined
+**Inpatient → Inpatient Analytics → Payment Reports → Combined
 Inward Payments**
 
 Like every report on this page, it can be starred so it also appears on the

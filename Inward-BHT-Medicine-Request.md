@@ -15,7 +15,7 @@ Use this feature when:
 
 ### Submitting a New Medicine Request
 
-1. Navigate to **Inward** → **Pharmacy** → **BHT Medicine Request** (or the equivalent menu entry for your ward)
+1. Navigate to **Inpatient** → **Pharmacy** → **Request Medicines from Pharmacy**
 2. Search for the patient using their **BHT number** or name
 3. Select the patient — the admission details will load
 4. In the **Drug Order** section, type the first few letters of the medicine name in the search box and select the correct item from the suggestions
@@ -28,7 +28,7 @@ Use this feature when:
 
 ### Viewing and Reprinting Existing Requests
 
-1. Navigate to **Inward** → **Pharmacy** → **BHT Issue Request List**
+1. Navigate to **Inpatient** → **Pharmacy** → **BHT Issue Requests**
 2. Enter a date range in the **From Date** and **To Date** fields
 3. Optionally enter a **Request No** or **BHT No** to narrow the search
 4. Click **Search All**, **Search Not Issued**, or **Search Issued Only** depending on what you need:
@@ -44,7 +44,7 @@ Use this feature when:
 
 You can cancel a request **only if the pharmacy has not yet issued medicines against it**. Once pharmacy staff have issued, the request is locked and cannot be cancelled.
 
-1. Navigate to **Inward** → **Pharmacy** → **BHT Issue Request List**
+1. Navigate to **Inpatient** → **Pharmacy** → **BHT Issue Requests**
 2. Search for the request (use **Search Not Issued** to find requests that are still cancellable)
 3. Click **View Request** on the relevant row
 4. On the request details page, click the **Cancel Request** button
