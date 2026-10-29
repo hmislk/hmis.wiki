@@ -31,9 +31,9 @@ Each ConfigOption can store different types of values:
 
 | Configuration Level | Navigation Path |
 |---|---|
-| Application-level | Administration → Manage Institutions → Application Options |
-| Institution-level | Administration → Manage Institutions → Institution Options |
-| Department-level | Administration → Manage Institutions → Department Options |
+| Application-level | Administration → Manage Institutions → Preferences → Application Options |
+| Institution-level | Administration → Manage Institutions → Preferences → Institution Options |
+| Department-level | Administration → Manage Institutions → Preferences → Department Options |
 | User-level | Administration → Manage Users → Manage Preferences (for that user) |
 
 ## Configuration Best Practices

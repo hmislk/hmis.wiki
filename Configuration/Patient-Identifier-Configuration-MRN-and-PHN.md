@@ -9,7 +9,7 @@ Open HMIS assigns each patient two distinct identifiers:
 | **MRN** | Medical Record Number | Institution-local | Configured by the hospital |
 | **PHN** | Personal Health Number | National | Sri Lanka Ministry of Health |
 
-Both identifiers are configurable through **Administration → Configuration → Application Options**.
+Both identifiers are configurable through **Administration → Manage Institutions → Preferences → Application Options**.
 
 ---
 
@@ -21,7 +21,7 @@ The MRN is a unique identifier assigned by the hospital at the point of registra
 
 ### MRN Generation Strategies
 
-Go to **Administration → Configuration → Application Options** and search for **MRN** to see all related settings.
+Go to **Administration → Manage Institutions → Preferences → Application Options** and search for **MRN** to see all related settings.
 
 #### Strategy Selection
 
@@ -161,7 +161,7 @@ The system verifies `H04B3KX7MQ2P9R5` is not already stored in any patient recor
 
 ### PHN Configuration Keys
 
-Go to **Administration → Configuration → Application Options** and search for **PHN**.
+Go to **Administration → Manage Institutions → Preferences → Application Options** and search for **PHN**.
 
 | Configuration Key | Type | Default | Description |
 |---|---|---|---|

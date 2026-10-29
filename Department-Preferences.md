@@ -2,7 +2,7 @@
 
 The Department Preferences screen holds bill papers, bill templates and other settings for one department.
 
-**Path:** Administration → Manage Institutions → **Department Preferences** (left-hand panel)
+**Path:** Administration → Manage Institutions → Preferences → **Department Preferences** (left-hand panel)
 
 For department-level configuration options (one department behaves differently from the rest), see [Department-Scoped Preferences](Department-Scoped-Preferences).
 

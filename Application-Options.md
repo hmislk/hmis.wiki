@@ -1,4 +1,4 @@
-Path: Administration > Manage Insttituions > Application Options
+Path: Administration → Manage Institutions → Preferences → Application Options
 
 
 ![screencapture-192-248-19-2-8080-ucfm-faces-admin-institutions-admin-mange-application-options-xhtml-2025-04-09-07_43_24](https://github.com/user-attachments/assets/c1115154-f09f-4d43-a7e2-551da29efb09)

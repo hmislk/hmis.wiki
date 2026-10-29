@@ -34,7 +34,7 @@ Administrators can turn the warning off with the configuration option **Pharmacy
 
 ## Hiding packs (AMPPs) from item selection
 
-Hospitals that never order packs can stop packs from being offered. Set the configuration option **Pharmacy - List Packs (AMPPs) in Item Selection** to **No** (Administration > Manage Institutions > Application Options). The default is **Yes**, which lists packs as before.
+Hospitals that never order packs can stop packs from being offered. Set the configuration option **Pharmacy - List Packs (AMPPs) in Item Selection** to **No** (Administration → Manage Institutions → Preferences → Application Options). The default is **Yes**, which lists packs as before.
 
 When it is set to **No**:
 

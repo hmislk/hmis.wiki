@@ -22,7 +22,7 @@ The same configuration keys are read at three points in the application:
 
 ## Where to Edit These Options
 
-1. Click **Administration** → **Manage Institutions** → **Application Options**
+1. Click **Administration** → **Manage Institutions** → **Preferences** → **Application Options**
 2. Type the **Key** into the filter box (keys are listed below — copy/paste them verbatim, including underscores and capitalisation)
 3. Click the row, change the value, save
 4. Click **Reload Config** in the header — without a reload, sessions continue to use the cached value

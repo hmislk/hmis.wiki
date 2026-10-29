@@ -156,7 +156,7 @@ file is deleted. Fully hands-off.
 
 ## ConfigOption reference
 
-**Where to change them:** *dept-first* options are set per department at **Administration → Manage Institutions → Department Options**. Select the department the cashier logs in to (e.g. **Inward**), select **List Department Options**, type `Raw Text` in the search box, then **Edit**. The rows appear after the first **Print (Raw Text)** from that department. *global* options are at **Administration → Manage Institutions → Application Options**. The **Settings** button on the deposit/payment page only switches the paper format.
+**Where to change them:** *dept-first* options are set per department at **Administration → Manage Institutions → Preferences → Department Options**. Select the department the cashier logs in to (e.g. **Inward**), select **List Department Options**, type `Raw Text` in the search box, then **Edit**. The rows appear after the first **Print (Raw Text)** from that department. *global* options are at **Administration → Manage Institutions → Preferences → Application Options**. The **Settings** button on the deposit/payment page only switches the paper format.
 
 | Key | Type | Default | Scope | Effect |
 |---|---|---|---|---|

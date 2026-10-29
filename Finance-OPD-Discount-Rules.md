@@ -71,5 +71,4 @@ Staff discounts are configured per staff category in the staff discount master. 
 |---|---|
 | Entity | `DiscountScheme`, `DiscountSchemeFee` |
 | Applied by | `PaymentController` / billing controller during bill generation |
-| Override privilege | `BillDiscount` or equivalent |
 | Related | [Payment Schemes](Finance-Payment-Schemes.md), [Pharmacy Channelling Discount Rules](Finance-Pharmacy-Channelling-Discount-Rules.md) |

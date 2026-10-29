@@ -76,7 +76,7 @@ Bundling is **off by default**. Two things switch it on:
 - On the **standard Final Bill** and the **Custom Bill / Custom Bill 2 /
   Custom Bill 3 (Letterhead)** formats, an admin must turn on the
   `Inward Final Bill - Bundle Grouped Charge Types` application setting
-  (Admin → Application Options, or ask CareCode). Until then these prints
+  (Administration → Manage Institutions → Preferences → Application Options, or ask CareCode). Until then these prints
   are byte-for-byte unchanged, regardless of any Final Bill Group values.
 - The **Bundled Custom 1** format always applies the grouping whenever it
   is shown — it has no separate on/off for bundling.
@@ -139,7 +139,7 @@ same way against these keys — no dedicated chat tool was needed.
 
 ## Editing is only possible from this page
 
-These labels are stored as `ConfigOption` entries (key prefix `Inward Charge Type Label - `), which used to also be reachable and editable from the generic **Admin → Application Options** screen. Editing from there created two out-of-sync places to change the same value, so that screen now locks these keys — the Edit/Delete buttons are replaced with a "Managed on Inward Charge Type Labels page" note and any attempt to edit, delete, or CSV-import over one of these keys from Application Options is rejected server-side too. The same lock covers the Report Order, Final Bill Order, and Final Bill Group keys (prefixes `Inward Charge Type Report Order - `, `Inward Charge Type Final Bill Order - `, and `Inward Charge Type Final Bill Group - `), for the same reason:
+These labels are stored as `ConfigOption` entries (key prefix `Inward Charge Type Label - `), which used to also be reachable and editable from the generic **Administration → Manage Institutions → Preferences → Application Options** screen. Editing from there created two out-of-sync places to change the same value, so that screen now locks these keys — the Edit/Delete buttons are replaced with a "Managed on Inward Charge Type Labels page" note and any attempt to edit, delete, or CSV-import over one of these keys from Application Options is rejected server-side too. The same lock covers the Report Order, Final Bill Order, and Final Bill Group keys (prefixes `Inward Charge Type Report Order - `, `Inward Charge Type Final Bill Order - `, and `Inward Charge Type Final Bill Group - `), for the same reason:
 
 ![Application Options screen showing an Inward Charge Type Label key locked with an "Edit this label from Inward > Inward Charge Type Labels instead" note, in place of the usual Edit/Delete buttons](images/23257-application-options-locked.png)
 

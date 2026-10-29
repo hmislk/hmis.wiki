@@ -1,4 +1,4 @@
-Path: Administration > Manage Institutions > Department Options
+Path: Administration → Manage Institutions → Preferences → Department Options
 
 
 ![screencapture-192-248-19-2-8080-ucfm-faces-admin-institutions-admin-mange-department-options-xhtml-2025-04-09-08_08_52](https://github.com/user-attachments/assets/e65d413f-fdf4-4e42-bc66-f85ad3b54f99)

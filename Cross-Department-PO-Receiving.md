@@ -24,7 +24,7 @@ Leave it off (the default) if your hospital always creates and receives POs from
 
 ### Enabling the Setting (Administrator)
 
-1. Navigate to **Administration** → **Manage** → **Application Options**.
+1. Navigate to **Administration** → **Manage Institutions** → **Preferences** → **Application Options**.
 2. Click **List Application Options**.
 3. Type `Cross-Department` into the **Key** filter box.
 4. Find **Pharmacy - Allow Cross-Department PO Receiving** in the list.
@@ -81,7 +81,7 @@ For comparison, a user working in the department that actually created the PO (M
 
 | Setting | Location | Default | Effect |
 |---|---|---|---|
-| **Pharmacy - Allow Cross-Department PO Receiving** | Administration → Manage → Application Options | Off | When on, the Purchase Orders for Receiving list (and its variants) shows POs from every department in the hospital, not just the currently selected one. |
+| **Pharmacy - Allow Cross-Department PO Receiving** | Administration → Manage Institutions → Preferences → Application Options | Off | When on, the Purchase Orders for Receiving list (and its variants) shows POs from every department in the hospital, not just the currently selected one. |
 
 This setting does not change who can create a PO, only who can see and receive it. It also never shows POs from a different hospital/institution — only departments within the same hospital are affected.
 

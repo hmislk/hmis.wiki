@@ -1,6 +1,6 @@
 # Admin — Inpatient Module Behaviour (Config Keys)
 
-The Inpatient module behaviour is controlled by Application Option (config key) settings. These are managed via `Admin → Application Options` (filter by "Inward" or "Admission"). All keys are boolean unless stated otherwise.
+The Inpatient module behaviour is controlled by Application Option (config key) settings. These are managed via `Administration → Manage Institutions → Preferences → Application Options` (filter by "Inward" or "Admission"). All keys are boolean unless stated otherwise.
 
 ---
 

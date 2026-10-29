@@ -21,9 +21,9 @@ When a patient is admitted, the system can handle room assignment and the start 
 
 **Config key:** `Patient admission and room assignment are simultaneous processes.`  
 **Default value:** `true`  
-**Where to set it:** `Admin → Application Options` — search for "simultaneous"
+**Where to set it:** `Administration → Manage Institutions → Preferences → Application Options` — search for "simultaneous"
 
-> **Screenshot:** Admin → Application Options page filtered to "simultaneous", showing the toggle set to either true or false.
+> **Screenshot:** Administration → Manage Institutions → Preferences → Application Options page filtered to "simultaneous", showing the toggle set to either true or false.
 
 - Set to **`true`** for Mode 1 — Simultaneous (the original, common behaviour).
 - Set to **`false`** for Mode 2 — Deferred Ward Acceptance.

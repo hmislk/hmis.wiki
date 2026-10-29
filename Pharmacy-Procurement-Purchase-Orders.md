@@ -68,11 +68,13 @@ All purchase orders can be listed and reprinted.
 
 A PO that has not yet been received via GRN can be cancelled.
 
-**Navigation:** Pharmacy → Procurement → Cancel PO
+**Navigation:** Pharmacy → **Returns and Cancellations** → **Other Functions** tab → **Multiple Purchase Order Cancellation**
 
-1. Search for the PO by number or date.
-2. Select the PO and click **Cancel**.
+1. Set the date range and click **Search Saved PO** or **Search Finalized PO**.
+2. Tick the POs to cancel and click **Cancel Selected PO**.
 3. A cancelled PO cannot be used for GRN creation.
+
+To stop receiving against a PO without cancelling it, use **PO Close** on the **Create GRN from PO** list (Pharmacy → Procurement → **GRN** tab).
 
 > **Note:** POs that already have GRNs linked cannot be cancelled.
 

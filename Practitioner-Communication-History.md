@@ -28,9 +28,9 @@ Use this screen to see every SMS the system has sent (or tried to send).
 
 **Top menu → Analytics → SMS Reports → All SMS** (the exact menu wording depends on your installation).
 
-Path: `/analytics/sms_list.xhtml`.
+**Path:** Reports → **Analytics** → **SMS** tab → **SMS List**
 
-Privilege required: typically `Analytics` plus an SMS-list privilege if configured.
+Privileges required: `Reports` and `ReportsSearchCashCardOwn`.
 
 ### Filters
 

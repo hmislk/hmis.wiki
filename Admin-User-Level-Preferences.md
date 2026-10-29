@@ -33,7 +33,7 @@ User-level preferences are the most personal layer of configuration in HMIS. The
 
 In addition to the preferences form, users can have ConfigOption records at the USER scope. These are managed via the **User Options** page in the institution administration index.
 
-Navigate to **Administration** → **Manage Institutions** → **User Options** to manage user-scoped ConfigOption records. This allows the same key-value configuration pattern as institution and department options, but applied per user.
+Navigate to **Administration** → **Manage Institutions** → **Preferences** → **User Options** to manage user-scoped ConfigOption records. This allows the same key-value configuration pattern as institution and department options, but applied per user.
 
 ## Scope Priority Reminder
 

@@ -4,7 +4,7 @@
 
 The **Add Services and Investigations** page is where ward/billing staff charge an admitted patient's BHT for services, investigations, and other inward charges — lab tests, scans, doctor charges, ambulance charges, and similar. Selecting an item adds its configured fee(s) to a running cart; clicking **Settle** turns the cart into a real bill against the patient's BHT.
 
-**Path:** Inward → Services and Items → Add Services and Investigations
+**Path:** Inpatient → **Services & Items** → **Add Services & Investigations**
 
 ## When to Use
 

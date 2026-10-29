@@ -40,7 +40,7 @@ The two admission types above are only an example — the counters split by what
 
 ## Enabling the setting
 
-1. Go to **Administration → Manage Institutions → Application Options**.
+1. Go to **Administration → Manage Institutions → Preferences → Application Options**.
 2. Click **List Application Options**, then filter the **Key** column for `Unique Serial Per Admission`.
 3. Click **Edit Option** on the row for `Bill Number Generation Strategy - Unique Serial Per Admission Type for Inward Payments`.
 4. Toggle **Key Value** to **On**.

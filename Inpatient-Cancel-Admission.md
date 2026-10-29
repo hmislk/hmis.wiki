@@ -39,7 +39,7 @@ The BHT record itself is retained in the database for audit purposes — cancell
 
 ## Giving the BHT Number Back to the Sequence
 
-When the application option **Return BHT Number of a Cancelled Admission to the Sequence When It Is the Last Number Issued** is turned on, cancelling an admission gives its BHT number back, so the next admission of that type receives the same number. The option is off by default. An administrator turns it on under **Administration → Manage Institutions → Application Options**.
+When the application option **Return BHT Number of a Cancelled Admission to the Sequence When It Is the Last Number Issued** is turned on, cancelling an admission gives its BHT number back, so the next admission of that type receives the same number. The option is off by default. An administrator turns it on under **Administration → Manage Institutions → Preferences → Application Options**.
 
 This only happens when the cancelled admission holds the **last number issued** in its series. If a later number has already been given to another patient, the counter is left alone, because moving it back would hand out a number that is already in use.
 

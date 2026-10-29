@@ -17,7 +17,7 @@ The behaviour is controlled by two **Application Config Options**:
 
 > The key is **all-lowercase with underscores** (`prevent_password_reuse`). It is not the friendlier "Prevent Password Reuse" form sometimes shown in screenshots.
 
-Edit these from **Administration → Manage Institutions → Application Options**, then click **Reload Config**.
+Edit these from **Administration → Manage Institutions → Preferences → Application Options**, then click **Reload Config**.
 
 For the full list of password and login security keys (strength, expiration, forced reset, session timeout), see [Password and Login Security Configuration](Admin-Password-and-Login-Security-Configuration).
 

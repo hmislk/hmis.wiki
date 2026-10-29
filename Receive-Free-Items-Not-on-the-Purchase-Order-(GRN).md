@@ -101,7 +101,7 @@ The feature is controlled by a single application option, **disabled by default*
 
 To enable it:
 
-1. Navigate to **Administration** → **Institutions** → **Manage Application Options**
+1. Navigate to **Administration** → **Manage Institutions** → **Preferences** → **Application Options**
 2. Click **List Application Options** and filter the **Key** column by `Free Items Not in`
 3. Click **Edit Option**, switch the value to **On**, and click **Save**
 

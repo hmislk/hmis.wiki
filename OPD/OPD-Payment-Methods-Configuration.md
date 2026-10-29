@@ -8,7 +8,7 @@ Configure which payment methods are available in OPD billing. You can operate wi
 ## How to Use
 
 ### Step 1: Choose Scope (Shared vs Department‑Specific)
-- Go to: Admin → Institutions → Application Options
+- Go to: Administration → Manage Institutions → Preferences → Application Options
 - Toggle: “All Departments Use Same Payment Methods for OPD Billing”
   - On (default): All departments share one OPD payment method list.
   - Off: Each department can have its own list.

@@ -101,7 +101,7 @@ mother's room. See [Inpatient — Admissions Search](Inpatient-Admissions-Search
 
 ## NIC and Phone Number Are Not Required for a Baby
 
-If your hospital has turned on "Patient NIC is Required in Patient Admission" or "Patient Phone Number is Required in Patient Admission" (**Administration → Application Options**) so that adult admissions must have these details, a baby admission is exempted from both — a newborn has no NIC of their own yet, and a phone number can be filled in later once staff use **Copy Address & Phone to Baby** with the mother's number, or filled in from the baby's own admission-profile edit page. Both checks still apply normally to non-baby admissions.
+If your hospital has turned on "Patient NIC is Required in Patient Admission" or "Patient Phone Number is Required in Patient Admission" (**Administration → Manage Institutions → Preferences → Application Options**) so that adult admissions must have these details, a baby admission is exempted from both — a newborn has no NIC of their own yet, and a phone number can be filled in later once staff use **Copy Address & Phone to Baby** with the mother's number, or filled in from the baby's own admission-profile edit page. Both checks still apply normally to non-baby admissions.
 
 ![Printed baby admission confirmation with Room and Mobile No left blank](images/23509-baby-admission-no-phone-required.png)
 

@@ -14,7 +14,7 @@ The same Credit Company records are shared between the Pharmacy and Stores modul
 
 Or via the Stores-specific shortcut:
 
-**Navigation:** Stores → Manage Store → Manage Dealers
+**Navigation:** Administration → **Manage Store** → **3) Institutions** tab → **1) Store Dealer**
 
 **Required fields:**
 - Institution name
@@ -29,7 +29,7 @@ Or via the Stores-specific shortcut:
 
 ## Editing a Supplier
 
-**Navigation:** Stores → Manage Store → Manage Dealers → (select dealer) → Edit
+**Navigation:** Administration → **Manage Store** → **3) Institutions** tab → **1) Store Dealer** → select the dealer → **Edit**
 
 Update contact details, address, or credit terms as needed.
 
@@ -39,7 +39,7 @@ Update contact details, address, or credit terms as needed.
 
 Items in the store can be linked to preferred suppliers for procurement purposes.
 
-**Navigation:** Stores → Manage Store → Item Distributors
+**Navigation:** Administration → **Manage Store** → **3) Institutions** tab → **2) Item Distributors**
 
 This stores the supplier-item relationship for use during PO creation.
 

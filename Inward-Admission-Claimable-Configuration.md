@@ -42,7 +42,7 @@ In all systems the core workflow is the same: the provider records that a third 
 
 ## Configuration Options
 
-Navigate to **Admin → Application Options** and search for **"Inward Admission"** to find all settings.
+Navigate to **Administration → Manage Institutions → Preferences → Application Options** and search for **"Inward Admission"** to find all settings.
 
 ### Master Switch
 

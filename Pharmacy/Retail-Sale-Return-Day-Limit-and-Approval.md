@@ -143,7 +143,7 @@ Two settings control the thresholds, both configured under **Application Options
 | Pharmacy Retail Sale Return - Days Allowed Without Approval | 3 days | Returns within this many days of the sale need no approval. |
 | Pharmacy Retail Sale Return - Days Allowed With Approval | 7 days | Returns within this many days of the sale are still possible, but require an approved request. Beyond this, returns are permanently blocked. |
 
-Both values can be changed per hospital under **Administration** → **Application Options** by searching for the setting name and editing its value.
+Both values can be changed per hospital under **Administration** → **Manage Institutions** → **Preferences** → **Application Options** by searching for the setting name and editing its value.
 
 ### Required Permission
 

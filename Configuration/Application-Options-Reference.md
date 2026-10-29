@@ -6,7 +6,7 @@ This reference guide provides a comprehensive list of application configuration 
 
 ## How to Access Application Options
 
-**Navigation:** Administration → Manage Institutions → Application Options
+**Navigation:** Administration → Manage Institutions → Preferences → Application Options
 
 Once in the Application Options interface:
 1. Use the search function to find specific configuration keys

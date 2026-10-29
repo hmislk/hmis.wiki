@@ -75,12 +75,12 @@ This guide helps system administrators and authorized staff navigate the HMIS Ad
 
 ### System Configuration
 **How to Access:**
-- Administration → Manage Institutions → Application Preferences
-- Administration → Manage Institutions → Department Preferences
-- Administration → Manage Institutions → Application Options
-- Administration → Manage Institutions → Institution Options
-- Administration → Manage Institutions → Department Options
-- Administration → Manage Institutions → User Options
+- Administration → Manage Institutions → Preferences → Application Preferences
+- Administration → Manage Institutions → Preferences → Department Preferences
+- Administration → Manage Institutions → Preferences → Application Options
+- Administration → Manage Institutions → Preferences → Institution Options
+- Administration → Manage Institutions → Preferences → Department Options
+- Administration → Manage Institutions → Preferences → User Options
 
 **When to Use:**
 - Configuring system-wide preferences

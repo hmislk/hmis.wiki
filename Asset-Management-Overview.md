@@ -14,7 +14,7 @@ Asset management in HMIS covers the registration, categorization, and tracking o
 
 Asset categories provide a classification hierarchy for capital goods.
 
-**Navigation:** Stores → Manage Store → Asset Categories
+**Navigation:** Administration → **Manage Store** → **5) Assets** tab → **1) Asset Categories**
 
 Operations:
 - Create a new asset category
@@ -44,11 +44,11 @@ A print form for recording fixed asset additions (for accounting purposes).
 
 ---
 
-## Consumable Categories
+## Store Item Categories
 
-Similar to asset categories, **consumable categories** classify non-pharmaceutical consumable items (e.g., PPE, office supplies, housekeeping materials).
+Similar to asset categories, **store item categories** group non-pharmaceutical consumable items, such as PPE, office supplies and housekeeping materials.
 
-**Navigation:** Stores → Manage Store → Consumable Categories
+**Navigation:** Administration → **Manage Store** → **Manage Items** tab → **Store Item Category**
 
 These are used to organize items within the stores module for reporting and management purposes.
 

@@ -22,7 +22,7 @@ Gateway credentials and settings are stored as Application-Level ConfigOptions. 
 | SMS sender name / from number | The sender ID shown on outgoing messages |
 | SMS enabled | Boolean toggle to enable/disable all SMS sending |
 
-Navigate to **Administration** → **Manage Institutions** → **Application Options** and filter by "SMS" to find and edit these keys.
+Navigate to **Administration** → **Manage Institutions** → **Preferences** → **Application Options** and filter by "SMS" to find and edit these keys.
 
 > **Important:** SMS credentials are sensitive. Ensure only authorised administrators can access Application Options.
 

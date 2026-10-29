@@ -32,7 +32,7 @@ either updates the patient's status immediately and recalculates the bill
 |---|---|---|---|
 | `Show Mark Foreigner and Mark Local Buttons in Billing` | Boolean | `true` | Controls whether the Mark Foreigner / Mark Local buttons render on the screens listed above. |
 
-Toggle it via **Administration → Manage Institutions → Application Options**:
+Toggle it via **Administration → Manage Institutions → Preferences → Application Options**:
 
 1. Filter the **Key** column for `Show Mark Foreigner`.
 2. Click the row's **Edit Option** button.

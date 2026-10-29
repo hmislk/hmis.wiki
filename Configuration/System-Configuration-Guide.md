@@ -24,22 +24,22 @@ Personal preferences that individual users can customize
 **Navigation Path:** Administration → Manage Institutions → [Configuration Type]
 
 #### Application Options
-**How to Access:** Administration → Manage Institutions → Application Options  
+**How to Access:** Administration → Manage Institutions → Preferences → Application Options  
 **Purpose:** System-wide settings affecting all users  
 **Examples:** Billing behavior, security settings, global display options
 
 #### Institution Options  
-**How to Access:** Administration → Manage Institutions → Institution Options  
+**How to Access:** Administration → Manage Institutions → Preferences → Institution Options  
 **Purpose:** Settings specific to your healthcare facility  
 **Examples:** Institution-specific workflows, branding, policies
 
 #### Department Options
-**How to Access:** Administration → Manage Institutions → Department Options  
+**How to Access:** Administration → Manage Institutions → Preferences → Department Options  
 **Purpose:** Department-specific customizations  
 **Examples:** Department billing rules, workflow variations
 
 #### User Options
-**How to Access:** Administration → Manage Institutions → User Options  
+**How to Access:** Administration → Manage Institutions → Preferences → User Options  
 **Purpose:** User-level preferences and personalization  
 **Examples:** Interface preferences, default values, personal settings
 

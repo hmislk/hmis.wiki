@@ -115,7 +115,7 @@ All active profiles appear on the admission and OPD billing forms. The **Primary
 
 ## Configuration Options
 
-Navigate to **Admin → Application Options** and search for **"Patient Insurance"** to find these settings.
+Navigate to **Administration → Manage Institutions → Preferences → Application Options** and search for **"Patient Insurance"** to find these settings.
 
 | Key | Type | Default | Description |
 |---|---|---|---|

@@ -101,9 +101,11 @@ Direct purchases are recorded as a separate bill type and are fully reportable.
 
 ## Reprinting a GRN
 
-**Navigation:** Pharmacy → Procurement → Reprint GRN
+**Navigation:** Pharmacy → Procurement → **GRN** tab → **Create GRN from PO**
 
-Search by GRN number or date range, then select the GRN to reprint.
+1. Search for the purchase order.
+2. Click the **View Finalized GRN** (eye) icon on its GRN. The **GRN Reprint** page opens.
+3. Click **Reprint**.
 
 ---
 
@@ -111,7 +113,10 @@ Search by GRN number or date range, then select the GRN to reprint.
 
 A GRN that has not been costed/finalized can be cancelled.
 
-**Navigation:** Pharmacy → Procurement → Cancel GRN
+**Navigation:** Pharmacy → Procurement → **GRN** tab → **Create GRN from PO**
+
+1. Open the GRN as in [Reprinting a GRN](#reprinting-a-grn).
+2. Click **To Cancel**, enter a comment and confirm the cancellation. The cancellation bill prints. See also [Cancel GRN](Cancel-GRN).
 
 > GRNs that have supplier payments applied cannot be cancelled without first reversing the payment.
 

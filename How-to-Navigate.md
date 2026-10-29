@@ -1,61 +1,59 @@
 # How to Navigate
 
-HMIS is organized as one continuous top menu bar, grouped by module (Inward,
-OPD, Pharmacy, Lab, Theatre, Administration, etc.). Every page in this wiki
-lists its own **Page:** breadcrumb (e.g. `Inpatient → Search → Admissions`)
-— read that breadcrumb as the exact sequence of menu clicks needed to reach
-it from the home page.
+Everything in CareCode HMIS is reached from the menu bar at the top of the screen. Each module has its own icon. Click an icon to open that module's menu.
 
-## 1. Launch and log in
+![The menu bar](images/menu-bar-icons.png)
 
-1. Open HMIS using the desktop shortcut/bookmark set up by your IT
-   administrator, or browse directly to the application URL given by your
-   administrator.
+## 1. Log in and pick a department
+
+1. Open HMIS from the shortcut or bookmark your IT administrator set up, or go to the address they gave you.
 2. Enter your username and password.
-3. Select the department you want to work in for this session — the menu
-   items and privileges you see afterward depend on this department. See
-   [Login](Login) for details.
+3. Select the department you are working in and click **Select**. The menus you see depend on your privileges. Some screens also work only for the department you selected. See [Login](Login).
 
-You land on the **Home** page after login.
+## 2. The menu bar icons
 
-## 2. Reading a menu path
+You see only the icons for the modules you have privileges for, so your menu bar may be shorter than this list.
 
-Menu paths in this wiki are written as `Top Menu → Sub Menu → Item`. Each
-arrow is one click on a menu item; sub-menus expand on hover/click and stay
-open until you pick an item from them.
+| Icon | Module in this guide | Opens |
+|---|---|---|
+| House | **Home** | The home page |
+| Doctor | **OPD** | OPD billing, cashier, bill search, doctor mark-in/out |
+| ID card | **Membership** | Members and families |
+| Bed | **Inpatient** (also called **Inward**) | Admissions, appointments, rooms, services, interim bills, inpatient search |
+| City buildings | **Collecting Centre** | Collecting centre billing, payments, credit and debit notes, reports |
+| Flask | **Lab** | Lab billing, samples, results and reports |
+| Microscope | **Lab Doctor Dashboard** | The pathologist's dashboard |
+| Medicine bottle | **Pharmacy** | Sales, issues, purchasing, transfers, adjustments |
+| Scissors | **Theatre** | Theatre services, issues and reports |
+| Shop front | **Store** (also called **Stores**) | General stores: issues, purchasing, transfers, adjustments |
+| Calendar with tick | **Channelling** | Doctor appointments, sessions, scheduling and fees |
+| Clinic | **Clinics** | Clinic sessions, calendar, queue and scheduling |
+| Eye | **Optician** | Optician patients, sales, repairs and stock (only when the Optician module is turned on) |
+| Banknote | **Payments** | Financial transactions, cashier, doctor and staff payments, deposits, supplier and credit company payments |
+| People | **HR** | Working time, rosters, attendance, leave and salary |
+| Stethoscope | **EMR** | Patient records, clinical queue, settings and templates |
+| Bar chart | **Reports** | **Analytics** and **Reports** |
+| Gear | **Settings** | Your password, theme and preferences, and **About Software** |
+| Spanner, with the word **Administration** | **Administration** | Users, institutions, staff, items, fees and system options |
 
-## 3. Worked example — reaching a specific inpatient screen
+The bell beside the menu bar shows your notifications (see [Notification System](Notification-System)), and the button below it logs you out.
 
-This walks through a common multi-step path: starting from Home, finding an
-existing admission, opening its dashboard, then opening one of the
-dashboard's action pages.
+## 3. Reading a menu path
 
-1. **Top menu → Inward → Search → Admissions**
-   Opens the [Admissions Search](Inpatient-Admissions-Search) page
-   (`/inward/inpatient_search.xhtml`). Leave the filters blank and click
-   **Search** to list recent admissions, or filter by BHT number / patient
-   name / etc.
-2. **Select an admission** from the results table, then click its
-   **Inpatient Dashboard** button.
-   Opens the [Inpatient Admission Profile Dashboard](Inpatient-Admission-Profile-Dashboard)
-   (`/inward/admission_profile.xhtml`) for that BHT — this is the hub for
-   every action on that admission (billing, services, room, EHR, etc.).
-3. From the dashboard's **Services** panel, click **Add Outside Charges**.
-   Opens the [outside charges](Finance-Inpatient-Outside-Charges) entry page
-   (`/inward/inward_bill_outside_charge.xhtml`) pre-loaded with the patient
-   you selected in step 2.
+Menu paths in this guide are written as `Module → Menu → Item`, for example **Inpatient → Search → Admissions**. The first word is the module from the table above: click its icon, then click each item in turn.
 
-The same pattern applies to every other dashboard action (Add Services &
-Investigations, Add Professional Fees, Room Details, etc.) — select the
-admission first, then pick the action from the dashboard.
+Some steps are tabs on a page rather than menu items. In **Administration → Manage Institutions → Preferences → Application Options**, for example, **Preferences** is a tab on the Manage Institutions page.
 
-## 4. Tips
+## 4. Worked example: reaching a screen for one admission
 
-- If a menu item you expect is missing, it is most likely gated by a
-  privilege your role/department doesn't have — see
-  [Security & Privileges](Admin-Inpatient-Privileges-and-Access) for the
-  inpatient module's privilege list.
-- Direct page URLs (e.g. `/inward/inpatient_search.xhtml`) generally require
-  session state set up by the preceding menu clicks (selected patient,
-  department, etc.) — don't bookmark or share a deep link expecting it to
-  work standalone; use the menu path instead.
+1. Click the bed icon (**Inpatient**), then **Search → Admissions**. This opens [Admissions Search](Inpatient-Admissions-Search). Click **Search** to list recent admissions, or search by BHT number or patient name.
+2. Click **Inpatient Dashboard** on the admission you want. This opens the [Admission Profile Dashboard](Inpatient-Admission-Profile-Dashboard), the hub for everything about that admission: billing, services, room, clinical data and more.
+3. In the dashboard's **Services** panel, click **Add Outside Charges**. The [outside charges](Finance-Inpatient-Outside-Charges) page opens with that patient already selected.
+
+Every other dashboard action works the same way: find the admission first, then pick the action from its dashboard.
+
+## 5. Tips
+
+- If a menu item you expect is missing, your role probably lacks the privilege for it. Ask your system administrator. For the inpatient privileges, see [Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access).
+- Always open screens through the menus. A bookmarked page address often opens without the patient, department or other details that the menu steps set up.
+- The search box on this documentation site finds a page by its name or by words on it.

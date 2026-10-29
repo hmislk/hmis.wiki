@@ -24,11 +24,11 @@ Supplier payments in HMIS are bill-based — each payment generates a payment bi
 
 ## Viewing and Searching Supplier Payments
 
-**Navigation:** Pharmacy → Procurement → Supplier Payment List (or Dealer Payment under Stores)
+**Navigation:** Pharmacy → **Supplier Payments** → **Manage Supplier Payments** tab → **Settled Payments**
 
-- Filter by supplier, date range, or payment method.
-- Click **View** to see the payment voucher.
-- Click **Reprint** to regenerate the voucher document.
+- Filter by date range.
+- Click **Manage** on a payment to open it.
+- Click **Reprint** to print the voucher again.
 
 ---
 
@@ -36,7 +36,7 @@ Supplier payments in HMIS are bill-based — each payment generates a payment bi
 
 A supplier payment bill can be cancelled if not yet reconciled with accounts.
 
-**Navigation:** Pharmacy → Procurement → Cancel Supplier Payment
+**Navigation:** Pharmacy → **Supplier Payments** → **Manage Supplier Payments** tab → **Settled Payments** → **Manage** → **Cancel**
 
 > **Warning:** Cancelling a payment re-opens the linked GRN(s) as unsettled.
 

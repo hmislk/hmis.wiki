@@ -1,185 +1,61 @@
 # Pharmacy Navigation Guide
 
-## Overview
-This guide helps pharmacy staff navigate the HMIS Pharmacy module to perform daily tasks efficiently. All features are accessed through the main **Pharmacy** menu.
+This page maps the **Pharmacy** menu (the medicine-bottle icon in the menu bar, see [How to Navigate](How-to-Navigate)) and the pages it opens. You see only the items your privileges allow.
 
-## Wholesale Operations
+## Pharmacy menu
 
-### Retail Sales
-**How to Access:** Pharmacy → Wholesale → Retail Sale  
-**When to Use:** Processing wholesale retail sales to customers or other pharmacies
+| Menu item | What it is for |
+|---|---|
+| **Token Management** | Pharmacy queue tokens |
+| **Sale** | Retail sales, sales for cashier, sale bill searches, returns, and **Add To Stock** |
+| **Wholesale Transactions** | Wholesale **Sale**, wholesale bill searches and returns, **Wholesale Purchase** |
+| **Inpatient Medication Management** | **Direct Issue to BHTs**, **Issue Discharge Medicines**, **Direct Issue to Theatre Cases**, **BHT Issue Requests**, **Accept Returns from Ward**, and inpatient issue searches |
+| **Procurement** | Purchase orders, direct purchases, GRNs and donations (see below) |
+| **Consumption** | Consumption (disposal) issues and their returns |
+| **Disbursement** | Stock transfers between departments: requests, issues and receipts |
+| **Adjustments** | Stock and rate adjustments and stock taking |
+| **Supplier Payments** | Paying suppliers for GRNs and direct purchases |
+| **Dealer Due Search**, **Dealer Due By Age** | What is owed to each supplier |
+| **Payment → By Dealer / By Bill** | Older supplier payment screens |
+| **GRN Payment Approve**, **GRN Payment Done Search** | Approve GRN payments and search completed ones |
+| **Credit Dues and Access** | Credit customers' dues |
+| **Returns and Cancellations** | GRN returns, direct purchase returns, consumption returns, PO cancellation |
+| **Pharmacy Bill Search by Bill Type** | Find any pharmacy bill by type and date |
+| **Pharmacy Issued Drug List** | Drugs issued to inpatients |
+| **Pharmacy Analytics** | Pharmacy reports (see below) |
 
-### Goods Receipt Note (GRN)
-**How to Access:** Pharmacy → Wholesale → GRN  
-**When to Use:** Recording receipt of goods from suppliers for wholesale operations
+## Sale submenu
 
-### Purchase Entry
-**How to Access:** Pharmacy → Wholesale → Purchase  
-**When to Use:** Creating purchase orders and managing wholesale purchases
+**Retail Sale**, **Sale by Item**, **Sale for cashier**, **Sale for Cashier - By Item**, **Sale without Stocks**, **Search Sale Bill**, **Search Sale for Cashier Bills**, **Search Sale Bill Items**, **Return - Items Only**, **Return - Items and Payments**, **Search Return Bill (Item)** and **Add To Stock**. Items marked **(Legacy)** are older versions of the same screens.
 
-### Reports
-**How to Access:** 
-- Credit Report: Pharmacy → Wholesale → Credit Report
-- Bill Search: Pharmacy → Wholesale → Bill Search
+See [Retail Sale](Pharmacy-Retail-Sale) and [Sale for Cashier](Sale-for-Cashier).
 
-**When to Use:** Generating wholesale reports and searching for specific bills
+## Pages with tabs
 
-## Purchase Management
+These menu items open a page with tabs. Click a tab, then the button.
 
-### Purchase Entry
-**How to Access:** Pharmacy → Purchases → Purchase Entry  
-**When to Use:** Recording new purchases of pharmaceutical items
+| Page | Tabs and buttons |
+|---|---|
+| **Procurement** | **Purchase Orders**: Create PO, Auto Ordering - P Model, Auto Ordering - Q Model, Finalize POs, PO Approval. **Direct Purchase**: Direct Purchase, Finalize Direct Purchase, Approve Direct Purchase. **GRN**: Create GRN from PO, GRN Finalize, GRN Approval, Goods Receipt With Approval. **Donations**: Pharmacy Donations. **Admin**: Config |
+| **Consumption** | **Issue**: New Consumption Issue, Finalize Issues, Approve Issues, Search Issue Bill, Search Issue Bill Items, Search Issue Return Bill. **Returns**: Create Return, Finalize Returns, Approve Returns, Completed Returns |
+| **Disbursement** | **Transfer Requests**: Create Request, Finalize Requests, Approve Requests, Approved Requests. **Issues**: Issue for Requests, Finalize Issues, Approve Issues, Direct Issue. **Receive**: Receive Issued Items, Finalize Receives, Approve Receives. **Reports**: Transfer Reports |
+| **Adjustments** | **⭐ Favorites**. **Adjustments**: Quantity Adjustment, Single Item Quantity Adjustment, Staff Stock Adjustment, Purchase Rate Adjustment, Cost Rate Adjustment, Sale Rate Adjustment, Wholesale Rate Adjustment, Expiry Date Adjustment, Create New Batch, Approved Requests. **Stock Take**: Start New Stock Taking, Manage Stock Takings, Pending Physical Count Approvals. **Reports**: Search Adjustment Bills, Transfer All Stock |
+| **Supplier Payments** | **Manage Supplier Payments**: Bills to Settle, Settle Bills By Supplier, Settled Bills, Settled Payments, Generate Payments, Approve Payments, Settle Payments, Complete Payments, Receive Return Payments, List All GRNs, Cheque Management. **Supplier Payment Reports**: GRN Payment Approve, Dealer Due Search, Dealer Due By Age, Payment - By Dealer, Payment - By Bill, GRN Payment Done Search, Credit Dues and Access |
+| **Returns and Cancellations** | **GRN Returns**: Create GRN Return, Finalize GRN Return, Approve GRN Return, Return Received Goods (Legacy). **Direct Purchase Returns**: Create, Finalize, Approve Direct Purchase Return. **Consumption Returns**: Create, Finalize, Approve Consumption Return, Completed Returns. **Other Functions**: Return without Receipt, Multiple Purchase Order Cancellation |
 
-### Opening Stock
-**How to Access:** Pharmacy → Purchases → Purchase Opening Stock  
-**When to Use:** Setting up initial stock levels when starting the system
+## Pharmacy Analytics
 
-### Purchase Orders
-**How to Access:** Pharmacy → Purchases → Purchase Orders for GRN  
-**When to Use:** Reviewing approved purchase orders ready for goods receipt
+**Pharmacy → Pharmacy Analytics** groups the pharmacy reports into tabs: **⭐ Favorites**, **Summary Reports**, **Financial Reports**, **Stock Reports**, **Item Reports**, **Ordering**, **Movement Reports**, **Retail Sale Reports**, **Wholesale Reports**, **Inpatient Reports**, **Procurement Reports**, **Adjustment Reports** and **Consumption Reports**.
 
-## Stock Management
+For example, **Bin Card**, **Item Bin Card** and **Batch Bin Card** are on the **Item Reports** tab, and **Stock History** is on the **Stock Reports** tab.
 
-### Department Stock
-**How to Access:** 
-- Current Stock: Pharmacy → Stock Management → Department Stock
-- Stock by Batch: Pharmacy → Stock Management → Department Stock By Batch
-- Stock History: Pharmacy → Stock Management → Stock History
+Hospital-wide stock reports, such as **Closing Stock**, **Batch Wise Stock**, **Stock Ledger** and **Expiry Item Report**, are under **Reports → Reports → Inventory Reports**.
 
-**When to Use:** 
-- Checking current stock levels
-- Viewing stock organized by batches with expiry dates
-- Reviewing historical stock movements
+## Pharmacy set-up
 
-### Stock Transfers
-**How to Access:**
-- Request Transfer: Pharmacy → Stock → Transfer Request
-- Issue Stock: Pharmacy → Stock → Issue Stock  
-- Receive Stock: Pharmacy → Stock → Receive Stock
+Items, categories, suppliers and other pharmacy master data are under **Administration → Pharmaceutical Management**. Its tabs are **Pharmaceutical Fundamentals**, **Pharmacy Item Management**, **Store Item Management**, **Lab Item Management**, **Medicines Management - Multiple**, **Institutions**, **Check Entered Data** and **Set up**. See [Pharmaceutical Management](Pharmaceutical-Management) and [Suppliers](Suppliers).
 
-**When to Use:**
-- Requesting stock from other departments
-- Sending stock to requesting departments
-- Receiving stock transfers from other departments
+## Tips
 
-**Note:** Issue Stock page uses color-coded autocomplete when enabled in system settings.
-
-### Bin Card
-**How to Access:** Pharmacy → Stock → Bin Card  
-**When to Use:** Viewing detailed transaction history for specific items
-
-## Returns and Cancellations
-
-### Consumption Returns
-**How to Access:** Pharmacy → Returns and Cancellations → Consumption Returns  
-**When to Use:** Returning items that were previously issued for disposal to departments or patients
-
-> **Note:** As of July 2026, this section is labeled "Consumption Returns" instead of "Disposal Returns", though the underlying feature/URLs are unchanged.
-
-The Consumption Returns section provides four workflow stages:
-
-| Action | Purpose |
-|--------|---------|
-| **Create Consumption Return** | Start a new return from a disposal issue bill. Search for issued bills, select items to return, enter quantities, and save or finalize. |
-| **Finalize Consumption Return** | Review and finalize saved draft returns. Once finalized, a return is submitted for approval. |
-| **Approve Consumption Return** | Approve finalized returns (requires approval privileges). This updates stock and completes the transaction. |
-| **Completed Returns** | View and reprint completed/approved disposal returns for audit and records. |
-
-> **Note:** The return form includes a **Delete Selected** button to remove items from the return before saving. Check item checkboxes and click **Delete Selected** to remove items you do not want to include in the return.
-
-### GRN Returns
-**How to Access:** Pharmacy → Returns and Cancellations → GRN Returns  
-**When to Use:** Returning items received via Goods Receipt Notes back to suppliers
-
-### Purchase Returns
-**How to Access:** Pharmacy → Returns and Cancellations → Purchase Returns  
-**When to Use:** Processing returns of purchased items to suppliers
-
-### Issue Returns
-**How to Access:** Pharmacy → Returns and Cancellations → Issue Returns  
-**When to Use:** Processing returns of items issued to other departments or units
-
-### Accept Returns from Ward
-**How to Access:** Inward → Pharmacy → Accept Returns from Ward
-**When to Use:** Confirming receipt of unused ward medicines sent back via a porter, so the stock is moved from the porter back into pharmacy stock
-
-> See [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow) for the full request-to-return cycle, including how wards send returns via a porter and how pharmacy substitutes items when issuing.
-
-## Retail Sales
-
-### Fast Sale Options
-**How to Access:**
-- Pharmacy → Retail → Fast Sale 1
-- Pharmacy → Retail → Fast Sale 2  
-- Pharmacy → Retail → Fast Sale 3
-- Pharmacy → Retail → Fast Sale 4
-
-**When to Use:** Quick retail sales - choose the interface that works best for your workflow
-
-### Cashier Sales
-**How to Access:**
-- Pharmacy → Cashier → Sale for Cashier
-- Pharmacy → Cashier → Sale for Cashier - By Item
-
-**When to Use:** Processing sales when cashier shift system is active
-**Important:** Requires an active cashier shift when the system is configured to require shift start
-
-## Reports and Analytics
-
-### Purchase Reports
-**How to Access:**
-- Pharmacy → Reports → Purchase Detail
-- Pharmacy → Analytics → Procurement Reports → Item-wise Procurement
-
-**When to Use:** Analyzing purchase patterns and costs
-
-### Sales Reports  
-**How to Access:**
-- Pharmacy → Reports → Sale Summary by Date
-- Pharmacy → Reports → Pharmacy Bill Report
-
-**When to Use:** Daily, weekly, or monthly sales analysis
-
-### Stock Reports
-**How to Access:**
-- Pharmacy → Reports → Stock With Supplier
-- Pharmacy → Reports → BHT Issue Items With Margin
-
-**When to Use:** Understanding stock levels and profit margins
-
-## Settings and Administration
-
-### Reorder Management
-**How to Access:** 
-- Pharmacy → Settings → Reorder Management
-- Pharmacy → Settings → Set Reorder Levels
-
-**When to Use:** Setting up automatic reorder alerts for low stock items
-
-### Category Management
-**How to Access:** Pharmacy → Settings → Importer Categories  
-**When to Use:** Organizing suppliers and importers by categories
-
-### System Administration
-**How to Access:** Pharmacy → Settings → Administration  
-**When to Use:** Advanced pharmacy module configuration (administrator access required)
-
-## Important Notes
-
-### Cashier Shift Requirements
-Some features require an active cashier shift when the system is configured for shift-based operations. If you cannot access cashier features, ensure your shift has been started.
-
-### Color-Coded Stock Displays
-The Issue Stock feature can display items with color coding when enabled in system settings. This helps quickly identify stock status:
-- Different colors may indicate stock levels, expiry status, or other important information
-
-### Access Requirements
-All features require appropriate user permissions. If you cannot access a specific feature, contact your system administrator to verify your user privileges.
-
-## Getting Help
-
-If you encounter issues:
-1. Check that you have the required permissions for the feature
-2. Verify that any required system settings are properly configured
-3. For cashier functions, ensure your shift is active if required
-4. Contact your system administrator for access or configuration issues
+- A missing menu item or button usually means your role lacks its privilege. Ask your system administrator, and see [Pharmacy Configuration and Privileges](Pharmacy-Configuration-and-Privileges).
+- Some sale-for-cashier screens need an open cashier shift when the hospital uses shifts.

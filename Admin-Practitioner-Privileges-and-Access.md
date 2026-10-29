@@ -50,7 +50,8 @@ The channelling team owns the precise privilege list for that module; check thei
 
 | Privilege | Grants access to |
 |---|---|
-| `Analytics` (or local equivalent) | The Analytics module that hosts `sms_list.xhtml` and `sms_faild.xhtml`. |
+| `Reports` | The **Reports** menu |
+| `ReportsSearchCashCardOwn` | **Reports → Analytics**, whose **SMS** tab has **SMS List** |
 
 ## Recommended privilege bundles
 
@@ -76,7 +77,7 @@ The exact bundles depend on your staffing model, but the following are common st
 
 ### Practitioner module administrator
 
-- `AdminStaff`, `HrAdmin`, `AdminManagingUsers`, plus `AdminConfig` (or whatever your installation calls the application configuration privilege) — needed to change WHT, payment behaviour, and SMS triggers.
+- `AdminStaff`, `HrAdmin`, `AdminManagingUsers`, plus `AdminInstitutions` — needed to change WHT, payment behaviour and SMS triggers in **Administration → Manage Institutions → Preferences → Application Options**.
 
 ### Senior consultant (read-only personal portal)
 

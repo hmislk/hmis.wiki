@@ -152,7 +152,7 @@ The job will run automatically at the scheduled time using the system-wide reten
 
 The default retention is **2 years** (730 days). Sites that want a longer or shorter window can change it.
 
-1. Go to **Administration → Manage Institutions → Application Options**.
+1. Go to **Administration → Manage Institutions → Preferences → Application Options**.
 2. Search for the keys starting with **StockHistory Archive**:
    - `StockHistory Archive - Retention Days` — how old a row must be (in days) before it is archived. Default 730.
    - `StockHistory Archive - Batch Size` — rows per transaction. Default 2000.
@@ -216,7 +216,7 @@ If your reports cover a period that is **older than the cutoff date**, they will
 | Test the workflow without changing data | **Run** (Dry Run **ticked**) |
 | Actually move some rows | **Run** (Dry Run **unticked**) |
 | Have the system clean up automatically | Administration → Manage Metadata → Schedules → add **Archive Old StockHistory Records** with Month End frequency |
-| Change how old "old" means | Administration → Manage Institutions → Application Options → **StockHistory Archive - Retention Days** |
+| Change how old "old" means | Administration → Manage Institutions → Preferences → Application Options → **StockHistory Archive - Retention Days** |
 
 ---
 
