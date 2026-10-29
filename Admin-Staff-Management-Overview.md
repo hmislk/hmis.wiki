@@ -68,6 +68,7 @@ Each staff member has:
 - [Staff Signatures](Admin-Staff-Signatures)
 - [Assigning Staff to Institutions](Admin-Staff-Institution-Assignment)
 - [Linking a User to a Staff Member](Admin-User-Staff-Linkage)
+- [Staff Mappings (Sample Transporters)](Admin-Staff-Mappings)
 
 ---
 
