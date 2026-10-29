@@ -32,8 +32,11 @@ One row per admission. The current fixed columns are:
 | Final Bill No | The admission's confirmed final bill number |
 | Admission Type | BHT, OPD Card, or another configured admission type |
 | *(one column per InwardChargeType)* | See "Charge-type column order is configurable" below |
-| Discount / Service Charge / Gross Total | Shown only when the "Inpatient Reports - Show Gross Value, Discount and Service Charge" config option is enabled |
-| Net Total | Gross − Discount + Service Charge (always shown) |
+| Discount | Item-level discounts on the admission's services, issues and fees |
+| Charge Type Discount | Discounts typed into the **Type Discount** column of the Final Bill page. Appears only when at least one admission in the results has one |
+| Bill Level Discount | The **Bill Level Discount** given on the Final Bill page. Appears only when at least one admission in the results has one |
+| Service Charge / Gross Total | Service charge (margin) and the sum of the charge-type columns |
+| Net Total | Gross − Discount − Charge Type Discount − Bill Level Discount + Service Charge (always shown). For a finalized admission this equals the final bill's net total |
 | Total Final Payment | Sum of final-bill payments for the admission |
 | Total Deposit | Sum of "Make a Deposit" amounts |
 | Credit Settlement | Amount settled by a credit company |
@@ -41,6 +44,8 @@ One row per admission. The current fixed columns are:
 | Credit Company | Name of the credit company billed, if any |
 
 Column totals are shown in the table footer.
+
+The discount, service charge and gross total columns are controlled by the option **Inpatient Invoice Journal - Show Gross Total, Discount and Service Charge Columns** (on by default), under **Administration → Manage Institutions → Preferences → Application Options**. Leave it on: with it off, the charge-type columns no longer add up to Net Total. The option **Inpatient Reports - Show Gross Value, Discount and Service Charge** controls only the inpatient pharmacy summary reports and does not affect this journal.
 
 ### Configure Columns
 
