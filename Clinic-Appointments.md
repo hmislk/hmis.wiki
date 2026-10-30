@@ -17,6 +17,8 @@ Appointments are also accessed via the **View** button on a clinic session card 
 5. Select the appointment type / service (if applicable).
 6. Confirm. The patient is added to the session's appointment list and queue.
 
+When several staff book into the same clinic session at the same moment, each booking gets its own serial number. If the session has a maximum number of bookings for the visit type (First Visit / Revisit) and it has been reached, the booking is refused with the message *"The maximum number of bookings for this visit type has been reached."*
+
 ## Viewing Appointments for a Session
 
 The session appointment list shows all patients booked into the session:

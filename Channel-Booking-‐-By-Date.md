@@ -14,6 +14,18 @@ When a date range is selected, all available sessions will be displayed
 
 If the patient is already registered, patient information will be filled in automatically. If not, enter the patient information manually.
 
+If you type only the age (Years / Months / Days) and leave the date of birth empty, the system works out the date of birth from the age, and the receipt shows the age you entered.
+
+![Gender / Age line on the receipt before the fix: Not Recorded](images/24951-before-age-not-recorded.png)
+
+*Before: the age typed in Years was lost and the receipt said "Not Recorded".*
+
+![Gender / Age line on the receipt after the fix: 30 Years](images/24951-after-age-shown.png)
+
+*Now: the receipt shows the age that was typed.*
+
+The session list refreshes by itself when an online (agent or API) booking arrives. The session you selected stays selected, so the booking is added to that session, not to the first session in the list.
+
 **4. Enter Payment Details**
 
 Select an appropriate payment method and add a discount scheme(If Applicable).
