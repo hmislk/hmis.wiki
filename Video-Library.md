@@ -123,7 +123,7 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 |---|---|---|---|---|---|
 | Set up a two-page lab report and enter results | [Watch](https://youtu.be/TLmczNwcP4E) (5 min) | English | Lab administrators and lab staff | [LIMS Two Page Lab Reports](LIMS-Two-Page-Lab-Reports) | 2026-10-18 |
 | Sample management bypass for tests such as capillary blood sugar | [Watch](https://youtu.be/5cnYXXgMefw) (3 min) | English | Lab administrators | — | 2025-07-02 |
-| Limit the sample transporter list to mapped staff | [Watch](https://youtu.be/Zv5a--W_iC4) (about 3 min) | English | Lab administrators | [Admin Staff Mappings](Admin-Staff-Mappings) | 2026-10-30 |
+| Limit the sample transporter list to mapped staff | [Watch](https://youtu.be/3in2d2neqEY) (about 3 min) | English | Lab administrators | [Admin Staff Mappings](Admin-Staff-Mappings) | 2026-10-30 |
 
 ## Administration
 
