@@ -34,7 +34,7 @@ One row per admission. The current fixed columns are:
 | *(one column per InwardChargeType)* | See "Charge-type column order is configurable" below |
 | Discount | Item-level discounts on the admission's services, issues and fees |
 | Charge Type Discount | Discounts typed into the **Type Discount** column of the Final Bill page. Appears only when at least one admission in the results has one |
-| Bill Level Discount | The **Bill Level Discount** given on the Final Bill page. Appears only when at least one admission in the results has one |
+| Bill Level Discount | The **Bill Level Discount** given on the Final Bill page. For an older final bill, this is the amount typed in the former **Discount Amount** box that was not already counted under Discount. Appears only when at least one admission in the results has one |
 | Service Charge / Gross Total | Service charge (margin) and the sum of the charge-type columns |
 | Net Total | Gross − Discount − Charge Type Discount − Bill Level Discount + Service Charge (always shown). For a finalized admission this equals the final bill's net total |
 | Total Final Payment | Sum of final-bill payments for the admission |
