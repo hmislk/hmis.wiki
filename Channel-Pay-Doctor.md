@@ -23,31 +23,56 @@ The doctor's cumulative unpaid fees accumulate and are visible in the **Payment 
 ### Step 1 — Select the Consultant
 
 In the Pay Doctor screen:
-1. Select the speciality (optional, to filter).
-2. Select the consultant from the Doctor / Staff field.
+1. Select the **Speciality**.
+2. Select the consultant in the **Staff** field.
+3. Optionally tick **Consider Date** and set **From Date** / **To Date**, or pick a **Session**.
+4. Click **Process**.
 
-### Step 2 — Select Sessions to Pay
+You can also open this screen from **Payment Due Search**: click **Pay** on a row and the screen opens with that consultant's dues already listed.
 
-The screen shows a list of sessions with unpaid doctor fees:
+### Step 2 — Select the Bookings to Pay
+
+The screen lists each booking whose doctor fee is still unpaid:
 
 | Column | Content |
 |---|---|
-| Session Name | Session and date |
-| Booking Count | Number of bookings in the session |
-| Doctor Fee Per Booking | Fee per patient |
-| Total Doctor Fee | Total owed for this session |
-| Payment Status | Unpaid / Partially Paid |
+| Bill ID | The channel booking bill |
+| Appoinment No | Appointment number within the session |
+| Patient | Patient name |
+| Refundable / Absent / Cancel / Refund | Booking status flags |
+| Appoinment Date | Session date |
+| Charge | Doctor fee for the booking |
+| Amount to Pay | Amount to pay now (defaults to the unpaid balance) |
 
-Select the sessions (or individual bookings) to include in this payment run.
+Tick the bookings to include in this payment.
+
+![Pay Doctor listing a consultant's unpaid channel bookings](images/24738-fixed-pay-doctor-lists-dues.png)
+
+*Pay Doctor after Process: every unpaid booking up to today is listed, whether or not it is marked completed (setting off).*
+
+### Which bookings are listed
+
+Bookings that are cancelled, refunded or already fully paid are never listed. Bookings with an appointment date after today are not listed either.
+
+The application option **Only Show Completed Channel Bookings On Doctor Payments** decides whether the doctor can be paid before the patient is seen:
+
+| Setting | Pay Doctor and Payment Due Search show |
+|---|---|
+| Off (default) | All unpaid bookings up to today |
+| On | Only bookings marked **completed** in the session (Channel Booking → session → Manage Booking) |
+
+The same option applies to **Payment Due Search** and to session-wise payment, so the pages always agree. Absent patients in a non-refundable session are listed in both cases. An administrator changes the option in **Administration → Manage Institutions → Preferences → Application Options**.
+
+![Pay Doctor showing only the completed booking](images/24738-fixed-pay-doctor-completed-only.png)
+
+*With the option on, only the booking marked completed in the session is listed.*
 
 ### Step 3 — Set Payment Details
 
 | Field | Description |
 |---|---|
-| Payment Date | Date of payment (defaults to today) |
-| Payment Method | Cash, Cheque, Bank Transfer, etc. |
-| Cheque / Reference No | Reference for non-cash payments |
-| Notes | Optional memo |
+| Payment Method | Cash, Card, Cheque, Slip or eWallet |
+| Payment details | Reference fields for the chosen non-cash method |
 
 ### Step 4 — Create the Payment Bill
 
@@ -61,7 +86,7 @@ Click **Pay** or **Create Payment Bill**. The system:
 
 **Channelling → Payment → Payment Due Search**
 
-Lists all sessions where the doctor's fee has not yet been paid. Use this to identify which sessions are ready for settlement before opening the Pay Doctor screen.
+Lists the bookings whose doctor fee has not yet been paid, filtered by date range, bill number, patient, speciality, doctor or charge. It follows the same **Only Show Completed Channel Bookings On Doctor Payments** rule as Pay Doctor. Click **Pay** on a row to open Pay Doctor for that consultant.
 
 ## Payment Done Search
 
