@@ -1,6 +1,6 @@
 # Staff Mappings (Sample Transporters)
 
-**Video:** [Watch the walkthrough](https://youtu.be/-UvkHa_7-RI)
+**Video:** [Watch the walkthrough](https://youtu.be/Zv5a--W_iC4)
 
 By default, the **Sample Transporter** box on the laboratory sample screens lists every staff member. Some hospitals want only their porters in that list. A **Staff Mapping** links a staff member to a purpose; the first purpose is **Sample Transporter**.
 
