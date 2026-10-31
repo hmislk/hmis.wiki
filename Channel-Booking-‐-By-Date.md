@@ -24,7 +24,7 @@ If you type only the age (Years / Months / Days) and leave the date of birth emp
 
 *Now: the receipt shows the age that was typed.*
 
-The session list refreshes by itself when an online (agent or API) booking arrives. The session you selected stays selected, so the booking is added to that session, not to the first session in the list.
+The session list refreshes by itself when an online (agent or API) booking arrives for one of the sessions on the screen. Bookings for other sessions do not refresh it, and when many online bookings arrive together the list refreshes at most once every two seconds, so menus and fields stay usable during busy periods. The session you selected stays selected, so the booking is added to that session, not to the first session in the list.
 
 **4. Enter Payment Details**
 
