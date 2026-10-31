@@ -33,6 +33,8 @@ SMS messages are sent to the mobile number registered against the patient's prof
 
 ## Viewing SMS Status
 
+The booking confirmation SMS, and the status update SMS sent when a booking is added to a session that has already started, are sent in the background just after the booking is saved. The receipt appears straight away, even when the SMS gateway is slow, and the booking screen no longer shows an "SMS Sent" or "SMS Failed" message. To check whether a confirmation SMS went out, look it up in the SMS reports.
+
 Sent SMS records can be reviewed in the SMS reports section. See [SMS Configuration and Gateway Setup](SMS-Configuration-and-Gateway-Setup) for the reports location.
 
 ## Manual SMS
