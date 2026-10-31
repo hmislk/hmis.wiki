@@ -113,6 +113,9 @@ Click **Retire** on any non-Confirmed, non-retired version to soft-delete it fro
 - the version is not already retired,
 - it is not the currently Confirmed version (confirm a different version first if you need to retire this one), and
 - it is not the only remaining version for the admission.
+- no credit company has paid against this version.
+
+Retiring a version also retires its credit company bills, so they can no longer be selected for settlement. Cancelling a final bill does the same.
 
 ![List after a version is retired](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/22541-03-after-retire.png)
 
