@@ -143,7 +143,7 @@ Only a genuine, non-cancelled, approved Final Bill can be emailed this way — t
 Nothing can be added to an admission after its administrative discharge, including professional fees, outside charges, services and medicines. To add something:
 
 1. Cancel all final bills for the admission.
-2. Open `Inward → Interim Bill`, select the admission, and click **Discharge Cancel**. This is refused while a final bill is still live.
+2. Open `Inpatient → Billing → Interim Bill`, select the admission, and click **Discharge Cancel**. This is refused while a final bill is still live.
 3. Add the fee or charge.
 4. Discharge the patient on the Interim Bill page and create the final bill again.
 
