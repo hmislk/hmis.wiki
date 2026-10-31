@@ -61,7 +61,7 @@ The application option **Only Show Completed Channel Bookings On Doctor Payments
 | Off (default) | All unpaid bookings up to today |
 | On | Only bookings marked **completed** in the session (Channel Booking → session → Manage Booking) |
 
-The same option applies to **Payment Due Search** and to session-wise payment, so the pages always agree. Absent patients in a non-refundable session are listed in both cases. An administrator changes the option in **Administration → Manage Institutions → Preferences → Application Options**.
+The same option applies to **Payment Due Search** and to session-wise payment. On Pay Doctor and session-wise payment, a patient marked absent in a non-refundable session is always listed, because the doctor is still paid for that booking. With the option on, Payment Due Search does not list those absent bookings, so open Pay Doctor for the consultant to see them. An administrator changes the option in **Administration → Manage Institutions → Preferences → Application Options**.
 
 ![Pay Doctor showing only the completed booking](images/24738-fixed-pay-doctor-completed-only.png)
 
