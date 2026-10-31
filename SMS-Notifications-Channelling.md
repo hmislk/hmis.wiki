@@ -15,8 +15,6 @@ The channelling module supports SMS notifications to keep patients informed abou
 
 SMS triggers are configurable per event type. Contact your administrator to enable or disable specific triggers.
 
-The booking confirmation SMS is sent in the background. When you settle a booking, the receipt appears straight away and the message **SMS Queued** is shown; the SMS goes out moments later, so a slow SMS gateway does not hold up the counter. Whether it was delivered to the gateway is recorded on the SMS record (see *Viewing SMS Status* below).
-
 ## SMS Content
 
 Messages are templated. Typical content includes:
