@@ -9,7 +9,7 @@
 
 ## Why Multiple Versions Exist
 
-A discharged admission's final bill isn't always right the first time — a missed charge, a late professional fee, or a correction after the patient has already left. Instead of editing the settled bill in place, the system creates a **new version** of the final bill. Every version stays in the admission's history; exactly one is marked **Confirmed** at any time, and the Confirmed version is the one used for reporting and collections.
+A discharged admission's final bill isn't always right the first time — an adjustment was missed, or a correction is needed after the patient has already left. Instead of editing the settled bill in place, the system creates a **new version** of the final bill. Every version stays in the admission's history; exactly one is marked **Confirmed** at any time, and the Confirmed version is the one used for reporting and collections.
 
 ## The Final Bill Versions List
 
@@ -137,6 +137,17 @@ Only once **Send Email** is clicked does the message actually go out. Every atte
 Only a genuine, non-cancelled, approved Final Bill can be emailed this way — the page checks the bill type, the underlying atomic bill type, and approval status before allowing a send, so a cancellation record or an unapproved draft can't be sent out mislabeled as a reviewed final bill.
 
 ---
+
+## Adding a Charge After Discharge
+
+Nothing can be added to an admission after its administrative discharge, including professional fees, outside charges, services and medicines. To add something:
+
+1. Cancel all final bills for the admission.
+2. Open `Inward → Interim Bill`, select the admission, and click **Discharge Cancel**. This is refused while a final bill is still live.
+3. Add the fee or charge.
+4. Discharge the patient on the Interim Bill page and create the final bill again.
+
+Payments can still be recorded after discharge.
 
 ## Related Articles
 
