@@ -19,8 +19,19 @@ The filters sit in one row at the top of the screen:
 1. **From Date / To Date** – the period in which the bill was created.
 2. **Bill Type** – the kind of bill to list. You can type in the box to filter the list.
 3. **Item** (Search by Item only) – type at least 3 letters of the item name and pick the item.
-4. **List Count** – the maximum number of bills to bring back (newest first).
-5. Click **Search** (or press Enter).
+4. **Item Name / Item Code** (Search by Bill Type Atomic only) – optional. Type any part of an item's name or code to list only bills that contain a matching item. A pack also matches on the name or code of its medicine.
+5. **List Count** – the maximum number of bills to bring back (newest first).
+6. Click **Search** (or press Enter).
+
+### Item name suggestions (Search by Bill Type Atomic)
+
+When the option **Pharmacy Bill Search by Bill Type Atomic - Suggest Item Names** is switched on, typing at least 4 letters in **Item Name** shows up to 20 matching medicine and pack names. The letters can be anywhere in the name. Pick a name to search for that item, or ignore the list and search with the letters you typed.
+
+![Item Name suggestions after typing "para"](images/24635-item-name-suggestions.png)
+
+*Item Name suggestions: every medicine or pack whose name contains "para".*
+
+The option is off by default, so Item Name stays a plain text box. An administrator can switch it on at *Administration → Manage Institutions → Preferences → Application Options*: search for the option, click **Edit Option**, switch it on and click **Save**.
 
 ![Pharmacy Bill Search by Item – GRNs that contain the selected item](images/24250-bill-search-by-item.png)
 
