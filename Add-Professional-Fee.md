@@ -50,4 +50,18 @@ A newly added fee shows up in the Interim Bill immediately — no need to reopen
 
 > **Note:** If your hospital has the "Professional Fee and Assisting Fees are shown as one charge type on the final bill" setting turned on, Consultant Fee and Assistant Fee entries are combined into one total on the final bill. Technician Fee is never combined — it always shows as its own total, regardless of that setting.
 
+## Cancelling a professional fee
+
+1. Go to *Inpatient → Billing → Interim Bill*, search for the patient and click **Continue**.
+2. Open the **Professional Fees** tab and click **View Bill** on the fee.
+3. Click **To Cancel**.
+4. Type the reason in **Enter a Reason to Cancel**. A reason is required. Without one, the system shows "Please enter a comment" and does not cancel the fee.
+5. Click **Cancel**, then **Yes** in the confirmation box. Click **No** to keep the fee.
+
+![Confirmation shown before a professional fee is cancelled](images/24615-professional-fee-cancel-confirm.png)
+
+*The confirmation shown after clicking Cancel. The fee is cancelled only when you click Yes.*
+
+A fee cannot be cancelled once it is checked, already paid to the doctor, or after the patient is discharged or the final payment is finalized.
+
 [Back](https://github.com/hmislk/hmis/wiki/Inward)
