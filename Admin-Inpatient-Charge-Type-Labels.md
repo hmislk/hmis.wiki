@@ -81,6 +81,10 @@ Bundling is **off by default**. Two things switch it on:
 - The **Bundled Custom 1** format always applies the grouping whenever it
   is shown — it has no separate on/off for bundling.
 
+On **Custom Bill 3 (Letterhead)** with bundling on, a label too long for its
+column is cut off with "…" instead of printing over the fee details. Keep labels
+short enough to read in full on the bill.
+
 To bundle charge types together:
 
 1. Open this page and find the charge types you want combined.
