@@ -27,6 +27,10 @@ When the money for an IOU comes back:
    - The funds cannot add up to more than the selected IOUs. If they would, Add shows *"Entered amount cannot exceed the IOU amount. Selected IOUs total …"* and the amount is not added.
 4. Click **Settle**. The funds must equal the selected IOUs' total, or Settle refuses with *"Settling Total and Payment Totals do not match"*. On success, *"IOU Settled Successfully"* is shown, the settlement bill appears and the IOUs leave the open list.
 
+### Settlement bill numbers
+
+Settlements have their own number series, and their numbers contain `IOUS`, for example `RMHMMHP/IOUS/26/000002`. To use different letters, an administrator sets **Bill Number Suffix for IOU_SETTLE** under `Administration → Manage Institutions → Preferences → Application Options`.
+
 ### What settling does to your drawer
 
 Issuing an IOU takes cash out and adds the same value to IOU. Settling reverses it: IOU goes down and cash goes up. The drawer's total does not change in either case.
