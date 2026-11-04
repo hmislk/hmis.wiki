@@ -23,9 +23,29 @@ When the money for an IOU comes back:
 
 1. Go to **Payment Management** and click **Settle IOUs**. **Available IOUs** lists your open IOUs.
 2. Tick the IOU(s) being settled.
-3. Under **Add Funds**, choose the **Payment Method**, enter the amount and click **Add**. The fund appears in the **Funds List**. Repeat for a split payment.
+3. Under **Add Funds**, choose **Cash** as the **Payment Method**, enter the amount and click **Add**. The fund appears in the **Funds List**. IOUs can only be settled in cash.
    - The funds cannot add up to more than the selected IOUs. If they would, Add shows *"Entered amount cannot exceed the IOU amount. Selected IOUs total …"* and the amount is not added.
-4. Click **Settle**. The funds must equal the selected IOUs' total, or Settle refuses with *"Settling Total and Payment Totals do not match"*. On success, *"IOU Settled Successfully"* is shown and the IOUs leave the open list.
+4. Click **Settle**. The funds must equal the selected IOUs' total, or Settle refuses with *"Settling Total and Payment Totals do not match"*. On success, *"IOU Settled Successfully"* is shown, the settlement bill appears and the IOUs leave the open list.
+
+### What settling does to your drawer
+
+Issuing an IOU takes cash out and adds the same value to IOU. Settling reverses it: IOU goes down and cash goes up. The drawer's total does not change in either case.
+
+In **My Drawer History**, each settlement shows as **Iou Cash Settle**, with one IOU row (minus) and one Cash row (plus). Adding cash in two steps gives two Cash rows.
+
+![My Drawer History with an IOU issue and its settlement](images/24842-drawer-history.png)
+
+*An IOU of 1,300: the issue rows take cash down and IOU up, and the Iou Cash Settle rows reverse them.*
+
+Settlements made before this change are listed as **Iou Cash Issue**, and their IOU row shows as a plus on the issue bill. Their drawer balances are correct.
+
+### Reprinting a settlement
+
+In **My Drawer History**, click the bill number on an **Iou Cash Settle** row. The reprint shows **Duplicate** and has a **Print** button.
+
+![Reprint of an IOU settlement](images/24842-settle-reprint.png)
+
+*The reprint of an IOU settlement. The total is printed without a sign.*
 
 ## Converting IOU to Cash
 
