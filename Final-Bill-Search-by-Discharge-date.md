@@ -10,7 +10,7 @@ You can search for Final bills by discharge date using,
 * Patient Name
 * Patient Phone
 * Total
-* Net Total
+* Net Total (the amount, for example 2500 or 2,500; a value that is not a number shows "Invalid Net Total value. Please enter a valid number.")
 
 ![screencapture-qa-carecode-org-coop-test-faces-inward-inward-search-final-check-xhtml-2025-03-21-08_20_14](https://github.com/user-attachments/assets/e9497682-869a-4ddf-bad8-cc7ba915f405)
 

@@ -9,7 +9,7 @@ You can search for service bills using,
 * Patient Name
 * Patient Phone
 * Item Name
-* Net Total
+* Net Total (the amount, for example 2500 or 2,500; a value that is not a number shows "Invalid Net Total value. Please enter a valid number.")
 
 ![screencapture-qa-carecode-org-coop-test-faces-inward-inward-search-service-xhtml-2025-03-20-23_36_41](https://github.com/user-attachments/assets/7c8d7f5d-3093-4c6b-b88e-61b4d1c59d1c)
 
