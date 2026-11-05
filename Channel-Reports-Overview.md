@@ -63,7 +63,7 @@ Path: `/channel/channel_reports`
 1. Navigate to **Channelling → Reports**.
 2. Select the report from the left-side list or navigation panel.
 3. Set the filter parameters:
-   - Date range (From / To)
+   - Date range (From / To). If you clear a date, the report uses today: an empty From means the start of today and an empty To means the end of today.
    - Speciality (optional)
    - Consultant (optional)
    - Institution / Site (if multi-site)
