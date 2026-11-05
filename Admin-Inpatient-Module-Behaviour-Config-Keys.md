@@ -54,6 +54,7 @@ The Inpatient module behaviour is controlled by Application Option (config key) 
 | `Patient Name is Required in Patient Admission` | `false` | Full name is required |
 | `Patient Address is Required in Patient Admission` | `false` | Address is required |
 | `Patient NIC is Required in Patient Admission` | `false` | NIC/Passport number is required |
+| `Inward Admission - Exempt Baby, Baby Of and Master Titles from Patient NIC Requirement` | `false` | When on, a patient whose title is Baby, Baby Of or Master can be admitted without a NIC. Covers both the cash NIC check above and `Inward Admission - Patient NIC Required for Credit Admissions`. A NIC that is typed in is still saved. All other titles, and patients with no title, still need a NIC |
 | `Patient Phone Number is Required in Patient Admission` | `false` | Phone number is required |
 | `Patient Admit - Require Referred From in Patient Admission` | `false` | "Referred From" field is required |
 | `Patient Insurance - Show Expiry Alert on Admission` | `false` | Shows an alert if the patient's insurance is expired at admission |
@@ -87,6 +88,7 @@ The Inpatient module behaviour is controlled by Application Option (config key) 
 | `Guardian Mobile Number is Required in Patient Admission` | `false` | Guardian mobile is required |
 | `Guardian Home Phone Number is Required in Patient Admission` | `false` | Guardian home phone is required |
 | `Guardian Relationship is Required in Patient Admission` | `false` | Relationship to patient is required |
+| `Inward Admission - Require Guardian Name and NIC for Baby, Baby Of, Master Titles and Claimable Admissions` | `false` | When on, the admission is blocked unless a guardian name and guardian NIC are entered, if the patient's title is Baby, Baby Of or Master, or the admission is Claimable (Credit). Applies even if the patient has their own NIC, and a value of only spaces counts as blank. Checked when the admission is created; Rapid / Temp A&E and On Admission Death admissions, Edit Admission Details and Mark as Verified are not affected. Works independently of the guardian options above and does not repeat a message they already show |
 
 ---
 
