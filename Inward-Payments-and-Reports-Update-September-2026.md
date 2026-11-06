@@ -123,6 +123,14 @@ The running charges for **(Active)** and **(Discharged - Bill Pending)** rows ar
   - **Individual:** one row per settlement received from the company, showing the commitment bill, the settlement bill, the settlement date and the amount.
 - **Date Basis:** a new option, **Final Bill Created Date**, filters by the date the final bill was created.
 
+  **Discharge Date** lists discharged patients only. Patients who are still admitted have no discharge date, so they are not listed and are not counted in the Bill, Paid or Outstanding totals. A message says so when you click **Process**. If you choose *Admitted but not discharged* with Discharge Date, the report is empty: choose **Admission Date** or **Payment/Bill Date** to see admitted patients. The *Credit Company Debtor Report (Grouped)* follows the same rule.
+
+  With the other Date Basis options, (Active) rows are still selected by their admission date, and (Discharged - Bill Pending) rows by their discharge date (or admission date when you choose Admission Date), because they have no final bill yet.
+
+  ![Discharge Date with Admitted but not discharged](images/23793-discharge-basis-admitted-info.png)
+
+  *Discharge Date with "Admitted but not discharged": nothing is listed, and a message explains why.*
+
 ### Order
 
 Rows are listed in the order the final bills were created, then by credit company. Rows without a final bill and (Active) rows come last.
@@ -132,6 +140,7 @@ Rows are listed in the order the final bills were created, then by credit compan
 The downloads now include:
 
 - the institution name, report title, who printed it and every filter used;
+- notes that say which date selected the (Active) and (Discharged - Bill Pending) rows when it differs from the chosen Date Basis, or that admitted patients were left out under Discharge Date;
 - amounts as real numbers in Excel, so they can be added up;
 - the footer totals;
 - a landscape PDF with room for full bill numbers.
