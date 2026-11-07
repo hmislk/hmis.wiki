@@ -12,7 +12,7 @@ Only lines that have a free quantity are listed. Items received from **GRNs** an
 
 - Free items on a normal line use that line's purchase rate.
 - A free-only line (Paid Qty 0) has a value only if a purchase rate was entered on it. With no rate, its Unit Price and Free Value are 0.00. Entering a rate on free-only lines is encouraged, but it is not required.
-- GRNs saved before this rule keep the rate they were saved with, so their free-only lines show 0.00.
+- GRNs saved before this rule did not keep the rate on free-only lines. For those lines the report uses the purchase rate that was entered on the line, net of any line discount and worked out per unit, so they show a value too. If the rate entered was 0, the line stays at 0.00.
 
 ## Filters
 
