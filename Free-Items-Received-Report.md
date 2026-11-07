@@ -10,6 +10,10 @@ Only lines that have a free quantity are listed. Items received from **GRNs** an
 
 **Free Value** is the net free quantity multiplied by the item's purchase rate (unit price), the value of the discount the free items still represent after returns.
 
+- Free items on a normal line use that line's purchase rate.
+- A free-only line (Paid Qty 0) has a value only if a purchase rate was entered on it. With no rate, its Unit Price and Free Value are 0.00. Entering a rate on free-only lines is encouraged, but it is not required.
+- GRNs saved before this rule keep the rate they were saved with, so their free-only lines show 0.00.
+
 ## Filters
 
 * **From / To**: the date the items were received. Defaults to today.

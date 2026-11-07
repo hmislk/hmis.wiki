@@ -39,17 +39,17 @@ On the new line:
 
 1. Enter the number of free units received in **Received Free Qty**
 2. Check the **Retail Rate** — it is pre-filled from the item's last known selling price; adjust it if needed
-3. Enter the **Batch No** and **Date Of Expiry** — these are required, just like ordered items
+3. Enter the **Purchase Rate** if you know it. It is not required, but without it the line has a free value of zero in reports. If you leave it at 0, **Finalize** shows a reminder naming the item and still goes ahead
+4. Enter the **Batch No** and **Date Of Expiry** — these are required, just like ordered items
 
 The following columns are locked on a free item line, because nothing is payable for it:
 
 - **Receiving Qty** — always 0
-- **Purchase Rate** — always 0
 - **Discount Rate** — always 0
 
-The **Line Net Total** of the free item stays 0.00, so the bill's **Net Total** and the **Invoice Total** you enter remain exactly the supplier's invoice value.
+A purchase rate on a free item only sets its value. The **Line Net Total** of the free item stays 0.00, so the bill's **Net Total** and the **Invoice Total** you enter remain exactly the supplier's invoice value.
 
-![GRN with a free Toothpick pack line — quantity and purchase rate locked at zero, retail rate editable](images/22120_02_grn_saved_with_free_line.png)
+![GRN with a free Toothpick pack line — quantity locked at zero, retail rate editable](images/22120_02_grn_saved_with_free_line.png)
 
 ### Saving and Approving
 
@@ -59,7 +59,7 @@ Continue the GRN exactly as usual:
 2. Click **Save**, then **Finalize**
 3. Approve the GRN from **To Approve GRNs** as normal
 
-On approval the free item enters stock with its own batch: the stock quantity increases by the free quantity, the batch cost is zero, and the item can be sold at the retail rate you entered.
+On approval the free item enters stock with its own batch: the stock quantity increases by the free quantity, the batch cost rate is zero, the batch purchase rate is the rate you entered, and the item can be sold at the retail rate you entered.
 
 ![Approved GRN including the free item](images/22120_03_grn_approved_free_line.png)
 
@@ -88,7 +88,7 @@ On approval the free item enters stock with its own batch: the stock quantity in
 ### The free quantity or batch will not accept input on ordered lines
 
 **Symptoms:** Fields are locked on the free item line.
-**Cause:** Only **Received Free Qty**, **Retail Rate**, **Wholesale Rate**, **Date Of Expiry**, **Batch No**, and **Comments** are editable on a free item line — the quantity and cost columns are intentionally locked at zero.
+**Cause:** Only **Received Free Qty**, **Purchase Rate**, **Retail Rate**, **Wholesale Rate**, **Date Of Expiry**, **Batch No**, and **Comments** are editable on a free item line — **Receiving Qty** and **Discount Rate** are intentionally locked at zero. **Purchase Rate** is also locked if **Allow Editing the Purchase Rate during Goods Receipt** is turned off.
 **Solution:** This is expected. If you need to receive *purchased* units of the same item, it must be ordered on a purchase order.
 
 ## Configuration (Admin)
@@ -112,7 +112,7 @@ To enable it:
 ## FAQ
 
 **Q: Does the free item change what we owe the supplier?**
-A: No. The free item line has a purchase rate of zero and does not change the GRN net total, the invoice total, or the supplier payable.
+A: No. Even with a purchase rate entered, the free item line does not change the GRN net total, the invoice total, or the supplier payable.
 
 **Q: Can I add more than one free item to a GRN?**
 A: Yes. Repeat the Add Free Item steps for each different free product.
@@ -121,7 +121,7 @@ A: Yes. Repeat the Add Free Item steps for each different free product.
 A: No — enter those units in the **Received Free Qty** column of that item's ordered line instead.
 
 **Q: How is the free stock valued?**
-A: The batch is created with a zero purchase cost and the retail rate you entered, so sales of the free stock are pure margin and free-item reports show it under free quantity.
+A: The batch is created with a zero cost rate and the retail rate you entered. If you entered a purchase rate, the batch and the free-item reports use it, so the Free Value is the free quantity multiplied by that rate. With no purchase rate, the Free Value is zero.
 
 **Q: Which GRN screen supports this?**
 A: The costing-based Goods Receive with Save/Approve screen (used when costing management is on). The classic non-costing GRN screen does not have this panel.

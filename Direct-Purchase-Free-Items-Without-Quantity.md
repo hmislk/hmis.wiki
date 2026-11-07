@@ -13,7 +13,7 @@ By default this is blocked — Direct Purchase requires **Quantity** to be great
 Enable this option when:
 
 - A supplier occasionally sends items with no chargeable quantity, only a free quantity, on a Direct Purchase invoice
-- You need the item to enter stock with its own batch and expiry, at zero purchase cost, exactly like a normal Direct Purchase line
+- You need the item to enter stock with its own batch and expiry, at zero cost, exactly like a normal Direct Purchase line
 
 Leave it disabled (the default) if your organisation always expects a positive purchase quantity on every Direct Purchase line — for example, if free units should always be recorded as extra free quantity on top of a paid quantity rather than as a standalone free line.
 
@@ -25,6 +25,8 @@ Leave it disabled (the default) if your organisation always expects a positive p
 | Enabled | Allowed — item added with Quantity 0, the entered Free Quantity, and its purchase/retail rates |
 
 With the option enabled, the normal "Quantity must be greater than zero" rule is relaxed to "Quantity **or** Free Quantity must be greater than zero" — if you leave both at zero, you still get **"Please enter quantity or free quantity."** Negative quantities are always rejected regardless of this option.
+
+Enter a **Purchase Rate** on the line if you know it. If you leave it at 0, the line is still added, with a reminder that its free value will be zero in reports.
 
 ![Adding a Paracetamol line with Quantity 0 and Free Quantity 5 after enabling the option](images/13509-03-item-added-qty0-free5.png)
 
