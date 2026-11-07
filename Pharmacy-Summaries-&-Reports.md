@@ -1,6 +1,7 @@
 ## Summaries & Reports
 
 * [Pharmacy Income Report - How Refunds Are Shown](https://github.com/hmislk/hmis/wiki/Pharmacy-Income-Report-Refunds)
+* [Inpatient Direct Issue Report](Inpatient-Direct-Issue-Report) (Reports → Inventory Reports → 3.1 Inpatient Direct Issue)
 * Shift End Summary
 * Day End Summary
 * Period Summary
