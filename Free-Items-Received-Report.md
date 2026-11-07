@@ -25,6 +25,12 @@ Only lines that have a free quantity are listed. Items received from **GRNs** an
 
 Click **Process** to run the report. **Excel** downloads the table on screen, and **Print** prints it.
 
+**Print** shows only the report itself. The per-column search boxes and the page navigation (paginator) that appear on screen are left out of the printout, so the printed page carries the headings, rows and totals without the on-screen controls.
+
+![Printed Free Items Received report with the search boxes and paginator left out; report rows are redacted](images/free-items-print-controls-hidden.png)
+
+*Print output: the column search boxes shown on screen are not printed. Report rows are redacted here.*
+
 Totals are shown above the table: net free quantity, net free value, net paid quantity, number of GRN / bills, and number of lines.
 
 ## Report types
