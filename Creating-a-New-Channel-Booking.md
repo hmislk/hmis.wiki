@@ -73,6 +73,8 @@ After the booking is saved, a print preview appears. The receipt includes:
 - Fee paid and payment method
 - Bill number
 
+For an **OnCall** booking, the receipt shows *On Call* until the patient pays. When the booking is settled from **Manage Booking → Settle**, the receipt printed then (and any later reprint) shows the method the patient actually paid with, such as Cash or Card.
+
 Print the receipt for the patient. Use **Back to Channel Booking** to return to the main booking screen and take the next booking.
 
 ### Starting a Fresh Booking
