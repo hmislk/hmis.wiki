@@ -21,6 +21,16 @@ OPD bills can be cancelled (voided) or refunded (cash returned to the patient). 
 
 > **Important:** A cancelled bill is not deleted — it remains in the system with `cancelled=true` for audit purposes. The bill items and fees remain visible for reporting.
 
+### Bills Paid With More Than One Payment Method
+
+Menu path: OPD → Search → **OPD Bill Search** → search → **Manage Bill** → **To Cancel**.
+
+- The **Original Payment Details** table lists each payment of the original bill with its **Bank / Company** and **Reference**. For an e-Wallet payment, Bank / Company is the e-Wallet provider (bank) that took the payment.
+- A single bill from a multiple-payment sale cannot be cancelled with **Multiple Payment Methods**. Choose one payment method instead, or cancel the whole batch bill (**Manage Batch Bill** → **To Cancel Batch Bill**).
+- If you choose **ewallet**, the e-Wallet payment from the original bill is shown with its **Bank / Institution**, and the e-Wallet form below is filled with the same bank, reference number and comment. Check them before you click **Cancel Bill**.
+
+![OPD bill cancel: e-Wallet payment from the original bill shows its bank](images/opd-bill-cancel-ewallet-bank.png)
+
 ## Bills With a Sample Accepted by the Laboratory
 
 Once the laboratory has **accepted** a sample for a test on a bill, that bill **cannot be cancelled, refunded or returned by anyone**. A sample that has only been collected or sent (not yet accepted by the laboratory) does not block anything. No user privilege can override this. It applies to:
