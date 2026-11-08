@@ -9,6 +9,18 @@ A list of requests will appear
 
 ![screencapture-qa-carecode-org-coop-test-faces-pharmacy-pharmacy-transfer-request-list-xhtml-2025-01-29-16_59_42](https://github.com/user-attachments/assets/1b69a18c-d56a-4301-a757-1f5e9d01f3dc)
 
+**Request status**
+
+The **Status** column shows where each request stands:
+
+> * **Open**: the request is still waiting to be issued, fully or in part.
+> * **Fully Issued**: every requested item has been issued.
+> * **Cancelled**: the request was cancelled. The date, time and the user who cancelled it are shown under the tag. A cancelled request stays in the list so its history is not lost, and its **Issue** button is disabled.
+
+![Issue for Requests list showing Open, Fully Issued and Cancelled requests](images/18282-issue-for-requests-status.png)
+
+*Cancelled requests stay in the list with a red Cancelled tag; the Issue button is greyed out for them.*
+
 2. Select the request 
  > * Press the "Issue" button 
 
