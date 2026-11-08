@@ -21,6 +21,17 @@ The **Status** column shows where each request stands:
 
 *Cancelled requests stay in the list with a red Cancelled tag; the Issue button is greyed out for them.*
 
+**Issued column**
+
+The **Issued** column lists every issue made against the request. Click an issue number to open that issue.
+
+> * A **grey** button is an issue that is still valid.
+> * A **red** button is an issue that was cancelled later. It stays in the list so you can see that the issue was made and then cancelled.
+
+![Issued column showing a cancelled issue in red and a valid issue in grey](images/25374-issued-column-cancelled.png)
+
+*The first issue was cancelled, so it shows in red; the second issue is still valid.*
+
 2. Select the request 
  > * Press the "Issue" button 
 
