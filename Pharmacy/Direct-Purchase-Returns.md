@@ -174,6 +174,26 @@ In the right panel:
 
 ---
 
+### Returning Directly from a Direct Purchase Bill (Single Step)
+
+You can also return items straight from a direct purchase bill, without the Create, Finalize and Approve stages:
+
+1. Go to **Pharmacy** → **Pharmacy Bill Search by Bill Type**
+2. Set the dates, choose **Pharmacy Direct Purchase** as the **Bill Type**, and click **Search**
+3. Click **View Bill** on the purchase
+4. Click **To Return**. The **Pharmacy Direct Purchase Return** page opens. (If the **Manage Costing** option is off, the older purchase return page opens instead.)
+5. In **Returning Items**, type the quantity in **Returning Qty** (and **Returning Free Qty** if needed). **Return Value** updates as you type.
+6. Under **Return Details**, choose how the payment is received and enter the **Return Comments** (required)
+7. Click **Return**. The Purchase Return Note opens and can be printed.
+
+![Pharmacy Direct Purchase Return page with a returning quantity entered](images/18783-direct-purchase-return-from-bill.png)
+
+Which quantity columns appear depends on these application options:
+- **Purchase Return by Quantity and Free Quantity**: shows **Returning Qty** and **Returning Free Qty**
+- **Purchase Return by Total Quantity**: shows **Returning Total Qty**
+
+---
+
 ## Understanding Messages
 
 ### Success Messages
