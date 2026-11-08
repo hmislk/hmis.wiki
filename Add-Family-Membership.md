@@ -19,7 +19,7 @@ A family membership lets every member of a household get the discounts of one me
 
 ### The same person can't be added twice
 
-If the patient is already a member of this family, the system shows **"This family member has already been added."** and doesn't add them again. This applies both to the same patient record and to a different patient record with the same NIC number.
+If the patient is already a member of this family, the system shows **"This family member has already been added."** and doesn't add them again. This applies to the same patient record, and to a different patient record with the same NIC number or the same PHN.
 
 If you see this message, check the family's member list. The person is already there, so no change is needed.
 
