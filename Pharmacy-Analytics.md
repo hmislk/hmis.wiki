@@ -127,14 +127,15 @@
 
 #### Cancelled receives in the Transfer Receive reports
 
-**Pharmacy → Disbursement → Reports → Transfer Reports → Disbursement Reports → Transfer Receive By Bill Item / Transfer Receive by Bill**
+**Pharmacy → Disbursement → Reports → Transfer Reports → Disbursement Reports → Transfer Receive By Bill Item / Transfer Receive by Bill / Transfer Receive Summary**
 
-When a transfer receive is cancelled, both reports list the cancellation as its own row (cancellation bill number) with **negative** values:
+When a transfer receive is cancelled, the reports deduct it:
 
-* **Transfer Receive By Bill Item**: Quantity, Retail Value, Purchase Value and Transfer Value are shown as minus. Rates stay positive.
-* **Transfer Receive by Bill**: Purchase Value and Sale Value are shown as minus.
+* **Transfer Receive By Bill Item**: the cancellation is its own row (cancellation bill number). Its Quantity, Retail Value, Purchase Value and Transfer Value are shown as minus. Rates stay positive.
+* **Transfer Receive by Bill**: the cancellation is its own row with Purchase Value and Sale Value shown as minus.
+* **Transfer Receive Summary**: each From/To department row is already net, with cancelled receives deducted.
 
-The original receive still appears with positive values and is marked **Cancelled**, so the receive and its cancellation cancel each other out. The totals at the bottom are net: they deduct cancelled receives.
+The original receive still appears with positive values and is marked **Cancelled**, so the receive and its cancellation cancel each other out. The totals at the bottom are net: they deduct cancelled receives, and all three reports show the same totals for the same dates and departments. Receive requests that were saved but not yet received are not counted.
 
 
 * Adjustment Reports
