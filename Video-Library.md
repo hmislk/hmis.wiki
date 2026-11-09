@@ -56,6 +56,7 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | Pharmacy sale | [Watch](https://youtu.be/EzcKg9OBwKA) (3 min) | English | Pharmacy staff | [Pharmacy Sale Introduction](Pharmacy-Sale-Introduction) | 2025-08-04 |
 | Pharmacy token workflow: issue, sale or sale for cashier, call and complete | [Watch](https://youtu.be/-HS4gyV2kcM) (3 min) | English | Pharmacy staff | — | 2026-10-01 |
 | Search pharmacy due payments at the cashier with token numbers | [Watch](https://youtu.be/P1DWdZmTnHs) (2 min) | English | Pharmacy cashiers | — | 2025-06-29 |
+| Pharmacy token with cashier payment: sale for cashier, call the token on the TV, accept payment | [Watch](https://youtu.be/fvpzG5bbk1c) (about 3 min) | English | Pharmacy staff and cashiers | [Finance Pharmacy Bills for Cashier](Finance-Pharmacy-Bills-for-Cashier) | 2026-11-09 |
 
 ## Pharmacy: Procurement and GRN
 

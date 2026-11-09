@@ -1,5 +1,7 @@
 # Pharmacy Bills for Cashier
 
+**Video:** [Pharmacy token with cashier payment: sale for cashier, call the token on the TV, accept payment](https://youtu.be/fvpzG5bbk1c) (about 3 min). More videos are in the [Video Library](Video-Library).
+
 ## Introduction
 
 Pharmacy billing from the cashier's perspective involves two workflows: accepting payment for pharmacy bills that were created by the pharmacy counter (pre-bill workflow), and creating retail pharmacy sales directly at the cashier counter. Both are available to cashiers with the appropriate privileges.
