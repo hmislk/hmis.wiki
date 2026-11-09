@@ -49,7 +49,7 @@
 > * Item With Multiple Distributor
 > * ROL & ROQ Management
 > * Reorder Analysis
-> * Movement Report Stock By Date
+> * [Movement Report Stock By Date](https://github.com/hmislk/hmis/wiki/Movement-Report-Stock-By-Date)
 > * Movement Report Stock By Date - By Batch
 > * Pharmacy All Report
 
