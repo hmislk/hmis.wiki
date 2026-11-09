@@ -74,6 +74,7 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | GRN return: payment method | [Watch](https://youtu.be/nEu4GnGjruY) (about 1 min) | English | Pharmacy staff | — | 2025-09-16 |
 | GRN return at cost rate | [Watch](https://youtu.be/Ubr21TdpWbY) (7 min) | English | Pharmacy staff | — | 2025-10-03 |
 | Return items from direct purchases more than once | [Watch](https://youtu.be/c5sw5LIDhUk) (3 min) | English | Pharmacy staff | — | 2025-11-27 |
+| Enter the total purchase value in Direct Purchase and GRN | [Watch](https://youtu.be/oSyoZqEISHQ) (about 4 min) | English | Pharmacy staff | — | 2026-11-10 |
 
 ## Pharmacy: Issue, Transfer and Disposal
 
