@@ -7,7 +7,7 @@
 * [Purchase Orders Approval](https://github.com/hmislk/hmis/wiki/Purchase-Orders-Approval)
 * [Goods Receipt](https://github.com/hmislk/hmis/wiki/Goods-Receipt)
 * Return Received Goods
-* Return without Receipt
+* [Return without Receipt](https://github.com/hmislk/hmis/wiki/Return-Without-Receipt)
 * Multiple Purchase Order Cancellation
 
 [Back](https://github.com/hmislk/hmis/wiki/Pharmacy)
