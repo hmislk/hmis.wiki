@@ -125,6 +125,18 @@
 > * Transfer Issue Summary Report By Date
 > * Transfer Receive Vs BHT Issue Quntity Totals By Item
 
+#### Cancelled receives in the Transfer Receive reports
+
+**Pharmacy → Disbursement → Reports → Transfer Reports → Disbursement Reports → Transfer Receive By Bill Item / Transfer Receive by Bill**
+
+When a transfer receive is cancelled, both reports list the cancellation as its own row (cancellation bill number) with **negative** values:
+
+* **Transfer Receive By Bill Item**: Quantity, Retail Value, Purchase Value and Transfer Value are shown as minus. Rates stay positive.
+* **Transfer Receive by Bill**: Purchase Value and Sale Value are shown as minus.
+
+The original receive still appears with positive values and is marked **Cancelled**, so the receive and its cancellation cancel each other out. The totals at the bottom are net: they deduct cancelled receives.
+
+
 * Adjustment Reports
 > * Item-vice adjustments
 
