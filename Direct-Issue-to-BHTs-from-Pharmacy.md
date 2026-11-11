@@ -1,3 +1,5 @@
+**Video:** [Inpatient medicines: ward request, direct issue, return, cancel and the interim bill](https://youtu.be/OWn0xtdsOmI) (about 5 min). More videos are in the [Video Library](Video-Library).
+
 **Path:**
 
 Pharmacy > Inpatient Medication Management > Direct Issue to BHTs

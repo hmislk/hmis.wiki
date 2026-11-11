@@ -118,6 +118,7 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | Admit a patient using a package | [Watch](https://youtu.be/X9UlRVhXC3A) (about 1 min) | English | Admission staff | — | 2026-10-01 |
 | Interim bill charges panel: medicine margin and column headers | [Watch](https://youtu.be/zRXkA_Doj_s) (about 1 min) | English | Inpatient billing staff | — | 2026-10-01 |
 | Manage admission types | [Watch](https://youtu.be/PVmezmrXOHo) | Sinhala | Administrators | [Admission types article (Sinhala)](HIMS-හි-ඇතුළත්-වීමේ-වර්ග-කළමනාකරණය-කිරීම) | — |
+| Inpatient medicines: ward request, direct issue, return, cancel and the interim bill | [Watch](https://youtu.be/OWn0xtdsOmI) (about 5 min) | English | Pharmacy and ward staff | [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy) | 2026-11-11 |
 
 ## Laboratory (LIMS)
 
