@@ -1,5 +1,7 @@
 # How Inpatients Get Medicines
 
+**Video:** [Inpatient medicines: ward request, porter issue, ward receive and administration](https://youtu.be/rTlHg_7G8Sc) (about 5 min). More videos are in the [Video Library](Video-Library).
+
 ## Overview
 
 An inpatient can receive medicines from the pharmacy in two ways. Both are always available. There is no setting to switch either one on or off, and no setting to skip a step inside one. Your hospital decides which way each ward uses.
