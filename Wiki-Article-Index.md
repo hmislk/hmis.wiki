@@ -300,6 +300,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 ### Medicines & Pharmacy Requests
 
 - [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy)
+- [How Inpatients Get Medicines](Inpatient-Medicine-Issue-Workflows)
 - [Inpatient Pharmaceutical Management](Inpatient-Pharmaceutical-Management)
 - [Inpatient Pharmacy Requests](Inpatient-Pharmacy-Requests)
 - [Inward BHT Issue Against Request](Inward-BHT-Issue-Against-Request)

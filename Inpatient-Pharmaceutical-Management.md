@@ -41,6 +41,7 @@ Pharmacy confirms receipt of returned medicines
 ```
 
 See the full guides:
+- [How Inpatients Get Medicines](Inpatient-Medicine-Issue-Workflows) — the two ways, when to use which
 - [Ward Medicine Request, Issue, and Return Workflow](https://github.com/hmislk/hmis/wiki/Ward-Medicine-Request-Issue-and-Return-Workflow) — Steps 1–5 of the porter-mediated cycle
 - [Ward Medication Administration and Stock Deduction](Ward-Medication-Administration-and-Stock-Deduction) — Recording administration and deducting stock
 
