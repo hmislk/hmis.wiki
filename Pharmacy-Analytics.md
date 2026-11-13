@@ -65,7 +65,7 @@
 > * Non Moving
 > * [Referring Doctor Wise Sale Report](https://github.com/hmislk/hmis/wiki/Pharmacy-Referring-Doctor-Wise-Sale-Report)
 > * Prescription Summary (Legacy)
-> * Presciption List
+> * [Prescription List](https://github.com/hmislk/hmis/wiki/Pharmacy-Prescription-List)
 > * List of Pharmacy Bills
 > * Retail Sale Bill List
 > * Sale Detail - By Bill
