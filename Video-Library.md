@@ -120,6 +120,8 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | Manage admission types | [Watch](https://youtu.be/PVmezmrXOHo) | Sinhala | Administrators | [Admission types article (Sinhala)](HIMS-හි-ඇතුළත්-වීමේ-වර්ග-කළමනාකරණය-කිරීම) | — |
 | Inpatient medicines: ward request, direct issue, return, cancel and the interim bill | [Watch](https://youtu.be/OWn0xtdsOmI) (about 5 min) | English | Pharmacy and ward staff | [Direct Issue to BHTs from Pharmacy](Direct-Issue-to-BHTs-from-Pharmacy) | 2026-11-11 |
 | Inpatient medicines: ward request, porter issue, ward receive and administration | [Watch](https://youtu.be/rTlHg_7G8Sc) (about 5 min) | English | Pharmacy and ward staff | [Inpatient Medicine Issue Workflows](Inpatient-Medicine-Issue-Workflows) | 2026-11-13 |
+| Inpatient medicines: ward returns via porter and cancelling a request issue | [Watch](https://youtu.be/35GhHBBkkYE) (about 4 min) | English | Pharmacy and ward staff | [Inward Ward Return to Pharmacy](Inward-Ward-Return-to-Pharmacy) | 2026-11-14 |
+| Inpatient medicines: direct issue, return, ward return request and cancellation | [Watch](https://youtu.be/wPcLic57c_o) (about 5 min) | English | Pharmacy and ward staff | [Direct Issue Return to Pharmacy](Direct-Issue-Return-to-Pharmacy) | 2026-11-14 |
 
 ## Laboratory (LIMS)
 

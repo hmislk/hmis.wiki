@@ -1,5 +1,7 @@
 # Inward Ward Return to Pharmacy
 
+**Video:** [Inpatient medicines: ward returns via porter and cancelling a request issue](https://youtu.be/35GhHBBkkYE) (about 4 min). More videos are in the [Video Library](Video-Library).
+
 ## Overview
 
 When medicines that were issued to a ward are no longer needed — for example, a patient was discharged or a treatment plan changed — ward staff can return the unused items to the pharmacy. The medicines are physically carried by a porter, and the return is tracked in the system.

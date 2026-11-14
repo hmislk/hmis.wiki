@@ -1,5 +1,7 @@
 # Direct Issue Return to Pharmacy
 
+**Video:** [Inpatient medicines: direct issue, return, ward return request and cancellation](https://youtu.be/wPcLic57c_o) (about 5 min). More videos are in the [Video Library](Video-Library).
+
 ## Overview
 
 When medicines issued directly to an inpatient (BHT) — via **Direct Issue to BHTs** or **Issue Discharge Medicines** — are not used, they can be returned to the pharmacy directly against the original bill. This is a different flow from returning medicines that arrived via a pharmacy **request**: a direct-issue return settles immediately — stock is credited straight back to the issuing department the moment the return is confirmed, with no separate pharmacy acceptance step.
