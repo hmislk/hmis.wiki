@@ -1,5 +1,7 @@
 # Inpatient — Change Patient for Admission
 
+**Video:** [Change Patient for Admission](https://youtu.be/431FTa2CVkw) (about 1 min). More videos are in the [Video Library](Video-Library).
+
 This function reassigns a BHT from one patient record to a different patient record. It is used when an admission was entered under the wrong patient — for example, when two patients with similar names were confused at the time of admission.
 
 **Controller:** `AdmissionPatientChangeController`  

@@ -122,6 +122,9 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | Inpatient medicines: ward request, porter issue, ward receive and administration | [Watch](https://youtu.be/rTlHg_7G8Sc) (about 5 min) | English | Pharmacy and ward staff | [Inpatient Medicine Issue Workflows](Inpatient-Medicine-Issue-Workflows) | 2026-11-13 |
 | Inpatient medicines: ward returns via porter and cancelling a request issue | [Watch](https://youtu.be/35GhHBBkkYE) (about 4 min) | English | Pharmacy and ward staff | [Inward Ward Return to Pharmacy](Inward-Ward-Return-to-Pharmacy) | 2026-11-14 |
 | Inpatient medicines: direct issue, return, ward return request and cancellation | [Watch](https://youtu.be/wPcLic57c_o) (about 5 min) | English | Pharmacy and ward staff | [Direct Issue Return to Pharmacy](Direct-Issue-Return-to-Pharmacy) | 2026-11-14 |
+| Pending appointments list on the Admit page | [Watch](https://youtu.be/N17h9F2Vi6c) (about 2 min) | English | Admission staff | [Inpatient Admit a Patient](Inpatient-Admit-a-Patient) | 2026-11-18 |
+| Change Patient for Admission | [Watch](https://youtu.be/431FTa2CVkw) (about 1 min) | English | Admission staff | [Inpatient Change Patient for Admission](Inpatient-Change-Patient-for-Admission) | 2026-11-18 |
+| Discount comment on the inpatient final bill | [Watch](https://youtu.be/V424rn2NFgc) (about 2 min) | English | Inpatient billing staff | [Inpatient Final Bill Generation](Inpatient-Final-Bill-Generation) | 2026-11-18 |
 
 ## Laboratory (LIMS)
 

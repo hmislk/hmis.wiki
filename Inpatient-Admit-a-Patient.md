@@ -1,5 +1,7 @@
 # Inpatient — Admit a Patient
 
+**Video:** [Pending appointments list on the Admit page](https://youtu.be/N17h9F2Vi6c) (about 2 min). More videos are in the [Video Library](Video-Library).
+
 Admitting a patient creates a **BHT (Bed Head Ticket)** — the unique identifier for the admission episode. All subsequent clinical and financial records are linked to this BHT.
 
 **Page:** `Inpatient → Admissions → Patient Admit`  

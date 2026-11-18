@@ -1,5 +1,7 @@
 # Inpatient — Final Bill Generation
 
+**Video:** [Discount comment on the inpatient final bill](https://youtu.be/V424rn2NFgc) (about 2 min). More videos are in the [Video Library](Video-Library).
+
 The final bill consolidates all charges accumulated during the admission into a single billable document. It is generated after **nursing discharge** is confirmed and must be settled before the admission is fully closed.
 
 **Page:** Admission Profile → Billing panel → **Final Bill** (shown after discharge), or via menu search  
