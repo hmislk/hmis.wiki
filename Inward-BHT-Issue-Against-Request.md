@@ -1,5 +1,7 @@
 # Inward BHT Issue Against Request
 
+**Video:** [Inpatient medicines 2: pharmacy issues a ward request to a porter and prints the bill](https://youtu.be/ADiJDr4b750) (about 2 min). More videos are in the [Video Library](Video-Library).
+
 ## Overview
 
 This is the pharmacy-side screen used to issue medicines against a BHT

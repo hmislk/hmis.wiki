@@ -1,5 +1,7 @@
 # Inward BHT Medicine Request
 
+**Video:** [Inpatient medicines 1: ward requests medicines for a BHT and prints the request](https://youtu.be/ycvi6gZ7AH4) (about 1.5 min). More videos are in the [Video Library](Video-Library).
+
 ## Overview
 
 Ward staff use the BHT Medicine Request to ask the pharmacy to prepare and issue medicines for an admitted patient. The ward submits the request, and pharmacy staff review it and issue the medicines when ready. If the request was submitted in error — and the pharmacy has not yet acted on it — ward staff can cancel it.

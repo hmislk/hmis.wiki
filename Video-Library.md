@@ -125,6 +125,11 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | Pending appointments list on the Admit page | [Watch](https://youtu.be/N17h9F2Vi6c) (about 2 min) | English | Admission staff | [Inpatient Admit a Patient](Inpatient-Admit-a-Patient) | 2026-11-18 |
 | Change Patient for Admission | [Watch](https://youtu.be/431FTa2CVkw) (about 1 min) | English | Admission staff | [Inpatient Change Patient for Admission](Inpatient-Change-Patient-for-Admission) | 2026-11-18 |
 | Discount comment on the inpatient final bill | [Watch](https://youtu.be/V424rn2NFgc) (about 2 min) | English | Inpatient billing staff | [Inpatient Final Bill Generation](Inpatient-Final-Bill-Generation) | 2026-11-18 |
+| Inpatient medicines 1: ward requests medicines for a BHT and prints the request | [Watch](https://youtu.be/ycvi6gZ7AH4) (about 1.5 min) | English | Ward nurses | [Inward BHT Medicine Request](Inward-BHT-Medicine-Request) | 2026-11-20 |
+| Inpatient medicines 2: pharmacy issues a ward request to a porter and prints the bill | [Watch](https://youtu.be/ADiJDr4b750) (about 2 min) | English | Pharmacy staff | [Inward BHT Issue Against Request](Inward-BHT-Issue-Against-Request) | 2026-11-20 |
+| Inpatient medicines 3: ward receives medicines from the pharmacy and prints the receipt | [Watch](https://youtu.be/0tyC6sOmbWg) (about 1 min) | English | Ward nurses | [Inpatient Pharmaceutical Management](Inpatient-Pharmaceutical-Management) | 2026-11-20 |
+| Inpatient medicines 4: give ward staff the Pharmacy BHT Receive privilege | [Watch](https://youtu.be/S9wTWgH7S4g) (about 1 min) | English | Administrators | [Admin Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access) | 2026-11-20 |
+| Inpatient medicines 5: cancel a pharmacy issue before the ward receives it | [Watch](https://youtu.be/Wo4Ys7x8SLk) (about 1.5 min) | English | Pharmacy staff | — | 2026-11-20 |
 
 ## Laboratory (LIMS)
 

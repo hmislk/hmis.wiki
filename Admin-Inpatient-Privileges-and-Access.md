@@ -1,5 +1,7 @@
 # Admin — Inpatient Privileges and Access
 
+**Video:** [Inpatient medicines 4: give ward staff the Pharmacy BHT Receive privilege](https://youtu.be/S9wTWgH7S4g) (about 1 min). More videos are in the [Video Library](Video-Library).
+
 This page lists all privileges that control access to inpatient module features. Privileges are assigned to users via Roles. See [Add Privileges To Users By Role](Add-Privileges-To-Users-By-Role) for how to assign them.
 
 ---

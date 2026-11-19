@@ -1,5 +1,7 @@
 # Inpatient Pharmaceutical Management
 
+**Video:** [Inpatient medicines 3: ward receives medicines from the pharmacy and prints the receipt](https://youtu.be/0tyC6sOmbWg) (about 1 min). More videos are in the [Video Library](Video-Library).
+
 ## Overview
 
 Inpatient pharmaceutical management covers the complete lifecycle of medicines for admitted patients: from prescribing in the ward, through requesting and receiving medicines from the pharmacy, to administering medicines to patients and returning unused stock.
