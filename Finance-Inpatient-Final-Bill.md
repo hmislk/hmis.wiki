@@ -105,6 +105,23 @@ amounts are real local test data.*
 
 ![Custom Bill 3 showing a per-credit-company Due Amount breakdown](images/24001-custom-bill3-due-breakdown.png)
 
+### Custom Bill 3 — Claimable and Not Claimable copies
+
+**Video:** [Claimable and Not Claimable copies of the final bill](https://youtu.be/mcvOEqkKc-0) (about 3 min).
+
+Two application options add extra print buttons for Custom Bill 3 on the final bill page. Both are off by default.
+
+| Option | Buttons it shows |
+|---|---|
+| Inward Final Bill - Custom Bill 3 - Show Claimable Copies | **Claimable - Patient Copy**, **Claimable - Hospital Copy**, **Claimable - Duplicate Copy** |
+| Inward Final Bill - Custom Bill 3 - Show Not Claimable Copies | **Not Claimable - Patient Copy without Professional**, **Not Claimable - Hospital Copy without Professional**, **Not Claimable - Duplicate Copy without Professional**, **Not Claimable - Professional Fees** |
+
+- A **Claimable** copy prints the whole bill, professional fees included.
+- A **Not Claimable ... without Professional** copy leaves out the professional fees, so its total is lower by that amount.
+- **Not Claimable - Professional Fees** prints only the professional fees, so that part can be billed on its own.
+
+To switch them on: Administration → Manage Institutions → Preferences → Application Options, filter by `Custom Bill 3`, click **Edit Option** on each option, turn it on and click **Save**.
+
 ### Custom Bills — Bundled Charge Types
 
 An admin can combine several charge types into one summed line on the Final

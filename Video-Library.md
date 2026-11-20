@@ -130,6 +130,7 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | Inpatient medicines 3: ward receives medicines from the pharmacy and prints the receipt | [Watch](https://youtu.be/0tyC6sOmbWg) (about 1 min) | English | Ward nurses | [Inpatient Pharmaceutical Management](Inpatient-Pharmaceutical-Management) | 2026-11-20 |
 | Inpatient medicines 4: give ward staff the Pharmacy BHT Receive privilege | [Watch](https://youtu.be/S9wTWgH7S4g) (about 1 min) | English | Administrators | [Admin Inpatient Privileges and Access](Admin-Inpatient-Privileges-and-Access) | 2026-11-20 |
 | Inpatient medicines 5: cancel a pharmacy issue before the ward receives it | [Watch](https://youtu.be/Wo4Ys7x8SLk) (about 1.5 min) | English | Pharmacy staff | — | 2026-11-20 |
+| Claimable and Not Claimable copies of the inpatient final bill (Custom Bill 3) | [Watch](https://youtu.be/mcvOEqkKc-0) (about 3 min) | English | Inpatient billing staff | [Finance Inpatient Final Bill](Finance-Inpatient-Final-Bill) | 2026-11-20 |
 
 ## Laboratory (LIMS)
 

@@ -2,6 +2,8 @@
 
 **Video:** [Discount comment on the inpatient final bill](https://youtu.be/V424rn2NFgc) (about 2 min). More videos are in the [Video Library](Video-Library).
 
+**Video:** [Claimable and Not Claimable copies of the final bill (Custom Bill 3)](https://youtu.be/mcvOEqkKc-0) (about 3 min). Details: [Inpatient Final Bill](Finance-Inpatient-Final-Bill#custom-bill-3--claimable-and-not-claimable-copies).
+
 The final bill consolidates all charges accumulated during the admission into a single billable document. It is generated after **nursing discharge** is confirmed and must be settled before the admission is fully closed.
 
 **Page:** Admission Profile → Billing panel → **Final Bill** (shown after discharge), or via menu search  
