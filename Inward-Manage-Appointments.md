@@ -15,12 +15,13 @@ against it or **edit** its details. Appointments are created on
 | From Date / To Date | Applied only when both **Appointment No** and **Patient Name** are left empty |
 | Appointment No | Partial match; searches across all dates |
 | Patient Name | Partial match; searches across all dates |
-| Appointment Status | Pending, Complete or Cancel. Leave as **Any Status** to include all |
+| Appointment Status | Pending, Complete or Cancel. Choose **All** to include all |
 
 Click **Search** to load the list. **Download** exports the current list to Excel.
 **To Appointment Calendar** opens the room reservation calendar.
 
-The list shows the appointment number, the reserved from/to date and time, the room,
+The list shows the appointment number, the reserved from/to date and time, the procedure, the
+category (appointment type), the appointment date, the payment state (**Paid** or **Not paid**), the room,
 the patient's name, age and gender, the mobile number, and the appointment status.
 
 ## Admit
