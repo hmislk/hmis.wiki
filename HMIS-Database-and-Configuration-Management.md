@@ -45,7 +45,7 @@ Details: [Database Migration System](Database-Migration-System), [Database Migra
 HMIS keeps hospital differences as **configuration options**, not as code.
 
 - An option has a **name** and a **value** stored in the database. The first time the code reads a missing option, it is created with the code's default.
-- Administrators change options through the settings screens (see [Admin: Application Level Configuration](Admin-Application-Level-Configuration), [Institution Level](Admin-Institution-Level-Configuration), [Department Level](Admin-Department-Level-Configuration), and the [Application Options Reference](Application-Options-Reference)).
+- Administrators change options through the settings screens (see [Admin: Application Level Configuration](Admin-Application-Level-Configuration), [Institution Level](Admin-Institution-Level-Configuration), [Department Level](Admin-Department-Level-Configuration), and the [Application Options Reference](Configuration/Application-Options-Reference)).
 - Options can apply to the whole application, an institution or a department.
 
 Rules for developers:
