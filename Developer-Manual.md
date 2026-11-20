@@ -18,6 +18,7 @@
 * [Knowledge Base](https://github.com/hmislk/hmis/wiki/Knowledge-Base)
 * [Cloud Management](https://github.com/hmislk/hmis/wiki/Cloud-Management)
 * [Controllers](https://github.com/hmislk/hmis/wiki/Controllers)
+* [Intern Training: Software Engineering and DevOps](https://github.com/hmislk/hmis/wiki/Intern-Training-Software-Engineering-and-DevOps)
 * [Training-Schedule](https://github.com/hmislk/hmis/wiki/26%E2%80%90Week-Training-Schedule-for-Software-Trainee-Engineers)
 * [How to create a printing page](https://github.com/hmislk/hmis/wiki/How-to-Create-a-Printing-Page)
 * [Displaying Configuration Options for Developers at Page Bottom](https://github.com/hmislk/hmis/wiki/Displaying-Configuration-Options-for-Developers-at-Page-Bottom)
