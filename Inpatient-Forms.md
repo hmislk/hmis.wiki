@@ -1,5 +1,7 @@
 # Inpatient Forms
 
+**Video:** [Fill the Normal Admission Form (form template) for an inpatient](https://youtu.be/pSWDrmuHOEs) (about 2 min). More videos are in the [Video Library](Video-Library).
+
 ## Overview
 
 The Inpatient Forms feature allows staff to fill structured, customisable forms against a patient's admission record. Administrators design form templates (such as an Admission Assessment Form, Medical Fitness Form, or Insurance Medical Report), and clinical staff fill those forms directly from the inpatient dashboard. Filled forms are saved against the admission and can be reviewed, edited, or removed at any time.
@@ -17,14 +19,14 @@ Use this feature when you need to:
 
 ### Accessing the Forms Page
 
-1. Open the **Inpatient Dashboard** for the patient
-2. In the **Clinical Data** panel, click the **Forms** button
+1. Open the **Inpatient Dashboard** for the patient (for example **Inpatient → Search → Admissions**, find the admission, click **Inpatient Dashboard**)
+2. In the **Documents** panel, click **Fill Forms**
 3. The **Inpatient Forms** page will open, showing all forms already filled for this admission
 
 ### Filling a New Form
 
-1. In the **Fill New Form** section, click the **Select Form Template** dropdown
-2. Choose the appropriate template from the list (e.g. "Admission Assessment", "Medical Fitness Certificate", "Insurance Medical Report")
+1. In the **Fill a Form** section, click the **Select Form** dropdown
+2. Choose the template from the list (e.g. "Normal Admission Form")
 3. Click **Load Form** — the form fields will appear below
 4. Fill in each field:
    - Text fields — type the information directly
@@ -33,13 +35,13 @@ Use this feature when you need to:
    - Checkbox fields — tick or untick as appropriate
    - Dropdown fields — select the appropriate option from the list
 5. Optionally enter any general **Comments** about this form submission in the comments box at the bottom
-6. Click **Save Form** to record the submission against the admission
+6. Click **Save** to record the form against the admission
 
 > **Note:** All fields marked with an asterisk (*) are mandatory and must be completed before saving.
 
 ### Viewing a Previously Filled Form
 
-1. In the **Filled Forms** list at the top of the page, find the form you want to review
+1. In the list at the top of the page, find the form you want to review
 2. Click the **Edit** button (pencil icon) next to that form — the form opens with the previously entered values
 3. Review the information. If no changes are needed, click **Cancel** to close without saving
 
