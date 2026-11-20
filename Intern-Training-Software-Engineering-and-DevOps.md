@@ -13,6 +13,11 @@ Proposed goals for the remaining two months. Each track has concept articles and
 
 ## Track 2: Deployment and DevOps workflow
 
-Coming next.
+1. [CI/CD, Environments, Releases and Hotfixes](HMIS-CI-CD-Environments-Releases-and-Hotfixes)
+2. [Rollback and Deployment Across Hospitals](HMIS-Rollback-and-Deployment-Across-Hospitals)
+3. [Database and Configuration Management](HMIS-Database-and-Configuration-Management)
+4. Task: [Deployment Walkthrough and Release Workflow](Trainee-Task-Deployment-Walkthrough)
+
+**Outcome:** attend the deployment walkthrough and document the real release workflow.
 
 Related: [26-Week Training Schedule](26‐Week-Training-Schedule-for-Software-Trainee-Engineers) · [Developer Manual](Developer-Manual)
