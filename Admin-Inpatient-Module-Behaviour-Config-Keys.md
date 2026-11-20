@@ -10,6 +10,14 @@ The Inpatient module behaviour is controlled by Application Option (config key) 
 |---|---|---|
 | `BHT Number can be edited at the time of admission` | `true` | Allows staff to override the auto-generated BHT number at admission |
 | `Generate Separate BHT Number Series for Each Institution` | `false` | When enabled, each institution generates its own independent BHT sequence with the institution code as a prefix |
+| `BHT Number Shows Only Year And Number` | `false` | The BHT number is the year and a running number, e.g. `2026/0059`, with no admission type name. All admission types then share one series. The institution code is still added in front when each institution has its own series |
+| `Reset BHT Number Series Every Year` | `false` | The series starts again from 1 each January. Works only when the year is part of the BHT number |
+| `BHT Number Series Is Shared Across Admission Types` | `false` | All admission types draw from one counter, even when the admission type name stays in the number |
+| `BHT Number Minimum Digits` (number) | `0` | Pads the running number with zeros to at least this many digits (4 gives `0001`). 0 = no padding |
+
+**Video:** [BHT numbers by year (2026/0001), one series for all admission types](https://youtu.be/9G5O2Afpq8E) (about 4 min).
+
+For one `2026/0001` series across all admission types that restarts every year: switch on **BHT Number Shows Only Year And Number** and **Reset BHT Number Series Every Year**, set **BHT Number Minimum Digits** to 4, then click **Reload Config** on the Application Options page. The new number shows in the **BHT** box on Patient Admit as soon as you pick the admission type.
 
 ---
 

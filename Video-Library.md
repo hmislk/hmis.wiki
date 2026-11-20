@@ -133,6 +133,7 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | Claimable and Not Claimable copies of the inpatient final bill (Custom Bill 3) | [Watch](https://youtu.be/mcvOEqkKc-0) (about 3 min) | English | Inpatient billing staff | [Finance Inpatient Final Bill](Finance-Inpatient-Final-Bill) | 2026-11-20 |
 | Book an inpatient appointment without taking a payment | [Watch](https://youtu.be/wb3OaRl2wHY) (about 3 min) | English | Admission staff and administrators | [Inward Appointments](Inward-Appointments) | 2026-11-20 |
 | BHT Break Down (Table Format) with a total for every final bill heading | [Watch](https://youtu.be/V9EMM59aPAA) (about 2 min) | English | Inpatient billing staff | [Inpatient Analytics](Inpatient-Analytics) | 2026-11-20 |
+| BHT numbers by year (2026/0001), one series for all admission types | [Watch](https://youtu.be/9G5O2Afpq8E) (about 4 min) | English | Administrators | [Admin Inpatient Module Behaviour Config Keys](Admin-Inpatient-Module-Behaviour-Config-Keys) | 2026-11-20 |
 
 ## Laboratory (LIMS)
 

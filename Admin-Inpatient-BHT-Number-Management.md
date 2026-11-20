@@ -13,6 +13,8 @@ BHT (Bed Head Ticket) and OPD Card numbers are generated from a per-admission-ty
 
 Each admission type (e.g. "BHT", "OPD Card") has its own counter — or a single shared counter, if "Count as a separate Number" is off; see [Admin — Inpatient Admission Types](Admin-Inpatient-Admission-Types). If config key `BHT Number can be edited at the time of admission` is enabled, staff can type their own number over the suggestion when admitting a patient (see [Inpatient — Admit a Patient](Inpatient-Admit-a-Patient)). When that happens, today's system does **not** consume a counter value for the discarded suggestion — but if the visible sequence still doesn't match what's physically printed (e.g. after historical data issues, or a bulk correction), the counter itself can be realigned here.
 
+Hospitals can also number BHTs by year (`2026/0001`) in one series for all admission types; see [BHT Number Configuration](Admin-Inpatient-Module-Behaviour-Config-Keys#bht-number-configuration) and the [video](https://youtu.be/9G5O2Afpq8E). The counter table then shows the year of each counter.
+
 Every counter also always shows the same thing two ways:
 - **Last Used BHT** — the last number actually handed out
 - **Next BHT to Issue** — what the *next* admission of that type will receive (Last Used + 1)
