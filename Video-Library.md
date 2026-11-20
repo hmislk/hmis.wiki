@@ -132,6 +132,7 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | Inpatient medicines 5: cancel a pharmacy issue before the ward receives it | [Watch](https://youtu.be/Wo4Ys7x8SLk) (about 1.5 min) | English | Pharmacy staff | — | 2026-11-20 |
 | Claimable and Not Claimable copies of the inpatient final bill (Custom Bill 3) | [Watch](https://youtu.be/mcvOEqkKc-0) (about 3 min) | English | Inpatient billing staff | [Finance Inpatient Final Bill](Finance-Inpatient-Final-Bill) | 2026-11-20 |
 | Book an inpatient appointment without taking a payment | [Watch](https://youtu.be/wb3OaRl2wHY) (about 3 min) | English | Admission staff and administrators | [Inward Appointments](Inward-Appointments) | 2026-11-20 |
+| BHT Break Down (Table Format) with a total for every final bill heading | [Watch](https://youtu.be/V9EMM59aPAA) (about 2 min) | English | Inpatient billing staff | [Inpatient Analytics](Inpatient-Analytics) | 2026-11-20 |
 
 ## Laboratory (LIMS)
 

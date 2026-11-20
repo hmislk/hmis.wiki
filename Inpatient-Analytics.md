@@ -41,6 +41,16 @@ The reports are organised into tabbed accordion panels:
 | **Inpatient Invoice Journal** | Invoice journal for inpatient bills |
 | **Professional & Other Fee Summary** | Per-admission breakdown of Professional Fee Total (Consultant only), Other Fee Total, and Net Total. See [Professional & Other Fee Summary Report](Finance-Professional-Other-Fee-Summary-Report) |
 
+#### BHT Break Down (Table Format)
+
+**Video:** [BHT Break Down (Table Format) with a total for every final bill heading](https://youtu.be/V9EMM59aPAA) (about 2 min).
+
+1. Open **Inpatient → Inpatient Analytics**.
+2. Open **BHT Summary Reports** and click **BHT Break Down (Table Format)**.
+3. Search for the admission by patient name or BHT number, pick it, and click **Process**.
+
+The first table, **Charge Type Totals (as on the final bill)**, lists every heading of the final bill with its total (for example Admission Fee, Linen Charges, Nursing Care, Room Charges and ward procedures, under the labels your hospital uses), and the discount and net total. Below it are the room level tables (Room Charge, Mo Charge, Nursing Charge, Linen Charge, Administration Charge, Medical Care Charge), then Inward Services with the charge type of each service. Click **Print** to print the whole break down.
+
 ### Income Reports
 
 | Report | Purpose |
