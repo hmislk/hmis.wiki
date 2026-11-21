@@ -64,6 +64,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Patient PVC Card — Setup and Printing](Patient-PVC-Card-Printing)
 - [Patient Relationships](Patient-Relationships)
 - [Preventing Duplicate Patient Records](Preventing-Duplicate-Patient-Records)
+- [Setting Up an Outside Registrar](Setting-Up-an-Outside-Registrar)
 - [VIP, VVIP and Staff Patient Status](VIP-VVIP-and-Staff-Patient-Status)
 
 ### Configuration

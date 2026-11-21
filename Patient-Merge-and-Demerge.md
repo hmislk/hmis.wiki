@@ -34,7 +34,7 @@ Users must hold the **Merge Patients** (`MergePatients`) privilege. Grant it via
 
 Use when you have already identified two specific duplicate patients.
 
-1. Open **Administration → Manage Metadata → Patient Data Management** tab → **Patient Data Management** → **Manual Merge** tab
+1. Open **Administration → Manage Metadata → Patient Data Management** tab → **Patient Data Management** button → **Manual Merge** tab. The **Merge Two Patients** panel opens. (You see these only with the **Merge Patients** privilege.)
 2. Search for and select the **Primary Patient** (the record to keep)
 3. Search for and select the **Secondary Patient** (the duplicate to deactivate)
 4. Review the side-by-side demographics preview
