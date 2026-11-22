@@ -32,4 +32,5 @@ You can pay less than the due amount on a bill. The rest stays due and the bill 
 
 ## Related
 
+- [OPD Credit Company Claims](Finance-OPD-Credit-Company-Claims)
 - [Credit Company Payment Management](Finance-Credit-Company-Payment-Management)

@@ -10,7 +10,7 @@
 
 | Tab | Buttons |
 |---|---|
-| **Outpatient Credit Management** | OPD Due Search, OPD Due Age, OPD Done Search, Outpatient Credit Collection, Settle Credit for OPD Batch Bills, Settle Credit for OPD Package Bills |
+| **Outpatient Credit Management** | OPD Due Search, Credit Company Claims, Claims by Status, Claim Ageing, OPD Due Age, OPD Done Search, Outpatient Credit Collection, Settle Credit for OPD Batch Bills, Settle Credit for OPD Package Bills |
 | **Inpatient Credit Management** | Inward CC Due Search, Inward CC Due Age, Inward Payment by BHT, Inward Payment by Company, Inward Outstanding Summary, Inward Patient Due Search, Inward Patient Due Age, Inward Patient Co-payment |
 | **Pharmacy Credit** | Pharmacy Due Search, Pharmacy Due Age, Pharmacy Payment by Bill, Pharmacy Payment by Company |
 | **Payment Vouchers** | Credit Company Payment Voucher, Credit Company Payment Voucher Search, Credit Company Payment by Voucher |
@@ -35,6 +35,10 @@ For inpatient and pharmacy credit, use the due search buttons on the **Inpatient
 ## Settling from the due list
 
 Tick the bills (or **Select All**) and click **Settle Selected Bills**. See [Credit Company Bill Settlement](Finance-Credit-Company-Bill-Settlement).
+
+## Claims
+
+To batch OPD credit bills into a claim and track submission, rejection and resubmission, see [OPD Credit Company Claims](Finance-OPD-Credit-Company-Claims).
 
 ## Ageing
 
