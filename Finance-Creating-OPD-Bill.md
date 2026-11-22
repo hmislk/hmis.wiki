@@ -57,6 +57,17 @@ The applicable fee is further modified by the cashier's **payment scheme** (see 
 
 After saving, the bill receipt is printed automatically. Paper format (A4 or POS) is determined by configuration. Reprint is available from [OPD Bill Search and Reprint](Finance-OPD-Bill-Search-and-Reprint).
 
+### Fees collected by the doctor
+
+When the option **OPD Billing - Allow Fee Collected By Doctor** is on, a doctor fee can be ticked **Collected by Doctor** on the Fees tab of OPD → **OPD Billing**. The patient pays that fee to the doctor directly, so it is not added to the bill total.
+
+The printed bill names the doctor on that fee:
+
+- Formats that list a fee breakdown show "*doctor name* — Collected by the Doctor" under that item, with no amount.
+- Formats without a breakdown show one line: "*doctor name* fee: collected by the doctor".
+
+This applies to a single bill, batch bill print and reprint, and to cancellation and refund prints of such bills. Inpatient bills are not affected.
+
 ## Technical Reference
 
 | Item | Detail |
