@@ -104,6 +104,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [OPD Bill Search](OPD-Bill-Search)
 - [OPD Bill Search and Reprint](Finance-OPD-Bill-Search-and-Reprint)
 - [OPD Bill — Raw Text (Dot-Matrix) Printing](OPD-Bill-Raw-Text-Dot-Matrix-Printing)
+- [OPD Bill — Fee Collected by the Doctor](OPD-Fee-Collected-by-Doctor)
 - [OPD Billing - Pricing in OPD Departments](Price-in-OPD)
 - [OPD Discount by Department](OPD-Discount-by-Department)
 - [OPD Discount Rules](Finance-OPD-Discount-Rules)

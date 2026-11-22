@@ -38,6 +38,7 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | OPD batch bill cancellation and the bill-wise item movement report | [Watch](https://youtu.be/doZxU8xsmek) (2 min) | English | OPD cashiers and managers | — | 2024-10-24 |
 | Staff discount validation | [Watch](https://youtu.be/cCSZ8Eifj20) (8 min) | English | Cashiers and administrators | — | 2025-03-25 |
 | Bill number continuation for the logged department (OPD and inpatient services) | [Watch](https://youtu.be/5xBVUVt-Tg4) (4 min) | English | Administrators | — | 2025-07-02 |
+| Mark a doctor fee as collected by the doctor on an OPD bill | [Watch](https://youtu.be/e9yC2RAOaU8) (about 2 min) | English | OPD cashiers and administrators | [OPD Fee Collected by Doctor](OPD-Fee-Collected-by-Doctor) | 2026-11-22 |
 
 ## Registration and Patient Cards
 
