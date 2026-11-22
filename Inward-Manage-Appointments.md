@@ -35,6 +35,8 @@ appointments that are already **Cancelled** or **Complete**.
 
 Admission is only offered for room reservations. If the appointment has no room
 reservation the page reports *Admission is only applicable for Room Reservations.*
+For a procedure appointment, admit from **Inpatient → Admissions → Patient Admit → Appointment**
+tab instead; see [Surgery and Procedure Appointments](Inpatient-Surgery-Appointments).
 
 The reservation must also still be current — if the reserved period does not include
 today, the page reports *Reservation Expired*. Extend the reservation via **Manage**

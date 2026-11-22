@@ -272,6 +272,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Package Admission](Inpatient-Package-Admission)
 - [Provisional Emergency Admission](Provisional-Emergency-Admission)
 - [Record Food, Plaster and Other Allergies](Inpatient-Patient-Allergies)
+- [Surgery and Procedure Appointments](Inpatient-Surgery-Appointments)
 - [Special Admission Types](Admit-a-Patient)
 
 ### Rooms & Beds

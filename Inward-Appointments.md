@@ -4,6 +4,8 @@
 
 **Video:** [Book an inpatient appointment without taking a payment](https://youtu.be/wb3OaRl2wHY) (about 3 min). More videos are in the [Video Library](Video-Library).
 
+For a step-by-step guide to booking a surgery and admitting from it, see [Surgery and Procedure Appointments](Inpatient-Surgery-Appointments).
+
 Use this page to book an inpatient appointment in advance: a room admission, a procedure (surgery or treatment), a consultant, a department, or a combination (**Appointment Type**). You can collect an appointment fee or advance payment at the time of booking.
 
 ![screencapture-qa-carecode-org-coop-test-faces-inward-inward-appointment-xhtml-2025-03-18-00_16_31](https://github.com/user-attachments/assets/c8c20655-f3bc-4858-9936-2c3c39826a64)

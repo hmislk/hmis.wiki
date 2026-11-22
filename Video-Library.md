@@ -139,6 +139,7 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | VAT on room charges, rate set per charge type | [Watch](https://youtu.be/Eqzgv50jX3g) (about 2 min) | English | Administrators and inpatient billing staff | [Inpatient VAT on Charge Types](Inpatient-VAT-on-Charge-Types) | 2026-11-22 |
 | Create a diagnosis card without AI (no AI key needed) | [Watch](https://youtu.be/V7nHxe-wUQw) (about 2 min) | English | Doctors and ward nurses | [Inpatient Diagnosis Card](Inpatient-Diagnosis-Card) | 2026-11-22 |
 | Record food, plaster and other allergies at admission | [Watch](https://youtu.be/yo1dnHpNbos) (about 3 min) | English | Admission staff, nurses and doctors | [Inpatient Patient Allergies](Inpatient-Patient-Allergies) | 2026-11-22 |
+| Book a surgery appointment and use it at admission | [Watch](https://youtu.be/HGCqbxO1Zdg) (about 2 min) | English | Inpatient admission staff | [Inpatient Surgery Appointments](Inpatient-Surgery-Appointments) | 2026-11-22 |
 
 ## Laboratory (LIMS)
 
