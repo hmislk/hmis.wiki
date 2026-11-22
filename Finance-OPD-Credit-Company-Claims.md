@@ -22,9 +22,12 @@ An administrator gives these in the privilege screen.
 | **OPD Credit Claim - Submit** | Submit Claim |
 | **OPD Credit Claim - Record Rejection** | Record Rejection |
 | **OPD Credit Claim - Resubmit** | Resubmit Claim |
+| **OPD Credit Claim - Settle** | Settle |
+| **OPD Credit - Request Write-off** | Request a write-off |
+| **OPD Credit - Approve Write-off** | Approve, Reject or Cancel a write-off |
 | **OPD Credit Claim - Reports** | Claims by Status and Claim Ageing reports |
 
-The **Credit Company Claims** button shows if you have any of the first four.
+The **Credit Company Claims** button shows if you have any of the first four claim privileges. **OPD Credit Claim - Create** also allows **Close Claim**.
 
 ## How to Use
 
@@ -67,6 +70,50 @@ Click **Back to Claims** to return to the list.
 
 Only a **Draft** or **Rejected** claim can be cancelled. Open it and click **Cancel Claim**, then confirm. Its bills become free to put in a new claim.
 
+### Settle a claim
+
+1. Open a **Submitted**, **Resubmitted** or **Partially Settled** claim. You need **OPD Credit Claim - Settle**.
+2. Click **Settle**. Outpatient Credit Collection opens with the claim's company selected and its bills that still have a due added.
+3. Change the amounts per bill if needed and save the payment as usual.
+
+The claim page then shows **Settled** and **Outstanding** amounts, and the **Settlement bills** table (**Settlement Bill No**, **Date**, **Claimed Bill No**, **Amount**). The status changes by itself:
+
+- every bill in the claim is paid (due 0.10 or less): **Settled**;
+- some payment recorded: **Partially Settled**;
+- no payment: **Submitted** (or **Resubmitted**).
+
+If you cancel a settlement bill (**Payments → Credit Company Payments → Reports & Audits** tab → **Payment Done Search**), the claim status is worked out again and a **Settled** claim can reopen. If the payment is saved but the claim cannot be updated, a message asks you to tell the administrator. The payment stands.
+
+### Request a write-off
+
+Use this when the company will not pay part of a bill, for example the part it did not accept. Pay the accepted part first.
+
+1. Open a **Submitted**, **Resubmitted** or **Partially Settled** claim. You need **OPD Credit - Request Write-off**.
+2. In **Bills in this claim**, click **Request** in the **Write-off** column of the bill. The button shows only if the bill has a due.
+3. Enter **Amount to write off** (it starts at the bill's due and cannot be more) and **Reason**.
+4. Click **Submit Request**. Click **Close** to leave without requesting.
+
+A bill can have only one request waiting at a time. The claim page lists them in the **Write-offs** table, and **Written Off** shows in the bills table.
+
+### Approve, reject or cancel a write-off
+
+A different user from the requester does this. You need **OPD Credit - Approve Write-off**.
+
+1. Go to **Payments → Credit Company Payments → Outpatient Credit Management** tab → **Credit Write-offs**.
+2. Set **From Date**, **To Date**, **Credit Company** and **Status** (**Requested**, **Approved**, **Rejected**, **Cancelled**), then click **Process**.
+3. Type a **Comment / reason**. It is required for Reject and Cancel, optional for Approve.
+4. On a **Requested** row click **Approve** or **Reject**. On an **Approved** row click **Cancel** to put the amount back as due.
+
+Only an approved write-off reduces the due. A claim whose bills are all paid or written off becomes **Settled**. Part written off with nothing paid is **Partially Settled**. Cancelling a write-off works out the status again.
+
+### Close a part-paid claim
+
+1. Open a **Partially Settled** claim. You need **OPD Credit Claim - Create**.
+2. Type **Reason for closing the claim**.
+3. Click **Close Claim** and confirm.
+
+The reason, user and time are saved and shown as **Closed because**. The unpaid balance stays due on the bills, but the bills are free to go into a new claim. Close is refused while a write-off request on any bill of the claim is still **Requested**. Decide it first.
+
 ### Claim statuses
 
 **Draft**, **Submitted**, **Rejected**, **Resubmitted**, **Partially Settled**, **Settled**, **Closed**, **Cancelled**. **Settled**, **Closed** and **Cancelled** are final.
@@ -75,13 +122,14 @@ Only a **Draft** or **Rejected** claim can be cancelled. Open it and click **Can
 
 Record the company's payment per bill through **Payments → Credit Company Payments → Outpatient Credit Management** tab → **Outpatient Credit Collection**, or **Settle Selected Bills** on OPD Due Search. See [Credit Company Bill Settlement](Finance-Credit-Company-Bill-Settlement). Payment Vouchers are not part of claims.
 
-Not yet available in the screens: moving a claim to **Partially Settled** or **Settled** automatically, closing a part-paid claim, and write-off (a request by one user, approved by a different user, which reduces the due). The statuses exist, but no button sets them yet.
+See **Settle a claim** above for payments made from the claim page.
 
 ## Rules for Bills in a Claim
 
-- A bill in an open claim (not Cancelled, Settled or Closed) cannot be refunded, returned or cancelled. Cancel the claim first if it is a **Draft** or **Rejected**.
+- A bill in an open claim (not Cancelled, Settled or Closed) cannot be refunded, returned or cancelled. Cancel the claim first if it is a **Draft** or **Rejected**. A **Partially Settled** claim can be closed.
 - A **Submitted** or **Resubmitted** claim keeps its bills locked until it is rejected and then cancelled.
-- A bill with an approved write-off cannot be refunded or cancelled until the write-off is cancelled.
+- A bill with an approved write-off cannot be refunded, returned or cancelled until the write-off is cancelled.
+- The bills of a **Closed** or **Settled** claim are no longer locked by the claim.
 - A bill can be in only one open claim at a time.
 
 ## Reports
@@ -107,6 +155,9 @@ Pick a **Credit Company** (optional) and click **Process** or **Excel**. It list
 | Claim (number) created. | The draft claim was saved. |
 | Claim submitted. / Rejection recorded. / Claim resubmitted. | The action was saved. |
 | Claim cancelled. Its bills are free again. | The claim is cancelled. |
+| Claim closed. Its bills are free; what is unpaid stays due. | The claim is closed. |
+| Write-off requested. A different user with the approve privilege must approve it. | Waiting for approval. |
+| Write-off approved. / Write-off rejected. / Write-off cancelled. The due on the bill is restored. | The decision was saved. |
 | You do not have the privilege for this action. | Ask an administrator for the privilege. |
 | This page is out of date. Open the claim again. | Another user changed the claim. Reopen it from the list. |
 
@@ -126,9 +177,11 @@ Other refusals (mixed companies, a bill already in an open claim, a status that 
 
 ## Configuration (Admin)
 
-Give the five privileges above to the staff who work claims. There are no other settings.
+Give the privileges above to the staff who work claims. There are no other settings.
 
 ## FAQ
+
+**Can a write-off be approved by the person who requested it?** No. A different user must approve it.
 
 **Can I add a bill to an existing claim?** No. Cancel a Draft or Rejected claim and create a new one.
 
