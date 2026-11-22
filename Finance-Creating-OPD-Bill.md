@@ -68,6 +68,8 @@ The printed bill names the doctor on that fee:
 
 This applies to a single bill, batch bill print and reprint, and to cancellation and refund prints of such bills. Inpatient bills are not affected.
 
+**Video:** [Doctor-collected fee on OPD bill prints](https://youtu.be/fKYxgpjE9KA) (about 3 min)
+
 ## Technical Reference
 
 | Item | Detail |
