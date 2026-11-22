@@ -1,5 +1,7 @@
 # Inpatient EHR — Allergies
 
+> Food, plaster and other (non-medicine) allergies can now be recorded too. See [Record Food, Plaster and Other Allergies](Inpatient-Patient-Allergies).
+
 The allergies panel records drug and substance allergies for a patient in the context of their inpatient admission. Recorded allergies are displayed prominently on the Admission Profile Dashboard and are checked each time a medication is prescribed.
 
 **Entry point:** Admission Profile Dashboard → Admission Panel → **Manage Allergies**  
