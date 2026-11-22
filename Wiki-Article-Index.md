@@ -287,6 +287,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 ### Nursing & Ward Care
 
 - [AI-Assisted Diagnosis Card](Inpatient-AI-Assisted-Diagnosis-Card)
+- [Create a Diagnosis Card (no AI needed)](Inpatient-Diagnosis-Card)
 - [Inpatient Document Upload](Inpatient-Document-Upload)
 - [Inpatient Dynamic Forms](Inpatient-Dynamic-Forms)
 - [Inpatient Event History (Patient Story)](Inpatient-Event-History)

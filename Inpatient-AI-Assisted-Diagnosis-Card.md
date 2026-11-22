@@ -6,6 +6,8 @@
 **Controller:** `InpatientClinicalDataController` (`generateDiagnosisCardWithAi()`)  
 **Privilege:** `InpatientClinicalDischarge`
 
+> **AI is optional.** You can always create, edit, save and print a diagnosis card without AI or an AI key: see [Create a Diagnosis Card (no AI needed)](Inpatient-Diagnosis-Card). **Generate with AI** shows only when an AI key is set.
+
 ---
 
 ## Overview
@@ -26,7 +28,8 @@ The Diagnosis Cards page uses a two-panel layout:
 |---|---|
 | **Template selector** (dropdown) | Optionally select a pre-defined `InpatientDiagnosisCard` template to impose institution-specific formatting rules or section headings |
 | **Refresh** (sync icon button) | Reload the template list if new templates were added by the administrator in the same session |
-| **Generate** (magic wand icon) | Submit the generation request to Claude; triggers BlockUI overlay |
+| **Create Diagnosis Card** | Create a card from the selected template (or a blank card) without AI; always shown. See [Create a Diagnosis Card (no AI needed)](Inpatient-Diagnosis-Card) |
+| **Generate with AI** | Submit the generation request to Claude; triggers BlockUI overlay. Shown only when an AI key is set; otherwise a note says AI generation is off |
 | **Saved Diagnosis Cards** (list box) | All previously generated or saved cards for this BHT, identified by card name; click any entry to load it into the right panel |
 
 ### Right Panel
@@ -49,7 +52,7 @@ A patient information strip above both panels shows Patient Name, BHT Number, Ag
 
 1. Navigate to **Admission Profile → Clinical Data → Diagnosis Cards**
 2. Optionally select a template from the dropdown (or leave as **-- Default --**)
-3. Click **Generate**
+3. Click **Generate with AI**
 4. A blocking overlay appears: *"Generating diagnosis card with AI… This may take a few seconds"*
 5. The system collects all clinical data for the BHT (see below) and calls the Claude API
 6. The generated HTML card appears immediately in the right panel under the title "AI Generated Diagnosis Card" (or the template name if one was selected)
