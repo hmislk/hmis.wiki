@@ -2,7 +2,7 @@
 
 Charge Type Labels allow administrators to customise the display names of inpatient charge categories on bills and reports. Instead of showing the internal enum name (e.g., `RoomFacilityCharge`), the bill can show a human-readable label (e.g., "Room Charges").
 
-**Page:** `Admin → Manage Inpatient Services → Charge Type Labels → Manage Charge Type Labels`  
+**Page:** `Administration → Manage Inpatient Services → Charge Type Labels → Manage Charge Type Labels`  
 **XHTML:** `/inward/inward_charge_type_labels.xhtml`  
 **Controller:** `InwardChargeTypeLabelController`  
 **Privilege:** `InwardAdministration`
@@ -42,6 +42,7 @@ ordering numbers, plus a Final Bill Group:
 | Report Order | Controls the left-to-right column order of charge types in the [Inpatient Invoice Journal](Finance-Inpatient-Invoice-Journal) report. |
 | Final Bill Order | Controls the print order of charge types (or charge-type groups — see below) on the Final Bill print formats that honour grouping: the standard Final Bill, Custom Bill, Custom Bill 2, Custom Bill 3 (Letterhead), and Bundled Custom 1. On the first four it only takes effect once the *Bundle Grouped Charge Types* setting is switched on (see below); until then each format keeps its existing order. |
 | Final Bill Group | Free text, blank by default. See [Bundling Charge Types on the Final Bill](#bundling-charge-types-on-the-final-bill) below. |
+| VAT % | VAT rate added to the interim and final bill for this charge type, on its net after discounts. 0 or blank means no VAT. See [Inpatient — VAT on Room Charges and Other Charge Types](Inpatient-VAT-on-Charge-Types). |
 
 Both order numbers default to a value derived from the charge type's position in the
 `InwardChargeType` enum (`10, 20, 30, …`), so leaving them untouched preserves
@@ -161,3 +162,4 @@ Issues [#19928](https://github.com/hmislk/hmis/issues/19928) and [#19930](https:
 
 - [Admin — Inpatient Module Configuration Overview](Admin-Inpatient-Module-Configuration-Overview) — navigation overview
 - [Inpatient — Final Bill Generation](Inpatient-Final-Bill-Generation) — labels appear on the final bill
+- [Inpatient — VAT on Room Charges and Other Charge Types](Inpatient-VAT-on-Charge-Types) — the VAT % column ([video](https://youtu.be/Eqzgv50jX3g))

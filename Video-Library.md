@@ -136,6 +136,7 @@ Short narrated videos that show a real HMIS screen step by step, from the [CareC
 | BHT Break Down (Table Format) with a total for every final bill heading | [Watch](https://youtu.be/V9EMM59aPAA) (about 2 min) | English | Inpatient billing staff | [Inpatient Analytics](Inpatient-Analytics) | 2026-11-20 |
 | BHT numbers by year (2026/0001), one series for all admission types | [Watch](https://youtu.be/9G5O2Afpq8E) (about 4 min) | English | Administrators | [Admin Inpatient Module Behaviour Config Keys](Admin-Inpatient-Module-Behaviour-Config-Keys) | 2026-11-20 |
 | Fill the Normal Admission Form (form template) for an inpatient | [Watch](https://youtu.be/pSWDrmuHOEs) (about 2 min) | English | Ward nurses and doctors | [Inpatient Forms](Inpatient-Forms) | 2026-11-20 |
+| VAT on room charges, rate set per charge type | [Watch](https://youtu.be/Eqzgv50jX3g) (about 2 min) | English | Administrators and inpatient billing staff | [Inpatient VAT on Charge Types](Inpatient-VAT-on-Charge-Types) | 2026-11-22 |
 
 ## Laboratory (LIMS)
 

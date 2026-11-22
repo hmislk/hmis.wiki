@@ -371,6 +371,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [Inpatient Automatic Admission Charges](Admin-Inpatient-Automatic-Admission-Charges)
 - [Inpatient BHT Number Management](Admin-Inpatient-BHT-Number-Management)
 - [Inpatient Charge Type Labels](Admin-Inpatient-Charge-Type-Labels)
+- [Inpatient VAT on Room Charges and Other Charge Types](Inpatient-VAT-on-Charge-Types)
 - [Inpatient Discount Matrix](Admin-Inpatient-Discount-Matrix)
 - [Inpatient EHR Discharge Conditions](Admin-Inpatient-EHR-Discharge-Conditions)
 - [Inpatient Module Behaviour (Config Keys)](Admin-Inpatient-Module-Behaviour-Config-Keys)
