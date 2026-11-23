@@ -228,6 +228,9 @@ The MRN field can be edited by a user with the appropriate privilege (`Edit Pati
 **What is a POI number and where do I get it?**
 The Point of Issue (POI) number is assigned by the Sri Lanka Health Information Unit (HIU) of the Ministry of Health. Contact the HIU to obtain your institution's POI before enabling PHN generation. Entering an unofficial or self-assigned POI produces PHNs that will not be recognised by the national registry.
 
+**New patients are saved without a PHN. Why?**
+Automatic PHNs need a Point of Issue of exactly 4 characters (4 digits for Version 1). If `PHN POI Number` is empty and the institution has no 4-character POI, no PHN is generated. Set `PHN POI Number` to your 4-character POI, or, with `PHN POI Number Scope = PER_INSTITUTION`, set the POI on each institution record.
+
 **We have multiple institutions under one deployment. Do they each get a separate POI?**
 That depends on your arrangement with the HIU. If each institution has its own POI, set `PHN POI Number Scope = PER_INSTITUTION` and configure the POI on each institution record in **Administration → Manage Institutions**. If the entire deployment shares one POI, set `PHN POI Number Scope = GLOBAL` and enter the POI in `PHN POI Number`.
 
