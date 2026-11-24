@@ -2,7 +2,7 @@
 
 **Video:** [Create a diagnosis card without AI](https://youtu.be/V7nHxe-wUQw) (about 2 min)
 
-A diagnosis card is a printable summary of an inpatient stay. You create it from a template (or a blank card), edit it, save it, then print it or download it as a PDF.
+A diagnosis card is a printable summary of an inpatient stay. You create it from a template (or a blank card), edit it, save it, then print it or download it as a PDF, Word or RTF file.
 
 You do **not** need AI or an AI key. The **Create Diagnosis Card** button always works. **Generate with AI** is a separate, optional button (see [AI-Assisted Diagnosis Card](Inpatient-AI-Assisted-Diagnosis-Card)).
 
@@ -37,7 +37,9 @@ No AI is used, and no clinical data leaves the system.
 1. Type in the card. The toolbar has **B** (bold), **I**, **U**, **• List**, **1. List**, **Undo** and **Redo**.
 2. Click **Save**. The card appears in **Saved Diagnosis Cards** on the left.
 3. Click **View** to see the finished card.
-4. Click **Print**, or **Download PDF**. The envelope button sends it by email.
+4. Click **Print**, **Download PDF**, **Word** or **RTF**. The envelope button sends it by email.
+   - **Word** downloads a `.docx` file and **RTF** an `.rtf` file. Open either one in a word processor to edit or reformat the card.
+   - Pictures in the card come along. A picture too large to include is left out, and the rest of the card downloads as normal.
 
 To change a saved card later, click it in **Saved Diagnosis Cards**, click **Edit**, change it, and click **Save**. **Delete** removes the card after you confirm.
 
