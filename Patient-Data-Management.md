@@ -4,7 +4,7 @@
 
 The **Patient Data Management** section is a dedicated area within Data Administration for managing patient record quality, deduplication, and lifecycle. It brings together all tools that affect patient records at an administrative level in one place.
 
-**Navigation:** Administration → Manage Metadata → Patient Data Management
+**Navigation:** Administration → Data Administration → Patient Data Management
 
 > **Required privileges:** Tools in this section require `MergePatients` (for merge/unmerge/scan) or `AdminInactivePatients` (for Inactive Patients). Both are granted via Administration → Manage Users.
 

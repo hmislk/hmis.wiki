@@ -2,29 +2,26 @@
 
 ## Overview
 
-When two patient records exist for the same person, a system administrator can **merge** them into a single record. The merge re-assigns all bills, encounters, investigations, and reports from the secondary (duplicate) record to the primary (surviving) record. The secondary record is then deactivated.
+When two records exist for the same person, an administrator can **merge** them. The **Primary Patient** record survives. Its bills, encounters and investigations are taken from the **Secondary Patient** record. The secondary record is then deactivated.
 
-Every merge is fully reversible via the **Unmerge** function, which restores both records to their exact pre-merge state using a stored JSON snapshot.
+A merge can be undone from **Merge History** with **Unmerge**, but the undo has limits. See [Unmerge](#unmerge-reversing-a-merge) before you merge.
 
-The tools are located under **Administration → Manage Metadata → Patient Data Management**.
-
----
-
-## Key Concepts
-
-| Term | Meaning |
-|---|---|
-| **Primary patient** | The surviving record — keeps its ID; all history is consolidated here |
-| **Secondary patient** | The duplicate — deactivated after merge; demographics preserved for unmerge |
-| **Merge snapshot** | A JSON copy of both patients' full demographics taken before any change |
-| **Affected record** | Any bill, encounter, investigation, or report re-pointed from secondary to primary |
-| **Unmerge** | Full reversal of a merge — restores the secondary patient and re-points all affected records back |
+Open the tools from **Administration → Data Administration →** tab **Patient Data Management →** button **Patient Data Management**.
 
 ---
 
 ## Who Can Merge and Unmerge
 
-Users must hold the **Merge Patients** (`MergePatients`) privilege. Grant it via **Administration → Manage Users** in the relevant role's System Administration privilege group.
+You need the **Merge Patients** privilege. Without it you do not see the **Manual Merge**, **Deterministic Scan** or **Probabilistic Scan** tabs. An administrator grants it in **Administration → Manage Users**.
+
+---
+
+## When to Use
+
+- A patient was registered twice and both records have bills or visits.
+- You want to keep one record for the full history.
+
+Before you merge, check the details on both records (name, PHN, MRN, NIC, date of birth). A wrong merge puts one person's history on another person's record.
 
 ---
 
@@ -32,171 +29,148 @@ Users must hold the **Merge Patients** (`MergePatients`) privilege. Grant it via
 
 ### 1. Manual Merge
 
-Use when you have already identified two specific duplicate patients.
+Use this when you already know the two records.
 
-1. Open **Administration → Manage Metadata → Patient Data Management** tab → **Patient Data Management** button → **Manual Merge** tab. The **Merge Two Patients** panel opens. (You see these only with the **Merge Patients** privilege.)
-2. Search for and select the **Primary Patient** (the record to keep)
-3. Search for and select the **Secondary Patient** (the duplicate to deactivate)
-4. Review the side-by-side demographics preview
-5. Optionally enter a **Merge Reason**
-6. Click **Merge** and confirm the dialog
+1. Open **Administration → Data Administration →** tab **Patient Data Management →** button **Patient Data Management**.
+2. Click the **Manual Merge** tab. The **Merge Two Patients** panel opens.
+3. In **Primary Patient (survives)**, type at least 2 letters of a name, PHN, NIC or MRN, then pick the record to keep.
+4. In **Secondary Patient (will be deactivated)**, pick the duplicate record.
+5. Check the **Demographics Preview**. It shows Name, PHN, MRN, NIC, DOB and Phone for both records.
+6. Optionally type a **Merge Reason (optional)**.
+7. Click **Merge**.
+8. Read the warning ("This will permanently merge the secondary patient into the primary and deactivate the secondary. Continue?") and confirm.
 
-The system immediately:
-- Saves a JSON snapshot of both patient and person records
-- Re-points all v1-scope records (see table below) from secondary to primary
-- Fills any null fields on the primary from the secondary (never overwrites existing primary data)
-- Sets the secondary patient to **inactive** with a note recording the merge
+When it works, you see **Patients merged successfully.** The two fields are cleared, ready for the next merge.
+
+The search shows up to 20 active patients. Records that are already deactivated do not appear.
+
+What happens to the two records:
+
+- The system keeps a copy of both records as they were before the merge.
+- The primary record takes over the secondary record's bills, encounters and investigations (only those that are not cancelled or deleted).
+- Any blank detail on the primary record is filled from the secondary record. Details the primary already has are never changed.
+- The secondary record is deactivated, with a note saying which patient it was merged into.
 
 ### 2. Deterministic Scan
 
-Automatically finds patient pairs that share an identical **NIC**, **PHN**, or **MRN**. These are near-certain duplicates — data entry error or system import caused two records to be created for the same person.
+Finds pairs of patients with the same **NIC**, **PHN** or **MRN**. Nothing merges by itself.
 
-1. Open **Patient Data Management → Deterministic Scan**
-2. Set a **Max results** cap (default 50, maximum 500)
-3. Click **Scan by NIC**, **Scan by PHN**, **Scan by MRN**, or **Scan All**
-4. The results table shows each duplicate pair with the matching field highlighted
-5. For each pair:
-   - Select which patient is the **Primary** (default: the older record by creation date)
-   - Click **Merge** to merge, or **Dismiss** to skip this pair for now
+1. Open the **Deterministic Scan** tab.
+2. Set **Max results (1–500)**.
+3. Click **Scan by NIC**, **Scan by PHN**, **Scan by MRN** or **Scan All**.
+4. The table shows **Match On**, **Patient A** and **Patient B**. In **Primary**, choose the record to keep.
+5. Click **Merge** (or **Dismiss** to skip the pair for now) in **Actions**.
 
-Dismiss hides a pair from the current scan session only — it does not prevent it appearing in a future scan.
+If nothing is found, the table says **No duplicates found.**
 
 ### 3. Probabilistic Scan
 
-Surfaces likely duplicates using fuzzy matching on name, date of birth, and phone number. Suitable for finding duplicates created by spelling variations or transposed digits.
+Finds likely duplicates from similar names, dates of birth and phone numbers.
 
-1. Open **Patient Data Management → Probabilistic Scan**
-2. Set **Max candidate pairs** (default 100, maximum 1000) and **Name similarity threshold** (default 0.92)
-3. Click **Run Scan**
-4. The results table shows each suggested pair with a **match score** and breakdown:
+1. Open the **Probabilistic Scan** tab.
+2. Set the maximum number of pairs and the name similarity threshold. The defaults are 100 pairs and 0.92.
+3. Run the scan.
+4. The table shows a **Score** and **Breakdown** for each pair. Choose the **Primary**, then click **Merge** or **Dismiss**.
 
-| Component | Method | Weight |
-|---|---|---|
-| Full name | Jaro-Winkler similarity | 40% |
-| Date of birth | Exact/near-exact day match | 35% |
-| Phone / mobile | Last 7–9 digits match across all phone/mobile combinations | 25% |
-
-5. For each pair, review the score breakdown, select the primary, and click **Merge** or **Dismiss**
-
-> Pairs that have already been merged (in any direction, regardless of merge status) are excluded from scan results.
+Pairs already merged are left out of the results.
 
 ---
 
-## What Is Re-pointed During a Merge
+## What Moves in a Merge
 
-### Version 1 scope (current release)
-
-| Entity | Field moved |
+| Moves to the primary patient | Stays with the secondary patient |
 |---|---|
-| Bills | `patient` |
-| Patient Encounters | `patient` |
-| Patient Investigations | `patient` |
-| Patient Reports | `patient` |
+| Bills | Everything else (for example deposits, insurance details, family links, appointments, uploads, lab samples, ward stays) |
+| Patient encounters (visits and admissions) | |
+| Patient investigations | |
 
-### Future scope (planned, not yet implemented)
-
-The following will be included in a future release:
-
-- Bill Items, Bill Fees
-- Lab: Patient Samples, Sample Components, Report Groups, Report Item Values, Lab Test History
-- Inward: Patient Rooms, Transfer Requests, Reservations
-- Clinical: Prescriptions, Prescription Templates, Clinical Finding Values, Item Usages
-- Finance: Patient Deposits, Deposit History
-- Administration: Patient Insurance, Patient Flags, Patient Items
-- Family: Family Members, Family records
-- Communications: Tokens, Appointments, SMS, Emails, Notifications, Uploads, Form Values
-- Credit: Encounter Credit Company links
-- Channelling: Patient Session Instance Activities
+Check the secondary record for deposits and other items before merging. They are not moved.
 
 ---
 
-## Demographics — Merge Rules
+## Details Filled From the Secondary Record
 
-| Situation | Outcome |
+| Situation | Result |
 |---|---|
-| Primary field has a value | Primary field is kept; secondary value discarded |
-| Primary field is null, secondary has a value | Secondary value is copied to the primary |
-| Both fields are null | Remains null |
+| Primary has a value | Primary value is kept |
+| Primary is blank, secondary has a value | Secondary value is copied to the primary |
+| Both are blank | Stays blank |
 
-The primary patient's record is never overwritten. The merge only fills gaps.
-
----
-
-## Multi-level Merges
-
-Multiple merges involving the same patient are fully supported. Each merge is stored as an independent record. For example:
-
-- Patient C merged into Patient B → one merge record
-- Patient B then merged into Patient A → a second, separate merge record
-
-Unmerging the B→A merge only undoes that specific merge. The C→B merge remains active independently and can be unmerged separately if needed.
+This applies to name, NIC, phone, mobile, email, address, date of birth, sex, title, PHN and MRN.
 
 ---
 
 ## Merge History
 
-**Administration → Manage Metadata → Patient Data Management** tab → **Patient Data Management** → **Merge History** tab shows all past merge events.
+Open the **Merge History** tab. Search with **From**, **To**, **Status** and **Merged By**, then click **Search**.
 
-### Filters
-
-- Date range (from / to)
-- Status: All / Active / Reversed
-- Merged by (user)
-
-### Report columns
-
-| Column | Description |
+| Column | Meaning |
 |---|---|
-| Merge Date | When the merge was performed |
-| Merged By | Staff member who performed the merge |
-| Primary Patient | Surviving patient — name and MRN |
-| Secondary Patient | Deactivated patient — name and MRN |
-| Merge Type | DETERMINISTIC / PROBABILISTIC / MANUAL |
-| Reason | Free-text reason entered at merge time |
-| Affected Records | Number of bills/encounters/records re-pointed |
-| Status | ACTIVE (green) / REVERSED (grey) |
-| Actions | Unmerge button (ACTIVE merges only) |
+| Merge Date | When the merge was done |
+| Merged By | Who did it |
+| Primary Patient | The record that survived |
+| Secondary Patient | The record that was deactivated |
+| Type | MANUAL, DETERMINISTIC or PROBABILISTIC |
+| Reason | The reason typed at merge time |
+| Records | How many bills, encounters and investigations moved |
+| Status | ACTIVE or REVERSED |
+| Actions | **Unmerge** (ACTIVE merges only) |
 
 ---
 
 ## Unmerge (Reversing a Merge)
 
-If a merge was performed in error, it can be fully reversed.
+1. Open the **Merge History** tab.
+2. Find the merge. Its **Status** must be ACTIVE.
+3. Click **Unmerge**.
+4. Read the warning ("Reverse this merge? Affected records will be re-pointed back to the secondary patient.") and confirm.
 
-1. Open **Patient Data Management → Merge History**
-2. Locate the merge to reverse (status must be **ACTIVE**)
-3. Click **Unmerge**
-4. Read the confirmation dialog carefully — it shows the secondary patient name and number of records that will be restored
-5. Click **Confirm**
+When it works, you see **Merge reversed successfully.**
 
-The system:
-- Restores each affected record's `patient` reference back to the secondary patient
-- Restores the secondary patient's demographics from the pre-merge JSON snapshot
-- Re-activates the secondary patient (clears `retired` flag)
-- Sets the merge record status to **REVERSED**
+The system moves the recorded bills, encounters and investigations back to the secondary patient, reactivates it, and marks the merge REVERSED. The merge stays in the history.
 
-### Important notes on unmerge
+Limits:
 
-- **Post-merge records are not moved back.** Any bill, encounter, or investigation created *after* the merge date — and therefore pointing to the primary — remains with the primary patient. Only the records that were explicitly re-pointed during the merge are reversed.
-- **A reversed merge appears in the history with REVERSED status** — it is never deleted from the audit trail.
-- **Multi-level merges must be reversed independently** — unmerging B→A does not automatically unmerge C→B.
+- Bills, encounters and investigations created for the primary patient after the merge stay with the primary patient.
+- A record that was changed to a different patient after the merge is not moved back.
+- Details copied into the primary record during the merge are not always removed again. Check the primary record after an unmerge.
+- Unmerging one merge does not undo other merges of the same patient. Reverse each one on its own.
 
 ---
 
-## Merge Type Labels
+## Understanding Messages
 
-| Type | Meaning |
+| Message | What to do |
 |---|---|
-| MANUAL | Administrator searched for and selected both patients manually |
-| DETERMINISTIC | Merge was triggered from the Deterministic Scan (exact NIC/PHN/MRN match) |
-| PROBABILISTIC | Merge was triggered from the Probabilistic Scan (fuzzy match suggestion) |
+| Please select both a primary and a secondary patient. | Pick both records. |
+| Primary and secondary patients must be different. | Pick two different records. |
+| Patients merged successfully. | Done. |
+| Merge failed: ... | Nothing was confirmed. Check the details and try again, or ask your system administrator. |
+| Merge reversed successfully. | Done. Check the primary record. |
+
+---
+
+## Best Practices
+
+- Compare the **Demographics Preview** for both records before you click **Merge**.
+- Always type a **Merge Reason**.
+- Choose as primary the record with the more complete, more trusted details.
+- Check the secondary record for deposits and other items that will not move.
+
+---
+
+## FAQ
+
+**Can I merge a patient that is already deactivated?** No. Deactivated patients do not appear in the search.
+
+**Which record keeps the PHN and MRN?** The primary record keeps its own. A blank one is filled from the secondary record.
 
 ---
 
 ## Related Articles
 
-- [Patient Data Management](https://github.com/hmislk/hmis/wiki/Patient-Data-Management) — admin hub overview
-- [Preventing Duplicate Patient Records](https://github.com/hmislk/hmis/wiki/Preventing-Duplicate-Patient-Records) — how to avoid creating duplicates
-- [Inactive Patients](https://github.com/hmislk/hmis/wiki/Inactive-Patients) — viewing and reactivating deactivated patient records
-- [Patient Registration Source](https://github.com/hmislk/hmis/wiki/Patient-Registration-Source) — identity trust level (relevant when choosing which patient is primary)
-- [Data Administration](https://github.com/hmislk/hmis/wiki/Admin-Data-Administration) — full data administration hub
+- [Patient Data Management](https://github.com/hmislk/hmis/wiki/Patient-Data-Management)
+- [Preventing Duplicate Patient Records](https://github.com/hmislk/hmis/wiki/Preventing-Duplicate-Patient-Records)
+- [Inactive Patients](https://github.com/hmislk/hmis/wiki/Inactive-Patients)
+- [Patient Registration Source](https://github.com/hmislk/hmis/wiki/Patient-Registration-Source)
+- [Data Administration](https://github.com/hmislk/hmis/wiki/Admin-Data-Administration)
