@@ -22,6 +22,15 @@ You canenetr admission details suvch as Admitted Time, Consultant, Referring Con
 
 Select a suitable payment method. If the patient is a foreigner select the option "mark forigner" 
 
+For a **Credit** admission, add the company before you admit:
+
+1. Type the company in **Company Name** and pick it from the list.
+2. Fill **Credit Limit**, **Description**, **Policy Number** and **Reference Number** if needed.
+3. Click **Add Credit Company**. The company appears in the table beside the form.
+4. Repeat for each further company.
+
+> **Note:** A company picked in **Company Name** is not added until you click **Add Credit Company**. If you click **Admit** without adding one, you see: "Please click Add Credit Company, or clear the Company Name". Click **Add Credit Company**, or clear **Company Name** if no company applies, then click **Admit** again. The same applies when you convert an admission.
+
 **6. Select admisson type**
 
 BHT, CT Card, or OPD card (Then BHT number will be generated automatically)
