@@ -81,6 +81,49 @@ If data or a wrong file goes to the public repository, we follow the leak runboo
 - **Local and QA writes:** go through a guard tool (db-guard). The tool first proves that the target is not production. Then it runs the write.
 - **Backups and database dumps:** never go inside the project folder, even in an ignored folder.
 
+### Production writes: set up your own computer
+
+Some developers must have a production login that can write. So the database alone cannot stop a wrong change. Each developer must set up Claude Code on their own computer. Do these steps once.
+
+**Step 1. Make Claude ask before every database command.**
+
+Open the file `.claude/settings.json` in your home folder. Make it if it does not exist. Add the database tools to the `ask` list:
+
+```json
+{
+  "permissions": {
+    "ask": [
+      "Bash(mysql:*)",
+      "Bash(mysqldump:*)",
+      "PowerShell(mysql:*)"
+    ]
+  }
+}
+```
+
+Add the same lines for any other database tool that you use. Then Claude stops and shows you each database command before it runs it.
+
+**Step 2. Do not turn off the questions.**
+
+- Do not start Claude in a mode that skips permission questions when you work near production.
+- Do not answer "always allow" for a database command.
+
+**Step 3. Keep the production login away from AI.**
+
+- Keep the production password in your credentials file outside the project folder. Never type it into a chat with AI.
+- Do not save a production connection as the default in a tool that AI can run.
+
+**Step 4. Change production data only for a written request.**
+
+1. Get the request from the hospital by email. Keep the email.
+2. Write the change and the reason, with the email reference, before you start.
+3. Read every command before you approve it. Check the server, the database, the table and the WHERE part.
+4. Save the old values before the change.
+5. Make the change. Check the new values after the change.
+6. Record what you changed, with the email reference.
+
+If you are not sure, stop and ask the team lead. Never change production data only because AI suggests it.
+
 ## Test logins
 
 - AI uses a shared QA test user on local and test systems.
