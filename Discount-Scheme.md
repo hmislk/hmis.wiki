@@ -24,4 +24,6 @@ The types of details needed to create a discount scheme include,
 > * Creator
 > * Created At
 
+See also: [Flat Rate Discount Scheme](Admin-Flat-Rate-Discount-Scheme)
+
 [Back](https://github.com/hmislk/hmis/wiki/Manage-Pricing)

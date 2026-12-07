@@ -110,6 +110,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [OPD Discount Rules](Finance-OPD-Discount-Rules)
 - [OPD Package Bills](Finance-OPD-Package-Bills)
 - [OPD search](OPD-search)
+- [Flat Rate Discount Scheme](Admin-Flat-Rate-Discount-Scheme)
 - [Pharmacy and Channelling Discount Rules](Finance-Pharmacy-Channelling-Discount-Rules)
 - [Service Bill Search](Service-Bill-Search)
 - [Step by step guide to OPD billing](Step-by-step-guide-to-OPD-billing)
