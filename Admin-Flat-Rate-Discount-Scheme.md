@@ -13,7 +13,7 @@ The scheme works at OPD billing and at pharmacy retail sale.
 
 ## Before You Start
 
-You need the privilege **Membership Schemes**. Without it, you do not see the **Discount Schemes** button. You also cannot see the **Flat Rate** tick box or the ranges.
+You need the privilege **Membership Schemes**.
 
 ## How to Use
 
@@ -97,9 +97,7 @@ Then:
 
 The bill is not split between ranges. One range gives one rate.
 
-At pharmacy retail sale, the rate is calculated again when the bill changes and again when the cashier clicks Settle. If a line fails on stock while the sale settles, the other lines keep the rate shown before Settle. So the net total can only go down.
-
-The rate is calculated again when the bill changes. If the user changes the payment method, the rate can change too. The value at settle is the final value.
+The rate is calculated again when the bill changes, when the payment method changes and when the cashier clicks Settle. The value at Settle is final.
 
 ### Worked example
 
