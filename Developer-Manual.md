@@ -20,6 +20,8 @@
 * [Controllers](https://github.com/hmislk/hmis/wiki/Controllers)
 * [Intern Training: Software Engineering and DevOps](https://github.com/hmislk/hmis/wiki/Intern-Training-Software-Engineering-and-DevOps)
 * [Training-Schedule](https://github.com/hmislk/hmis/wiki/26%E2%80%90Week-Training-Schedule-for-Software-Trainee-Engineers)
+* [AI at CareCode: Introduction](https://github.com/hmislk/hmis/wiki/AI-at-CareCode-Introduction)
+* [AI at CareCode: Security, Privacy and Confidentiality](https://github.com/hmislk/hmis/wiki/AI-at-CareCode-Security-Privacy-and-Confidentiality)
 * [How to create a printing page](https://github.com/hmislk/hmis/wiki/How-to-Create-a-Printing-Page)
 * [Displaying Configuration Options for Developers at Page Bottom](https://github.com/hmislk/hmis/wiki/Displaying-Configuration-Options-for-Developers-at-Page-Bottom)
 
