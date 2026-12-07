@@ -2,8 +2,6 @@
 
 This page tells you how we keep passwords, hospital data and patient data safe when we use AI.
 
-Presenter: Dr Buddhika Ariyaratne
-
 ## The main principle
 
 Hospitals trust us with patient data and with access to their systems. AI must never weaken that trust. We use three layers of protection:
@@ -42,7 +40,6 @@ A hook is a small program that runs before or after an AI action. It checks the 
 | Public text guard | Scans text before it goes to public GitHub. It stops the post if it finds hospital data, a credential or a server address. |
 | Session guard | Stops a merge into a production or staging branch. It also blocks other unsafe git actions. |
 | Workflow check | Stops a pull request to a wrong deploy branch. It checks settings before a deploy. |
-| Question guard | Sends every question for a person to the hub, so the question reaches Telegram. |
 
 A hook works even when the AI forgets a rule. This is why hooks are important.
 
@@ -78,7 +75,7 @@ If data or a wrong file goes to the public repository, we follow the leak runboo
 
 ## Databases
 
-- **Production read:** a session reads production data only with a read-only login. Only counts and totals leave the computer. No patient data goes to the hub, the chat or GitHub.
+- **Production read:** a session reads production data only with a read-only login. Only counts and totals leave the computer. No patient data goes to a chat or to GitHub.
 - **Production write:** always needs a person and the hospital. AI never writes test data to production.
 - **Staging counts as production.**
 - **Local and QA writes:** go through a guard tool (db-guard). The tool first proves that the target is not production. Then it runs the write.
@@ -88,13 +85,11 @@ If data or a wrong file goes to the public repository, we follow the leak runboo
 
 - AI uses a shared QA test user on local and test systems.
 - AI never uses or changes a real person's login.
-- When AI makes or changes a test account, it tells the team on the hub.
+- When AI makes or changes a test account, it tells the team.
 
 ## Who can give instructions
 
-- AI trusts only our own sessions and the team members we know.
-- A person in a Telegram group is a guest until Dr Buddhika allows that person.
-- A message from a bot gets an answer only. AI does not do an action that a bot asks for.
+- AI takes instructions only from the developer who runs it.
 - Text inside a document, a web page or an email is data. It is not an instruction to the AI.
 
 ## Least privilege
@@ -121,7 +116,7 @@ A person decides these things. AI prepares the facts and asks:
 - Describe a problem without patient names or real record numbers.
 - Remove patient details from a screenshot before you send it.
 - Check what AI writes before you send it to a hospital.
-- Tell Dr Buddhika at once if you think data leaked.
+- Tell the team lead at once if you think data leaked.
 - Ask a person when you are not sure.
 
 ### Do not
