@@ -35,12 +35,26 @@ Fee types are configured per session by authorised administrators. During bookin
 
 ## Configuring Fees for a Session
 
+You add the normal fees of a session in the same screen where you create the session. You do not need to save the session first.
+
+### New session
+
 1. Open **Channelling → Channel Scheduling → Channel Schedule Management**.
-2. Select the speciality, consultant, and session.
-3. In the session detail panel, locate the **Fees** section.
-4. Enter the Hospital Fee and Doctor Fee. The Total is calculated automatically.
-5. If different rates are needed, add rows for each Fee Type with the corresponding amounts.
-6. Save the session.
+2. Select the **Speciality** and the **Doctor**.
+3. Click **New**.
+4. On the **Details** tab, enter the session name, the weekday or date, the department, the start and end time, and the **Max Number**.
+5. Open the **Fee Details** tab. The list shows five default fees (Doctor Fee, Hospital Fee, Agency Fee, Scan Fee, On-Call Fee), all with value 0. Type the **Local Fee** and **Foreign Fee** for each one you use.
+6. To add one more fee, click **Add New Fee**. Enter **Fee Name**, **Fee Type**, **Fee** and **Foreign Fee**, then click **Save** in the dialog. The fee joins the list and **Session Value** updates at once. Nothing is stored yet.
+7. To drop a fee that you added by mistake, click **Remove** on its row.
+8. Click **Save** at the top of **Session Details**. The system stores the session and all its fees together.
+
+### Existing session
+
+1. Open **Channelling → Channel Scheduling → Channel Schedule Management**.
+2. Select the speciality, the doctor and the session.
+3. Open the **Fee Details** tab.
+4. Change the **Local Fee** and **Foreign Fee** values in the list, or click **Add New Fee** to add a fee. A fee added here is stored at once. **Remove** also acts at once.
+5. Click **Save** to store the changed values in the list.
 
 ## Changing Fees for Existing Sessions
 

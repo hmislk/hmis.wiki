@@ -43,6 +43,8 @@ Select the instance and modify any of the following fields:
 
 Click **Save** to apply changes. Only this instance is affected — the master session template and other instances are unchanged.
 
+After you click **Save**, the screen shows "Saved successfully" and the instance list shows the new values at once. The system sends the time-change SMS to the booked patients only when you changed the start time or the date. A change to Max Number alone sends no SMS.
+
 ## Editing Time or Online Booking from the Channel Booking View
 
 The **Channel Session Management** screen above does not expose an online-booking toggle. To change a dated instance's **Accept Online Bookings** setting — or to edit its time from the same screen where you can see existing bookings — use the Channel Booking View instead.
@@ -77,7 +79,7 @@ Click **Save**. Only this instance is affected.
 
 The Session Details panel also has a **To Edit Originating Session** button, which opens **Channel Schedule Management** (requires the separate **ChannelSheduleManagement** privilege) for the recurring template behind this instance.
 
-Saving a change on the template automatically pushes the new Start Time, End Time, Max Number, and Room Number to every already-generated future instance of that session. **Accept Online Bookings is the exception** — a template-level change only applies to instances generated *after* the change; it is not pushed to instances that already exist. To disable online booking on dates that were already generated, edit each of those instances individually as described above.
+Saving a change on the template automatically pushes the new Start Time, End Time, Max Number, and Room Number to every already-generated future instance of that session. After the save, the screen tells you how many upcoming instances got the new values, for example "Max Number 40 and the other session values are applied to 6 upcoming session instance(s)." This overwrites a Max Number that you set on one instance. Booking screens that were open before the save show the old value until you search again. **Accept Online Bookings is the exception** — a template-level change only applies to instances generated *after* the change; it is not pushed to instances that already exist. To disable online booking on dates that were already generated, edit each of those instances individually as described above.
 
 ### Patient Notification on Time Changes
 
