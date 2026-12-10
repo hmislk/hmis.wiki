@@ -111,3 +111,7 @@ dedicated page rather than applying the change immediately:
 - [Discount Configuration](Admin-Discount-Configuration)
 - [Fee Lists and Payment Schemes](Admin-Fee-Lists-and-Payment-Schemes)
 - [Configuration Overview](Admin-Configuration-Overview)
+
+## Loyalty Points
+
+The **Manage Discounts** tab holds **Loyalty Point Rates** and **Loyalty Point Correction**. See [Loyalty Points Setup](Admin-Loyalty-Points-Setup) and [Loyalty Points](Loyalty-Points).

@@ -9,5 +9,5 @@ All other discount generation methods are overwritten by the membership discount
 * [Manage Preferences for Memberships](Admin-Membership-Administration)
 * [Manage Membership Discounts](https://github.com/hmislk/hmis/wiki/Manage-Membership-Discounts)
 * [Membership Discount Troubleshooter](https://github.com/hmislk/hmis/wiki/Membership-Discount-Troubleshooter)
-
-
+* [Loyalty Points](Loyalty-Points)
+* [Loyalty Points Setup](Admin-Loyalty-Points-Setup)

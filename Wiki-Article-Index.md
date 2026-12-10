@@ -233,12 +233,14 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 
 - [Corporate Membership](Corporate-Membership)
 - [Membership Discount Troubleshooter](Membership-Discount-Troubleshooter)
+- [Loyalty Points](Loyalty-Points)
 - [Memberships](Memberships)
 
 ### Configuration
 
 - [Manage Membership Discounts](Manage-Membership-Discounts)
 - [Manage Memberships](Manage-Memberships)
+- [Loyalty Points Setup](Admin-Loyalty-Points-Setup)
 - [Membership Administration](Admin-Membership-Administration)
 - [Membership Scheme Payment Methods](Finance-Membership-Scheme-Payment-Methods)
 - [Membership Schemes](Membership-Schemes)
