@@ -13,3 +13,5 @@
 * [Health Domain Knowledgebase](https://github.com/hmislk/hmis/wiki/Clinical-Knowledge)
 * [Theories for Developers](https://github.com/hmislk/hmis/wiki/Theories-for-developers)
 * [Getting Commercial Support](https://github.com/hmislk/hmis/wiki/Getting-Commercial-Support)
+* [Privacy and Data Protection](https://github.com/hmislk/hmis/wiki/Privacy-and-Data-Protection)
+* [Content Policy](https://github.com/hmislk/hmis/wiki/Content-Policy)
