@@ -56,6 +56,6 @@ HMIS does not claim any certification. HMIS gives the hospital tools to meet its
 
 ## Report a security problem
 
-Do not post security problems in a public GitHub issue. Email the project maintainers through the contact on the GitHub repository.
+Do not post security problems in a public GitHub issue. Email the project maintainers.
 
-Security contact: <to be added>
+Security contact: buddhika@carecode.lk
