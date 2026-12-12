@@ -1,6 +1,74 @@
 # AI at CareCode: Telegram Bots and the Gemini Worker
 
-This page explains Telegram bots and the Gemini worker. It is for team members and new volunteers. Read it before you add a bot to a group or send work to an outside AI.
+This page first explains bots in general. Then it explains Telegram bots. Then it explains the Gemini worker. It is for team members and new volunteers. Read it before you add a bot to a group or send work to an outside AI.
+
+## What is a bot?
+
+A bot is a program that does a task by itself. A person does not type each step.
+
+A bot waits for an event. An event is something that happens, for example a new message, a set time or a change in a system. The bot then does a job and gives a result.
+
+Examples that a hospital team knows:
+
+- An auto-reply on a phone or in e-mail.
+- A program that checks a code change on every pull request, like the review and checks on our GitHub.
+- A program that opens update pull requests for software libraries. Dependabot does this.
+- A chat helper on a website.
+- A script that sends a daily report by e-mail.
+- A program that reads a web page every night.
+
+### How a bot works
+
+1. **Event.** Something happens, for example a message arrives.
+2. **Program.** The bot program starts and reads the event.
+3. **Decision.** The program chooses what to do, by its rules.
+4. **Action.** The program does the job, for example it sends a reply.
+
+Most bots talk to a service through an API. An API is a door that a program can use. The bot shows a token at this door. A token is a password for a program.
+
+### Two kinds of bot
+
+- **Rule-based bot.** It follows fixed rules. It gives the same answer every time.
+- **AI bot.** It uses a language model, for example Claude or Gemini. It can write and understand text. It can be wrong.
+
+## What can a bot do and what can it NOT do?
+
+This section is true for a bot on any platform.
+
+A bot CAN:
+
+- Work all day without rest.
+- Do the same job the same way each time.
+- React fast.
+- Send alerts.
+- Collect and sort information.
+- Call other programs.
+- Read and write files that it is allowed to use.
+
+A bot CANNOT:
+
+- Understand context the way a person does.
+- Know if information is true.
+- Take responsibility.
+- Decide about money, clinical meaning or production.
+- Keep a secret that you give it in a message.
+- Work outside the rights that its token gives.
+- Fix its own mistakes without a person who checks.
+
+### Where bots help our team
+
+- They send an alert when a build fails.
+- They check each pull request for rule errors.
+- They open update requests for libraries.
+- They tell the owner that a session needs a decision.
+- They collect and sort routine reports.
+
+### Where bots must not be used
+
+- To send patient data to an outside service.
+- To approve a merge or a deploy.
+- To handle money.
+- To answer a patient about their treatment.
 
 ## What is a Telegram bot?
 
@@ -11,7 +79,7 @@ A Telegram bot is a special Telegram account. A program runs it. A person does n
 - Anyone who has the token can control the bot.
 - The bot has a name that ends in "bot". People can write to it like to any other account.
 
-## What can a bot do?
+## What can a Telegram bot do?
 
 - It sends and receives messages.
 - It reads group messages when Telegram allows it.
@@ -21,7 +89,7 @@ A Telegram bot is a special Telegram account. A program runs it. A person does n
 
 A bot does only what its program tells it to do.
 
-## What can a bot NOT do?
+## What can a Telegram bot NOT do?
 
 - It cannot start a chat with a person who never wrote to it first.
 - It cannot read the messages of other bots in a group.
@@ -177,7 +245,11 @@ When you are not sure, do not send it.
 
 ## Words used on this page
 
-- **Bot.** A Telegram account that a program runs.
+- **Bot.** A program that does a task by itself. A Telegram bot is a Telegram account that a program runs.
+- **Event.** Something that happens and makes a bot start, for example a new message.
+- **API.** A door that a program can use to talk to a service.
+- **Rule-based bot.** A bot with fixed rules. It gives the same answer every time.
+- **AI bot.** A bot that uses a language model. It can be wrong.
 - **BotFather.** The official Telegram bot that makes and manages bots.
 - **Token.** A long secret text that gives control of a bot.
 - **API key.** A secret text that lets a program use a service, for example Gemini.
