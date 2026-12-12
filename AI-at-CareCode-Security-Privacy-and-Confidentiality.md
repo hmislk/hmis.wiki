@@ -172,3 +172,5 @@ A person decides these things. AI prepares the facts and asks:
 - Do not add an unknown bot or person to our groups.
 
 Previous page: [AI at CareCode: Introduction](AI-at-CareCode-Introduction)
+
+Next page: [AI at CareCode: Development with Claude](AI-at-CareCode-Development-with-Claude)
