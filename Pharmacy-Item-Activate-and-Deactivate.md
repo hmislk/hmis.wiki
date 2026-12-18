@@ -8,7 +8,7 @@ You can switch a pharmacy item off without deleting it. An item that is switched
 
 Use this function when you stop using an item for a time. Examples:
 - A supplier stops the item for some months.
-- You want to keep the item out of the item search lists.
+- You want to stop buying the item, but you still have stock to sell or issue.
 
 Do not use it to remove a wrong item. For that, use **Retire Selected** (see "Inactive and Retired").
 
@@ -56,8 +56,16 @@ For an AMPP, the question and message say "AMPP".
 ## What Inactive Means
 
 - The item stays in the system. Nothing is deleted.
-- The item does not show in several item search lists. These lists only show active items that are not retired.
 - The page keeps a record of each change in the **Audit History** of the AMP.
+- **Inactive** and **Retired** are two separate settings. Activate and Deactivate never changes the retired setting.
+
+### Where an inactive item shows
+
+- **Buying screens:** An inactive item does not show when you make a Purchase Order or a Direct Purchase. You cannot buy an item that you switched off.
+- **Screens that list stock:** An inactive item still shows where the screen lists stock. Examples are sale, issue and transfer. You can sell or issue the stock that you still have.
+- **Old records:** Old bills, stock and reports keep the item.
+
+Some screens do not follow these rules yet. We will update them in a coming release. Until then, an inactive item can show in other item search lists.
 
 ## Inactive and Retired
 
