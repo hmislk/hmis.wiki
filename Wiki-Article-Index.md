@@ -697,6 +697,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 
 - [Add Antibiotics](Add-Anitbiotics)
 - [Add Containers](Add-Containers)
+- [Add a New Investigation and Show It in Billing](Add-a-New-Investigation-and-Show-It-in-Billing)
 - [Add Investigation](Add-Investigation)
 - [Add Specimens](Add-Specimans)
 - [Analyzer Automation Mapping](LIMS-Admin-Analyzer-Automation)

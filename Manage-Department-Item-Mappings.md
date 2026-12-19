@@ -6,6 +6,8 @@ Path: Administration > Manage Items > Item Mapping > Manage Department Item Mapp
 
 Departments whose **Inward Item Listing Strategy** is *Items mapped to the logged department* only offer mapped items on *Inward → Services & Items → Add Services & Investigations*. A newly created service must be mapped here (or through the Item Mapping API) before staff can bill it.
 
+The same is true for OPD and laboratory billing, when the OPD item listing of the department is *Items Mapped to the Logged Department*. For the full procedure for a new test, see [Add a New Investigation and Show It in Billing](Add-a-New-Investigation-and-Show-It-in-Billing).
+
 ## Steps
 
 1. Select the **Department**.

@@ -1,3 +1,4 @@
+* [Add a New Investigation and Show It in Billing](Add-a-New-Investigation-and-Show-It-in-Billing) - the full procedure: add, fees, mapping and check
 * [Add Investigation](https://github.com/hmislk/hmis/wiki/Add-Investigation)
 * [List Investigation](https://github.com/hmislk/hmis/wiki/List-Investigations)
 * [Investigation Fees](https://github.com/hmislk/hmis/wiki/Investigation-Fees)

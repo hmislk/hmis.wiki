@@ -1,5 +1,7 @@
 Path: Administration > Manage Lab services > Manage Investigations > Add Investigation
 
+> **Adding a new test for billing?** Follow [Add a New Investigation and Show It in Billing](Add-a-New-Investigation-and-Show-It-in-Billing). After you save the investigation, you must also add its fees and map it to each billing department. Without the mapping, a department that uses mapped items does not show it.
+
 First, fill in the fields provided, which includes,
 * Basic Details
 > * Name
