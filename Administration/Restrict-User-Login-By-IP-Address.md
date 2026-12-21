@@ -13,11 +13,20 @@ Use this setting when:
 
 > **Note:** If your hospital does not need this feature, you do not need to configure anything. Leaving **Restrict Login By IP** unchecked (the default for every user) means login works exactly as before, with no extra IP checks.
 
+## Before You Start
+
+1. **Get a fixed address.** Ask your internet provider if your hospital has a fixed (static) public IP address. If the address changes, restricted users cannot log in.
+2. **Find the address that HMIS sees.** Log in to HMIS from the hospital network. Open **Administration** → **Manage Users** → **View User Logins**. Find your own login and read the **IP Address** column. See [Viewing User Login History](Admin-User-Login-History).
+3. **List all connections.** If the hospital has a second or backup internet connection, find its address too.
+4. **Keep one administrator unrestricted.** That person can correct the setting if the address changes.
+
+> **Important:** If you open HMIS through the internet, enter the **public** address. Do not enter the address of the computer, such as `192.168.x.x` or `10.x.x.x`. Use those only if the HMIS server is inside your hospital and the login history shows them.
+
 ## How to Use
 
 ### Accessing the Setting
 
-1. Go to **Administration** → **Manage Users**.
+1. Go to **Administration** → **Manage Users** → **View Staff Users**.
 2. Search for the user in the **User Name** filter and select their row.
 3. Click **Manage User**.
 
@@ -27,9 +36,11 @@ Use this setting when:
 2. An **Allowed IP Addresses** field appears.
 3. Enter the IP address (or addresses) this user is allowed to log in from. Separate multiple addresses with commas, for example:
    ```
-   192.168.1.10,192.168.1.11
+   203.0.113.10,203.0.113.11
    ```
+   These are examples only. Enter your own addresses. Enter each address in full, because ranges do not work.
 4. Click **Save**.
+5. Ask the user to log out, and to log in again from the hospital. Do this test with one user before you restrict others.
 
 ![Admin configuring IP restriction](https://raw.githubusercontent.com/wiki/hmislk/hmis/images/21839-ip-restrict-admin-configured.png)
 
