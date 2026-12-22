@@ -1476,6 +1476,7 @@ How to edit it: a `#` heading is a site tab, `##` a module and `###` a sub-secti
 - [LIMS හැදින්වීම](LIMS-හැදින්වීම)
 - [Medical Appointments චැනලින් මොඩියුලය](Medical-Appointments---චැනලින්-මොඩියුලය)
 - [OPD අලෙවිය](OPD-අලෙවිය)
+- [OPD පැකේජ බිල්පත — ECHO සහ Eye Assessment වෛද්‍ය ගාස්තුව](OPD-Package-ECHO-Eye-Assessment-Billing-Sinhala)
 - [OPD ඇණවුම් සැකසීමේ ආයතනික ගතිකත්වය](OPD-ඇණවුම්-සැකසීමේ-ආයතනික-ගතිකත්වය)
 - [OPD බිල්පත් මූලික කරුණු](OPD-බිල්පත්-මූලික-කරුණු)
 - [OPD මෙනුව](OPD-මෙනුව)
