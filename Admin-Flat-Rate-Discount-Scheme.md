@@ -2,13 +2,22 @@
 
 ## Overview
 
-A flat rate discount scheme gives a discount rate that depends on the gross total of the bill. The system finds the range that holds the gross total. It then gives the rate of that range to every item that can have a discount. You set the ranges for each payment method.
+A flat rate discount scheme gives one discount rate that depends on a total of the bill. This page calls it the **range total**. The system finds the range that holds the range total. It then gives the rate of that range to every item that can have a discount. You set the ranges for each payment method.
+
+An option sets what the range total is:
+
+| **Discount Schemes - Flat Rate Range by Discountable Items Total** | Range total |
+| --- | --- |
+| No (default) | The gross total of the whole bill |
+| Yes | The gross total of only the items that have **Discount Allowed** |
+
+> **Note:** This option is available after your hospital's system is updated. Before the update, the system works as with **No**.
 
 The scheme works at OPD billing and at pharmacy retail sale.
 
 ## When to Use
 
-- You want a bigger discount for a bigger bill.
+- You want a bigger discount for a bigger bill, or for a bigger value of items that can have a discount.
 - You do not want to set a rate for each item, category or department.
 
 ## Before You Start
@@ -27,7 +36,19 @@ You need the privilege **Membership Schemes**.
 
 The default is off. While it is off, all schemes work as before and the flat rate parts do not show.
 
-### 2. Tick the scheme as Flat Rate
+### 2. Choose what picks the range
+
+1. Stay in **Application Options**.
+2. Filter the **Key** column for **Discount Schemes - Flat Rate Range by Discountable Items Total**.
+3. Click the edit button ("Edit Option").
+4. In **Key Value**, select No to use the whole bill. Select Yes to use only the items that have **Discount Allowed**.
+5. Click **Save**.
+
+The default is No. The option applies to all flat rate schemes.
+
+If the option is not in the list after the update, make one bill with a flat rate scheme and a payment method. Do not settle it. Then open **Application Options** again.
+
+### 3. Tick the scheme as Flat Rate
 
 1. Click **Administration** → **Manage Pricing** → the **Manage Discount Schemes** tab → **Discount Schemes**.
 2. Select a scheme, or click **Add** to make a new one.
@@ -37,7 +58,7 @@ The default is off. While it is off, all schemes work as before and the flat rat
 
 The section **Flat Rate Ranges of** (scheme name) shows below the scheme details.
 
-### 3. Enter the ranges
+### 4. Enter the ranges
 
 Do these steps for each payment method of the scheme.
 
@@ -53,7 +74,7 @@ The table shows the columns **Payment Method**, **From (above)**, **To (up to an
 - To remove a range, click the remove button in **Actions**. Click OK to confirm.
 - Click **Clear** to empty the entry fields.
 
-A range covers a gross total that is above **From (above)**, up to and including the upper limit. So the next range starts at the upper limit of the one before it.
+A range covers a range total that is above **From (above)**, up to and including the upper limit. So the next range starts at the upper limit of the one before it.
 
 Example of ranges for one scheme and the payment method Cash:
 
@@ -70,10 +91,10 @@ Rules:
 - The upper limit must be above **From (above)**.
 - **Discount %** must be from 0 to 100.
 - A new range cannot overlap a saved range of the same scheme and payment method. The system shows a message and saves nothing.
-- If no range of the payment method covers the gross total, the bill gets no discount.
+- If no range of the payment method covers the range total, the bill gets no discount.
 - If a payment method has no ranges, bills of that payment method get no discount.
 
-### 4. Remove the Flat Rate tick
+### 5. Remove the Flat Rate tick
 
 1. Remove the tick of **Flat Rate**.
 2. Click **Save**.
@@ -90,10 +111,12 @@ Bills in **OPD** billing (also OPD billing for the cashier) and pharmacy retail 
 
 Then:
 
-1. The system adds the gross value of all lines of the bill. This includes lines that cannot have a discount.
-2. The system finds the range of the payment method that covers this gross total.
+1. The system finds the range total.
+   - Option **No**: it adds the gross value of all lines of the bill. This includes lines that cannot have a discount.
+   - Option **Yes**: it adds the gross value of only the items that have **Discount Allowed**. All fees of such an item count, also doctor fees.
+2. The system finds the range of the payment method that covers the range total.
 3. The system gives the rate of that range to each line that can have a discount.
-4. Lines that cannot have a discount get no discount. Doctor fees get no discount.
+4. Lines that cannot have a discount get no discount. Doctor fees get no discount with both settings.
 
 The bill is not split between ranges. One range gives one rate.
 
@@ -101,34 +124,40 @@ The rate is calculated again when the bill changes, when the payment method chan
 
 ### Worked example
 
-Use the ranges above with the payment method Cash.
+Use the ranges above with the payment method Cash. The range above 3,000 and up to 5,000 gives 3%. The range above 5,000 gives 4%.
 
-The bill has three lines:
+The bill has these lines:
 
 | Line | Gross value | Can have a discount |
 | --- | --- | --- |
-| Item A | 2,000 | Yes |
+| Item A | 2,500 | Yes |
 | Item B | 1,500 | Yes |
-| Item C | 1,500 | No |
+| Item C | 2,000 | No |
 
-1. The gross total of the bill is 5,000 (2,000 + 1,500 + 1,500).
-2. 5,000 is above 3,000 and up to 5,000. The range is 3%.
-3. Item A gets 3% of 2,000 = 60.
-4. Item B gets 3% of 1,500 = 45.
-5. Item C gets no discount.
-6. The total discount is 105. The net total is 4,895.
+The items with a discount total 4,000. The whole bill is 6,000.
 
-If the bill has only Item A and Item B, the gross total is 3,500 and the range is also 3%. If Item C is 2,500, the gross total is 6,000. Then the range is 4% and the discount is 4% of 3,500 = 140.
+| | Option **No** | Option **Yes** |
+| --- | --- | --- |
+| Range total | 6,000 | 4,000 |
+| Rate | 4% | 3% |
+| Item A discount | 100 | 75 |
+| Item B discount | 60 | 45 |
+| Item C discount | 0 | 0 |
+| Total discount | **160** | **120** |
+| Net total | 5,840 | 5,880 |
+
+Doctor fees with option **Yes**: an item with **Discount Allowed** has a hospital fee of 3,000 and a doctor fee of 1,000. The range total is 4,000, so the rate is 3%. Only the hospital fee gets the discount: 3% of 3,000 = 90.
 
 ## Flat Rate Scheme and Item Based Scheme
 
-| | Item based scheme | Flat rate scheme |
-| --- | --- | --- |
-| What gives the rate | The item, category, parent category, department, site or credit company | The gross total of the bill and the payment method |
-| Rates per line | Can be different | The same for all lines that can have a discount |
-| Tick **Flat Rate** | No | Yes |
+| | Item based scheme | Flat rate scheme, option **No** | Flat rate scheme, option **Yes** |
+| --- | --- | --- | --- |
+| What gives the rate | The item, category, parent category, department, site or credit company | The gross total of the whole bill and the payment method | The gross total of the items with **Discount Allowed** and the payment method |
+| Items without **Discount Allowed** | No discount | No discount, but their value counts for the range | No discount, and their value does not count for the range |
+| Rates per line | Can be different | The same for all lines that can have a discount | The same for all lines that can have a discount |
+| Tick **Flat Rate** | No | Yes | Yes |
 
-A scheme with **Flat Rate** ticked does not use item, category, parent category, department, site and credit company rates. A scheme without the tick works as before. If the option is off, all schemes work as item based schemes.
+A scheme with **Flat Rate** ticked does not use item, category, parent category, department, site and credit company rates. A scheme without the tick works as before. If **Discount Schemes - Flat Rate Enabled** is off, all schemes work as item based schemes.
 
 ## Minimum Bill Value to Qualify
 
@@ -137,6 +166,7 @@ A scheme with **Flat Rate** ticked does not use item, category, parent category,
 - If the gross total of the bill is less than this value, the bill gets no discount.
 - If the field is empty or 0, there is no minimum.
 - The same rule works at OPD billing and at pharmacy retail sale. The messages are the same.
+- The minimum always uses the gross total of the whole bill. The option **Discount Schemes - Flat Rate Range by Discountable Items Total** does not change this.
 - The system checks the minimum first. If the bill does not qualify, the flat rate is not used.
 - When the cashier clicks Settle and the bill is below the minimum, the system removes the discount. It shows the message "The bill total is less than the minimum for the discount scheme. The discount is removed. New net total: (amount)."
 - If the payment already entered no longer covers the new net total, the system does not settle the bill. It shows the warning "The bill total is less than the minimum for the discount scheme. The discount is removed. The new net total is (amount). Enter the payment again and click Settle." Enter the payment again and click **Settle**.
@@ -159,7 +189,7 @@ Example: the minimum is 500. A bill with a gross total of 400 gets no discount. 
 
 - **The Flat Rate tick does not show.** Switch on the option **Discount Schemes - Flat Rate Enabled**. Check that you have the privilege **Membership Schemes**.
 - **The ranges do not show.** Tick **Flat Rate**, click **Save**, then select the scheme again.
-- **A bill gets no discount.** Check that the payment method has a range that covers the gross total. Check **Minimum Bill Value to Qualify**.
+- **A bill gets no discount.** Check that the payment method has a range that covers the range total. If the option **Discount Schemes - Flat Rate Range by Discountable Items Total** is Yes, only items with **Discount Allowed** count. Check **Minimum Bill Value to Qualify**.
 
 ## Related Pages
 
